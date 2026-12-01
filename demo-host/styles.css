@@ -243,6 +243,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .awards__text { color: var(--ink-2); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .awards__list li.is-next .awards__year { color: var(--taupe-dark); }
 .awards__list li.is-next .awards__year::after { content: ""; display: block; width: 18px; height: 1px; margin-top: 8px; background: currentColor; }
+.awards__seal { margin: 8px 0 0; justify-self: center; width: min(240px, 62%); }
+.awards__seal .mosaic__open { cursor: zoom-in; }
+.awards__seal img { height: auto; opacity: .55; transition: opacity .4s var(--ease); }
+.awards__seal .mosaic__open:hover img { opacity: .8; transform: none; }
 .about__quote { margin: 8px 0 0; padding: 24px 0 0; border-top: 1px solid var(--rule); }
 .about__quote p { font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 300; line-height: 1.5; color: var(--ink); }
 .about__quote footer { margin-top: 12px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--taupe); }
