@@ -383,3 +383,28 @@ if (dock && finalSection && hero && 'IntersectionObserver' in window) {
 }
 
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+/* Reseñas: avanzan solas en horizontal; se paran con el ratón encima, al tocar o con el foco. */
+document.querySelectorAll('[data-reviews]').forEach((vp) => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const track = vp.firstElementChild;
+  [...track.children].forEach((c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.querySelectorAll('[data-k]').forEach((n) => n.removeAttribute('data-k')); track.append(k); });
+  let paused = false, last = 0, pos = vp.scrollLeft, resume = 0;
+  const hold = () => { paused = true; clearTimeout(resume); };
+  const free = (ms) => { clearTimeout(resume); resume = setTimeout(() => { pos = vp.scrollLeft; paused = false; }, ms); };
+  vp.addEventListener('mouseenter', hold); vp.addEventListener('mouseleave', () => free(300));
+  vp.addEventListener('pointerdown', hold); vp.addEventListener('touchstart', hold, { passive: true });
+  vp.addEventListener('touchend', () => free(3000)); vp.addEventListener('focusin', hold); vp.addEventListener('focusout', () => free(300));
+  vp.style.scrollSnapType = 'none';
+  const step = (t) => {
+    const dt = last ? Math.min(64, t - last) : 0; last = t;
+    if (!paused && !document.documentElement.hasAttribute('data-editing')) {
+      pos += dt * 0.035;
+      const half = track.scrollWidth / 2;
+      if (pos >= half) pos -= half;
+      vp.scrollLeft = pos;
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
