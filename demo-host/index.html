@@ -2,15 +2,257 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fany Peluquería y Estética · San Juan de Aznalfarache</title>
+  <meta name="description" content="Peluquería de señoras y estética en la Avenida de Palomares, San Juan de Aznalfarache (Sevilla). Peinados, recogidos y trenzas. Reserva tu cita o consulta por WhatsApp.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#151114">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/libre-bodoni-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#servicios">Saltar al contenido</a>
+
+  <header class="top" id="top">
+    <a class="brand" href="#top" aria-label="Fany Peluquería Estética, inicio">
+      <span class="brand-oval" aria-hidden="true">F</span>
+      <span class="brand-name">Fany</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#salon">El salón</a>
+      <a href="#visitanos">Visítanos</a>
+    </nav>
+    <a class="btn btn-rosa btn-sm" data-booking href="#reservar">Reservar cita</a>
+  </header>
+
   <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+    <!-- PORTADA -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-lace" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="cameo" aria-hidden="true">
+          <svg class="cameo-frame" viewBox="0 0 400 470">
+            <defs>
+              <radialGradient id="cameoFill" cx="50%" cy="42%" r="62%">
+                <stop offset="0" stop-color="#fbd3de"/>
+                <stop offset="1" stop-color="#f1a9bd"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="200" cy="210" rx="176" ry="196" fill="none" stroke="#f3b6c6" stroke-width="1" opacity=".35"/>
+            <ellipse cx="200" cy="210" rx="160" ry="180" fill="#151114"/>
+            <g class="scallops" fill="none" stroke="#f3b6c6" stroke-width="1.4" opacity=".9"></g>
+            <ellipse cx="200" cy="210" rx="138" ry="156" fill="url(#cameoFill)"/>
+            <ellipse cx="200" cy="210" rx="130" ry="148" fill="none" stroke="#151114" stroke-width="1.2" stroke-dasharray="2 5"/>
+            <!-- colgante, como en su logotipo -->
+            <path d="M120 360 Q200 430 280 360" fill="none" stroke="#f3b6c6" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round"/>
+            <path d="M200 398 v22" stroke="#f3b6c6" stroke-width="1.2"/>
+            <path d="M200 420 c-9 12 -9 24 0 30 c9 -6 9 -18 0 -30z" fill="#f3b6c6"/>
+          </svg>
+          <div class="cameo-text">
+            <span class="cameo-script">Fany</span>
+            <span class="cameo-sub"><span>Peluquería</span><span class="scissors">✂</span><span>Estética</span></span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow reveal">San Juan de Aznalfarache · Sevilla</p>
+          <h1 id="hero-title" class="reveal">Peluquería de señoras y estética, con <em>peinados que se cuidan hasta el último detalle</em></h1>
+          <p class="lead reveal">Recogidos, trenzas y ondas en un salón rosa y blanco de la Avenida de Palomares, justo frente a Correos.</p>
+          <div class="cta-row reveal">
+            <a class="btn btn-rosa" data-booking href="#reservar">Reservar cita</a>
+            <a class="btn btn-ghost" data-wa href="https://wa.me/34693853748?text=Hola%20Fany%2C%20quer%C3%ADa%20consultar%20una%20cita" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.7 9.7 0 0 0 3.7 17l-1.4 4.8 5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.2l-.5-.3Z"/></svg>
+              Consultar por WhatsApp
+            </a>
+          </div>
+          <a class="ig-line reveal" href="https://www.instagram.com/fany.peluqueria/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 8c0-1.6-.4-3-1.6-4.2S16.6 2.2 15 2.1c-1.7-.1-6.4-.1-8 0-1.6.1-3 .4-4.2 1.6S1.2 6.4 1.1 8c-.1 1.7-.1 6.4 0 8 .1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.3 0-8Zm-2.1 9.8a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.3.4-5 .4s-3.8.1-5-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.3-.4-5s-.1-3.8.4-5A3.3 3.3 0 0 1 7 4.9c1.3-.5 4.3-.4 5-.4s3.8-.1 5 .4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.3.4 5s.1 3.8-.4 5Z"/></svg>
+            @fany.peluqueria
+          </a>
+        </div>
+      </div>
+      <div class="hero-edge" aria-hidden="true"></div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section services" id="servicios" aria-labelledby="serv-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow reveal">Servicios</p>
+          <h2 id="serv-title" class="reveal">Lo que encontrarás en el salón</h2>
+          <p class="sec-note reveal">Precios y duraciones se completan con la información del salón.</p>
+        </header>
+
+        <ol class="serv-list">
+          <li class="serv reveal">
+            <span class="serv-num">01</span>
+            <div class="serv-body">
+              <h3>Peluquería de señoras</h3>
+              <p class="editable">Descripción del servicio pendiente de completar por el salón (corte, color, tratamientos…).</p>
+            </div>
+            <span class="price editable">Precio · por confirmar</span>
+          </li>
+          <li class="serv reveal">
+            <span class="serv-num">02</span>
+            <div class="serv-body">
+              <h3>Peinados y recogidos</h3>
+              <p>Recogidos, semirecogidos y moños como los que el salón comparte en sus publicaciones, con flores y tocados.</p>
+            </div>
+            <span class="price editable">Precio · por confirmar</span>
+          </li>
+          <li class="serv reveal">
+            <span class="serv-num">03</span>
+            <div class="serv-body">
+              <h3>Trenzas, ondas y coletas</h3>
+              <p>Trenzas con volumen, ondas definidas y coletas pulidas, tal y como se ven en sus trabajos.</p>
+            </div>
+            <span class="price editable">Precio · por confirmar</span>
+          </li>
+          <li class="serv reveal">
+            <span class="serv-num">04</span>
+            <div class="serv-body">
+              <h3>Estética</h3>
+              <p class="editable">Tratamientos de estética pendientes de detallar por el salón.</p>
+            </div>
+            <span class="price editable">Precio · por confirmar</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TRABAJOS -->
+    <section class="section works" id="trabajos" aria-labelledby="works-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow reveal">Trabajos</p>
+          <h2 id="works-title" class="reveal">Peinados que se miran por detrás</h2>
+          <p class="sec-note reveal">Una selección inspirada en sus publicaciones. Las ilustraciones se sustituirán por fotos del propio salón.</p>
+        </header>
+
+        <ul class="gallery">
+          <li class="work reveal"><figure><img src="assets/galeria/recogido-flores.svg" alt="Ilustración: recogido con flores" width="300" height="380" loading="lazy"><figcaption>Recogido con flores</figcaption></figure></li>
+          <li class="work reveal"><figure><img src="assets/galeria/trenza-tocado.svg" alt="Ilustración: trenza con tocado de flores" width="300" height="380" loading="lazy"><figcaption>Trenza con tocado</figcaption></figure></li>
+          <li class="work reveal"><figure><img src="assets/galeria/ondas-corona.svg" alt="Ilustración: ondas sueltas con corona de flores" width="300" height="380" loading="lazy"><figcaption>Ondas con corona</figcaption></figure></li>
+          <li class="work reveal"><figure><img src="assets/galeria/coleta-ondas.svg" alt="Ilustración: coleta alta ondulada" width="300" height="380" loading="lazy"><figcaption>Coleta ondulada</figcaption></figure></li>
+          <li class="work reveal"><figure><img src="assets/galeria/semirecogido-flores.svg" alt="Ilustración: semirecogido con flores" width="300" height="380" loading="lazy"><figcaption>Semirecogido con flores</figcaption></figure></li>
+          <li class="work reveal"><figure><img src="assets/galeria/mono-detalles.svg" alt="Ilustración: moño bajo con detalles" width="300" height="380" loading="lazy"><figcaption>Moño con detalles</figcaption></figure></li>
+        </ul>
+
+        <div class="works-foot reveal">
+          <a class="btn btn-ink" href="https://www.instagram.com/fany.peluqueria/" target="_blank" rel="noopener">Ver más trabajos en Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EL SALÓN -->
+    <section class="section salon" id="salon" aria-labelledby="salon-title">
+      <div class="wrap salon-grid">
+        <div class="salon-visual reveal" aria-hidden="true">
+          <svg viewBox="0 0 360 420">
+            <rect width="360" height="420" rx="180" fill="#fbe7ed"/>
+            <rect x="40" y="60" width="280" height="150" rx="10" fill="#ffffff" stroke="#f3b6c6" stroke-width="2"/>
+            <ellipse cx="180" cy="135" rx="70" ry="58" fill="#fdf3f6" stroke="#151114" stroke-width="2"/>
+            <path d="M40 230 h280" stroke="#f3b6c6" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="90" cy="222" r="6" fill="#e98aa5"/><rect x="250" y="208" width="10" height="16" rx="2" fill="#151114"/><rect x="266" y="202" width="8" height="22" rx="2" fill="#e98aa5"/>
+            <!-- sillón negro -->
+            <path d="M132 250 h96 a12 12 0 0 1 12 12 v70 h-120 v-70 a12 12 0 0 1 12 -12z" fill="#151114"/>
+            <rect x="112" y="300" width="136" height="26" rx="10" fill="#151114"/>
+            <rect x="122" y="326" width="116" height="18" rx="6" fill="#2b2428"/>
+            <path d="M180 344 v40" stroke="#9c9a9b" stroke-width="8"/>
+            <ellipse cx="180" cy="388" rx="46" ry="8" fill="#9c9a9b"/>
+          </svg>
+        </div>
+        <div class="salon-copy">
+          <p class="eyebrow reveal">El salón</p>
+          <h2 id="salon-title" class="reveal">Rosa, blanco y un sillón negro esperándote</h2>
+          <p class="reveal">Fany Peluquería Estética es una peluquería de señoras con servicio de estética en San Juan de Aznalfarache. Sus publicaciones muestran un trabajo hecho con calma: peinados pensados para cada ocasión, acabados cuidados y detalles como flores y tocados.</p>
+          <p class="reveal editable-block">Espacio para que Estefanía cuente, con sus palabras, cómo trabaja, desde cuándo y qué la diferencia. Texto pendiente de completar por el salón.</p>
+          <ul class="ways reveal">
+            <li><span>01</span>Reserva online o consulta por WhatsApp</li>
+            <li><span>02</span>Cuéntanos qué peinado o tratamiento buscas</li>
+            <li><span>03</span>Te esperamos en la Avenida de Palomares</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVAR -->
+    <section class="section book" id="reservar" aria-labelledby="book-title">
+      <div class="wrap">
+        <header class="sec-head center">
+          <p class="eyebrow reveal">Citas</p>
+          <h2 id="book-title" class="reveal">Elige cómo prefieres pedir tu cita</h2>
+        </header>
+        <div class="book-grid">
+          <article class="book-card reveal">
+            <h3>Reserva online</h3>
+            <p>El salón ya trabaja con agenda online en Booksy y Fresha.</p>
+            <a class="btn btn-rosa" data-booking href="#reservar">Reservar cita</a>
+            <p class="pending" data-booking-pending>Enlace de reserva pendiente de añadir (Booksy o Fresha).</p>
+          </article>
+          <article class="book-card dark reveal">
+            <h3>WhatsApp</h3>
+            <p>Escribe para consultar disponibilidad, precios o el peinado que tienes en mente.</p>
+            <a class="btn btn-rosa" data-wa href="https://wa.me/34693853748?text=Hola%20Fany%2C%20quer%C3%ADa%20consultar%20una%20cita" target="_blank" rel="noopener">Escribir al 693 85 37 48</a>
+          </article>
+          <article class="book-card reveal">
+            <h3>Instagram</h3>
+            <p>Sus últimos trabajos y novedades, publicados en su perfil.</p>
+            <a class="btn btn-ink" href="https://www.instagram.com/fany.peluqueria/" target="_blank" rel="noopener">@fany.peluqueria</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFORMACIÓN PRÁCTICA -->
+    <section class="section info" id="visitanos" aria-labelledby="info-title">
+      <div class="wrap info-grid">
+        <div>
+          <p class="eyebrow reveal">Visítanos</p>
+          <h2 id="info-title" class="reveal">Frente a Correos, en la Avenida de Palomares</h2>
+          <a class="btn btn-ink reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Peluquer%C3%ADa%20Fany%20Avenida%20de%20Palomares%20San%20Juan%20de%20Aznalfarache" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+        <dl class="info-list">
+          <div class="reveal"><dt>Dirección</dt><dd>Avda. de Palomares<br>San Juan de Aznalfarache (Sevilla)<br><span class="muted">Frente a Correos</span></dd></div>
+          <div class="reveal"><dt>Teléfono y WhatsApp</dt><dd><a href="tel:+34693853748">693 85 37 48</a></dd></div>
+          <div class="reveal"><dt>Horario</dt><dd class="editable">Horario pendiente de confirmar. Consúltalo por WhatsApp.</dd></div>
+          <div class="reveal"><dt>Instagram</dt><dd><a href="https://www.instagram.com/fany.peluqueria/" target="_blank" rel="noopener">@fany.peluqueria</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- LLAMADA FINAL -->
+    <section class="final" aria-labelledby="final-title">
+      <div class="final-lace" aria-hidden="true"></div>
+      <div class="wrap final-inner">
+        <p class="final-script reveal" aria-hidden="true">Fany</p>
+        <h2 id="final-title" class="reveal">¿Tienes un peinado en mente?</h2>
+        <p class="reveal">Reserva tu cita o escríbenos y lo vemos contigo.</p>
+        <div class="cta-row center reveal">
+          <a class="btn btn-rosa" data-booking href="#reservar">Reservar cita</a>
+          <a class="btn btn-ghost" data-wa href="https://wa.me/34693853748?text=Hola%20Fany%2C%20quer%C3%ADa%20consultar%20una%20cita" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="foot-brand">Fany <small>Peluquería · Estética</small></span>
+      <span>Avda. de Palomares · San Juan de Aznalfarache</span>
+      <a href="https://www.instagram.com/fany.peluqueria/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <nav class="dock" aria-label="Acciones rápidas">
+    <a class="dock-btn rosa" data-booking href="#reservar">Reservar cita</a>
+    <a class="dock-btn" data-wa href="https://wa.me/34693853748?text=Hola%20Fany%2C%20quer%C3%ADa%20consultar%20una%20cita" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+
+  <script src="main.js" defer></script>
 </body>
 </html>
