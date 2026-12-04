@@ -41,15 +41,15 @@ p{margin:0 0 1em}
 /* Cabecera */
 .top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(6px);border-bottom:1px solid var(--line)}
 .top__in{display:flex;align-items:center;gap:24px;min-height:68px}
-.brand{display:block;background:var(--van);border-radius:6px;padding:4px 8px;flex:none}
-.brand img{width:150px}
+.brand{display:block;background:#fff;flex:none}
+.brand img{width:170px}
 .nav{display:flex;gap:22px;margin-left:auto}
 .nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.98rem}
 .nav a:hover{color:var(--navy)}
 .top__tel{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--head);font-weight:700;font-size:1.2rem;color:#fff;background:var(--navy);padding:9px 14px;border-radius:8px;white-space:nowrap}
 .top__tel svg{width:18px;height:18px;fill:currentColor}
 @media (max-width:980px){.nav{display:none}.top__tel{margin-left:auto}}
-@media (max-width:420px){.brand img{width:124px}.top__tel{font-size:1.05rem;padding:8px 11px}}
+@media (max-width:420px){.brand img{width:136px}.top__tel{font-size:1.05rem;padding:8px 11px}}
 
 /* Botones */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border-radius:8px;font-family:var(--head);font-weight:700;font-size:1.18rem;letter-spacing:.01em;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,transform .15s}
@@ -191,8 +191,8 @@ legend,.field label{font-weight:700;margin-bottom:8px;display:block;padding:0;co
 /* Pie */
 .foot{background:var(--navy-deep);color:#C9CFE4;padding:40px 0 30px}
 .foot__in{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
-.foot__brand{background:var(--van);border-radius:6px;padding:6px 10px}
-.foot__brand img{width:190px}
+.foot__brand{background:#fff;border-radius:6px;padding:8px 12px}
+.foot__brand img{width:200px}
 .foot__data p{margin:0 0 4px}
 .foot__data strong{color:#fff}
 .foot a{color:#fff;font-family:var(--head);font-weight:700;font-size:1.3rem;text-decoration:none}
