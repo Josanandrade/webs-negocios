@@ -4,25 +4,46 @@
   const SUPABASE_URL = 'https://rreagxqpptjikpcktsyo.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_7uaelDEpw4qr2mSP8jT16w_HY21gIB3';
   const ENDPOINT = `${SUPABASE_URL}/rest/v1/lead_demo_events`;
+  // Must match the insert policy on lead_demo_events.
   const ALLOWED_SOURCES = new Set(['instagram', 'email', 'facebook', 'direct', 'test']);
+  const OWNER_KEY = 'avanttai_owner_device';
 
   const params = new URLSearchParams(window.location.search);
+
+  // Owner device: open any demo once with ?soyjose to mark this browser,
+  // ?nosoyjose to unmark it. Owner visits are stored as source "test".
+  function storageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function storageSet(key, value) { try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch (e) { /* storage blocked */ } }
+  if (params.has('soyjose')) storageSet(OWNER_KEY, '1');
+  if (params.has('nosoyjose')) storageSet(OWNER_KEY, null);
+  const isOwner = storageGet(OWNER_KEY) === '1';
+
+  // Lead: utm_content=lead_<id> wins; otherwise the page's own data-lead.
+  const script = document.currentScript || document.querySelector('script[data-lead]');
   const content = params.get('utm_content') || '';
   const match = /^lead_(\d+)$/.exec(content);
-  if (!match) return;
-
-  const leadId = Number(match[1]);
+  const leadId = Number(match ? match[1] : (script && script.getAttribute('data-lead')) || 0);
   if (!Number.isSafeInteger(leadId) || leadId <= 0) return;
 
-  let source = (params.get('utm_source') || 'direct').toLowerCase();
-  if (!ALLOWED_SOURCES.has(source)) source = 'direct';
+  function detectSource() {
+    const ua = navigator.userAgent || '';
+    const ref = (document.referrer || '').toLowerCase();
+    if (/Instagram/i.test(ua) || ref.includes('instagram.com')) return 'instagram';
+    if (/FBAN|FBAV|FB_IAB/i.test(ua) || ref.includes('facebook.com')) return 'facebook';
+    return 'direct';
+  }
 
-  const campaign = (params.get('utm_campaign') || '').slice(0, 80) || null;
+  let source = (params.get('utm_source') || '').toLowerCase();
+  if (!ALLOWED_SOURCES.has(source) || source === 'direct') source = detectSource();
+  if (isOwner) source = 'test';
+
+  const campaign = isOwner ? 'jose' : ((params.get('utm_campaign') || '').slice(0, 80) || null);
   const sessionKey = 'wn_demo_tracking_session';
-  let sessionId = sessionStorage.getItem(sessionKey);
+  let sessionId = null;
+  try { sessionId = sessionStorage.getItem(sessionKey); } catch (e) { /* storage blocked */ }
   if (!sessionId) {
-    sessionId = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
-    sessionStorage.setItem(sessionKey, sessionId);
+    sessionId = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    try { sessionStorage.setItem(sessionKey, sessionId); } catch (e) { /* storage blocked */ }
   }
 
   const sent = new Set();
@@ -57,7 +78,12 @@
       body: JSON.stringify({
         ...payloadBase,
         event_type: eventType,
-        metadata,
+        metadata: {
+          ...metadata,
+          owner: isOwner,
+          lead_from: match ? 'link' : 'page',
+          device: /Mobi|Android|iPhone/i.test(navigator.userAgent || '') ? 'mobile' : 'desktop',
+        },
       }),
     }).catch(() => {
       if (eventType !== 'cta_click') sent.delete(eventType);

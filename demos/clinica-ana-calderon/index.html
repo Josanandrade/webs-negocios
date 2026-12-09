@@ -272,6 +272,6 @@ footer .c { font-family: var(--f-script); color: var(--gold); font-size: 26px; }
   [1, 2, 3, 4, 5, 6, 0].forEach((d) => { const tr = document.createElement('tr'); if (d === dow) tr.className = 'today'; tr.innerHTML = `<th scope="row">${names[d]}${d === dow ? ' (hoy)' : ''}</th><td>${H[d] ? H[d].map(([a, b]) => `${hm(a)} a ${hm(b)}`).join(' y ') : 'Cerrado'}</td>`; tb.append(tr); });
 })();
 </script>
-<script src="/shared/demo-tracking.js" defer></script>
+<script src="/shared/demo-tracking.js" data-lead="298" defer></script>
 </body>
 </html>
