@@ -42,7 +42,7 @@ async function loadData(){
   try{
     const r=await fetch(API,{headers:{"apikey":ANON,"x-panel-secret":key,"Accept":"application/json"},cache:"no-store"});
     const d=await r.json();if(!r.ok)throw new Error(d.error||"No se pudo validar el acceso");
-    leads=d.leads||[];render();$("#syncStatus").textContent="Actualizado "+new Date(d.synced_at).toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"});
+    leads=d.leads||[];const sf=$("#statusFilter"),selected=sf.value,values=[...new Set(leads.map(x=>x.status).filter(Boolean))].sort();sf.innerHTML='<option value="">Todos los estados</option>'+values.map(v=>'<option value="'+esc(v)+'">'+esc(statusName(v))+'</option>').join("");sf.value=selected;render();$("#syncStatus").textContent="Actualizado "+new Date(d.synced_at).toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"});
     $("#synced").textContent="Fuente: AvanttAI Leads · "+leads.length+" registros · "+(d.event_count||0)+" eventos de seguimiento. No se exponen datos de visitantes.";
   }catch(e){if(String(e.message).includes("denegado")){sessionStorage.removeItem("leadPanelKey");key="";showLogin();$("#loginError").textContent="Clave incorrecta.";}else $("#appError").textContent=e.message||"Error de conexión.";}
 }
@@ -54,7 +54,7 @@ function render(){
   $("#count").textContent=a.length+" de "+leads.length+" leads";
   const tbody=$("#rows");
   if(!a.length){tbody.innerHTML='<tr><td colspan="9" class="empty">No hay leads que coincidan con el filtro.</td></tr>';return}
-  tbody.innerHTML=a.map(x=>{const phone=String(x.phone||"").replace(/\D/g,"");const demo=x.demo_url?'<a class="demo" href="'+esc(x.demo_url)+'" target="_blank" rel="noopener">Abrir demo ↗</a>':"—";
+  tbody.innerHTML=a.map(x=>{const safeDemo=(()=>{try{const u=new URL(x.demo_url||"");return ["http:","https:"].includes(u.protocol)?'<a class="demo" href="'+esc(u.href)+'" target="_blank" rel="noopener">Abrir demo ↗</a>':"—"}catch{return "—"}})();
     const contact=[x.phone?'<a class="a" href="tel:'+esc(x.phone)+'">'+esc(x.phone)+'</a>':"",x.email?'<a class="a" href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a>':""].filter(Boolean).join("<br>");
     return '<tr><td><div class="biz">'+esc(x.business_name||x.name||"Sin nombre")+'</div><div class="sub">#'+esc(x.id)+' · '+esc(x.business_type||"Sin sector")+' · '+esc(x.name||"")+'</div></td><td><span class="badge">'+esc(statusName(x.status))+'</span></td><td><span class="visit">'+esc(date(x.last_visit))+'</span></td><td><span class="visit">'+esc(x.visits)+'</span><div class="sub">sesiones</div></td><td><span class="interest">'+esc(x.visit_interest)+'</span></td><td>'+esc(x.visit_source||"—")+'</td><td>'+ (contact||"—")+'</td><td>'+demo+'</td><td><div class="note">'+esc(x.notes||x.message||"")+'</div></td></tr>'
   }).join("");
