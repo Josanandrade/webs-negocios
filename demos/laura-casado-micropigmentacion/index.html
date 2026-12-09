@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Laura Casado Micropigmentación, Gines</title>
+<meta name="description" content="Micropigmentación de cejas, labios y eyeliner con acabado natural en Gines, Sevilla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Catalogue · genre: editorial · theme: Ink (deal 1/3, seed estudio-micropigmentacion-cejas-labios-6776·8fc4f8f1·2026-12-09·r0) · job: book · draw: manual
+ * hero: settled, head over the zone chooser and the valoración form · nav: wordmark left, one action right · footer: one line · imagery: slots for her own before and after photos · signature: the three zones as a chooser that fills the form · ink: paper
+ * axes: light/grotesk-sans/chromatic-teal · posture: paper · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V1 · weakest: imagery, her results photos are the real proof and are still slots */
+/* waive 22 · ink and greys at zero chroma · a notice board is printed in plain black */
+/* waive 46a · 4,9 and 63 are her real Google figures */
+@import url("./tokens.css");
+@import url("./base.css");
+
+.demo-note { background: var(--color-paper-2); color: var(--color-muted); font-size: var(--text-xs); text-align: center; padding: var(--space-xs) var(--gutter); border-bottom: 1px solid var(--color-rule); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-lg); }
+.wordmark { font-weight: 700; font-size: var(--text-lg); letter-spacing: -0.02em; text-decoration: none; }
+.nav-links { display: flex; gap: var(--space-xl); align-items: center; font-size: var(--text-sm); }
+.nav-links a:not(.btn) { font-weight: 600; text-decoration: none; color: var(--color-ink-2); }
+.nav-links a:not(.btn):hover { color: var(--color-accent); text-decoration: underline; }
+
+.btn { display: inline-flex; white-space: nowrap; align-items: center; justify-content: center; border-radius: 10px; padding: var(--space-sm) var(--space-lg); font-weight: 600; font-size: var(--text-sm); text-decoration: none; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.btn--primary { background: var(--color-ink); color: var(--color-paper); border: 1px solid var(--color-ink); }
+.btn--primary:hover { background: var(--color-ink-2); }
+.btn--primary:active { background: var(--color-ink); }
+.btn--secondary { background: var(--color-paper-2); color: var(--color-ink); border: 1px solid var(--color-rule); }
+.btn--secondary:hover { border-color: var(--color-ink); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.hero { padding-block: var(--space-2xl) var(--section-gap-s); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
+.hero h1 { font-size: clamp(3rem, 6vw + 0.5rem, 6.5rem); max-width: 11ch; }
+.hero .lead { color: var(--color-ink-2); margin-top: var(--space-lg); }
+.rating { display: flex; align-items: baseline; gap: var(--space-sm); margin-top: var(--space-xl); }
+.rating b { font-size: var(--text-3xl); font-weight: 700; letter-spacing: -0.04em; color: var(--color-accent); }
+.rating span { color: var(--color-muted); font-size: var(--text-sm); }
+
+.panel { background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-xl); }
+.panel h2 { font-size: var(--text-xl); margin-bottom: var(--space-md); }
+.zones { display: flex; flex-wrap: wrap; gap: var(--space-xs); border: 0; padding: 0; margin: 0 0 var(--space-md); }
+.zones legend { font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-xs); }
+.zones input { position: absolute; opacity: 0; pointer-events: none; }
+.zones label { border: 1px solid var(--color-rule); background: var(--color-paper); border-radius: var(--radius-pill); padding: var(--space-xs) var(--space-md); font-weight: 600; font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.zones label:hover { border-color: var(--color-ink); }
+.zones input:checked + label { background: var(--color-accent-soft); color: var(--color-accent-soft-ink); border-color: var(--color-accent); }
+.zones input:focus-visible + label { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.field { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-sm); }
+.field input { border: 1px solid var(--color-rule); border-radius: 10px; padding: var(--space-sm); background: var(--color-paper); color: var(--color-ink); min-height: 46px; }
+.field input:hover { border-color: var(--color-muted); }
+.field input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+.field input:disabled { opacity: .5; cursor: not-allowed; }
+.form-note { font-size: var(--text-xs); color: var(--color-muted); min-height: 1.2em; margin-top: var(--space-xs); }
+
+section { padding-block: var(--section-gap-s); }
+.shelf-head { display: flex; justify-content: space-between; align-items: end; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+.shelf { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-ink); }
+.shelf li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto; gap: var(--gap-columns); align-items: center; padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
+.shelf .name { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.03em; }
+.shelf .desc { color: var(--color-ink-2); }
+.tag { display: inline-block; border-radius: var(--radius-pill); padding: var(--space-2xs) var(--space-sm); font-size: var(--text-xs); font-weight: 600; background: var(--color-accent-soft); color: var(--color-accent-soft-ink); }
+.tag--out { background: transparent; border: 1px solid var(--color-rule); color: var(--color-muted); }
+
+.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+.res { border-radius: var(--radius-card); outline: 1px solid var(--color-rule); outline-offset: -1px; aspect-ratio: 4 / 3; display: grid; place-items: end start; padding: var(--space-lg); }
+.res span { font-size: var(--text-sm); color: var(--color-muted); }
+.res-cap { font-size: var(--text-sm); margin-top: var(--space-xs); color: var(--color-muted); }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); list-style: none; margin: 0; padding: 0; }
+.steps li { border-top: 1px solid var(--color-ink); padding-top: var(--space-md); }
+.steps .n { font-size: var(--text-display-s); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.steps h3 { margin-top: var(--space-md); font-size: var(--text-lg); font-weight: 700; }
+.steps p { color: var(--color-ink-2); margin-top: var(--space-xs); }
+
+.band { background: var(--color-ink); color: var(--color-paper); }
+.band-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
+.band h2 { color: var(--color-paper); }
+.band p { color: color-mix(in oklab, var(--color-paper) 78%, var(--color-ink)); margin-top: var(--space-md); }
+.band .btn--primary { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-paper); }
+.band .btn--primary:hover { background: var(--color-paper-3); }
+.band a:not(.btn) { color: var(--color-paper); }
+.fill { display: inline-block; color: var(--color-muted); border: 1px dashed var(--color-muted); padding: 0 var(--space-xs); }
+.band .fill { color: color-mix(in oklab, var(--color-paper) 70%, var(--color-ink)); border-color: currentColor; }
+.facts { list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
+.facts li { padding-block: var(--space-sm); border-bottom: 1px solid color-mix(in oklab, var(--color-paper) 20%, var(--color-ink)); }
+
+footer { padding-block: var(--space-xl); font-size: var(--text-xs); color: var(--color-muted); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
+
+@media (max-width: 60rem) {
+  .hero, .band-grid { grid-template-columns: minmax(0, 1fr); }
+  .shelf li { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .nav-links a:not(.btn) { display: none; }
+}
+@media (max-width: 40rem) { .results { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<p class="demo-note">Propuesta de web preparada por AvanttAI para Laura Casado Micropigmentación. Vista previa privada.</p>
+
+<header class="container nav">
+  <a class="wordmark" href="#inicio">Laura Casado</a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#tratamientos">Tratamientos</a>
+    <a href="#como">Cómo trabajo</a>
+    <a href="#estudio">El estudio</a>
+    <a class="btn btn--primary" href="#valoracion">Pedir valoración</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="container hero" aria-labelledby="h-hero">
+    <div>
+      <h1 id="h-hero">Levántate maquillada cada mañana</h1>
+      <p class="lead">Cejas, labios y eyeliner con un acabado natural, en Gines.</p>
+      <p class="rating"><b>4,9</b><span>de media en Google, con 63 opiniones</span></p>
+    </div>
+    <div class="panel" id="valoracion">
+      <h2>Pide tu valoración</h2>
+      <form data-endpoint="" aria-label="Pedir valoración">
+        <fieldset class="zones">
+          <legend>¿Qué zona te interesa?</legend>
+          <input type="radio" name="zona" id="z1" value="Cejas" checked><label for="z1">Cejas</label>
+          <input type="radio" name="zona" id="z2" value="Labios"><label for="z2">Labios</label>
+          <input type="radio" name="zona" id="z3" value="Eyeliner"><label for="z3">Eyeliner</label>
+        </fieldset>
+        <label class="field">Nombre <input name="nombre" autocomplete="given-name" required></label>
+        <label class="field">Teléfono <input type="tel" name="telefono" autocomplete="tel" required></label>
+        <button class="btn btn--primary" type="submit">Pedir valoración de cejas</button>
+        <p class="form-note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="container" id="tratamientos" aria-labelledby="h-trat">
+    <div class="shelf-head"><h2 id="h-trat">Tratamientos</h2></div>
+    <ul class="shelf">
+      <li><span class="name">Cejas</span><span class="desc">Diseño a medida de tu rostro, pelo a pelo o efecto polvo.</span><span class="tag">Valoración previa</span></li>
+      <li><span class="name">Labios</span><span class="desc">Color y definición para no depender del pintalabios.</span><span class="tag">Valoración previa</span></li>
+      <li><span class="name">Eyeliner</span><span class="desc">La mirada definida desde que abres los ojos.</span><span class="tag">Valoración previa</span></li>
+      <li><span class="name">Formación</span><span class="desc">Para quien quiere empezar en la micropigmentación.</span><span class="tag tag--out">Consultar fechas</span></li>
+    </ul>
+  </section>
+
+  <section class="container" aria-labelledby="h-res">
+    <div class="shelf-head"><h2 id="h-res">Resultados</h2></div>
+    <div class="results">
+      <figure style="margin:0"><div class="res" data-slot="cejas" data-alt="Resultado de micropigmentación de cejas"><span data-keep>Foto de antes y después de cejas</span></div><figcaption class="res-cap">Cejas</figcaption></figure>
+      <figure style="margin:0"><div class="res" data-slot="labios" data-alt="Resultado de micropigmentación de labios"><span data-keep>Foto de antes y después de labios</span></div><figcaption class="res-cap">Labios</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="container" id="como" aria-labelledby="h-como">
+    <div class="shelf-head"><h2 id="h-como">Cómo trabajo</h2></div>
+    <ol class="steps">
+      <li><div class="n">1</div><h3>Valoración</h3><p>Estudiamos tu rostro y decidimos juntas la forma y el color.</p></li>
+      <li><div class="n">2</div><h3>Sesión</h3><p>Trabajo con calma y con detalle, sin prisas.</p></li>
+      <li><div class="n">3</div><h3>Cuidados</h3><p>Te explico cómo cuidarlo para que dure y luzca.</p></li>
+    </ol>
+  </section>
+
+  <section class="band" id="estudio" aria-labelledby="h-estudio">
+    <div class="container band-grid">
+      <div>
+        <h2 id="h-estudio">El estudio, en Gines</h2>
+        <ul class="facts">
+          <li>C. Manuel Font de Anta, 1B, 41960 Gines, Sevilla</li>
+          <li><a href="tel:+34633413927">633 41 39 27</a></li>
+          <li><span class="fill" data-fill="horario">Horario por confirmar</span></li>
+        </ul>
+      </div>
+      <div><a class="btn btn--primary" href="https://wa.me/34633413927">Escribir por WhatsApp</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>Laura Casado Micropigmentación, Gines</span>
+    <span>Diseño: AvanttAI</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const f = document.querySelector('form[data-endpoint]');
+  const b = f.querySelector('button[type="submit"]');
+  f.querySelectorAll('input[name="zona"]').forEach((r) => r.addEventListener('change', () => { b.textContent = 'Pedir valoración de ' + r.value.toLowerCase(); }));
+  f.addEventListener('submit', (e) => { e.preventDefault(); f.querySelector('.form-note').textContent = 'Esto es una vista previa: la solicitud aún no se envía a ningún sitio.'; });
+})();
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

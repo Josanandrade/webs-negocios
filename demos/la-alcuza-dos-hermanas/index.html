@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>La Alcuza, cocina de raíces en el centro de Dos Hermanas</title>
+<meta name="description" content="Cocina tradicional con un toque actual en el centro de Dos Hermanas: pastel de berenjena, papas arrieras y guisos del día.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Archivo:wght@400;500&family=Archivo+Narrow:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Label and Ledger · genre: editorial · theme: Solstice (deal 3/3, seed restaurante-cocina-tradicional-andaluza-00b2·8fc4f8f1·2026-12-09·r0) · job: book · draw: manual
+ * hero: stage, head over a raised booking well · nav: wordmark left, one action right · footer: one line with credits · imagery: one library photograph (olive harvest) · signature: los imprescindibles as a ruled label in a hard-shadowed well · solstice: long-light
+ * axes: light/high-contrast-serif/warm · posture: paper · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V2 · weakest: imagery, the olive harvest stands in for the patio until they send photos */
+@import url("./tokens.css");
+@import url("./base.css");
+
+.demo-note { background: var(--color-paper-3); color: var(--color-ink-2); font-size: var(--text-xs); text-align: center; padding: var(--space-xs) var(--gutter); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-lg); border-bottom: var(--rule-bar) solid var(--color-ink); }
+.wordmark { font-family: var(--font-display); font-size: var(--text-2xl); text-decoration: none; color: var(--color-ink); }
+.nav-links { display: flex; gap: var(--space-xl); align-items: center; font-size: var(--text-sm); }
+.nav-links a:not(.btn) { color: var(--color-ink-2); text-decoration: none; }
+.nav-links a:not(.btn):hover { color: var(--color-accent); text-decoration: underline; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-outlier); font-weight: 600; font-size: var(--text-sm); text-decoration: none; cursor: pointer; padding: var(--space-sm) var(--space-lg); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); border: 0; border-radius: var(--radius-pill); }
+.btn--primary:hover { background: color-mix(in oklab, var(--color-accent) 86%, var(--color-ink)); }
+.btn--primary:active { background: color-mix(in oklab, var(--color-accent) 75%, var(--color-ink)); }
+.btn--plain { background: none; border: 0; border-bottom: 2px solid var(--color-ink); border-radius: 0; color: var(--color-ink); padding-inline: 0; }
+.btn--plain:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-2xl) var(--section-gap-s); }
+.hero h1 { font-size: clamp(3rem, 5.4vw + 0.5rem, 6rem); line-height: 1.0; max-width: 12ch; }
+.hero .lead { color: var(--color-ink-2); margin-top: var(--space-lg); }
+.well { background: var(--color-paper-2); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); position: relative; padding: var(--space-xl); }
+.well::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--color-gold); pointer-events: none; }
+.well h2 { font-size: var(--text-2xl); position: relative; padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-gold); margin-bottom: var(--space-lg); }
+.booking { display: grid; gap: var(--space-md); position: relative; }
+.booking label { display: grid; gap: var(--space-2xs); font-family: var(--font-outlier); font-weight: 600; font-size: var(--text-xs); color: var(--color-muted); }
+.booking input, .booking select { width: 100%; padding: var(--space-sm); background: var(--color-paper); border: 1px solid var(--color-ink); border-radius: 0; color: var(--color-ink); min-height: 46px; }
+.booking input:hover, .booking select:hover { background: var(--color-paper-2); }
+.booking input:focus-visible, .booking select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+.booking input:disabled, .booking select:disabled { opacity: .5; cursor: not-allowed; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-sm); }
+.form-note { font-size: var(--text-xs); color: var(--color-muted); min-height: 1.2em; }
+
+section { padding-block: var(--section-gap-s); }
+.label-sec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; border-top: var(--rule-bar) solid var(--color-ink); padding-top: var(--space-xl); }
+.label-sec > div > p { color: var(--color-ink-2); margin-top: var(--space-lg); }
+.ledger { list-style: none; margin: 0; padding: 0; position: relative; }
+.ledger li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-lg); align-items: baseline; padding-block: var(--space-md); border-bottom: 1px dotted var(--color-gold); }
+.ledger li:last-child { border-bottom: 0; }
+.ledger .k { font-family: var(--font-outlier); font-weight: 600; font-size: var(--text-xs); color: var(--color-muted); }
+.ledger .v { font-family: var(--font-display); font-size: var(--text-xl); text-align: right; color: var(--color-ink); }
+.ledger p { grid-column: 1 / -1; color: var(--color-ink-2); font-size: var(--text-sm); max-width: 52ch; }
+
+.band { background: var(--color-ink); color: var(--color-paper); }
+.band-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: center; }
+.band h2 { color: var(--color-paper); font-size: var(--text-display-s); max-width: 16ch; }
+.band p { color: color-mix(in oklab, var(--color-paper) 82%, var(--color-ink)); margin-top: var(--space-lg); }
+.photo { min-height: 420px; outline: 1px solid color-mix(in oklab, var(--color-paper) 14%, transparent); outline-offset: -1px; }
+.photo > span { position: absolute; left: var(--space-md); bottom: var(--space-md); font-size: var(--text-xs); color: var(--color-muted); }
+.cap { font-family: var(--font-outlier); font-weight: 600; font-size: var(--text-xs); color: var(--color-gold-2); margin-top: var(--space-xs); }
+
+.visit { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); border-top: var(--rule-bar) solid var(--color-ink); padding-top: var(--space-xl); }
+.visit h2 { max-width: 14ch; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--space-lg); padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); }
+.rows .k { font-family: var(--font-outlier); font-weight: 600; font-size: var(--text-xs); color: var(--color-muted); }
+.fill { display: inline-block; color: var(--color-muted); border: 1px dashed var(--color-muted); padding: 0 var(--space-xs); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center; margin-top: var(--space-xl); }
+
+footer { padding-block: var(--space-xl); font-size: var(--text-xs); color: var(--color-muted); border-top: 1px solid var(--color-rule); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
+
+@media (max-width: 60rem) {
+  .hero, .label-sec, .band-grid, .visit { grid-template-columns: minmax(0, 1fr); }
+  .nav-links a:not(.btn) { display: none; }
+  .photo { min-height: 300px; }
+}
+</style>
+</head>
+<body>
+<p class="demo-note">Propuesta de web preparada por AvanttAI para La Alcuza. Vista previa privada.</p>
+
+<header class="container nav">
+  <a class="wordmark" href="#inicio">La Alcuza</a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#imprescindibles">La cocina</a>
+    <a href="#casa">La casa</a>
+    <a href="#visita">Dónde estamos</a>
+    <a class="btn btn--primary" href="#reservar">Reservar</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="container hero" aria-labelledby="h-hero">
+    <div>
+      <h1 id="h-hero">La cocina de siempre, en pleno centro</h1>
+      <p class="lead">Recetas caseras con un toque actual, en salón y patio.</p>
+    </div>
+    <div class="well" id="reservar">
+      <h2>Reserva tu mesa</h2>
+      <form class="booking" data-endpoint="" aria-label="Reservar mesa">
+        <div class="two">
+          <label>Personas
+            <select name="personas"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6 o más</option></select>
+          </label>
+          <label>Turno
+            <select name="turno"><option>Comida</option><option>Cena</option></select>
+          </label>
+        </div>
+        <label>Día
+          <input type="date" name="dia" required>
+        </label>
+        <label>Teléfono de contacto
+          <input type="tel" name="telefono" autocomplete="tel" required>
+        </label>
+        <button class="btn btn--primary" type="submit">Pedir reserva</button>
+        <p class="form-note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="container" id="imprescindibles" aria-labelledby="h-impr">
+    <div class="label-sec">
+      <div>
+        <h2 id="h-impr">Los imprescindibles</h2>
+        <p>Producto de proximidad en cada tapa y en cada ración. Si es tu primera vez, empieza por aquí.</p>
+      </div>
+      <div class="well">
+        <ul class="ledger">
+          <li><span class="k">La seña de la casa</span><span class="v">Pastel de berenjena</span><p>Capas de berenjena con atún, jamón york y quesos fundidos, sobre salmorejo artesano.</p></li>
+          <li><span class="k">El clásico</span><span class="v">Papas arrieras</span><p>Las que nunca faltan en la mesa.</p></li>
+          <li><span class="k">De cuchara</span><span class="v">Guiso del día</span><p>Cocina casera que huele a hogar, distinta cada jornada.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="casa" aria-labelledby="h-casa">
+    <div class="container band-grid">
+      <div>
+        <h2 id="h-casa">Un salón acogedor y un patio fresco</h2>
+        <p>Pasa, ponte cómodo y siéntete como en casa. También preparamos celebraciones.</p>
+        <div class="actions"><a class="btn btn--primary" href="tel:+34955385764">Llamar para un grupo</a></div>
+      </div>
+      <figure style="margin:0">
+        <div class="photo" data-slot="patio" data-alt="El patio de La Alcuza">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Tradizioni_familiari_Raccolta_olive_wlk_olive_in_cassetta.jpg/1280px-Tradizioni_familiari_Raccolta_olive_wlk_olive_in_cassetta.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Tradizioni_familiari_Raccolta_olive_wlk_olive_in_cassetta.jpg/960px-Tradizioni_familiari_Raccolta_olive_wlk_olive_in_cassetta.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Tradizioni_familiari_Raccolta_olive_wlk_olive_in_cassetta.jpg/1280px-Tradizioni_familiari_Raccolta_olive_wlk_olive_in_cassetta.jpg 1280w" sizes="(max-width: 60rem) 100vw, 50vw" width="4624" height="3468" alt="Manos recogiendo aceitunas negras">
+          <span data-keep>Foto provisional: aquí irá vuestro patio</span>
+        </div>
+        <figcaption class="cap">Producto de la tierra, como el aceite que da nombre a la casa.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="container" id="visita" aria-labelledby="h-visita">
+    <div class="visit">
+      <div>
+        <h2 id="h-visita">En calle Lamarque de Novoa</h2>
+        <div class="actions">
+          <a class="btn btn--primary" href="#reservar">Reservar mesa</a>
+          <a class="btn btn--plain" href="https://www.google.com/maps/search/?api=1&query=La+Alcuza+Calle+Lamarque+de+Novoa+4+Dos+Hermanas">Cómo llegar</a>
+        </div>
+      </div>
+      <ul class="rows">
+        <li><span class="k">Dirección</span><span>C. Lamarque de Novoa, 4, 41701 Dos Hermanas, Sevilla</span></li>
+        <li><span class="k">Teléfono</span><span><a href="tel:+34955385764">955 38 57 64</a></span></li>
+        <li><span class="k">Horario</span><span><span class="fill" data-fill="horario">Horario por confirmar</span></span></li>
+        <li><span class="k">Valoración</span><span>4,4 en Google con 66 reseñas</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>La Alcuza, Dos Hermanas</span>
+    <span>Fotografía provisional: <a href="https://commons.wikimedia.org/wiki/File:Tradizioni_familiari_Raccolta_olive_wlk_olive_in_cassetta.jpg">Anna.Massini</a> (CC BY-SA 4.0). Diseño: AvanttAI</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  document.querySelectorAll('input[type="date"]').forEach((d) => { d.min = new Date().toISOString().slice(0, 10); });
+  document.querySelectorAll('form[data-endpoint]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const n = f.querySelector('.form-note');
+    if (n) n.textContent = 'Esto es una vista previa: la reserva aún no se envía a ningún sitio.';
+  }));
+})();
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

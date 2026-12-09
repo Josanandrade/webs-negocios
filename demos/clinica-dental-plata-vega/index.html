@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clínica Dental María Azucena Plata Vega, Utrera</title>
+<meta name="description" content="Clínica dental familiar en la calle Rubén Darío de Utrera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Workbench · genre: editorial · theme: Almanac (deal 2/3, seed clinica-dental-familiar-utrera-a1ef·8fc4f8f1·2026-12-09·r0) · job: book · draw: manual
+ * hero: stage, head beside the clinic's file printed on the sheet · nav: wordmark left, one action right · footer: one line · imagery: none, the sheet carries it · signature: the clinic's card set as a printed reference sheet with the phone in mono · almanac: default
+ * axes: mid/grotesk-sans/chromatic-magenta · posture: paper · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V2 · weakest: the treatments are typical of a family clinic and must be confirmed with them */
+/* waive 46a · 4,5 and 44 are the clinic's real Google figures */
+@import url("./tokens.css");
+@import url("./base.css");
+
+.demo-note { background: var(--color-paper-2); color: var(--color-muted); font-size: var(--text-xs); text-align: center; padding: var(--space-xs) var(--gutter); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-lg); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+.wordmark { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); text-decoration: none; letter-spacing: -0.02em; }
+.nav-links { display: flex; gap: var(--space-xl); align-items: center; font-size: var(--text-sm); }
+.nav-links a:not(.btn) { text-decoration: none; color: var(--color-ink-2); }
+.nav-links a:not(.btn):hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-pill); padding: var(--space-sm) var(--space-lg); font-family: var(--font-display); font-weight: 500; font-size: var(--text-sm); text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); border: 1px solid var(--color-accent); }
+.btn--primary:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
+.btn--primary:active { background: var(--color-accent); }
+.btn--secondary { background: transparent; color: var(--color-ink); border: 1px solid var(--color-ink); }
+.btn--secondary:hover { background: var(--color-paper-2); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+a:not(.btn) { text-decoration-color: var(--color-accent); text-underline-offset: .15em; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: center; padding-block: var(--space-2xl) var(--section-gap-s); }
+.hero h1 { font-size: clamp(2.75rem, 5vw + 0.5rem, 5.5rem); letter-spacing: -0.035em; line-height: .98; }
+.hero .lead { color: var(--color-ink-2); margin-top: var(--space-lg); }
+.hero .actions { margin-top: var(--space-xl); }
+.sheet { background: var(--color-sheet); border-top: var(--rule-bar) solid var(--color-ink); padding: var(--space-xl); }
+.sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-bottom: var(--space-sm); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+.sheet-head h2 { font-size: var(--text-lg); }
+.sheet-head span { font-size: var(--text-sm); color: var(--color-muted); }
+.sheet dl { margin: 0; }
+.sheet .row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+.sheet dt { font-weight: 500; color: var(--color-muted); font-size: var(--text-sm); }
+.sheet dd { margin: 0; text-align: right; }
+.mono { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
+.phone { font-family: var(--font-outlier); font-weight: 500; font-size: var(--text-3xl); letter-spacing: -0.04em; color: var(--color-accent); text-decoration: none; }
+.phone:hover { text-decoration: underline; }
+.fill { display: inline-block; color: var(--color-muted); border: 1px dashed var(--color-muted); padding: 0 var(--space-xs); }
+
+section { padding-block: var(--section-gap-s); }
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); }
+.split h2 { font-size: var(--text-section); }
+.split > div > p { color: var(--color-ink-2); margin-top: var(--space-md); }
+.treat { width: 100%; border-collapse: collapse; }
+.treat thead th { text-align: left; font-family: var(--font-body); font-weight: 500; font-size: var(--text-sm); color: var(--color-muted); padding-bottom: var(--space-sm); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+.treat td { padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); vertical-align: baseline; }
+.treat td:first-child { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); padding-right: var(--space-lg); width: 40%; }
+.treat td:last-child { color: var(--color-ink-2); }
+.treat tbody tr:hover td { background: var(--color-paper-2); }
+
+.band { background: var(--color-ink); color: var(--color-paper); }
+.band-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: end; }
+.band h2 { color: var(--color-sheet); font-size: var(--text-display-s); max-width: 18ch; }
+.band p { color: color-mix(in oklab, var(--color-sheet) 80%, var(--color-ink)); margin-top: var(--space-lg); }
+
+.cita { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: var(--space-sm); align-items: end; }
+.cita label { display: grid; gap: var(--space-2xs); font-weight: 500; font-size: var(--text-sm); color: var(--color-muted); }
+.cita input, .cita select { width: 100%; border: 1px solid var(--color-muted); border-radius: 0; background: var(--color-sheet); color: var(--color-ink); padding: var(--space-sm); min-height: 46px; }
+.cita input:hover, .cita select:hover { border-color: var(--color-ink); }
+.cita input:focus-visible, .cita select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+.cita input:disabled, .cita select:disabled { opacity: .5; cursor: not-allowed; }
+.form-note { grid-column: 1 / -1; font-size: var(--text-xs); color: var(--color-muted); min-height: 1.2em; }
+.cita-wrap h2 { font-size: var(--text-section); margin-bottom: var(--space-xl); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+footer { padding-block: var(--space-xl); font-size: var(--text-xs); color: var(--color-muted); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-lg); }
+
+@media (max-width: 60rem) {
+  .hero, .split, .band-grid { grid-template-columns: minmax(0, 1fr); }
+  .cita { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cita .btn { grid-column: 1 / -1; }
+  .nav-links a:not(.btn) { display: none; }
+}
+@media (max-width: 40rem) { .cita { grid-template-columns: minmax(0, 1fr); } .treat td:first-child { width: auto; } }
+</style>
+</head>
+<body>
+<p class="demo-note">Propuesta de web preparada por AvanttAI para Clínica Dental María Azucena Plata Vega. Vista previa privada.</p>
+
+<header class="container nav">
+  <a class="wordmark" href="#inicio">Clínica Dental Plata Vega</a>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#tratamientos">Tratamientos</a>
+    <a href="#cita">Pedir cita</a>
+    <a class="btn btn--primary" href="tel:+34955860813">Llamar</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="container hero" aria-labelledby="h-hero">
+    <div>
+      <h1 id="h-hero">Tu dentista de siempre en Utrera</h1>
+      <p class="lead">Cuidamos la sonrisa de familias enteras, generación tras generación.</p>
+      <div class="actions"><a class="btn btn--primary" href="#cita">Pedir cita</a><a class="btn btn--secondary" href="tel:+34955860813">955 86 08 13</a></div>
+    </div>
+    <div class="sheet" aria-label="Ficha de la clínica">
+      <div class="sheet-head"><h2>Ficha de la clínica</h2><span>Utrera, Sevilla</span></div>
+      <dl>
+        <div class="row"><dt>Teléfono</dt><dd><a class="phone" href="tel:+34955860813">955 86 08 13</a></dd></div>
+        <div class="row"><dt>Dirección</dt><dd>C. Rubén Darío, 24, 41710 Utrera</dd></div>
+        <div class="row"><dt>Horario</dt><dd><span class="fill" data-fill="horario">Horario por confirmar</span></dd></div>
+        <div class="row"><dt>Valoración en Google</dt><dd><span class="mono">4,5</span> con <span class="mono">44</span> reseñas</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="container" id="tratamientos" aria-labelledby="h-trat">
+    <div class="split">
+      <div>
+        <h2 id="h-trat">Tratamientos</h2>
+        <p>Te explicamos cada paso antes de empezar, sin prisas.</p>
+      </div>
+      <table class="treat">
+        <thead><tr><th scope="col">Tratamiento</th><th scope="col">Para qué</th></tr></thead>
+        <tbody>
+          <tr><td>Odontología general</td><td>Revisiones, limpiezas y empastes para toda la familia.</td></tr>
+          <tr><td>Odontopediatría</td><td>Los más pequeños, con paciencia y cariño.</td></tr>
+          <tr><td>Estética dental</td><td>Blanqueamiento y mejoras para sonreír con ganas.</td></tr>
+          <tr><td>Implantes y prótesis</td><td>Recuperar la función y la confianza al comer y al hablar.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-band">
+    <div class="container band-grid">
+      <div>
+        <h2 id="h-band">Si te da miedo el dentista, empieza aquí</h2>
+        <p>Hay pacientes que llegaron con miedo y hoy traen a sus hijos.</p>
+      </div>
+      <div><a class="btn btn--primary" href="#cita">Pedir cita</a></div>
+    </div>
+  </section>
+
+  <section class="container cita-wrap" id="cita" aria-labelledby="h-cita">
+    <h2 id="h-cita">Pide tu cita</h2>
+    <form class="cita" data-endpoint="" aria-label="Pedir cita">
+      <label>Nombre <input name="nombre" autocomplete="name" required></label>
+      <label>Teléfono <input type="tel" name="telefono" autocomplete="tel" required></label>
+      <label>Motivo
+        <select name="motivo"><option>Revisión</option><option>Dolor o urgencia</option><option>Niños</option><option>Estética</option><option>Implantes</option></select>
+      </label>
+      <button class="btn btn--primary" type="submit">Pedir cita</button>
+      <p class="form-note" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>Clínica Dental María Azucena Plata Vega, Utrera</span>
+    <span>Diseño: AvanttAI</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('form[data-endpoint]').forEach((f) => f.addEventListener('submit', (e) => {
+  e.preventDefault();
+  f.querySelector('.form-note').textContent = 'Esto es una vista previa: la solicitud aún no se envía a ningún sitio.';
+}));
+</script>
+</body>
+</html>
