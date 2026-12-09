@@ -4,5 +4,5 @@
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});document.querySelectorAll('[data-reveal]').forEach(el=>obs.observe(el));
 window.addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',(e.clientX/window.innerWidth-.5).toFixed(3));document.documentElement.style.setProperty('--my',(e.clientY/window.innerHeight-.5).toFixed(3));});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}}));
-</script><script src="/shared/demo-tracking.js" defer></script>
+</script><script src="/shared/demo-tracking.js" data-lead="215" defer></script>
 </body></html>
