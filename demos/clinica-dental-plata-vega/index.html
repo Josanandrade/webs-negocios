@@ -197,9 +197,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     </div>
     <label class="fear"><input type="checkbox" id="afraid"><span class="sw" aria-hidden="true"></span><span><b>Me da un poco de miedo el dentista</b><small>Actívalo y lo tendremos en cuenta desde el primer minuto.</small></span></label>
     <div class="doors" role="group" aria-label="Motivo de la visita">
-      <button type="button" class="door" data-door="dolor"><b>Me duele algo</b><span>Te atendemos cuanto antes.</span></button>
-      <button type="button" class="door" data-door="revision" aria-pressed="true"><b>Toca revisión</b><span>Revisión, limpieza o empaste.</span></button>
-      <button type="button" class="door" data-door="sonrisa"><b>Quiero mejorar mi sonrisa</b><span>Ortodoncia invisible, implantes, estética.</span></button>
+      <button type="button" class="door" data-door="dolor" data-track-cta="puerta_me_duele"><b>Me duele algo</b><span>Te atendemos cuanto antes.</span></button>
+      <button type="button" class="door" data-door="revision" aria-pressed="true" data-track-cta="puerta_revision"><b>Toca revisión</b><span>Revisión, limpieza o empaste.</span></button>
+      <button type="button" class="door" data-door="sonrisa" data-track-cta="puerta_sonrisa"><b>Quiero mejorar mi sonrisa</b><span>Ortodoncia invisible, implantes, estética.</span></button>
     </div>
     <div class="path" id="path" aria-live="polite"></div>
   </section>
@@ -262,7 +262,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <label>Nombre <input name="nombre" autocomplete="name" required></label>
       <label>Teléfono <input type="tel" name="tel" autocomplete="tel" required></label>
       <label class="full">Mejor momento para llamarte <select name="cuando"><option>Por la mañana</option><option>Por la tarde</option><option value="en cuanto podamos">Me da igual</option></select></label>
-      <button class="btn btn-navy" type="submit">Que me llamen</button>
+      <button class="btn btn-navy" type="submit" data-track-cta="que_me_llamen">Que me llamen</button>
       <div class="result" role="status"></div>
     </form>`;
   const DOORS = {
@@ -292,5 +292,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   open('revision');
 })();
 </script>
+<script src="/shared/demo-tracking.js" defer></script>
 </body>
 </html>

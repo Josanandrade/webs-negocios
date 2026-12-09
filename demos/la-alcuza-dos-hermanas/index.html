@@ -239,7 +239,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <label>Turno <select name="turno"><option>Mediodía</option><option>Noche</option></select></label>
         </div>
         <div class="submit">
-          <button class="btn btn-verde" type="submit">Preparar mi reserva</button>
+          <button class="btn btn-verde" type="submit" data-track-cta="reserva_salon_patio">Preparar mi reserva</button>
         </div>
         <div class="comanda" id="comanda" aria-live="polite">
           <p id="comanda-text"></p>
@@ -293,7 +293,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     title.textContent = MOODS[k][0];
     board.innerHTML = MOODS[k][1].map(([n, p, b]) => `<li><span class="n">${n}${b === S ? '<span class="badge">★ Estrella</span>' : b === N ? '<span class="badge new">Nuevo</span>' : ''}</span><span class="p">${p.replace(' · ', ' / ')}${/\d/.test(p) ? ' €' : ''}</span></li>`).join('');
   };
-  Object.keys(MOODS).forEach((k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mood'; b.dataset.k = k; b.textContent = k; b.addEventListener('click', () => show(k)); moods.append(b); });
+  Object.keys(MOODS).forEach((k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mood'; b.dataset.k = k; b.dataset.trackCta = 'pizarra_' + k; b.textContent = k; b.addEventListener('click', () => show(k)); moods.append(b); });
   show('Algo para picar');
 
   const form = document.getElementById('form'), pax = document.getElementById('pax');
@@ -317,5 +317,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   else { const nx = H[dow].find(([a]) => mins < a); t.textContent = nx ? `Hoy abrimos a las ${hm(nx[0])}` : `Mañana abrimos a las ${hm(H[(dow + 1) % 7][0][0])}`; }
 })();
 </script>
+<script src="/shared/demo-tracking.js" defer></script>
 </body>
 </html>
