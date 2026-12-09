@@ -54,7 +54,7 @@ function render(){
   $("#count").textContent=a.length+" de "+leads.length+" leads";
   const tbody=$("#rows");
   if(!a.length){tbody.innerHTML='<tr><td colspan="9" class="empty">No hay leads que coincidan con el filtro.</td></tr>';return}
-  tbody.innerHTML=a.map(x=>{const safeDemo=(()=>{try{const u=new URL(x.demo_url||"");return ["http:","https:"].includes(u.protocol)?'<a class="demo" href="'+esc(u.href)+'" target="_blank" rel="noopener">Abrir demo ↗</a>':"—"}catch{return "—"}})();
+  tbody.innerHTML=a.map(x=>{const demo=(()=>{try{const u=new URL(x.demo_url||"");return ["http:","https:"].includes(u.protocol)?'<a class="demo" href="'+esc(u.href)+'" target="_blank" rel="noopener">Abrir demo ↗</a>':"—"}catch{return "—"}})();
     const contact=[x.phone?'<a class="a" href="tel:'+esc(x.phone)+'">'+esc(x.phone)+'</a>':"",x.email?'<a class="a" href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a>':""].filter(Boolean).join("<br>");
     return '<tr><td><div class="biz">'+esc(x.business_name||x.name||"Sin nombre")+'</div><div class="sub">#'+esc(x.id)+' · '+esc(x.business_type||"Sin sector")+' · '+esc(x.name||"")+'</div></td><td><span class="badge">'+esc(statusName(x.status))+'</span></td><td><span class="visit">'+esc(date(x.last_visit))+'</span></td><td><span class="visit">'+esc(x.visits)+'</span><div class="sub">sesiones</div></td><td><span class="interest">'+esc(x.visit_interest)+'</span></td><td>'+esc(x.visit_source||"—")+'</td><td>'+ (contact||"—")+'</td><td>'+demo+'</td><td><div class="note">'+esc(x.notes||x.message||"")+'</div></td></tr>'
   }).join("");
