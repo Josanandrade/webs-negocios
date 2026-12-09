@@ -4,227 +4,425 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Restaurante La Mejorana, Dos Hermanas</title>
-<meta name="description" content="Abacería y cocina de mercado en Dos Hermanas: guisos, carnes maduradas, ibéricos de Jabugo y más de 100 vinos.">
+<title>La Mejorana · Restaurante Abacería en Dos Hermanas</title>
+<meta name="description" content="Un lugar para el disfrute de los sentidos. Abacería y cocina de mercado en calle Isbilia, Dos Hermanas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · shape: Field Guide · genre: editorial · theme: Hedgerow (deal 2/3, seed restaurante-abaceria-cocina-mercado-29b8·8fc4f8f1·2026-12-09·r1) · job: book · draw: manual
- * hero: split, booking picker beside a photograph · nav: wordmark left, one action right · footer: address block over credits · imagery: one library photograph (wine poured) · signature: la despensa as a field-guide index under the chartreuse rule · hedgerow: hedge
- * axes: dark/high-contrast-serif/chromatic-green · posture: drenched · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V2 · weakest: imagery, one library photo stands in until the restaurant sends its own */
-/* waive 46a · the 4,7 and 213 are the restaurant's real Google figures, the 100 wines come from its own listing */
-@import url("./tokens.css");
-@import url("./base.css");
-
-.demo-note { background: var(--color-paper-2); color: var(--color-muted); font-size: var(--text-xs); text-align: center; padding: var(--space-xs) var(--gutter); }
-.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-lg); }
-.wordmark { font-family: var(--font-display); font-size: var(--text-xl); text-decoration: none; color: var(--color-ink); }
-.nav-links { display: flex; gap: var(--space-xl); align-items: center; font-size: var(--text-sm); }
-.nav-links a:not(.btn) { color: var(--color-ink-2); text-decoration: none; }
-.nav-links a:not(.btn):hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--color-accent); border-radius: var(--radius-pill); padding: var(--space-sm) var(--space-lg); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
-.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
-.btn--primary:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
-.btn--primary:active { background: var(--color-accent); }
-.btn--secondary { background: transparent; color: var(--color-accent); }
-.btn--secondary:hover { background: color-mix(in oklab, var(--color-accent) 12%, transparent); }
-.btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
-.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); align-items: stretch; padding-block: var(--space-xl) var(--section-gap-s); }
-.hero-copy { display: flex; flex-direction: column; justify-content: center; gap: var(--space-lg); }
-.hero h1 { font-size: clamp(2.75rem, 4.6vw + 0.5rem, 5rem); line-height: 1.04; }
-.hero .lead { color: var(--color-ink-2); }
-.picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: var(--space-xs); align-items: end; margin-top: var(--space-sm); padding-top: var(--space-lg); border-top: 1.5px solid var(--color-accent); }
-.picker label { display: grid; gap: var(--space-2xs); font-size: var(--text-xs); font-weight: 500; color: var(--color-muted); }
-.picker select, .picker input { width: 100%; background: var(--color-paper-2); color: var(--color-ink); border: 1px solid var(--color-muted); border-radius: 0; padding: var(--space-sm); min-height: 46px; color-scheme: dark; }
-.picker select:hover, .picker input:hover { border-color: var(--color-ink-2); }
-.picker select:disabled, .picker input:disabled { opacity: .5; cursor: not-allowed; }
-.picker select:focus-visible, .picker input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
-.form-note { grid-column: 1 / -1; font-size: var(--text-xs); color: var(--color-muted); min-height: 1.2em; }
-.hero-photo { min-height: 520px; }
-.hero-photo figcaption, .photo-cap { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-xs); }
-.frame { height: 100%; min-height: 520px; outline: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
-.frame > span { position: absolute; inset: auto var(--space-md) var(--space-md) var(--space-md); font-size: var(--text-xs); color: var(--color-muted); }
-
-section { padding-block: var(--section-gap-s); }
-.section-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
-.section-head p { color: var(--color-ink-2); }
-
-.index { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--color-accent); }
-.index > li { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: baseline; padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); transition: border-color var(--dur-short) var(--ease-out); }
-.index > li:hover { border-bottom-color: var(--color-accent); }
-.index .dish { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.1; color: var(--color-ink); }
-.index .origin { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
-.index .note { color: var(--color-ink-2); font-size: var(--text-md); }
-
-.figures { background: var(--color-paper-2); }
-.figures-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.figures-row > div { padding: var(--space-lg) var(--space-xl); border-left: var(--rule-hair) solid var(--color-rule); }
-.figures-row > div:first-child { border-left: 0; padding-left: 0; }
-.figure { font-family: var(--font-display); font-size: var(--text-display-s); line-height: 1; color: var(--color-ink); font-variant-numeric: lining-nums tabular-nums; }
-.figure.signal { color: var(--color-accent); }
-.figures-row p { color: var(--color-muted); font-size: var(--text-sm); margin-top: var(--space-sm); }
-
-.band--cream { background: var(--color-ink); color: var(--color-paper); }
-.band--cream h2 { color: var(--color-paper); max-width: 22ch; }
-.band--cream p { color: color-mix(in oklab, var(--color-paper) 80%, var(--color-ink)); }
-.band--cream .btn { border-color: var(--color-paper); color: var(--color-paper); }
-.band--cream .btn--primary { background: var(--color-paper); color: var(--color-ink); }
-.band--cream .btn--primary:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); color: var(--color-ink); }
-.celebra { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
-.celebra-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: flex-start; }
-
-.visit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); }
-.facts { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--color-accent); }
-.facts li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.facts dt, .facts .k { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
-.facts .v { color: var(--color-ink); }
-.fill { display: inline-block; color: var(--color-muted); border: 1px dashed var(--color-muted); padding: 0 var(--space-xs); }
-.visit-cta { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-xl); }
-.visit-cta h2 { max-width: 16ch; }
-.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-
-footer { border-top: var(--rule-hair) solid var(--color-muted); padding-block: var(--space-xl); font-size: var(--text-xs); color: var(--color-muted); }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
-
-@media (max-width: 90rem) {
-  .picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .picker .btn { grid-column: 1 / -1; justify-self: start; }
+/* Hallmark · custom direction · job: book · theme: none (derived from the restaurant's own seal: cream stock, black ink, olive oil gold)
+ * hero: split, their own tagline beside the chuletón · nav: the seal left, one action right · footer: hours and address
+ * signature: "Monta tu mesa", the real carta with tapa and ración prices that fills a ticket and becomes the booking · v2.0.0 */
+/* waive 46a · every price, wine and hour comes from the restaurant's published carta */
+:root {
+  --paper: #f3ede1; --paper-2: #ebe3d3; --paper-3: #e1d6c1; --card: #fbf8f1;
+  --ink: #1d1b17; --ink-2: #3b3730; --muted: #6e665a; --line: #d6cbb6;
+  --oil: #8a7a1f; --oil-deep: #5f5514; --oil-soft: #e9e2bf; --focus: #5f5514;
+  --f-display: "Libre Caslon Display", Georgia, serif; --f-serif: "Libre Caslon Text", Georgia, serif; --f-body: "Work Sans", system-ui, sans-serif;
+  --r: 2px; --max: 1240px; --gut: clamp(16px, 4vw, 48px);
+  --ease: cubic-bezier(.16,1,.3,1);
 }
-@media (max-width: 60rem) {
-  .hero, .section-head, .celebra, .visit { grid-template-columns: minmax(0, 1fr); }
-  .hero-photo, .frame { min-height: 340px; }
-  .index > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
-  .picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .picker .btn { grid-column: 1 / -1; }
-  .nav-links a:not(.btn) { display: none; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 400; line-height: 1.04; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+img { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gut); }
+.demo-note { background: var(--ink); color: var(--paper-2); font-size: 13px; text-align: center; padding: 8px var(--gut); }
+
+/* header with the seal */
+.top { position: sticky; top: 0; z-index: 30; background: color-mix(in oklab, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 78px; }
+.seal { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.seal svg { width: 58px; height: 58px; flex: none; }
+.seal b { font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: 1; display: block; }
+.seal small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+.nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+.nav a:not(.btn) { text-decoration: none; color: var(--ink-2); }
+.nav a:not(.btn):hover { color: var(--ink); text-decoration: underline; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: var(--r); border: 1px solid var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { background: var(--oil-deep); border-color: var(--oil-deep); }
+.btn-ink:active { background: var(--ink-2); }
+.btn-line { background: transparent; color: var(--ink); }
+.btn-line:hover { background: var(--paper-2); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(32px, 6vw, 72px) clamp(56px, 7vw, 96px); }
+.hero h1 { font-size: clamp(46px, 6.2vw, 92px); letter-spacing: -.01em; }
+.hero .lead { font-size: clamp(18px, 1.5vw, 21px); color: var(--ink-2); margin-top: 22px; max-width: 34ch; }
+.status { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); font-size: 15px; }
+.status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+.status.open .dot { background: var(--oil); box-shadow: 0 0 0 4px var(--oil-soft); }
+.hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.hero-photo { position: relative; }
+.ph { position: relative; overflow: hidden; background: var(--paper-3); border-radius: var(--r); }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph .slot { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--muted); font-size: 14px; background: repeating-linear-gradient(135deg, var(--paper-3) 0 14px, var(--paper-2) 14px 28px); }
+.ph:has(img) .slot { display: none; }
+.hero-photo .ph { aspect-ratio: 4 / 5; }
+.hero-photo figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+.hero-photo figcaption b { font-family: var(--f-serif); font-weight: 400; color: var(--ink); font-size: 16px; }
+
+/* navidad */
+.xmas { background: var(--oil-deep); color: var(--paper); }
+.xmas .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 22px; flex-wrap: wrap; }
+.xmas p { font-family: var(--f-serif); font-size: clamp(18px, 2vw, 22px); }
+.xmas .btn { border-color: var(--paper); color: var(--paper); }
+.xmas .btn:hover { background: var(--paper); color: var(--oil-deep); }
+
+/* monta tu mesa */
+section { padding-block: clamp(64px, 8vw, 112px); }
+.head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: end; margin-bottom: 36px; }
+.head h2 { font-size: clamp(38px, 4.6vw, 64px); }
+.head p { color: var(--ink-2); max-width: 48ch; }
+.mesa { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+.tab { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 8px 16px; font-size: 15px; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.tab:hover { border-color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.dishes { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.dish { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.dish .thumb { width: 64px; height: 64px; }
+.dish .thumb .slot { font-size: 0; }
+.dish h3 { font-family: var(--f-serif); font-size: 19px; line-height: 1.25; }
+.dish .al { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.dish .add { display: flex; gap: 6px; }
+.chip { display: inline-grid; grid-auto-flow: column; gap: 6px; align-items: baseline; border: 1px solid var(--ink); background: var(--card); border-radius: var(--r); padding: 7px 11px; cursor: pointer; font-size: 14px; transition: background-color .15s var(--ease), color .15s var(--ease); }
+.chip small { font-size: 12px; color: var(--muted); }
+.chip:hover { background: var(--ink); color: var(--paper); }
+.chip:hover small { color: var(--paper-3); }
+.chip:active { transform: translateY(1px); }
+.ticket { position: sticky; top: 100px; background: var(--card); border: 1px solid var(--line); padding: 22px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(40,30,10,.35); }
+.ticket::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; background: radial-gradient(circle at 6px 0, transparent 6px, var(--card) 6.5px) 0 0 / 12px 10px repeat-x; }
+.ticket h3 { font-family: var(--f-display); font-size: 30px; }
+.ticket .sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.lines { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px dashed var(--line); min-height: 64px; }
+.lines li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+.lines .q { font-variant-numeric: tabular-nums; color: var(--muted); }
+.lines .x { border: 0; background: none; cursor: pointer; color: var(--muted); padding: 0 4px; font-size: 18px; line-height: 1; }
+.lines .x:hover { color: var(--ink); }
+.empty { color: var(--muted); font-size: 14px; padding: 14px 0; }
+.total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; font-size: 15px; }
+.total b { font-family: var(--f-display); font-weight: 400; font-size: 28px; font-variant-numeric: tabular-nums; }
+.book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 16px; }
+.book label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.book .full { grid-column: 1 / -1; }
+.book input, .book select { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); padding: 0 10px; }
+.book input:hover, .book select:hover { border-color: var(--muted); }
+.book input:focus-visible, .book select:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+.book input:disabled, .book select:disabled { opacity: .5; cursor: not-allowed; }
+.book .btn { grid-column: 1 / -1; width: 100%; margin-top: 6px; }
+.fine { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+/* bodega de jerez */
+.jerez { background: var(--ink); color: var(--paper); }
+.jerez .head h2 { color: var(--paper); }
+.jerez .head p { color: var(--paper-3); }
+.shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+.label { background: var(--paper); color: var(--ink); padding: 20px 18px 16px; border-radius: var(--r); display: grid; grid-template-rows: auto 1fr auto; gap: 10px; min-height: 210px; border-top: 6px solid var(--oil); }
+.label .kind { font-size: 13px; color: var(--muted); }
+.label h3 { font-family: var(--f-serif); font-size: 21px; line-height: 1.2; }
+.label .from { font-size: 13px; color: var(--ink-2); }
+.label .price { font-family: var(--f-display); font-size: 26px; font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); padding-top: 8px; }
+
+/* la casa */
+.casa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.casa .ph { aspect-ratio: 5 / 4; }
+.casa h2 { font-size: clamp(36px, 4.2vw, 58px); }
+.casa p { color: var(--ink-2); margin-top: 18px; max-width: 46ch; }
+.perks { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.perks li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+
+/* horario */
+.visit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); border-top: 2px solid var(--ink); padding-top: 32px; }
+.visit h2 { font-size: clamp(36px, 4.2vw, 58px); }
+.visit .addr { margin-top: 16px; color: var(--ink-2); }
+.visit .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.hours { width: 100%; border-collapse: collapse; font-size: 16px; }
+.hours th { text-align: left; font-weight: 500; padding: 12px 0; border-bottom: 1px solid var(--line); width: 34%; }
+.hours td { padding: 12px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.hours tr.today th, .hours tr.today td { color: var(--ink); font-weight: 600; }
+.hours tr.today th::after { content: " (hoy)"; font-weight: 400; color: var(--oil-deep); }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+.mobile-bar { display: none; }
+@media (max-width: 980px) {
+  .hero, .head, .mesa, .casa, .visit { grid-template-columns: minmax(0, 1fr); }
+  .ticket { position: relative; top: 0; }
+  .nav a:not(.btn) { display: none; }
+  .hero-photo .ph { aspect-ratio: 4 / 3; }
 }
-@media (max-width: 40rem) {
-  .figures-row { grid-template-columns: minmax(0, 1fr); }
-  .figures-row > div { border-left: 0; padding-left: 0; border-top: var(--rule-hair) solid var(--color-rule); }
-  .picker { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) {
+  .seal small { display: none; }
+  .dish { grid-template-columns: 52px minmax(0, 1fr); }
+  .dish .thumb { width: 52px; height: 52px; }
+  .dish .add { grid-column: 2; }
+  .perks { grid-template-columns: minmax(0, 1fr); }
+  .mobile-bar { display: flex; position: fixed; inset: auto 0 0 0; z-index: 40; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
+  .mobile-bar .btn { flex: 1; }
+  body { padding-bottom: 72px; }
 }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
-<p class="demo-note">Propuesta de web preparada por AvanttAI para Restaurante La Mejorana. Vista previa privada.</p>
+<p class="demo-note">Propuesta de web preparada por AvanttAI para La Mejorana. Vista previa privada, aún no publicada.</p>
 
-<header class="container nav">
-  <a class="wordmark" href="#inicio">La Mejorana</a>
-  <nav class="nav-links" aria-label="Principal">
-    <a href="#despensa">La carta</a>
-    <a href="#celebraciones">Celebraciones</a>
-    <a href="#visita">Cómo llegar</a>
-    <a class="btn btn--primary" href="#reservar">Reservar mesa</a>
-  </nav>
+<header class="top">
+  <div class="wrap">
+    <a class="seal" href="#inicio" aria-label="La Mejorana, inicio">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><path id="arc" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+        <circle cx="50" cy="50" r="48" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>
+        <circle cx="50" cy="50" r="30" fill="none" stroke="var(--ink)" stroke-width=".8"/>
+        <text font-family="Work Sans, sans-serif" font-size="9.5" letter-spacing="2.4" fill="var(--ink)"><textPath href="#arc" startOffset="2%">RESTAURANTE ABACERÍA</textPath></text>
+        <text x="50" y="57" text-anchor="middle" font-family="Libre Caslon Display, serif" font-size="22" fill="var(--ink)">M</text>
+      </svg>
+      <span><b>La Mejorana</b><small>Restaurante abacería en Dos Hermanas</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#carta">La carta</a>
+      <a href="#bodega">Bodega</a>
+      <a href="#horario">Horario</a>
+      <a class="btn btn-ink" href="#carta">Reservar mesa</a>
+    </nav>
+  </div>
 </header>
 
 <main id="inicio">
-  <section class="container hero" aria-labelledby="h-hero">
-    <div class="hero-copy">
-      <h1 id="h-hero">Cocina de mercado con alma de abacería</h1>
-      <p class="lead">Guisos, carnes maduradas e ibéricos de Jabugo en Dos Hermanas.</p>
-      <form class="picker" id="reservar" data-endpoint="" aria-label="Reservar mesa">
-        <label>Personas
-          <select name="personas"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>Más de 6</option></select>
-        </label>
-        <label>Día
-          <input type="date" name="dia" required>
-        </label>
-        <label>Hora
-          <select name="hora"><option>Comida</option><option>Cena</option></select>
-        </label>
-        <button class="btn btn--primary" type="submit">Reservar mesa</button>
-        <p class="form-note" role="status" aria-live="polite"></p>
-      </form>
+  <section class="wrap hero" aria-labelledby="h1" style="padding-top:clamp(32px,6vw,72px)">
+    <div>
+      <h1 id="h1">Un lugar para el disfrute de los sentidos</h1>
+      <p class="lead">Abacería y cocina de mercado en calle Isbilia, Dos Hermanas.</p>
+      <p class="status" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">Consultando el horario de hoy</span></p>
+      <div class="actions">
+        <a class="btn btn-ink" href="#carta">Monta tu mesa</a>
+        <a class="btn btn-line" href="tel:+34620663958">Llamar al 620 663 958</a>
+      </div>
     </div>
     <figure class="hero-photo" style="margin:0">
-      <div class="frame" data-slot="sala" data-alt="Copa de vino tinto servida en la mesa">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Wine_being_poured_into_a_glass.jpg/1280px-Wine_being_poured_into_a_glass.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Wine_being_poured_into_a_glass.jpg/960px-Wine_being_poured_into_a_glass.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Wine_being_poured_into_a_glass.jpg/1280px-Wine_being_poured_into_a_glass.jpg 1280w" sizes="(max-width: 60rem) 100vw, 50vw" width="1955" height="1300" alt="Vino tinto sirviéndose en una copa">
-        <span data-keep>Foto provisional: aquí irá vuestra sala o vuestra bodega</span>
-      </div>
-      <figcaption>De la bodega, más de 100 referencias.</figcaption>
+      <div class="ph"><img src="img/chuleton.jpg" alt="Chuletón de vaca rubia gallega de La Mejorana" onerror="this.remove()"><span class="slot">Aquí va vuestra foto del chuletón de rubia gallega</span></div>
+      <figcaption><b>Chuletón de vaca rubia gallega</b><span>Madurado 20 días, 9,50 € los 100 g</span></figcaption>
     </figure>
   </section>
 
-  <section class="container" id="despensa" aria-labelledby="h-despensa">
-    <div class="section-head">
-      <h2 id="h-despensa">La despensa</h2>
-      <p>Producto de mercado y de origen, tratado con respeto. Esto es lo que vuelve a pedir la gente.</p>
+  <div class="xmas">
+    <div class="wrap">
+      <p>Diseñamos vuestro menú de Navidad a medida. Consúltenos sin compromiso.</p>
+      <a class="btn" href="https://wa.me/34620663958?text=Hola%2C%20quer%C3%ADa%20consultar%20un%20men%C3%BA%20de%20Navidad%20para%20un%20grupo">Pedir menú de Navidad</a>
     </div>
-    <ul class="index">
-      <li><span class="dish">Cola de toro</span><span class="origin">Guiso a fuego lento</span><span class="note">Como se ha hecho siempre, sin prisa.</span></li>
-      <li><span class="dish">Menudo</span><span class="origin">Guiso de la casa</span><span class="note">Cuchara de los de antes.</span></li>
-      <li><span class="dish">Chuletón de vaca rubia gallega</span><span class="origin">Carne madurada</span><span class="note">Para compartir al centro.</span></li>
-      <li><span class="dish">Chacinas ibéricas</span><span class="origin">D.O.P. Jabugo</span><span class="note">Corte fino, temperatura justa.</span></li>
-      <li><span class="dish">Pescado fresco</span><span class="origin">De la costa</span><span class="note">Según lo que llegue al mercado.</span></li>
-      <li><span class="dish">Postres caseros</span><span class="origin">Hechos a diario</span><span class="note">El final que piden los pequeños y los mayores.</span></li>
-    </ul>
-  </section>
+  </div>
 
-  <section class="figures" aria-label="La Mejorana en cifras">
-    <div class="container figures-row">
-      <div><div class="figure signal">4,7</div><p>Valoración media en Google</p></div>
-      <div><div class="figure">213</div><p>Reseñas de clientes en Google</p></div>
-      <div><div class="figure">+100</div><p>Referencias de vino en bodega</p></div>
+  <section class="wrap" id="carta" aria-labelledby="h-carta">
+    <div class="head">
+      <h2 id="h-carta">Monta tu mesa</h2>
+      <p>Elige de nuestra carta en tapa o en ración y mándanos la reserva con lo que te apetece. Así lo tenemos listo cuando llegues.</p>
     </div>
-  </section>
-
-  <section class="band--cream" id="celebraciones" aria-labelledby="h-celebra">
-    <div class="container celebra">
+    <div class="mesa">
       <div>
-        <h2 id="h-celebra">Celebraciones a vuestra medida</h2>
-        <p style="margin-top:var(--space-lg)">Menús cerrados para grupos y servicio de catering. Terraza, salón y zona infantil para que comáis tranquilos.</p>
+        <div class="tabs" role="tablist" aria-label="Secciones de la carta" id="tabs"></div>
+        <ul class="dishes" id="dishes"></ul>
       </div>
-      <div class="celebra-actions">
-        <a class="btn btn--primary" href="tel:+34620663958">Llamar para un evento</a>
-        <a class="btn btn--secondary" href="https://wa.me/34620663958">Escribir por WhatsApp</a>
+      <aside class="ticket" aria-labelledby="h-ticket">
+        <h3 id="h-ticket">Tu mesa</h3>
+        <p class="sub">Calle Isbilia 11, local 25</p>
+        <ul class="lines" id="lines"><li class="empty">Añade platos de la carta para empezar.</li></ul>
+        <p class="total"><span>Total aproximado</span><b id="total">0,00 €</b></p>
+        <form class="book" id="book" data-endpoint="">
+          <label>Personas
+            <select name="personas"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>Más de 6</option></select>
+          </label>
+          <label>Turno
+            <select name="turno"><option>Comida</option><option>Cena</option></select>
+          </label>
+          <label class="full">Día
+            <input type="date" name="dia" required>
+          </label>
+          <button class="btn btn-ink" type="submit">Reservar por WhatsApp</button>
+        </form>
+        <p class="fine" id="fine">Te abrimos WhatsApp con la reserva escrita. En la web final llegará directamente al restaurante.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="jerez" id="bodega" aria-labelledby="h-bodega">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="h-bodega">La bodega de Jerez</h2>
+        <p>Más de cien referencias en carta. Estas son las que más nos piden con el jamón y las chacinas.</p>
+      </div>
+      <div class="shelf">
+        <article class="label"><span class="kind">Manzanilla en rama</span><div><h3>Nave Trinidad</h3><p class="from">Barbadillo, Sanlúcar de Barrameda</p></div><span class="price">3,80 €</span></article>
+        <article class="label"><span class="kind">Manzanilla en rama</span><div><h3>Barbiana</h3><p class="from">Sanlúcar de Barrameda</p></div><span class="price">4,00 €</span></article>
+        <article class="label"><span class="kind">Fino en rama</span><div><h3>Tío Pepe en Rama</h3><p class="from">Copa, media o botella</p></div><span class="price">4,30 €</span></article>
+        <article class="label"><span class="kind">Fino</span><div><h3>Tres Palmas</h3><p class="from">Botella</p></div><span class="price">43,00 €</span></article>
+        <article class="label"><span class="kind">Palo cortado</span><div><h3>Leonor</h3><p class="from">Copa</p></div><span class="price">5,00 €</span></article>
+        <article class="label"><span class="kind">Añada 1992</span><div><h3>Lustau</h3><p class="from">Botella</p></div><span class="price">38,00 €</span></article>
       </div>
     </div>
   </section>
 
-  <section class="container" id="visita" aria-labelledby="h-visita">
+  <section class="wrap" aria-labelledby="h-casa">
+    <div class="casa">
+      <div class="ph"><img src="img/sala.jpg" alt="Sala de La Mejorana" onerror="this.remove()"><span class="slot">Aquí va vuestra foto de la sala o la terraza</span></div>
+      <div>
+        <h2 id="h-casa">Abacería de las de antes</h2>
+        <p>Jamón ibérico de bellota, quesos, chacinas y guisos a fuego lento. Para comer con calma o para celebrar algo grande.</p>
+        <ul class="perks">
+          <li>Terraza exterior</li>
+          <li>Salón comedor</li>
+          <li>Zona infantil</li>
+          <li>Opciones para celíacos</li>
+          <li>Celebraciones y catering</li>
+          <li>Mantelería de tela</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="horario" aria-labelledby="h-horario">
     <div class="visit">
-      <div class="visit-cta">
-        <h2 id="h-visita">Os esperamos en calle Isbilia</h2>
+      <div>
+        <h2 id="h-horario">Os esperamos</h2>
+        <p class="addr">Calle Isbilia 11, local 25<br>41702 Dos Hermanas, Sevilla</p>
         <div class="actions">
-          <a class="btn btn--primary" href="#reservar">Reservar mesa</a>
-          <a class="btn btn--secondary" href="https://www.google.com/maps/search/?api=1&query=Restaurante+La+Mejorana+Calle+Isbilia+11+Dos+Hermanas">Cómo llegar</a>
+          <a class="btn btn-ink" href="https://www.google.com/maps/dir/?api=1&destination=37.274382,-5.927799">Cómo llegar</a>
+          <a class="btn btn-line" href="tel:+34620663958">620 663 958</a>
         </div>
       </div>
-      <ul class="facts">
-        <li><span class="k">Dirección</span><span class="v">C. Isbilia, 11, local 25, 41702 Dos Hermanas, Sevilla</span></li>
-        <li><span class="k">Teléfono</span><span class="v"><a href="tel:+34620663958">620 66 39 58</a></span></li>
-        <li><span class="k">Horario</span><span class="v"><span class="fill" data-fill="horario">Horario por confirmar</span></span></li>
-        <li><span class="k">Para llegar</span><span class="v">Fácil aparcamiento en la zona</span></li>
-      </ul>
+      <table class="hours" aria-label="Horario">
+        <tbody id="hours"></tbody>
+      </table>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="container foot">
-    <span>Restaurante La Mejorana, Dos Hermanas</span>
-    <span>Fotografía provisional: <a href="https://commons.wikimedia.org/wiki/File:Wine_being_poured_into_a_glass.jpg">Fabio Ingrosso</a> (CC BY 2.0). Diseño: AvanttAI</span>
-  </div>
+  <div class="wrap"><span>La Mejorana, restaurante abacería en Dos Hermanas</span><span>Diseño: AvanttAI</span></div>
 </footer>
+
+<div class="mobile-bar"><a class="btn btn-ink" href="#carta">Monta tu mesa</a><a class="btn btn-line" href="tel:+34620663958">Llamar</a></div>
 
 <script>
 (() => {
-  const d = document.querySelector('input[type="date"]');
-  if (d) d.min = new Date().toISOString().slice(0, 10);
-  document.querySelectorAll('form[data-endpoint]').forEach((f) => f.addEventListener('submit', (e) => {
+  const CARTA = {
+    'Para empezar': [
+      ['Ensaladilla de la casa', 'ensaladilla', 3.5, 12],
+      ['Tomate de temporada con ventresca de Barbate', 'tomate', null, 14.8],
+      ['Gambas blancas extra (12 uds.)', 'gambas', null, 29],
+      ['Chicharrón de Cádiz', '', null, 4.5],
+      ['Aceitunas gordales', '', null, 2.5]
+    ],
+    'Guisos': [
+      ['Cola de toro', 'cola-de-toro', null, 15],
+      ['Carrillada ibérica al vino tinto', 'carrillada', 5.2, 15],
+      ['Menudo de ternera', 'menudo', 4.8, 13.5],
+      ['Albondigón relleno de piñones en salsa de almendras', 'albondigon', null, 5.8],
+      ['Solomillo al whisky', 'solomillo-whisky', 4.8, 15]
+    ],
+    'Chacinas y quesos': [
+      ['Jamón ibérico 100 % bellota D.O.P.', 'jamon', 5.2, 25],
+      ['Tabla ibérica surtida', 'tabla-iberica', null, 25],
+      ['Semi de cabra Payoyo', 'payoyo', 5, 14],
+      ['Queso trufado', 'queso-trufado', 5.2, 14]
+    ],
+    'Carnes': [
+      ['Presa ibérica de paleta', 'presa', null, 20.5],
+      ['Chuletitas de cordero lechal (6 uds.)', 'chuletitas', null, 19.5],
+      ['Solomillo de ternera (250 g)', 'solomillo', null, 25],
+      ['Crujiente de cordero al romero', 'crujiente-cordero', null, 13.8]
+    ],
+    'Fritos': [
+      ['Croquetas del puchero', 'croquetas', 4.8, 13],
+      ['Adobo sevillano', 'adobo', 4.8, 13],
+      ['Torreznos de Soria', 'torreznos', null, 6]
+    ]
+  };
+  const eur = (n) => n.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  const tabs = document.getElementById('tabs'), list = document.getElementById('dishes');
+  const order = new Map();
+  const render = (cat) => {
+    tabs.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.cat === cat)));
+    list.innerHTML = '';
+    CARTA[cat].forEach(([name, img, tapa, racion]) => {
+      const li = document.createElement('li'); li.className = 'dish';
+      li.innerHTML = `<div class="ph thumb">${img ? `<img src="img/${img}.jpg" alt="" onerror="this.remove()">` : ''}<span class="slot"></span></div>
+        <div><h3>${name}</h3></div><div class="add"></div>`;
+      const add = li.querySelector('.add');
+      if (tapa) add.append(chip(name, 'Tapa', tapa));
+      add.append(chip(name, tapa ? 'Ración' : 'Plato', racion));
+      list.append(li);
+    });
+  };
+  const chip = (name, kind, price) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+    b.innerHTML = `<small>${kind}</small> ${eur(price)}`;
+    b.setAttribute('aria-label', `Añadir ${kind.toLowerCase()} de ${name}, ${eur(price)}`);
+    b.addEventListener('click', () => { const k = name + '|' + kind; const it = order.get(k) || { name, kind, price, q: 0 }; it.q++; order.set(k, it); paint(); });
+    return b;
+  };
+  const lines = document.getElementById('lines'), total = document.getElementById('total');
+  const paint = () => {
+    lines.innerHTML = '';
+    if (!order.size) { lines.innerHTML = '<li class="empty">Añade platos de la carta para empezar.</li>'; total.textContent = eur(0); return; }
+    let t = 0;
+    order.forEach((it, k) => {
+      t += it.q * it.price;
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="q">${it.q}×</span><span>${it.name} <small style="color:var(--muted)">(${it.kind.toLowerCase()})</small></span><span>${eur(it.q * it.price)}</span>`;
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Quitar ' + it.name);
+      x.addEventListener('click', () => { it.q--; if (it.q <= 0) order.delete(k); paint(); });
+      li.append(x); lines.append(li);
+    });
+    total.textContent = eur(t);
+  };
+  Object.keys(CARTA).forEach((cat, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tab'; b.role = 'tab'; b.dataset.cat = cat; b.textContent = cat;
+    b.addEventListener('click', () => render(cat)); tabs.append(b);
+  });
+  render('Para empezar');
+
+  const form = document.getElementById('book');
+  form.dia.min = new Date().toISOString().slice(0, 10);
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const n = f.querySelector('.form-note');
-    if (n) n.textContent = 'Esto es una vista previa: la reserva aún no se envía a ningún sitio.';
-  }));
+    const d = form.dia.value ? new Date(form.dia.value + 'T12:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+    let msg = `Hola, quería reservar mesa para ${form.personas.value} el ${d} (${form.turno.value.toLowerCase()}).`;
+    if (order.size) { msg += '\nNos gustaría pedir:'; order.forEach((it) => { msg += `\n- ${it.q} × ${it.name} (${it.kind.toLowerCase()})`; }); }
+    window.open('https://wa.me/34620663958?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+
+  // Horario real publicado por el restaurante
+  const H = { 1: null, 2: [[750, 1020], [1200, 1440]], 3: [[750, 1020], [1200, 1440]], 4: [[750, 1020], [1200, 1440]], 5: [[750, 1020], [1200, 1440]], 6: [[750, 1020], [1200, 1440]], 0: [[750, 1020]] };
+  const names = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  const hm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const now = new Date(), dow = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+  const tb = document.getElementById('hours');
+  [1, 2, 3, 4, 5, 6, 0].forEach((d) => {
+    const tr = document.createElement('tr'); if (d === dow) tr.className = 'today';
+    tr.innerHTML = `<th scope="row">${names[d]}</th><td>${H[d] ? H[d].map(([a, b]) => `${hm(a)} a ${hm(b)}`).join(' y ') : 'Cerrado'}</td>`;
+    tb.append(tr);
+  });
+  const st = document.getElementById('status'), stt = document.getElementById('status-text');
+  const today = H[dow];
+  const openNow = today && today.find(([a, b]) => mins >= a && mins < b);
+  if (openNow) { st.classList.add('open'); stt.textContent = `Abierto ahora, hasta las ${hm(openNow[1])}`; }
+  else {
+    const next = today && today.find(([a]) => mins < a);
+    if (next) stt.textContent = `Hoy abrimos a las ${hm(next[0])}`;
+    else { let k = 1; while (!H[(dow + k) % 7]) k++; const nd = (dow + k) % 7; stt.textContent = (dow === 1 && !today ? 'Hoy lunes descansamos. ' : 'Hoy ya hemos cerrado. ') + (k === 1 ? 'Mañana' : 'El ' + names[nd].toLowerCase()) + ' abrimos a las ' + hm(H[nd][0][0]); }
+  }
 })();
 </script>
-<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
 </html>
