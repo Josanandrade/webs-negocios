@@ -37,7 +37,9 @@ button, input { font: inherit; color: inherit; }
 .top { position: sticky; top: 0; z-index: 30; background: var(--noir); color: var(--ivory); border-bottom: 1px solid #ffffff14; }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
 .mark { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
-.mark .c { font-family: var(--f-script); font-size: 36px; color: var(--gold); line-height: 1; }
+.mark img { display: block; width: 58px; height: 58px; mix-blend-mode: lighten; }
+.logo-hero { display: block; width: min(100%, 330px); height: auto; mix-blend-mode: lighten; margin-left: -18px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .mark .by { font-size: 13px; color: var(--ivory-3); }
 .nav { display: flex; gap: 26px; align-items: center; font-size: 15px; }
 .nav a:not(.btn) { text-decoration: none; color: var(--ivory-3); }
@@ -146,7 +148,7 @@ footer .c { font-family: var(--f-script); color: var(--gold); font-size: 26px; }
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#inicio"><span class="c">Clinic</span><span class="by">by Ana Calderón</span></a>
+    <a class="mark" href="#inicio"><img src="img/logo.jpg" alt="Clinic by Ana Calderón" width="58" height="58"></a>
     <nav class="nav" aria-label="Principal">
       <a href="#cuidar">Tratamientos</a>
       <a href="#eco">Ecografía emocional</a>
@@ -160,7 +162,7 @@ footer .c { font-family: var(--f-script); color: var(--gold); font-size: 26px; }
   <section class="hero" aria-labelledby="h1" style="padding:0">
     <div class="wrap">
       <div>
-        <h1 id="h1"><span class="c">Clinic</span><span class="n">by Ana Calderón</span></h1>
+        <h1 id="h1"><span class="sr">Clinic by Ana Calderón</span><img class="logo-hero" src="img/logo.jpg" alt="" width="447" height="447"></h1>
         <p class="lead">Microblading, estética avanzada, láser y ecografía emocional en Dos Hermanas.</p>
         <div class="actions">
           <a class="btn btn-gold" href="#cuidar">Elegir tratamiento</a>
@@ -190,7 +192,7 @@ footer .c { font-family: var(--f-script); color: var(--gold); font-size: 26px; }
     <div class="chooser">
       <div class="opts" id="opts" role="group" aria-label="Tratamientos"></div>
       <aside class="panel" aria-live="polite">
-        <span class="c">Clinic</span>
+        <img src="img/logo.jpg" alt="" width="64" height="64" style="mix-blend-mode:lighten;display:block;margin-left:-8px">
         <h3 id="p-title"></h3>
         <p id="p-text"></p>
         <a class="btn btn-gold" id="p-btn" href="#">Pedir cita por WhatsApp</a>
@@ -234,7 +236,7 @@ footer .c { font-family: var(--f-script); color: var(--gold); font-size: 26px; }
   </section>
 </main>
 
-<footer><div class="wrap"><span><span class="c">Clinic</span> by Ana Calderón, Dos Hermanas</span><span>Diseño: AvanttAI</span></div></footer>
+<footer><div class="wrap"><span style="display:flex;align-items:center;gap:12px"><img src="img/logo.jpg" alt="Clinic by Ana Calderón" width="44" height="44" style="mix-blend-mode:lighten"> Dos Hermanas</span><span>Diseño: AvanttAI</span></div></footer>
 <div class="mobile-bar"><a class="btn btn-gold" href="#cuidar">Pedir cita</a><a class="btn btn-ghost" href="https://wa.me/34687801731">WhatsApp</a></div>
 
 <script>
