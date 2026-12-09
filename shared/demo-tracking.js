@@ -4,7 +4,7 @@
   const SUPABASE_URL = 'https://rreagxqpptjikpcktsyo.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_7uaelDEpw4qr2mSP8jT16w_HY21gIB3';
   const ENDPOINT = `${SUPABASE_URL}/rest/v1/lead_demo_events`;
-  const ALLOWED_SOURCES = new Set(['instagram', 'email', 'facebook', 'direct', 'test']);
+  const ALLOWED_SOURCES = new Set(['instagram', 'whatsapp', 'email', 'facebook', 'direct', 'test']);
 
   const params = new URLSearchParams(window.location.search);
   const content = params.get('utm_content') || '';
