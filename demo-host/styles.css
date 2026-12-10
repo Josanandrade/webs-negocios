@@ -409,4 +409,3 @@ html[data-editing] .gallery__more { display: none !important; }
 .review__src { font-weight: 500; letter-spacing: 0.12em; color: var(--taupe-dark); }
 .reviews__foot { display: flex; justify-content: center; margin-top: 22px; }
 .reviews__foot .more-link::after { transform: rotate(-45deg) translate(-1px, -1px); }
-
