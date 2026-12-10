@@ -404,3 +404,15 @@ html[data-editing] .gallery__more { display: none !important; }
 .review__src { font-weight: 500; letter-spacing: 0.12em; color: var(--taupe-dark); }
 .reviews__foot { display: flex; justify-content: center; margin-top: 22px; }
 .reviews__foot .more-link::after { transform: rotate(-45deg) translate(-1px, -1px); }
+
+/* ---------- fotos de congresos bajo el certificado (2026-12-10) ---------- */
+.awards__photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+.awards__photo { overflow: hidden; aspect-ratio: 3 / 4; }
+.awards__photo .mosaic__open img { object-position: 50% 35%; opacity: .8; transition: opacity .7s var(--ease), transform 1s var(--ease); }
+.awards__photo--first .mosaic__open img { object-position: 50% 28%; }
+@media (hover: hover) { .awards__photo .mosaic__open:hover img, .awards__photo .mosaic__open:focus-visible img { opacity: 1; transform: scale(1.035); } }
+@media (max-width: 34rem) {
+  .awards__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .awards__photo--first { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .awards__photo .mosaic__open img { transition: none; } }
