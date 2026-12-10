@@ -183,6 +183,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .gallery__more:hover { border-color: var(--ink-2); }
 /* ---------- Galerías de fotos antes/después compuestas (cuadradas) y fichas de Auryn Pérez ---------- */
 .gallery--sq .gallery__item { aspect-ratio: 1 / 1; }
+/* collage de Auryn: el mismo mosaico de Microblading ampliado a 9 fotos */
+.mosaic.mosaic--9 { aspect-ratio: 100 / 130; }
+.mosaic--9 .mosaic__tile--a { left: 0%; top: 4.62%; width: 46%; height: 53.08%; }
+.mosaic--9 .mosaic__tile--b { left: 50%; top: 0.00%; width: 27%; height: 27.69%; }
+.mosaic--9 .mosaic__tile--c { left: 80%; top: 6.92%; width: 20%; height: 20.54%; }
+.mosaic--9 .mosaic__tile--d { left: 38%; top: 33.85%; width: 30%; height: 30.77%; }
+.mosaic--9 .mosaic__tile--e { left: 71%; top: 30.77%; width: 26%; height: 26.69%; }
+.mosaic--9 .mosaic__tile--f { left: 2%; top: 60.77%; width: 32%; height: 17.69%; }
+.mosaic--9 .mosaic__tile--g { left: 72%; top: 60.00%; width: 26%; height: 29.23%; }
+.mosaic--9 .mosaic__tile--h { left: 36%; top: 67.69%; width: 30%; height: 30.77%; }
+.mosaic--9 .mosaic__tile--i { left: 4%; top: 80.77%; width: 30%; height: 15.38%; }
 .auryn-team__text p, .auryn-team__text li { color: var(--ink-2); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .auryn-team__name { font-size: clamp(1.3rem, 2vw, 1.65rem); font-weight: 500; letter-spacing: 0.01em; color: var(--ink); margin-top: -6px; }
 .auryn-team__text .treat__kind { margin-top: -8px; }
