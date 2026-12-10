@@ -404,3 +404,9 @@ html[data-editing] .gallery__more { display: none !important; }
 .review__src { font-weight: 500; letter-spacing: 0.12em; color: var(--taupe-dark); }
 .reviews__foot { display: flex; justify-content: center; margin-top: 22px; }
 .reviews__foot .more-link::after { transform: rotate(-45deg) translate(-1px, -1px); }
+
+/* ---------- Galerías de fotos antes/después compuestas (cuadradas) y fichas de Auryn Pérez ---------- */
+.gallery--sq .gallery__item { aspect-ratio: 1 / 1; }
+.treat--aury .treat__n { letter-spacing: 0.16em; text-transform: uppercase; }
+.treat--aury .treat__body p, .treat--aury .treat__body li, .treat--aury .zone-list dd { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.treat--aury .points strong { font-weight: 600; color: var(--ink); }
