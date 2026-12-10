@@ -5,7 +5,8 @@ Documento interno. No se despliega (Cloudflare Pages solo publica `demo-host/`).
 Cada demo lleva una línea que registra cuándo el negocio abre su web, para
 saber a quién llamar. Los eventos van a la tabla `lead_demo_events` de
 Supabase (proyecto `rreagxqpptjikpcktsyo`), ligados al lead por su `id` de la
-tabla `leads`.
+tabla `leads`. Reglas generales y enlaces UTM: [TRACKING_DEMOS_2026-10-30.md](TRACKING_DEMOS_2026-10-30.md).
+Este documento añade el paso a paso para las demos estáticas de Cloudflare Pages.
 
 ## Cómo añadirlo a una demo nueva
 
