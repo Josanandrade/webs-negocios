@@ -4,13 +4,190 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>Bella Beauty Montequinto · Tratamientos faciales y corporales</title>
+  <meta name="description" content="Bella Beauty: tratamientos faciales y corporales en Montequinto, Dos Hermanas (Sevilla).">
+  <meta name="theme-color" content="#fbf8ef">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/red-hat-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="nav" data-nav>
+    <div class="container nav__in">
+      <a class="nav__brand" href="#inicio" aria-label="Bella Beauty Montequinto, inicio">
+        <img src="assets/img/logo-bella-beauty-128.webp" width="44" height="44" alt="">
+        <span class="nav__name">Bella Beauty <span class="nav__place">Montequinto</span></span>
+      </a>
+      <nav class="nav__links" aria-label="Secciones">
+        <a href="#faciales">Faciales</a>
+        <a href="#corporales">Corporales</a>
+        <a href="#estefi">Estefi</a>
+        <a href="#centro">El centro</a>
+        <a href="#visitanos">Visítanos</a>
+      </nav>
+      <a class="btn btn--small" href="https://www.instagram.com/bellabeauty.montequinto/" target="_blank" rel="noopener" data-cita>Pedir cita</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1 · Portada: el medallón del logo -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero__in">
+        <div class="medal" aria-hidden="true">
+          <svg class="medal__ring" viewBox="0 0 200 200" focusable="false">
+            <circle cx="100" cy="100" r="96" pathLength="1"></circle>
+          </svg>
+          <img class="medal__logo" src="assets/img/logo-bella-beauty-640.webp" srcset="assets/img/logo-bella-beauty-320.webp 320w, assets/img/logo-bella-beauty-640.webp 640w" sizes="(min-width: 60rem) 300px, 220px" width="640" height="640" alt="" fetchpriority="high">
+        </div>
+        <h1 id="hero-title" class="hero__title">Bella Beauty, en Montequinto</h1>
+        <p class="hero__lead">Tratamientos faciales y corporales en Montequinto, Dos Hermanas.</p>
+        <div class="hero__actions">
+          <a class="btn" href="https://www.instagram.com/bellabeauty.montequinto/" target="_blank" rel="noopener" data-cita>Pedir cita por Instagram</a>
+          <a class="link" href="#faciales">Ver tratamientos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Faciales: aro a la izquierda, carta a la derecha -->
+    <section class="cat cat--facial" id="faciales" aria-labelledby="faciales-title">
+      <div class="container cat__in">
+        <div class="cat__seal" data-reveal>
+          <div class="seal">
+            <h2 id="faciales-title" class="seal__title">Faciales</h2>
+          </div>
+        </div>
+        <div class="cat__list">
+          <article class="treat" id="facial-1" data-reveal>
+            <h3 class="treat__name"><span class="fill">Tratamiento facial 1, nombre pendiente</span></h3>
+            <p class="treat__text"><span class="fill">Descripción pendiente, con las palabras de Estefi.</span></p>
+            <ul class="gallery" aria-label="Galería del tratamiento facial 1">
+              <li><figure data-slot="facial-1-a" data-alt="Tratamiento facial 1, foto 1"><span class="slot__tag">Foto</span></figure></li>
+              <li><figure data-slot="facial-1-b" data-alt="Tratamiento facial 1, foto 2"><span class="slot__tag">Foto</span></figure></li>
+              <li><figure data-slot="facial-1-c" data-alt="Tratamiento facial 1, foto 3"><span class="slot__tag">Foto o vídeo</span></figure></li>
+            </ul>
+          </article>
+          <article class="treat" id="facial-2" data-reveal>
+            <h3 class="treat__name"><span class="fill">Tratamiento facial 2, nombre pendiente</span></h3>
+            <p class="treat__text"><span class="fill">Descripción pendiente, con las palabras de Estefi.</span></p>
+            <ul class="gallery" aria-label="Galería del tratamiento facial 2">
+              <li><figure data-slot="facial-2-a" data-alt="Tratamiento facial 2, foto 1"><span class="slot__tag">Foto</span></figure></li>
+              <li><figure data-slot="facial-2-b" data-alt="Tratamiento facial 2, foto 2"><span class="slot__tag">Foto</span></figure></li>
+              <li><figure data-slot="facial-2-c" data-alt="Tratamiento facial 2, foto 3"><span class="slot__tag">Foto o vídeo</span></figure></li>
+            </ul>
+          </article>
+          <article class="treat" id="facial-3" data-reveal>
+            <h3 class="treat__name"><span class="fill">Tratamiento facial 3, nombre pendiente</span></h3>
+            <p class="treat__text"><span class="fill">Descripción pendiente, con las palabras de Estefi.</span></p>
+            <ul class="gallery" aria-label="Galería del tratamiento facial 3">
+              <li><figure data-slot="facial-3-a" data-alt="Tratamiento facial 3, foto 1"><span class="slot__tag">Foto</span></figure></li>
+              <li><figure data-slot="facial-3-b" data-alt="Tratamiento facial 3, foto 2"><span class="slot__tag">Foto</span></figure></li>
+              <li><figure data-slot="facial-3-c" data-alt="Tratamiento facial 3, foto 3"><span class="slot__tag">Foto o vídeo</span></figure></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Corporales: espejo de la anterior, aro a la derecha -->
+    <section class="cat cat--body" id="corporales" aria-labelledby="corporales-title">
+      <div class="container cat__in">
+        <div class="cat__seal" data-reveal>
+          <div class="seal">
+            <h2 id="corporales-title" class="seal__title">Corporales</h2>
+          </div>
+        </div>
+        <div class="cat__list">
+          <article class="treat" id="corporal-1" data-reveal>
+            <h3 class="treat__name"><span class="fill">Tratamiento corporal 1, nombre pendiente</span></h3>
+            <p class="treat__text"><span class="fill">Descripción pendiente, con las palabras de Estefi.</span></p>
+            <ul class="gallery" aria-label="Galería del tratamiento corporal 1">
+              <li><figure data-slot="corporal-1-a" data-alt="Tratamiento corporal 1, foto 1"><span class="slot__tag">Foto</span></figure></li>
+              <li><figure data-slot="corporal-1-b" data-alt="Tratamiento corporal 1, foto 2"><span class="slot__tag">Foto</span></figure></li>
+              <li><figure data-slot="corporal-1-c" data-alt="Tratamiento corporal 1, foto 3"><span class="slot__tag">Foto o vídeo</span></figure></li>
+            </ul>
+          </article>
+          <article class="treat" id="corporal-2" data-reveal>
+            <h3 class="treat__name"><span class="fill">Tratamiento corporal 2, nombre pendiente</span></h3>
+            <p class="treat__text"><span class="fill">Descripción pendiente, con las palabras de Estefi.</span></p>
+            <ul class="gallery" aria-label="Galería del tratamiento corporal 2">
+              <li><figure data-slot="corporal-2-a" data-alt="Tratamiento corporal 2, foto 1"><span class="slot__tag">Foto</span></figure></li>
+              <li><figure data-slot="corporal-2-b" data-alt="Tratamiento corporal 2, foto 2"><span class="slot__tag">Foto</span></figure></li>
+              <li><figure data-slot="corporal-2-c" data-alt="Tratamiento corporal 2, foto 3"><span class="slot__tag">Foto o vídeo</span></figure></li>
+            </ul>
+          </article>
+          <article class="treat" id="corporal-3" data-reveal>
+            <h3 class="treat__name"><span class="fill">Tratamiento corporal 3, nombre pendiente</span></h3>
+            <p class="treat__text"><span class="fill">Descripción pendiente, con las palabras de Estefi.</span></p>
+            <ul class="gallery" aria-label="Galería del tratamiento corporal 3">
+              <li><figure data-slot="corporal-3-a" data-alt="Tratamiento corporal 3, foto 1"><span class="slot__tag">Foto</span></figure></li>
+              <li><figure data-slot="corporal-3-b" data-alt="Tratamiento corporal 3, foto 2"><span class="slot__tag">Foto</span></figure></li>
+              <li><figure data-slot="corporal-3-c" data-alt="Tratamiento corporal 3, foto 3"><span class="slot__tag">Foto o vídeo</span></figure></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Estefi -->
+    <section class="estefi" id="estefi" aria-labelledby="estefi-title">
+      <div class="container estefi__in">
+        <figure class="estefi__photo" data-slot="estefi" data-alt="Estefi en Bella Beauty" data-reveal><span class="slot__tag">Foto de Estefi</span></figure>
+        <div class="estefi__text" data-reveal>
+          <h2 id="estefi-title" class="section-title">Estefi</h2>
+          <p class="justify">Estefi está al frente de Bella Beauty, en Montequinto.</p>
+          <p class="justify"><span class="fill">Su historia, su formación y su forma de trabajar, contadas por ella: pendiente.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · El centro -->
+    <section class="centro" id="centro" aria-labelledby="centro-title">
+      <div class="container">
+        <h2 id="centro-title" class="section-title" data-reveal>El centro, por dentro</h2>
+      </div>
+      <ul class="rail" tabindex="0" aria-label="Fotos del centro">
+        <li data-reveal><figure data-slot="centro-1" data-alt="Bella Beauty, la entrada"><span class="slot__tag">La entrada</span></figure></li>
+        <li data-reveal><figure data-slot="centro-2" data-alt="Bella Beauty, la recepción"><span class="slot__tag">La recepción</span></figure></li>
+        <li data-reveal><figure data-slot="centro-3" data-alt="Bella Beauty, la cabina"><span class="slot__tag">La cabina</span></figure></li>
+        <li data-reveal><figure data-slot="centro-4" data-alt="Bella Beauty, un detalle"><span class="slot__tag">Un detalle</span></figure></li>
+      </ul>
+    </section>
+
+    <!-- 6 · Visítanos -->
+    <section class="visit" id="visitanos" aria-labelledby="visit-title">
+      <div class="container visit__in">
+        <div class="visit__head" data-reveal>
+          <h2 id="visit-title" class="section-title">Visítanos en Montequinto</h2>
+          <a class="btn" href="https://www.instagram.com/bellabeauty.montequinto/" target="_blank" rel="noopener" data-cita>Pedir cita por Instagram</a>
+        </div>
+        <dl class="facts" data-reveal>
+          <div><dt>Zona</dt><dd>Montequinto, Dos Hermanas (Sevilla)</dd></div>
+          <div><dt>Dirección</dt><dd><span class="fill">Calle y número pendientes</span></dd></div>
+          <div><dt>Horario</dt><dd><span class="fill">Pendiente</span></dd></div>
+          <div><dt>Teléfono y WhatsApp</dt><dd><span class="fill">Pendiente</span></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/bellabeauty.montequinto/" target="_blank" rel="noopener">@bellabeauty.montequinto</a></dd></div>
+        </dl>
+      </div>
+    </section>
   </main>
+
+  <footer class="foot">
+    <div class="container foot__in">
+      <img src="assets/img/logo-bella-beauty-128.webp" width="64" height="64" alt="Logotipo de Bella Beauty">
+      <p class="foot__name">Bella Beauty Montequinto</p>
+      <p class="foot__meta">Tratamientos faciales y corporales en Montequinto, Dos Hermanas.</p>
+      <p class="foot__meta"><a href="https://www.instagram.com/bellabeauty.montequinto/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </footer>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  <script src="main.js" defer></script>
 </body>
 </html>
