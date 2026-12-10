@@ -27,3 +27,6 @@ pnpm-debug.log*
 # Deployment
 .vercel/
 .railway/
+
+# Hallmark local build log
+.hallmark/
