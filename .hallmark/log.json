@@ -1,5 +1,29 @@
 [
  {
+  "shape": "Marquee Hero",
+  "theme": "solstice",
+  "axes": "light/high-contrast-serif/warm",
+  "hero": "Counter",
+  "nav": "masthead",
+  "footer": "statement",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/la-dolorosa/index.html",
+  "fingerprint": "la-dolorosa",
+  "sections": [
+   "hero",
+   "switcher",
+   "feature",
+   "visit",
+   "footer"
+  ],
+  "signature": "four prices as a counter",
+  "waived": [],
+  "prompt": "La Dolorosa demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
   "shape": "Index-First",
   "theme": "hedgerow",
   "axes": "dark/high-contrast-serif/chromatic-green",
