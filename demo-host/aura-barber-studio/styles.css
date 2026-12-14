@@ -1,8 +1,8 @@
 /* Hallmark · shape: Photographic · genre: editorial · theme: Formwork (deal 2/3, seed aura-barber-studio-barber-6cac·79a46e04·2026-12-14·r1) · job: book · draw: beb3dd
- * hero: Poster · nav: banner over a retracting bar · footer: mast · imagery: the business's own photographs (Booksy profile), 6 · signature: his own shop photograph full-bleed in hard black and white, the price plate cast beside the list
+ * hero: Split (sign beside plate) · nav: banner over a retracting bar · footer: mast · imagery: the business's own photographs (Booksy profile), 6 · signature: his own sign shown whole beside the headline plate, the price plate cast beside the list
  * axes: mid/display-condensed/warm · posture: restrained · formwork: night pour · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H3 E3 S3 R3 V3 · weakest: the photographs are hotlinked from his booking profile and could not be seen from the build, so every slot keeps a wash and a B&W treatment that flattens mixed quality */
-/* Hallmark · hero-review: fix · 5 findings · 4 resolved 1 kept (headline names the street on purpose) · finish-review: subagent · 8 findings · 7 resolved 1 dismissed (accent figure tripped gate 23, kept ink) · gap: photos unseen in the sandbox */
+/* Hallmark · hero-review: fix · 5 findings · 4 resolved 1 kept (headline names the street on purpose) · finish-review: subagent · 8 findings · 7 resolved 1 dismissed (accent figure tripped gate 23, kept ink) · gap: photos unseen in the sandbox · owner fix: the cover is his logo, so it sits whole beside the plate, never under it */
 /* swap: draw dealt an Index hero; the Photographic shape and his own shop photo want the Poster posture, so the list moves to the first section */
 /* Hallmark · waive 81 · six data-slot pictures carry img src on the Booksy CDN (d375139ucebi94.cloudfront.net) · the photos are the shop's own and hotlinked; the build sandbox blocks that host, so the render sees washes while browsers load them */
 /* waive motion: theme keeps concrete still; the owner of this project asked for visible section reveals, so one staggered reveal of 28px runs, off under reduced motion */
@@ -19,7 +19,7 @@
   --color-accent: oklch(70% 0.21 40); --color-accent-deep: oklch(52% 0.18 38); --color-accent-ink: oklch(18% 0.005 270);
   --color-focus: oklch(70% 0.21 40);
   --color-scrim: oklch(14% 0.005 270);
-  --color-scrim-80: oklch(14% 0.005 270 / 0.8); --color-scrim-72: oklch(14% 0.005 270 / 0.72); --color-scrim-35: oklch(14% 0.005 270 / 0.35); --color-scrim-20: oklch(14% 0.005 270 / 0.2); --color-scrim-0: oklch(14% 0.005 270 / 0);
+  --color-sign: oklch(86% 0.003 80);
   --color-accent-hover: oklch(74% 0.21 40);
   --shadow-card: 6px 6px 0 oklch(12% 0.005 270);
 }
@@ -64,13 +64,14 @@ h2 { font-size: var(--text-display-s); }
 .link:hover { color: var(--color-accent); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-md); }
 
-/* hero: poster, his shop full-bleed */
-.hero { position: relative; min-height: calc(100svh - 71px); display: grid; isolation: isolate; }
-.hero__photo { position: absolute; inset: 0; z-index: 0; }
-.hero__photo img { object-position: 50% 40%; }
-.hero__photo::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, var(--color-scrim-72) 0%, var(--color-scrim-35) 55%, var(--color-scrim-0) 100%); pointer-events: none; }
-.hero__frame { position: relative; z-index: 3; display: grid; align-content: center; padding-block: var(--space-3xl) var(--space-2xl); gap: var(--space-lg); }
-.hero__plate { color: var(--color-ink-2); background: var(--color-scrim); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); padding: var(--space-xl); max-width: 40rem; display: grid; gap: var(--space-md); }
+/* hero: his sign beside the plate, never under it */
+.hero { min-height: calc(100svh - 71px); display: grid; padding-block: var(--space-xl); }
+.hero__frame { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: stretch; }
+.hero__plate { color: var(--color-ink-2); background: var(--color-scrim); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); padding: var(--space-xl); display: grid; gap: var(--space-md); align-self: center; }
+.hero__sign { position: relative; min-height: 22rem; background: var(--color-sign); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); overflow: hidden; }
+.hero__sign > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__sign > .hero__sign-fill { object-fit: cover; filter: blur(28px) saturate(0); transform: scale(1.2); }
+.hero__sign > .hero__sign-art { object-fit: contain; filter: none; }
 .hero h1 { font-size: clamp(2.75rem, 5.6vw, 5.25rem); max-width: 12ch; line-height: 1.12; }
 .hero .lead { color: var(--color-ink-2); }
 
@@ -138,8 +139,9 @@ h2 { font-size: var(--text-display-s); }
   .nav__links { display: none; }
   .wordmark { font-size: var(--text-lg); }
   .nav__inner { gap: var(--space-md); }
-  .hero { min-height: 88svh; }
-  .hero__photo::after { background: linear-gradient(0deg, var(--color-scrim-80) 0%, var(--color-scrim-20) 70%); }
+  .hero { min-height: 0; }
+  .hero__sign { min-height: 0; aspect-ratio: 4 / 3; }
+  .hero__frame { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .hero__plate { padding: var(--space-lg); }
   .carta, .voz__inner, .donde { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
