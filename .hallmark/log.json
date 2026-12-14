@@ -1,5 +1,39 @@
 [
  {
+  "shape": "photographic",
+  "theme": "formwork",
+  "axes": "mid/display-condensed/warm",
+  "hero": "poster",
+  "nav": "banner-retracting",
+  "footer": "mast",
+  "imagery": "own-photos",
+  "photos": [
+   "booksy-cover",
+   "booksy-insp-1",
+   "booksy-insp-2",
+   "booksy-insp-3",
+   "booksy-insp-4",
+   "booksy-insp-5"
+  ],
+  "entry": "reveal-28",
+  "fingerprint": "aura-v2-night-pour",
+  "sections": [
+   "hero",
+   "carta",
+   "trabajos",
+   "voz",
+   "donde",
+   "mast"
+  ],
+  "signature": "shop photo full-bleed B&W, cast price plate",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Aura Barber Studio v2",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
   "shape": "Marquee Hero",
   "theme": "solstice",
   "axes": "light/high-contrast-serif/warm",
