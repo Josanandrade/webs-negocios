@@ -2,7 +2,7 @@
  * hero: Sign (logo full width, plate below by owner's request) · nav: banner over a retracting bar · footer: mast · imagery: the business's own photographs (Booksy profile), 6 · signature: his own sign shown whole and clean, the headline plate under it, the price plate cast beside the list
  * axes: mid/display-condensed/warm · posture: restrained · formwork: night pour · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H3 E3 S3 R3 V3 · weakest: the photographs are hotlinked from his booking profile and could not be seen from the build, so every slot keeps a wash and a B&W treatment that flattens mixed quality */
-/* Hallmark · hero-review: fix · 5 findings · 4 resolved 1 kept (headline names the street on purpose) · finish-review: subagent · 8 findings · 7 resolved 1 dismissed (accent figure tripped gate 23, kept ink) · gap: photos unseen in the sandbox · owner fix: the cover is his logo, so it fills the first screen edge to edge in its own colours, cropped only in its empty margins, and the headline plate sits below it; the owner of the project asked for this order on 2026-12-14, so floor 44b/44d (headline below the fold) is overridden by the owner's own words, not waived */
+/* Hallmark · hero-review: fix · 5 findings · 4 resolved 1 kept (headline names the street on purpose) · finish-review: subagent · 8 findings · 7 resolved 1 dismissed (accent figure tripped gate 23, kept ink) · gap: photos unseen in the sandbox · owner fix: the cover is his logo, so it fills the first screen edge to edge in hard black and white under a dark-to-light wash (the owner's pick), cropped only in its empty margins, and the headline plate sits below it; the owner of the project asked for this order on 2026-12-14, so floor 44b/44d (headline below the fold) is overridden by the owner's own words, not waived */
 /* swap: draw dealt an Index hero; the Photographic shape and his own shop photo want the Poster posture, so the list moves to the first section */
 /* Hallmark · waive 81 · six data-slot pictures carry img src on the Booksy CDN (d375139ucebi94.cloudfront.net) · the photos are the shop's own and hotlinked; the build sandbox blocks that host, so the render sees washes while browsers load them */
 /* waive motion: theme keeps concrete still; the owner of this project asked for visible section reveals, so one staggered reveal of 28px runs, off under reduced motion */
@@ -19,6 +19,7 @@
   --color-accent: oklch(70% 0.21 40); --color-accent-deep: oklch(52% 0.18 38); --color-accent-ink: oklch(18% 0.005 270);
   --color-focus: oklch(70% 0.21 40);
   --color-scrim: oklch(14% 0.005 270);
+  --color-scrim-60: oklch(14% 0.005 270 / 0.6); --color-scrim-30: oklch(14% 0.005 270 / 0.3); --color-scrim-0: oklch(14% 0.005 270 / 0);
   --color-sign: oklch(86% 0.003 80);
   --color-accent-hover: oklch(74% 0.21 40);
   --shadow-card: 6px 6px 0 oklch(12% 0.005 270);
@@ -68,7 +69,8 @@ h2 { font-size: var(--text-display-s); }
 .hero { padding-bottom: var(--space-2xl); }
 .hero__sign { position: relative; height: max(20rem, 36vw, calc(100svh - 71px - 5rem)); background: var(--color-sign); border-bottom: var(--rule-bar) solid var(--color-ink); overflow: hidden; }
 .hero__sign > img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero__sign > .hero__sign-art { object-fit: cover; object-position: 50% 49%; filter: none; }
+.hero__sign > .hero__sign-art { object-fit: cover; object-position: 50% 49%; filter: saturate(0) contrast(1.35) brightness(1.08); }
+.hero__sign::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(90deg, var(--color-scrim-60) 0%, var(--color-scrim-30) 50%, var(--color-scrim-0) 100%); }
 .hero__frame { margin-top: var(--space-2xl); }
 .hero__plate { color: var(--color-ink-2); background: var(--color-scrim); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); padding: var(--space-xl); max-width: 40rem; display: grid; gap: var(--space-md); }
 .hero h1 { font-size: clamp(2.75rem, 5.6vw, 5.25rem); max-width: 12ch; line-height: 1.12; }
