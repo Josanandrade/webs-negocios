@@ -44,11 +44,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing:
 
 /* hero: her cover edge to edge in true colour, the line below on the dot grid */
 .hero { padding-bottom: var(--section-gap-s); background-image: radial-gradient(var(--color-dot) 1px, transparent 1.2px); background-size: 24px 24px; }
-.hero__cover { position: relative; height: max(20rem, 36vw, calc(100svh - 68px - 6rem)); background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-ink); }
+.hero__cover { position: relative; height: max(20rem, 36vw, calc(100svh - 68px)); background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-ink); }
 .hero__cover > img { object-fit: cover; object-position: 50% 50%; filter: none; }
-.hero__text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; padding-top: var(--space-2xl); }
-.hero h1 { font-size: clamp(3.25rem, 7vw, 7rem); line-height: 0.98; max-width: 10ch; }
-.hero__side { display: grid; gap: var(--space-lg); }
+.hero__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-top: var(--space-2xl); }
+.hero h1 { font-size: clamp(3.25rem, 7vw, 7rem); line-height: 0.98; }
+.hero__side { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); padding-top: var(--space-lg); }
 .hero .lead { color: var(--color-ink); }
 
 /* the list in four blocks */
@@ -116,7 +116,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing:
   .nav__links { display: none; }
   .wordmark { font-size: var(--text-xl); }
   .nav__inner { gap: var(--space-md); }
-  .hero__cover { height: auto; aspect-ratio: 3 / 2; }
+  .hero__cover { height: auto; aspect-ratio: 4 / 3; }
   .hero__text, .donde__inner, .voces { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .carta__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
   .trabajos__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }

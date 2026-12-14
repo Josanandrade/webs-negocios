@@ -1,5 +1,206 @@
 [
  {
+  "shape": "Photographic",
+  "theme": "werkstatt",
+  "axes": "light/display-geometric/warm",
+  "hero": "Cover",
+  "nav": "edge-aligned bar",
+  "footer": "mast",
+  "imagery": "own cover photo (Booksy)",
+  "photos": [
+   "booksy biz_photo"
+  ],
+  "entry": "reveal",
+  "fingerprint": "zookinto-werkstatt-cells",
+  "sections": [
+   "hero",
+   "servicios",
+   "incluye",
+   "opiniones",
+   "donde",
+   "mast"
+  ],
+  "signature": "En el corte entra: the five things every grooming includes",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Demo Zookinto peluquería canina Montequinto, datos verificados de Booksy",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "photographic",
+  "theme": "specimen",
+  "axes": "light/high-contrast-serif/cool",
+  "hero": "cover-clean",
+  "nav": "edge-bar",
+  "footer": "mast",
+  "imagery": "own-photos",
+  "photos": [
+   "booksy-cover",
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "i5"
+  ],
+  "entry": "reveal-28",
+  "fingerprint": "ld-specimen-ink-band",
+  "sections": [
+   "hero",
+   "carta",
+   "micro",
+   "trabajos",
+   "donde",
+   "mast"
+  ],
+  "signature": "microblading priced in Didone on ink",
+  "waived": [
+   "81"
+  ],
+  "prompt": "La Dolorosa v2",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "photographic",
+  "theme": "grid",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "cover-clean",
+  "nav": "edge-bar",
+  "footer": "mast-field",
+  "imagery": "own-photos",
+  "photos": [
+   "booksy-cover",
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "i5"
+  ],
+  "entry": "reveal-28",
+  "fingerprint": "jf-grid-field-price",
+  "sections": [
+   "hero",
+   "masajes",
+   "cuerpo",
+   "fotos",
+   "voces",
+   "consulta",
+   "mast"
+  ],
+  "signature": "35 € on an ultramarine field",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Javier Fernández v2",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "photographic",
+  "theme": "broadside",
+  "axes": "light/display-condensed/warm",
+  "hero": "cover-clean",
+  "nav": "edge-bar",
+  "footer": "mast-ink",
+  "imagery": "own-photos",
+  "photos": [
+   "booksy-cover",
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "i5"
+  ],
+  "entry": "reveal-28",
+  "fingerprint": "ba-broadside-bill",
+  "sections": [
+   "hero",
+   "carta",
+   "trabajos",
+   "cifras",
+   "donde",
+   "mast"
+  ],
+  "signature": "price fitted as a bill",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Barbería Artesanal v2",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "photographic",
+  "theme": "studio",
+  "axes": "light/roman-serif/warm",
+  "hero": "cover-clean",
+  "nav": "edge-bar",
+  "footer": "mast",
+  "imagery": "own-photos",
+  "photos": [
+   "booksy-cover",
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "i5"
+  ],
+  "entry": "reveal-28",
+  "fingerprint": "pg-studio-sheets",
+  "sections": [
+   "hero",
+   "carta",
+   "trabajos",
+   "voces",
+   "donde",
+   "mast"
+  ],
+  "signature": "true-colour sheets",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Ponteguapa v2",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "photographic",
+  "theme": "editorial",
+  "axes": "light/display-condensed/chromatic-green",
+  "hero": "cover-clean",
+  "nav": "edge-bar",
+  "footer": "mast",
+  "imagery": "own-photos",
+  "photos": [
+   "booksy-cover",
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "i5"
+  ],
+  "entry": "reveal-28",
+  "fingerprint": "lt-editorial-cover-line",
+  "sections": [
+   "hero",
+   "precios",
+   "nota",
+   "trabajos",
+   "cifras",
+   "donde",
+   "mast"
+  ],
+  "signature": "prices as cover line",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Línea Tres v2",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
   "shape": "photographic",
   "theme": "formwork",
   "axes": "mid/display-condensed/warm",

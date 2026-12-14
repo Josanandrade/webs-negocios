@@ -143,6 +143,7 @@ h2 { font-size: var(--text-display-s); }
   .hero__sign { height: auto; aspect-ratio: 3 / 2; }
   .hero__frame { margin-top: var(--space-xl); }
   .hero__plate { padding: var(--space-lg); }
+  .plate h3 { font-size: var(--text-xl); }
   .carta, .voz__inner, .donde { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
   .gallery__item--lead { grid-column: span 2; grid-row: auto; }

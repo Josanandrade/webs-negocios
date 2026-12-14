@@ -44,11 +44,13 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
 .link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .link:hover { color: var(--color-mark); }
+.link--action { font-weight: 600; align-self: center; }
+.desde { font-family: var(--font-body); font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-md); }
 
 /* hero */
 .hero { padding-bottom: var(--section-gap-s); }
-.hero__cover { position: relative; height: max(20rem, 36vw, calc(100svh - 72px - 6rem)); background: var(--color-paper-2); }
+.hero__cover { position: relative; height: max(20rem, 36vw, calc(100svh - 72px)); background: var(--color-paper-2); }
 .hero__cover > img { object-fit: cover; object-position: 50% 50%; filter: none; }
 .hero__sheet { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; padding-top: var(--space-2xl); }
 .hero h1 { font-size: clamp(3.5rem, 8vw, 8.5rem); line-height: 0.9; letter-spacing: -0.045em; max-width: 9ch; }
@@ -120,7 +122,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
   .nav__links { display: none; }
   .nav__inner { gap: var(--space-md); }
   .wordmark { font-size: var(--text-lg); }
-  .hero__cover { height: auto; aspect-ratio: 3 / 2; }
+  .hero__cover { height: auto; aspect-ratio: 4 / 3; }
   .hero__sheet, .masajes__inner, .voces__inner, .consulta, .cuerpo__cols { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .masajes { background: var(--color-field); }
   .masajes__fig { padding-left: 0; }

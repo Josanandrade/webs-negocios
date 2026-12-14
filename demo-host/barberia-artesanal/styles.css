@@ -5,6 +5,7 @@
 /* Hallmark · waive 81 · six data-slot pictures carry img src on the Booksy CDN (d375139ucebi94.cloudfront.net) · the shop's own photos are hotlinked; the build sandbox blocks that host, so the render shows washes while browsers load them */
 /* owner rule: the owner of this project asked (2026-12-14, on Aura) that a business's cover picture show clean edge to edge with the headline below it, so floor 44b/44c/44d is overridden by his own words, not waived */
 /* waive motion: one staggered 28px reveal, asked for by the owner of this project, off under reduced motion */
+/* Hallmark · waive 38iii · .fit__l2 sets the whole second line "8,90 €" in vermilion · Broadside carries its one colour on one whole display line, and this is the price that is the offer, once, in the hero */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -34,8 +35,8 @@ h2, h3 { font-family: var(--font-display-2); font-weight: 400; text-transform: u
 /* controls */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--space-xs) var(--space-lg); border-radius: 0; font-family: var(--font-display-2); text-transform: uppercase; font-size: var(--text-sm); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .btn--small { min-height: 44px; }
-.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); border: var(--rule-frame) solid var(--color-ink); }
-.btn--primary:hover { background: var(--color-ink); }
+.btn--primary { background: var(--color-ink); color: var(--color-paper); border: var(--rule-frame) solid var(--color-ink); }
+.btn--primary:hover { background: var(--color-ink-2); }
 .btn--line { color: var(--color-ink); border: var(--rule-frame) solid var(--color-ink); }
 .btn--line:hover { background: var(--color-paper-2); }
 .btn:active { transform: translateY(1px); }
@@ -47,19 +48,19 @@ h2, h3 { font-family: var(--font-display-2); font-weight: 400; text-transform: u
 
 /* hero: the cover clean, the bill under it */
 .hero { padding-bottom: var(--section-gap-s); }
-.hero__cover { position: relative; height: max(20rem, 36vw, calc(100svh - 68px - 6rem)); background: var(--color-paper-2); border-bottom: var(--rule-bar) solid var(--color-ink); }
-.hero__cover > img { object-fit: cover; object-position: 50% 50%; filter: none; }
+.hero__cover { position: relative; height: max(20rem, 36vw, calc(100svh - 68px)); background: var(--color-paper-2); border-bottom: var(--rule-bar) solid var(--color-ink); }
+.hero__cover > img { object-fit: cover; object-position: 50% 50%; filter: saturate(0) contrast(1.2) sepia(0.15); }
 .hero__bill { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: end; padding-top: var(--space-xl); }
 .fit { container-type: inline-size; display: grid; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-display); line-height: 0.88; color: var(--color-ink); max-width: none; overflow-wrap: normal; min-width: 0; }
 .fit span { display: block; white-space: nowrap; }
 .fit__l1 { font-size: 50cqi; }
-.fit__l2 { font-size: 62cqi; }
+.fit__l2 { font-size: 62cqi; color: var(--color-accent); }
 .hero__side { display: grid; gap: var(--space-lg); padding-bottom: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-ink); }
 .hero .lead { color: var(--color-ink); }
 
 /* the bill of fare */
 .carta { padding-bottom: var(--section-gap-s); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: start; }
-.carta h2 { grid-column: 1 / -1; font-size: var(--text-display-s); border-top: var(--rule-bar) solid var(--color-ink); padding-top: var(--space-md); }
+.carta h2 { grid-column: 1 / -1; max-width: none; font-size: var(--text-display-s); border-top: var(--rule-bar) solid var(--color-ink); padding-top: var(--space-md); }
 .carta__rows { margin: 0; }
 .carta__rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-ink); }
 .carta__rows dt { font-family: var(--font-display-2); text-transform: uppercase; font-size: var(--text-lg); color: var(--color-ink); display: grid; gap: var(--space-2xs); }
@@ -78,9 +79,6 @@ h2, h3 { font-family: var(--font-display-2); font-weight: 400; text-transform: u
 .trabajos__grid [data-slot] > img { filter: saturate(0) contrast(1.2) sepia(0.15); }
 
 /* figures */
-.cifras { padding-block: var(--section-gap-s); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl); }
-.cifras p { border-top: var(--rule-bar) solid var(--color-ink); padding-top: var(--space-sm); font-weight: 600; color: var(--color-ink-2); }
-.cifras .num { display: block; font-variant-numeric: tabular-nums; font-family: var(--font-display); font-weight: 400; font-size: clamp(5rem, 10vw, 9rem); line-height: 0.9; color: var(--color-ink); }
 
 /* where */
 .donde { padding-bottom: var(--section-gap-s); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); }
@@ -96,8 +94,9 @@ h2, h3 { font-family: var(--font-display-2); font-weight: 400; text-transform: u
 .bookbar p { font-weight: 600; color: var(--color-ink); }
 
 /* mast */
+.mast > .container { container-type: inline-size; }
 .mast { background: var(--color-ink); color: var(--color-paper); padding-block: var(--space-3xl) var(--space-2xl); }
-.mast__word { font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); font-size: clamp(4rem, 15vw, 14rem); line-height: 0.88; color: var(--color-paper); margin-bottom: var(--space-xl); }
+.mast__word { font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-display); font-size: 23.7cqi; white-space: nowrap; line-height: 0.88; color: var(--color-paper); margin-bottom: var(--space-xl); }
 .mast__links { display: flex; flex-wrap: wrap; gap: var(--space-xl); font-size: var(--text-sm); color: var(--color-paper-3); }
 .mast .link { color: var(--color-paper); }
 
@@ -111,12 +110,11 @@ h2, h3 { font-family: var(--font-display-2); font-weight: 400; text-transform: u
   .nav__links { display: none; }
   .nav__inner { gap: var(--space-md); }
   .wordmark { font-family: var(--font-display); letter-spacing: var(--tracking-display); font-size: 2.25rem; line-height: 1; }
-  .hero__cover { height: auto; aspect-ratio: 3 / 2; }
+  .hero__cover { height: auto; aspect-ratio: 4 / 3; }
   .hero__bill, .carta, .donde { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .trabajos__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trabajos__grid figure:first-child { grid-column: span 2; }
   .trabajos__grid figure:first-child [data-slot] { aspect-ratio: 4 / 3; }
-  .cifras { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .donde__rows > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .bookbar { display: block; }
   .js .bookbar { transform: translateY(100%); visibility: hidden; transition: transform var(--dur-short) var(--ease-out), visibility 0s linear var(--dur-short); }
