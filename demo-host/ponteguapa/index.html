@@ -1,102 +1,154 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ponteguapa · Peluquería de Asun en la carretera de Carmona, Sevilla</title>
-  <meta name="description" content="Peluquería de Asun Ferrer en la carretera de Carmona 7, Sevilla. Color, babylights, balayage, pelo plata, rizos, recogidos de feria y maquillaje. Pide cita online.">
+  <meta name="description" content="Ponteguapa, la peluquería de Asun Ferrer en la carretera de Carmona 7, Sevilla. Color, mechas, curly y recogidos de feria. Pide cita online.">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <header class="nav container">
-    <div class="nav__pill">
+  <a class="skip" href="#inicio">Saltar al contenido</a>
+  <header class="nav" data-nav>
+    <div class="container nav__inner">
       <a class="wordmark" href="#inicio">Ponteguapa</a>
-      <a class="nav__link" href="#carta">Carta</a>
-      <a class="nav__link" href="#donde">Dónde</a>
+      <nav aria-label="Principal">
+        <ul class="nav__links">
+          <li><a href="#carta">La carta</a></li>
+          <li><a href="#trabajos">Trabajos</a></li>
+          <li><a href="#donde">Dónde estamos</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary btn--small" href="https://booksy.com/es-es/153408_ponteguapa_peluqueria_29971_sevilla" target="_blank" rel="noopener">Pedir cita</a>
     </div>
   </header>
 
   <main id="inicio">
-    <section class="hero container" aria-labelledby="hero-title">
-      <h1 id="hero-title" class="fitted"><span class="fit fit--a">Ponte guapa</span><span class="fit fit--b">con Asun</span></h1>
-      <div class="hero__side">
-        <p class="lead">Peluquería en la carretera de Carmona 7. 5,0 en 80 reseñas.</p>
-        <div class="actions">
-          <a class="btn btn--ink" href="https://booksy.com/es-es/153408_ponteguapa_peluqueria_29971_sevilla" target="_blank" rel="noopener">Pedir cita</a>
-          <a class="btn" href="#carta">Ver la carta</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__cover" data-slot="portada" data-alt="Peluquería Ponteguapa">
+        <img src="https://d375139ucebi94.cloudfront.net/region2/es/153408/biz_photo/eabd450f9b3e46fb947e529848d410-ponteguapa-biz-photo-6476ea4ef7824896801021e4a6c093-booksy.jpeg" alt="Peluquería Ponteguapa, en la carretera de Carmona" fetchpriority="high">
+      </div>
+      <div class="container hero__text">
+        <h1 id="hero-title">Ponte guapa con Asun</h1>
+        <div class="hero__side">
+          <p class="lead">Peluquería en la carretera de Carmona, 7. 5,0 en 80 reseñas.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://booksy.com/es-es/153408_ponteguapa_peluqueria_29971_sevilla" target="_blank" rel="noopener">Pedir cita</a>
+            <a class="btn btn--line" href="#carta">Ver la carta</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="carta" class="menu container" aria-labelledby="carta-title">
-      <h2 id="carta-title">La carta</h2>
-      <div class="tabs" role="tablist" aria-label="Servicios">
-        <button class="tab" role="tab" id="t-color" aria-controls="p-color" aria-selected="true">Color</button>
-        <button class="tab" role="tab" id="t-mechas" aria-controls="p-mechas" aria-selected="false" tabindex="-1">Mechas</button>
-        <button class="tab" role="tab" id="t-corte" aria-controls="p-corte" aria-selected="false" tabindex="-1">Corte y rizos</button>
-        <button class="tab" role="tab" id="t-fiesta" aria-controls="p-fiesta" aria-selected="false" tabindex="-1">Feria y fiesta</button>
+    <section id="carta" class="carta container" aria-labelledby="carta-title">
+      <div class="carta__head" data-reveal>
+        <h2 id="carta-title">La carta</h2>
+        <p>Los mismos precios que en la cita online.</p>
       </div>
-      <div class="panels">
-        <dl class="panel rows" id="p-color" role="tabpanel" aria-labelledby="t-color">
-          <div><dt>Tinte en raíz con peinado</dt><dd>37 €</dd></div>
-          <div><dt>Tinte entero con peinado</dt><dd>45 €</dd></div>
-          <div><dt>Baño de color, corto</dt><dd>25 €</dd></div>
-          <div><dt>Baño de color, largo</dt><dd>37 €</dd></div>
-          <div><dt>Matiz, corto o largo</dt><dd>15 a 25 €</dd></div>
-        </dl>
-        <dl class="panel rows" id="p-mechas" role="tabpanel" aria-labelledby="t-mechas">
-          <div><dt>Babylight larga</dt><dd>100 €</dd></div>
-          <div><dt>Balayage, corto o largo</dt><dd>70 a 90 €</dd></div>
-          <div><dt>Mechas de peine</dt><dd>40 a 45 €</dd></div>
-          <div><dt>Plata, corto o largo</dt><dd>50 a 80 €</dd></div>
-          <div><dt>Repaso de babylight o balayage</dt><dd>60 €</dd></div>
-        </dl>
-        <dl class="panel rows" id="p-corte" role="tabpanel" aria-labelledby="t-corte">
-          <div><dt>Cortar y marcar</dt><dd>21 €</dd></div>
-          <div><dt>Cortar sin marcar</dt><dd>15 €</dd></div>
-          <div><dt>Corte y peinado curly</dt><dd>27 €</dd></div>
-          <div><dt>Lavar y marcar curly</dt><dd>20 €</dd></div>
-          <div><dt>Tratamiento alisador</dt><dd>150 €</dd></div>
-        </dl>
-        <dl class="panel rows" id="p-fiesta" role="tabpanel" aria-labelledby="t-fiesta">
-          <div><dt>Recogido de feria</dt><dd>32 €</dd></div>
-          <div><dt>Recogido</dt><dd>40 €</dd></div>
-          <div><dt>Semirrecogido</dt><dd>25 €</dd></div>
-          <div><dt>Maquillaje de fiesta</dt><dd>42 €</dd></div>
-          <div><dt>Trenza</dt><dd>desde 15 €</dd></div>
-        </dl>
+      <div class="carta__grid">
+        <div class="carta__block" data-reveal style="--i:0">
+          <h3>Color</h3>
+          <dl>
+            <div><dt>Tinte en raíz con peinado</dt><dd class="num">37 €</dd></div>
+            <div><dt>Tinte entero con peinado</dt><dd class="num">45 €</dd></div>
+            <div><dt>Baño de color, corto</dt><dd class="num">25 €</dd></div>
+            <div><dt>Baño de color, largo</dt><dd class="num">37 €</dd></div>
+            <div><dt>Matiz, corto o largo</dt><dd class="num">15 a 25 €</dd></div>
+          </dl>
+        </div>
+        <div class="carta__block" data-reveal style="--i:1">
+          <h3>Mechas</h3>
+          <dl>
+            <div><dt>Plata, corto o largo</dt><dd class="num">50 a 80 €</dd></div>
+            <div><dt>Balayage, corto o largo</dt><dd class="num">70 a 90 €</dd></div>
+            <div><dt>Babylight, largo</dt><dd class="num">100 €</dd></div>
+            <div><dt>Mechas de peine</dt><dd class="num">40 a 45 €</dd></div>
+            <div><dt>Repaso de babylight o balayage</dt><dd class="num">60 €</dd></div>
+          </dl>
+        </div>
+        <div class="carta__block" data-reveal style="--i:2">
+          <h3>Corte y rizos</h3>
+          <dl>
+            <div><dt>Cortar y marcar</dt><dd class="num">21 €</dd></div>
+            <div><dt>Cortar sin marcar</dt><dd class="num">15 €</dd></div>
+            <div><dt>Corte y peinado curly</dt><dd class="num">27 €</dd></div>
+            <div><dt>Lavar y marcar curly</dt><dd class="num">20 €</dd></div>
+            <div><dt>Tratamiento alisador</dt><dd class="num">150 €</dd></div>
+          </dl>
+        </div>
+        <div class="carta__block" data-reveal style="--i:3">
+          <h3>Feria y fiesta</h3>
+          <dl>
+            <div><dt>Recogido de feria</dt><dd class="num">32 €</dd></div>
+            <div><dt>Recogido</dt><dd class="num">40 €</dd></div>
+            <div><dt>Semirrecogido</dt><dd class="num">25 €</dd></div>
+            <div><dt>Maquillaje de fiesta</dt><dd class="num">42 €</dd></div>
+            <div><dt>Trenza</dt><dd class="num">desde 15 €</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
-    <section class="count container" aria-labelledby="count-title">
-      <h2 id="count-title" class="visually-hidden">Opiniones</h2>
-      <p class="count__figure" aria-hidden="true">5,0</p>
-      <p class="count__small">80 reseñas en Booksy: 78 de cinco estrellas y 2 de cuatro.</p>
+    <section id="trabajos" class="trabajos" aria-labelledby="trabajos-title">
+      <div class="container">
+        <div class="trabajos__head" data-reveal>
+          <h2 id="trabajos-title">Trabajos de Asun</h2>
+          <p>Color, mechas y peinados hechos aquí.</p>
+        </div>
+        <div class="trabajos__grid">
+          <figure class="sheet" data-reveal style="--i:0"><div data-slot="trabajo-1" data-alt="Trabajo de Ponteguapa"><img src="https://d375139ucebi94.cloudfront.net/region2/es/153408/inspiration/bf1501f29ec44de980e6692eac8698-peluqueria-ponteguapa-inspiration-06d86160639c496db50120b2c2476b-booksy.jpeg" alt="Trabajo de color en Ponteguapa" loading="lazy"></div></figure>
+          <figure class="sheet" data-reveal style="--i:1"><div data-slot="trabajo-2" data-alt="Trabajo de Ponteguapa"><img src="https://d375139ucebi94.cloudfront.net/region2/es/153408/inspiration/65053939751a4c5facf0585da9d6a0-peluqueria-ponteguapa-inspiration-a7c624ee97934ecf9c012c234109f6-booksy.jpeg" alt="Trabajo de Ponteguapa" loading="lazy"></div></figure>
+          <figure class="sheet" data-reveal style="--i:2"><div data-slot="trabajo-3" data-alt="Trabajo de Ponteguapa"><img src="https://d375139ucebi94.cloudfront.net/region2/es/153408/inspiration/6740e072b04146868613e490c36bad-peluqueria-ponteguapa-inspiration-27751f76d7f2481d9441b7a4b55b38-booksy.jpeg" alt="Trabajo de Ponteguapa" loading="lazy"></div></figure>
+          <figure class="sheet" data-reveal style="--i:3"><div data-slot="trabajo-4" data-alt="Trabajo de Ponteguapa"><img src="https://d375139ucebi94.cloudfront.net/region2/es/153408/inspiration/d697adbeaec14b668a4e0be004ef32-ponteguapa-inspiration-2678172884f44f16aca603d9b0ad33-booksy.jpeg" alt="Trabajo de Ponteguapa" loading="lazy"></div></figure>
+          <figure class="sheet" data-reveal style="--i:4"><div data-slot="trabajo-5" data-alt="Trabajo de Ponteguapa"><img src="https://d375139ucebi94.cloudfront.net/region2/es/153408/inspiration/399c3199ec194adf95a7d1c4b86eb1-ponteguapa-inspiration-11b20709c6304465b349e17b41f564-booksy.jpeg" alt="Trabajo de Ponteguapa" loading="lazy"></div></figure>
+        </div>
+      </div>
     </section>
 
-    <section id="donde" class="facts container" aria-labelledby="donde-title">
-      <h2 id="donde-title">Dónde estamos</h2>
-      <dl class="rows">
-        <div><dt>Dirección</dt><dd>Carretera de Carmona, 7, 41008 Sevilla</dd></div>
-        <div><dt>Horario</dt><dd>Los huecos libres, al día en la cita online</dd></div>
-        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/asun_ferrer_maria_moray/" target="_blank" rel="noopener">@asun_ferrer_maria_moray</a></dd></div>
-      </dl>
+    <section class="voces container" aria-labelledby="voces-title">
+      <h2 id="voces-title" data-reveal>“Sabe lo que hace.”</h2>
+      <div class="voces__side">
+        <blockquote data-reveal style="--i:1"><p>“Desde que conozco a Asun mi pelo está precioso, sabe lo que hace.”</p><footer>Paola, lavar y marcar ondas</footer></blockquote>
+        <blockquote data-reveal style="--i:2"><p>“Siempre es un acierto, cambio de look.”</p><footer>Auxi, cortar y marcar</footer></blockquote>
+        <p class="voces__count" data-reveal style="--i:3"><span class="num">5,0</span> en 80 reseñas de Booksy</p>
+      </div>
+    </section>
+
+    <section id="donde" class="donde" aria-labelledby="donde-title">
+      <div class="container donde__inner">
+        <h2 id="donde-title" data-reveal>Carretera de Carmona, 7</h2>
+        <dl class="donde__rows">
+          <div data-reveal style="--i:0"><dt>Dirección</dt><dd>Carretera de Carmona, 7. 41008 Sevilla. <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Carretera%20de%20Carmona%207%2C%2041008%20Sevilla" target="_blank" rel="noopener">Cómo llegar</a></dd></div>
+          <div data-reveal style="--i:1"><dt>Cita</dt><dd>Los huecos libres, al momento en la <a class="link" href="https://booksy.com/es-es/153408_ponteguapa_peluqueria_29971_sevilla" target="_blank" rel="noopener">cita online</a>.</dd></div>
+          <div data-reveal style="--i:2"><dt>Instagram</dt><dd><a class="link" href="https://www.instagram.com/asun_ferrer_maria_moray/" target="_blank" rel="noopener">@asun_ferrer_maria_moray</a></dd></div>
+        </dl>
+      </div>
     </section>
   </main>
 
-  <div class="bookbar" role="region" aria-label="Reserva">
+  <div class="bookbar" role="region" aria-label="Cita">
     <div class="container bookbar__inner">
-      <p>Ponteguapa, carretera de Carmona 7</p>
-      <a class="btn btn--ink" href="https://booksy.com/es-es/153408_ponteguapa_peluqueria_29971_sevilla" target="_blank" rel="noopener">Pedir cita</a>
+      <p>Cortar y marcar 21 €</p>
+      <a class="btn btn--primary btn--small" href="https://booksy.com/es-es/153408_ponteguapa_peluqueria_29971_sevilla" target="_blank" rel="noopener">Pedir cita</a>
     </div>
   </div>
 
-  <footer class="colophon container">
-    <p class="colophon__name">Ponteguapa</p>
-    <p>Peluquería de Asun Ferrer en Sevilla.</p>
+  <footer class="mast">
+    <div class="container">
+      <p class="mast__word">Ponteguapa</p>
+      <div class="mast__links">
+        <p>Carretera de Carmona, 7, Sevilla</p>
+        <p><a class="link" href="https://www.instagram.com/asun_ferrer_maria_moray/" target="_blank" rel="noopener">Instagram</a></p>
+        <p>Fotos: Ponteguapa</p>
+      </div>
+    </div>
   </footer>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
   <script src="main.js" defer></script>
   <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="304" defer></script>
 </body>
