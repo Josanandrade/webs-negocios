@@ -1,87 +1,117 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Barbería Artesanal · Reina Mercedes, Sevilla</title>
-  <meta name="description" content="Barbería en la avenida Reina Mercedes 25, Sevilla. Corte 8,90 €, corte y barba 12,90 €, bono de un corte a la semana por 30 € al mes. Reserva online.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barbería Artesanal · Reina Mercedes 25, Sevilla</title>
+  <meta name="description" content="Barbería Artesanal en la avenida Reina Mercedes 25, Sevilla. Corte 8,90 €, corte y barba 12,90 €. Manuel y Raúl. Reserva online.">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-  <header class="nav">
+<body class="grained">
+  <a class="skip" href="#inicio">Saltar al contenido</a>
+  <header class="nav" data-nav>
     <div class="container nav__inner">
       <a class="wordmark" href="#inicio">Barbería Artesanal</a>
-      <a class="btn btn--line" href="#donde">Dónde estamos</a>
+      <nav aria-label="Principal">
+        <ul class="nav__links">
+          <li><a href="#carta">La carta</a></li>
+          <li><a href="#trabajos">Trabajos</a></li>
+          <li><a href="#donde">Dónde estamos</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary btn--small" href="https://booksy.com/es-es/37230_barberia-artesanal_barberia_29971_sevilla" target="_blank" rel="noopener">Reservar</a>
     </div>
   </header>
 
   <main id="inicio">
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero__text">
-        <h1 id="hero-title">Corte a 8,90 € en Reina Mercedes</h1>
-        <p class="lead">Manu y Raúl, en el pasaje del 25. 4,9 en 615 reseñas.</p>
-        <div class="actions">
-          <a class="btn" href="https://booksy.com/es-es/37230_barberia-artesanal_barberia_29971_sevilla" target="_blank" rel="noopener">Reservar</a>
-          <a class="btn btn--line" href="#bono">Ver el bono</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__cover" data-slot="portada" data-alt="Barbería Artesanal">
+        <img src="https://d375139ucebi94.cloudfront.net/region2/es/37230/biz_photo/28255293edf541d9805f6466201a20-barberia-artesanal-biz-photo-ff7513c085f7464c9270b42ae77daa-booksy.jpeg" alt="Barbería Artesanal, en Reina Mercedes" fetchpriority="high">
+      </div>
+      <div class="container hero__bill">
+        <h1 id="hero-title" class="fit"><span class="fit__l1">Corte a</span><span class="fit__l2">8,90 €</span></h1>
+        <div class="hero__side">
+          <p class="lead">Manuel y Raúl, en Reina Mercedes 25. 4,9 en 615 reseñas.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="https://booksy.com/es-es/37230_barberia-artesanal_barberia_29971_sevilla" target="_blank" rel="noopener">Reservar</a>
+            <a class="btn btn--line" href="#carta">Ver la carta</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="carta container" aria-labelledby="carta-title">
-      <div class="hero__index">
-        <h2 id="carta-title">La carta</h2>
-        <dl class="guide">
-          <div><dt>Corte</dt><dd>8,90 €</dd></div>
-          <div><dt>Corte y barba</dt><dd>12,90 €</dd></div>
-          <div><dt>Corte premium</dt><dd>14,90 €</dd><p>Corte, arreglo de barba, cejas, lavado y peinado</p></div>
-          <div><dt>Arreglo de barba</dt><dd>4,50 €</dd></div>
-          <div><dt>Afeitado con ritual</dt><dd>7,90 €</dd></div>
-          <div><dt>Cejas con hilo</dt><dd>4 €</dd></div>
-          <div><dt>Piercing</dt><dd>10 €</dd></div>
-        </dl>
+    <section id="carta" class="carta container" aria-labelledby="carta-title">
+      <h2 id="carta-title" data-reveal>La carta</h2>
+      <dl class="carta__rows">
+        <div data-reveal style="--i:0"><dt>Corte</dt><dd class="num">8,90 €</dd></div>
+        <div data-reveal style="--i:1"><dt>Corte y barba</dt><dd class="num">12,90 €</dd></div>
+        <div data-reveal style="--i:2"><dt>Corte premium<small>Corte, arreglo de barba, cejas, lavado y peinado</small></dt><dd class="num">14,90 €</dd></div>
+        <div data-reveal style="--i:3"><dt>Arreglo de barba</dt><dd class="num">4,50 €</dd></div>
+        <div data-reveal style="--i:4"><dt>Afeitado con ritual</dt><dd class="num">7,90 €</dd></div>
+        <div data-reveal style="--i:5"><dt>Cejas con hilo</dt><dd class="num">4 €</dd></div>
+        <div data-reveal style="--i:6"><dt>Piercing</dt><dd class="num">10 €</dd></div>
+      </dl>
+      <aside class="bono" data-reveal style="--i:2" aria-labelledby="bono-title">
+        <h3 id="bono-title">Bono mensual de corte</h3>
+        <p class="bono__fig num">30 €</p>
+        <p>Al mes. Pregunta cómo funciona en tu próxima visita o resérvalo online.</p>
+        <a class="link" href="https://booksy.com/es-es/37230_barberia-artesanal_barberia_29971_sevilla" target="_blank" rel="noopener">Ver el bono en la reserva</a>
+      </aside>
+    </section>
+
+    <section id="trabajos" class="trabajos" aria-labelledby="trabajos-title">
+      <div class="container">
+        <h2 id="trabajos-title" data-reveal>Salido de estas sillas</h2>
+        <div class="trabajos__grid">
+          <figure data-reveal style="--i:0"><div data-slot="trabajo-1" data-alt="Corte de Barbería Artesanal"><img src="https://d375139ucebi94.cloudfront.net/region2/es/37230/inspiration/d0ecd5492f4e4ccd9c92cc38d2188e-barberia-artesanal-inspiration-40fb7acdc83a40f892c68c7a08579d-booksy.jpeg" alt="Corte hecho en Barbería Artesanal" loading="lazy"></div></figure>
+          <figure data-reveal style="--i:1"><div data-slot="trabajo-2" data-alt="Corte de Barbería Artesanal"><img src="https://d375139ucebi94.cloudfront.net/region2/es/37230/inspiration/1fd913a294b34bc1b3ed399ab000a7-barberia-artesanal-inspiration-d8c368e5d75347e58d6ac232b831d9-booksy.jpeg" alt="Corte hecho en Barbería Artesanal" loading="lazy"></div></figure>
+          <figure data-reveal style="--i:2"><div data-slot="trabajo-3" data-alt="Corte de Barbería Artesanal"><img src="https://d375139ucebi94.cloudfront.net/region2/es/37230/inspiration/e44fc4b85fbd4261bc1110d843d97e-barberia-artesanal-inspiration-e7809569ab6144f4abda722f18cf4c-booksy.jpeg" alt="Corte hecho en Barbería Artesanal" loading="lazy"></div></figure>
+          <figure data-reveal style="--i:3"><div data-slot="trabajo-4" data-alt="Corte de Barbería Artesanal"><img src="https://d375139ucebi94.cloudfront.net/region2/es/37230/inspiration/67c67002014640138d58f64fcfeab6-barberia-artesanal-inspiration-61b39b7f76a347158b617c01196174-booksy.jpeg" alt="Corte hecho en Barbería Artesanal" loading="lazy"></div></figure>
+          <figure data-reveal style="--i:4"><div data-slot="trabajo-5" data-alt="Corte de Barbería Artesanal"><img src="https://d375139ucebi94.cloudfront.net/region2/es/37230/inspiration/846db6d39aeb46c19d790baed661bb-barberia-artesanal-inspiration-57f3ba7b592945ba9edc1515e585c6-booksy.jpeg" alt="Corte hecho en Barbería Artesanal" loading="lazy"></div></figure>
+        </div>
       </div>
     </section>
 
-    <section class="figures" aria-labelledby="figures-title">
-      <h2 id="figures-title" class="visually-hidden">En cifras</h2>
-      <div class="container figures__row">
-        <div class="figure"><p class="figure__n num">615</p><p>reseñas en Booksy</p></div>
-        <div class="figure"><p class="figure__n figure__n--hot num">4,9</p><p>de nota media</p></div>
-        <div class="figure"><p class="figure__n num">20 min</p><p>lo que dura un corte</p></div>
-      </div>
+    <section class="cifras container" aria-labelledby="cifras-title">
+      <h2 id="cifras-title" class="visually-hidden">En cifras</h2>
+      <p data-reveal style="--i:0"><span class="num">615</span>reseñas en Booksy</p>
+      <p data-reveal style="--i:1"><span class="num">588</span>de ellas, con cinco estrellas</p>
+      <p data-reveal style="--i:2"><span class="num">20 min</span>lo que dura un corte</p>
     </section>
 
-    <section id="bono" class="bono container" aria-labelledby="bono-title">
-      <h2 id="bono-title">Un corte cada semana, 30 € al mes</h2>
-      <div class="bono__text">
-        <p>Con el bono mensual vienes una vez por semana y siempre llevas el pelo recién cortado. Sale a menos de 8 € el corte.</p>
-        <a class="btn" href="https://booksy.com/es-es/37230_barberia-artesanal_barberia_29971_sevilla" target="_blank" rel="noopener">Pedir el bono</a>
-      </div>
-    </section>
-
-    <section id="donde" class="visit container" aria-labelledby="donde-title">
-      <h2 id="donde-title">Avenida Reina Mercedes 25</h2>
-      <dl class="guide guide--facts">
-        <div><dt>Dirección</dt><dd>Pasaje comercial, 41012 Sevilla</dd></div>
-        <div><dt>Horario</dt><dd>Huecos libres al día en la reserva online</dd></div>
-        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/manucruzado10/" target="_blank" rel="noopener">@manucruzado10</a></dd></div>
+    <section id="donde" class="donde container" aria-labelledby="donde-title">
+      <h2 id="donde-title" data-reveal>Reina Mercedes, 25</h2>
+      <dl class="donde__rows">
+        <div data-reveal style="--i:0"><dt>Dirección</dt><dd>Avenida Reina Mercedes, 25, pasaje comercial. 41012 Sevilla. <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Reina%20Mercedes%2025%2C%2041012%20Sevilla" target="_blank" rel="noopener">Cómo llegar</a></dd></div>
+        <div data-reveal style="--i:1"><dt>Cita</dt><dd>Los huecos libres, al momento en la <a class="link" href="https://booksy.com/es-es/37230_barberia-artesanal_barberia_29971_sevilla" target="_blank" rel="noopener">reserva online</a>.</dd></div>
+        <div data-reveal style="--i:2"><dt>Instagram</dt><dd><a class="link" href="https://www.instagram.com/manucruzado10/" target="_blank" rel="noopener">@manucruzado10</a></dd></div>
       </dl>
     </section>
   </main>
 
   <div class="bookbar" role="region" aria-label="Reserva">
     <div class="container bookbar__inner">
-      <p>Corte 8,90 €. Corte y barba 12,90 €.</p>
-      <a class="btn" href="https://booksy.com/es-es/37230_barberia-artesanal_barberia_29971_sevilla" target="_blank" rel="noopener">Reservar</a>
+      <p>Corte 8,90 €</p>
+      <a class="btn btn--primary btn--small" href="https://booksy.com/es-es/37230_barberia-artesanal_barberia_29971_sevilla" target="_blank" rel="noopener">Reservar</a>
     </div>
   </div>
 
-  <footer class="footer container">
-    <p class="footer__close">Te esperamos en Reina Mercedes.</p>
-    <p class="footer__sign">Barbería Artesanal, Sevilla</p>
+  <footer class="mast">
+    <div class="container">
+      <p class="mast__word">Barbería Artesanal</p>
+      <div class="mast__links">
+        <p>Avenida Reina Mercedes, 25, Sevilla</p>
+        <p><a class="link" href="https://www.instagram.com/manucruzado10/" target="_blank" rel="noopener">@manucruzado10</a></p>
+        <p>Fotos: Barbería Artesanal</p>
+      </div>
+    </div>
   </footer>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
   <script src="main.js" defer></script>
   <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="305" defer></script>
 </body>
