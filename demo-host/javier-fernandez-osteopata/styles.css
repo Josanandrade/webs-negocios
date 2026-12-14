@@ -1,89 +1,133 @@
-/* Hallmark · shape: Letter · genre: editorial · theme: Loom (deal 3/3, seed javier-fernandez-osteopata) · job: book · draw: 16402f
- * hero: Index · nav: banner over a retracting bar · footer: index columns · imagery: none · signature: one price for every hour of massage, set in Caslon beside the list of massages
- * axes: light/roman-serif/cool · posture: quiet · loom: ecru · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V2 · weakest: imagery, no photo of the room or his hands yet, so ruled rows and figures carry the page */
-/* swap: draw asked for a room photo, free-time buttons and a menu switcher; no photos or live agenda, so the spec rows, the two-column comparison and a sticky booking bar carry them */
+/* Hallmark · shape: Photographic · genre: editorial · theme: Grid (deal 3/3, seed javier-fern-ndez-oste-1685·79a46e04·2026-12-14·r0) · job: book · draw: jf-r0
+ * hero: Cover (his own cover photo edge to edge, the question below) · nav: edge-aligned bar, static on mobile · footer: mast · imagery: the practice's own photographs (Booksy profile), 5 · signature: the one price, 35 €, on an ultramarine field beside the six massages it buys
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: owner rule (cover photo clean, text below) · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H3 E3 S3 R3 V3 · weakest: the photographs are hotlinked from his booking profile and could not be seen from the build, so nothing is set over them, they keep true colour and the cover crops only top and bottom */
+/* Hallmark · waive 81 · five data-slot pictures carry img src on the Booksy CDN (d375139ucebi94.cloudfront.net) · the practice's own photos are hotlinked; the build sandbox blocks that host, so the render shows washes while browsers load them */
+/* owner rule: the owner of this project asked (2026-12-14, on Aura) that a business's cover picture show clean edge to edge with the headline below it, so floor 44b/44c/44d is overridden by his own words, not waived */
+/* swap: photographs keep their own colour instead of the blue-black duotone; they are his practice and his clients judge the room by them */
+/* waive motion: one staggered 28px reveal, asked for by the owner of this project, off under reduced motion */
 @import url("./tokens.css");
 @import url("./base.css");
 
-@font-face { font-family: "Libre Caslon Display"; src: url("assets/fonts/libre-caslon-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Radio Canada Big"; src: url("assets/fonts/radio-canada-big-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Radio Canada Big"; src: url("assets/fonts/radio-canada-big-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Radio Canada"; src: url("assets/fonts/radio-canada-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 
-body { font-size: 1.0625rem; color: var(--color-ink-2); padding-bottom: 88px; }
-h1, h2 { font-weight: 400; line-height: 1.04; color: var(--color-ink); }
-h3 { font-family: var(--font-body); font-weight: 500; font-size: var(--text-title); line-height: 1.25; color: var(--color-ink); }
-.caption, .footer__label, .nav__role, dt { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+body { font-size: 1.0625rem; line-height: 1.5; color: var(--color-ink-2); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: var(--tracking-display); line-height: 1; color: var(--color-ink); }
+.num { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.masajes__price, .voces__fig { font-variant-numeric: proportional-nums; }
+.masajes__price { word-spacing: -0.12em; }
+.skip { position: absolute; left: var(--space-md); top: -100px; background: var(--color-ink); color: var(--color-paper); padding: var(--space-xs) var(--space-md); z-index: var(--z-toast); }
+.skip:focus-visible { top: var(--space-md); outline: 2px solid var(--color-focus); }
 
-/* nav: banner */
-.nav { border-bottom: var(--rule-ink) solid var(--color-rule-ink); }
-.nav__inner { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-md); }
-.wordmark { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--color-ink); text-decoration: none; white-space: nowrap; }
+/* nav */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); transition: transform var(--dur-short) var(--ease-out); }
+.nav.is-hidden { transform: translateY(-100%); }
+.nav__inner { display: flex; align-items: center; gap: var(--space-xl); min-height: 72px; }
+.wordmark { font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); letter-spacing: var(--tracking-display); color: var(--color-ink); text-decoration: none; white-space: nowrap; }
+.wordmark b, .mast__word b { font-weight: 700; }
+.nav__links { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
+.nav__links a { font-weight: 500; color: var(--color-ink-2); text-decoration: none; }
+.nav__links a:hover { color: var(--color-mark); }
+.nav .btn { margin-left: auto; }
 
 /* controls */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); font: 500 var(--text-md) var(--font-body); background: var(--color-accent); color: var(--color-accent-ink); text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
-.btn:hover { background: var(--color-accent-2); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--space-xs) var(--space-lg); border-radius: 0; font-family: var(--font-body); font-weight: 500; font-size: var(--text-md); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn--small { min-height: 44px; font-size: var(--text-sm); }
+.btn--ink { background: var(--color-ink); color: var(--color-paper); }
+.btn--ink:hover { background: var(--color-field); }
+.btn--line { color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-ink); }
+.btn--line:hover { background: var(--color-paper-2); }
 .btn:active { transform: translateY(1px); }
-.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
-.link { color: var(--color-ink); text-decoration: none; border-bottom: 2px solid currentColor; transition: border-color var(--dur-short) var(--ease-out); }
-.link:hover { border-color: var(--color-accent); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
+.btn:focus-visible, .link:focus-visible, .nav__links a:focus-visible, .wordmark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+.btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+.link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.link:hover { color: var(--color-mark); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-md); }
 
-/* hero: index */
-.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: center; min-height: calc(100svh - 160px); padding-block: var(--space-2xl); }
-.hero__text { display: grid; gap: var(--space-lg); justify-items: start; }
-.hero h1 { font-size: clamp(3.5rem, 9vw, 9rem); line-height: 1; max-width: 9ch; }
-.hero .lead { color: var(--color-muted); }
-.hero__index ol { list-style: none; margin: 0; padding: 0; border-top: var(--rule-ink) solid var(--color-rule-ink); }
-.hero__index a { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
-.hero__index a:hover { color: var(--color-accent); }
-.hero__index a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.hero__index .num { color: var(--color-muted); }
+/* hero */
+.hero { padding-bottom: var(--section-gap-s); }
+.hero__cover { position: relative; height: max(20rem, 36vw, calc(100svh - 72px - 6rem)); background: var(--color-paper-2); }
+.hero__cover > img { object-fit: cover; object-position: 50% 50%; filter: none; }
+.hero__sheet { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; padding-top: var(--space-2xl); }
+.hero h1 { font-size: clamp(3.5rem, 8vw, 8.5rem); line-height: 0.9; letter-spacing: -0.045em; max-width: 9ch; }
+.hero__side { display: grid; gap: var(--space-lg); }
+.hero .lead { color: var(--color-ink); }
 
-/* rows */
-.rows { list-style: none; margin: 0; padding: 0; border-top: var(--rule-ink) solid var(--color-rule-ink); }
-.rows > * { border-bottom: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-md); }
-dl.rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); }
-dd { margin: 0; color: var(--color-ink); }
-dl.rows dd.num { font-variant-numeric: tabular-nums; font-family: var(--font-display); font-size: var(--text-2xl); white-space: nowrap; }
+/* the field: one price, six massages */
+.masajes { --edge: calc(max(0px, 50% - 720px) + var(--gutter)); background: linear-gradient(90deg, var(--color-paper) 0 var(--edge), var(--color-field) var(--edge) 100%); }
+.masajes__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); padding-block: var(--section-gap-s); }
+.masajes__fig { display: grid; gap: var(--space-sm); align-content: start; color: var(--color-field-ink); padding-left: var(--space-xl); }
+.masajes__fig h2 { color: var(--color-field-ink); font-size: var(--text-display-s); }
+.masajes__price { font-size: clamp(6rem, 14vw, 13rem); line-height: 0.85; letter-spacing: -0.05em; color: var(--color-field-ink); }
+.masajes__list { list-style: none; margin: 0; padding: 0; align-self: end; }
+.masajes__list li { font-family: var(--font-display); font-weight: 700; letter-spacing: var(--tracking-display); font-size: var(--text-2xl); line-height: 1.1; color: var(--color-field-ink); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-accent-ink); }
 
-/* specification */
-.spec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); padding-block: var(--section-gap-s); }
-.spec__head { display: grid; gap: var(--space-sm); align-content: start; }
-.spec h2 { font-size: var(--text-section); }
-.spec__figure { font-family: var(--font-display); font-size: clamp(6rem, 14vw, 13rem); line-height: 0.95; color: var(--color-ink); }
+/* body and skin table */
+.cuerpo { padding-block: var(--section-gap-s); }
+.cuerpo h2 { font-size: var(--text-display-s); margin-bottom: var(--space-xl); }
+.cuerpo__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl); }
+.cuerpo h3 { font-size: var(--text-xl); margin-bottom: var(--space-sm); }
+.cuerpo dl { margin: 0; }
+.cuerpo dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.cuerpo dt { color: var(--color-ink); }
+.cuerpo dd { margin: 0; color: var(--color-ink); white-space: nowrap; }
 
-/* comparison on sand */
-.compare { background: var(--color-paper-2); padding-block: var(--section-gap-s); }
-.compare h2 { font-size: var(--text-section); margin-bottom: var(--space-xl); }
-.compare__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl); }
-.compare__cols > div + div { border-left: var(--rule-ink) solid var(--color-rule-ink); padding-left: var(--space-2xl); }
-.compare__title { margin-bottom: var(--space-md); }
-.compare dt { font-size: var(--text-md); color: var(--color-ink-2); font-weight: 400; }
+/* photos, square, on column lines */
+.fotos { padding-bottom: var(--section-gap-s); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+.fotos figure:first-child { grid-column: span 2; grid-row: span 2; }
+.fotos figure { margin: 0; }
+.fotos [data-slot] { aspect-ratio: 1; background: var(--color-paper-2); }
+.fotos [data-slot] > img { filter: none; }
 
-/* letter */
-.letter { padding-block: var(--section-gap-s); display: grid; gap: var(--space-md); }
-.letter__figure { font-family: var(--font-display); font-size: clamp(4.5rem, 12vw, 11rem); line-height: 1; color: var(--color-ink); }
+/* voices */
+.voces { background: var(--color-paper-2); padding-block: var(--section-gap-s); }
+.voces__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
+.voces__fig span { display: block; white-space: nowrap; }
+.voces__fig { font-size: clamp(4.5rem, 9vw, 9rem); line-height: 0.88; letter-spacing: -0.05em; color: var(--color-mark); }
+.voces__side { display: grid; gap: var(--space-xl); }
+.voces h2 { font-weight: 400; font-size: var(--text-2xl); line-height: 1.2; max-width: 24ch; }
+.voces blockquote { margin: 0; }
+.voces blockquote p { font-family: var(--font-display); font-weight: 700; letter-spacing: var(--tracking-display); font-size: var(--text-xl); line-height: 1.2; color: var(--color-ink); }
+.voces blockquote footer { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
 
-/* visit */
-.visit { padding-block: var(--section-gap-s); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); }
-.visit h2 { font-size: var(--text-section); }
-dl.rows--facts > div { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); gap: var(--space-md); }
+/* the practice */
+.consulta { padding-block: var(--section-gap-s); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); }
+.consulta h2 { font-size: var(--text-display-s); }
+.consulta__rows { margin: 0; }
+.consulta__rows > div { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.consulta__rows dt { font-weight: 500; font-size: var(--text-sm); color: var(--color-muted); }
+.consulta__rows dd { margin: 0; color: var(--color-ink); }
 
-/* sticky booking bar */
-.bookbar { position: fixed; inset: auto 0 0 0; z-index: var(--z-sticky); background: var(--color-paper-2); color: var(--color-ink); border-top: var(--rule-ink) solid var(--color-rule-ink); }
-.bookbar__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 72px; }
-.bookbar p { font-weight: 500; }
+/* booking bar, mobile only */
+.bookbar { display: none; position: fixed; inset: auto 0 0 0; padding-bottom: env(safe-area-inset-bottom); z-index: var(--z-sticky); background: var(--color-paper); box-shadow: 0 -1px 0 var(--color-rule); }
+.bookbar__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 64px; }
+.bookbar p { font-weight: 500; color: var(--color-ink); font-size: var(--text-sm); }
 
-/* footer: index columns */
-.footer { border-top: var(--rule-ink) solid var(--color-rule-ink); padding-block: var(--space-2xl); }
-.footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); font-size: var(--text-sm); }
-.footer__name { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--color-ink); }
+/* mast on the field */
+.mast { background: var(--color-field); color: var(--color-field-ink); padding-block: var(--space-3xl) var(--space-2xl); }
+.mast__word { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.045em; font-size: clamp(3.5rem, 11vw, 10rem); line-height: 0.92; color: var(--color-field-ink); margin-bottom: var(--space-xl); }
+.mast__links { display: flex; flex-wrap: wrap; gap: var(--space-xl); font-size: var(--text-sm); color: var(--color-field-ink); }
+
+/* one staggered reveal, visible without script */
+.js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity var(--dur-long) var(--ease-out), transform 640ms var(--ease-out); transition-delay: calc(var(--i, 0) * 60ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; transition: none; } .nav, .bookbar { transition: none; } }
 
 @media (max-width: 60rem) {
-  .hero, .spec, .visit, .compare__cols, .footer__cols { grid-template-columns: minmax(0, 1fr); }
-  .compare__cols > div + div { border-left: 0; padding-left: 0; }
-  .hero { min-height: auto; }
-  .nav__role { display: none; }
-  dl.rows--facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .nav { position: relative; }
+  .nav__links { display: none; }
+  .nav__inner { gap: var(--space-md); }
+  .wordmark { font-size: var(--text-lg); }
+  .hero__cover { height: auto; aspect-ratio: 3 / 2; }
+  .hero__sheet, .masajes__inner, .voces__inner, .consulta, .cuerpo__cols { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .masajes { background: var(--color-field); }
+  .masajes__fig { padding-left: 0; }
+  .fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .consulta__rows > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .bookbar { display: block; }
+  .js .bookbar { transform: translateY(100%); visibility: hidden; transition: transform var(--dur-short) var(--ease-out), visibility 0s linear var(--dur-short); }
+  .js .bookbar.is-shown { transform: none; visibility: visible; transition: transform var(--dur-short) var(--ease-out), visibility 0s; }
+  body { padding-bottom: 76px; }
 }
