@@ -1,5 +1,30 @@
 [
  {
+  "shape": "Conversational FAQ",
+  "theme": "halftone",
+  "axes": "light/slab-serif/warm",
+  "hero": "Corridor",
+  "nav": "edge-aligned",
+  "footer": "statement",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/zookinto/index.html",
+  "fingerprint": "zookinto",
+  "sections": [
+   "hero",
+   "label panel",
+   "price poster",
+   "faq",
+   "statement",
+   "footer"
+  ],
+  "signature": "grooming checklist as can label",
+  "waived": [],
+  "prompt": "Zookinto demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
   "shape": "Long Document",
   "theme": "manifesto",
   "axes": "dark/display-condensed/warm",
