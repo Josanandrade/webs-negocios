@@ -1,23 +1,28 @@
-// Pestañas de la carta: sin JavaScript se ven todas las secciones.
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
-document.documentElement.classList.add('js');
-
-function select(i, focus) {
-  tabs.forEach((t, j) => {
-    const on = i === j;
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
-    panels[j].hidden = !on;
+// Entrada escalonada de bloques al hacer scroll y barra superior que se recoge al bajar.
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
   });
-  if (focus) tabs[i].focus();
+}, { rootMargin: '0px 0px -10% 0px' });
+document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+const nav = window.matchMedia('(min-width: 60.01rem)').matches ? document.querySelector('[data-nav]') : null;
+let last = window.scrollY;
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const y = window.scrollY;
+    if (nav) nav.classList.toggle('is-hidden', y > last && y > 80 && !nav.contains(document.activeElement));
+    last = y;
+    ticking = false;
+  });
+}, { passive: true });
+
+// Barra de reserva en móvil: aparece cuando el botón de la portada ya no se ve.
+const bar = document.querySelector('.bookbar');
+const hero = document.querySelector('.hero');
+if (bar && hero) {
+  new IntersectionObserver(([e]) => bar.classList.toggle('is-shown', !e.isIntersecting), { threshold: 0 }).observe(hero);
 }
-
-tabs.forEach((t, i) => {
-  t.addEventListener('click', () => select(i, false));
-  t.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') select((i + 1) % tabs.length, true);
-    if (e.key === 'ArrowLeft') select((i - 1 + tabs.length) % tabs.length, true);
-  });
-});
-if (tabs.length) select(0, false);

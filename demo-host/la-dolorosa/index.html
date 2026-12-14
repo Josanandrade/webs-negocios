@@ -1,102 +1,134 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>La Dolorosa · Barbería y microblading en Sevilla</title>
-  <meta name="description" content="Barbería y estudio de cejas en la calle Fernanda Calado Rosales 1, Sevilla. Corte, barba, tintes, microblading, laminado de cejas y lifting de pestañas. Pide cita online.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Dolorosa · Barbería y cejas en Sevilla</title>
+  <meta name="description" content="La Dolorosa, barbería y estudio de cejas en la calle Fernanda Calado Rosales 1, Sevilla. Corte 11 €, microblading con Miriam. Pide cita online.">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="container masthead__inner">
+  <a class="skip" href="#inicio">Saltar al contenido</a>
+  <header class="nav" data-nav>
+    <div class="container nav__inner">
       <a class="wordmark" href="#inicio">La Dolorosa</a>
-      <nav aria-label="Secciones">
-        <ul class="masthead__links">
-          <li><a href="#carta">Carta</a></li>
+      <nav aria-label="Principal">
+        <ul class="nav__links">
+          <li><a href="#carta">La carta</a></li>
           <li><a href="#microblading">Microblading</a></li>
-          <li><a href="#donde">Dónde</a></li>
+          <li><a href="#donde">Dónde estamos</a></li>
         </ul>
       </nav>
+      <a class="btn btn--ink btn--small" href="https://booksy.com/es-es/123262_la-dolorosa-tattoo-studio_barberia_29971_sevilla" target="_blank" rel="noopener">Pedir cita</a>
     </div>
   </header>
 
   <main id="inicio">
-    <section class="hero container" aria-labelledby="hero-title">
-      <h1 id="hero-title">Barbería y cejas en Sevilla</h1>
-      <p class="lead">Juan en la barbería, Miriam en el microblading. 5,0 en 458 reseñas.</p>
-      <div class="actions">
-        <a class="btn" href="https://booksy.com/es-es/123262_la-dolorosa-tattoo-studio_barberia_29971_sevilla" target="_blank" rel="noopener">Pedir cita</a>
-        <a class="link" href="#carta">Ver la carta</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__cover" data-slot="portada" data-alt="La Dolorosa">
+        <img src="https://d375139ucebi94.cloudfront.net/region2/es/123262/biz_photo/50cc6746c01a4c41b1a1945ba4207d-la-dolorosa-tattoo-studio-biz-photo-740fffacf4e24f3dbc95302335e6cb-booksy.jpeg" alt="La Dolorosa, barbería y cejas en Sevilla" fetchpriority="high">
       </div>
-      <dl class="counter">
-        <div><dt>Corte</dt><dd class="num">11 €</dd></div>
-        <div><dt>Corte y barba</dt><dd class="num">16 €</dd></div>
-        <div><dt>Microblading</dt><dd class="num">250 €</dd></div>
-        <div><dt>Lifting de pestañas</dt><dd class="num">30 €</dd></div>
-      </dl>
-    </section>
-
-    <section id="carta" class="menu" aria-labelledby="carta-title">
-      <div class="container">
-        <h2 id="carta-title">La carta</h2>
-        <div class="tabs" role="tablist" aria-label="Servicios">
-          <button class="tab" role="tab" id="t-barba" aria-controls="p-barba" aria-selected="true">Barbería</button>
-          <button class="tab" role="tab" id="t-cejas" aria-controls="p-cejas" aria-selected="false" tabindex="-1">Cejas y pestañas</button>
+      <div class="container hero__title">
+        <h1 id="hero-title">Barbería y cejas</h1>
+        <div class="hero__side">
+          <p class="lead">Juan en la barbería, Miriam en las cejas. 5,0 en 458 reseñas.</p>
+          <div class="actions">
+            <a class="btn btn--ink" href="https://booksy.com/es-es/123262_la-dolorosa-tattoo-studio_barberia_29971_sevilla" target="_blank" rel="noopener">Pedir cita</a>
+            <a class="btn btn--line" href="#carta">Ver la carta</a>
+          </div>
         </div>
-        <dl class="panel rows" id="p-barba" role="tabpanel" aria-labelledby="t-barba">
-          <div><dt>Corte de caballero o niño</dt><dd class="num">11 €</dd></div>
-          <div><dt>Corte y barba</dt><dd class="num">16 €</dd></div>
-          <div><dt>Recorte de barba</dt><dd class="num">8 €</dd></div>
-          <div><dt>Tinte negro</dt><dd class="num">20 €</dd></div>
-          <div><dt>Tinte de barba</dt><dd class="num">10 €</dd></div>
-          <div><dt>Decoloración o reflejos</dt><dd class="num">15 €</dd></div>
-          <div><dt>Mechón de color</dt><dd class="num">8 a 18 €</dd></div>
-        </dl>
-        <dl class="panel rows" id="p-cejas" role="tabpanel" aria-labelledby="t-cejas">
-          <div><dt>Diseño, tinte y laminado de cejas</dt><dd class="num">30 €</dd></div>
-          <div><dt>Lifting y tinte de pestañas</dt><dd class="num">30 €</dd></div>
-          <div><dt>Tinte de cejas y depilación</dt><dd class="num">12 €</dd></div>
-          <div><dt>Depilación de cejas</dt><dd class="num">6 €</dd></div>
-          <div><dt>Labio superior</dt><dd class="num">5 €</dd></div>
-        </dl>
       </div>
     </section>
 
-    <section id="microblading" class="feature container" aria-labelledby="micro-title">
-      <div class="feature__text">
-        <h2 id="micro-title">Microblading con Miriam</h2>
-        <p>Cejas dibujadas pelo a pelo, en una sesión de unas dos horas. Cada año, un repaso para mantenerlas.</p>
+    <section id="carta" class="carta container" aria-labelledby="carta-title">
+      <h2 id="carta-title" data-reveal>La carta</h2>
+      <div class="carta__cols">
+        <div data-reveal style="--i:0">
+          <h3>Barbería</h3>
+          <dl>
+            <div><dt>Corte de caballero o niño</dt><dd class="num">11 €</dd></div>
+            <div><dt>Corte y barba</dt><dd class="num">16 €</dd></div>
+            <div><dt>Recorte de barba</dt><dd class="num">8 €</dd></div>
+            <div><dt>Tinte negro</dt><dd class="num">20 €</dd></div>
+            <div><dt>Tinte de barba</dt><dd class="num">10 €</dd></div>
+            <div><dt>Decoloración o reflejos</dt><dd class="num">15 €</dd></div>
+            <div><dt>Mechón de color</dt><dd class="num">8 a 18 €</dd></div>
+          </dl>
+        </div>
+        <div data-reveal style="--i:1">
+          <h3>Cejas y pestañas</h3>
+          <dl>
+            <div><dt>Diseño, tinte y laminado de cejas</dt><dd class="num">30 €</dd></div>
+            <div><dt>Lifting y tinte de pestañas</dt><dd class="num">30 €</dd></div>
+            <div><dt>Tinte de cejas y depilación</dt><dd class="num">12 €</dd></div>
+            <div><dt>Depilación de cejas</dt><dd class="num">6 €</dd></div>
+            <div><dt>Labio superior</dt><dd class="num">5 €</dd></div>
+          </dl>
+        </div>
       </div>
-      <div class="well">
-        <dl class="label">
+    </section>
+
+    <section id="microblading" class="micro" aria-labelledby="micro-title">
+      <div class="container micro__inner">
+        <div class="micro__text" data-reveal>
+          <h2 id="micro-title">Microblading con Miriam</h2>
+          <p>Cejas dibujadas pelo a pelo, en una sesión de unas dos horas. Cada año, un repaso para mantenerlas.</p>
+          <a class="btn btn--paper" href="https://booksy.com/es-es/123262_la-dolorosa-tattoo-studio_barberia_29971_sevilla" target="_blank" rel="noopener">Reservar microblading</a>
+        </div>
+        <dl class="micro__figs" data-reveal style="--i:1">
           <div><dt>Microblading</dt><dd class="num">250 €</dd></div>
-          <div><dt>Duración</dt><dd>2 h</dd></div>
           <div><dt>Repaso anual</dt><dd class="num">210 €</dd></div>
         </dl>
-        <a class="btn" href="https://booksy.com/es-es/123262_la-dolorosa-tattoo-studio_barberia_29971_sevilla" target="_blank" rel="noopener">Reservar microblading</a>
       </div>
     </section>
 
-    <section id="donde" class="visit" aria-labelledby="donde-title">
-      <div class="container visit__inner">
-        <h2 id="donde-title">Fernanda Calado Rosales 1</h2>
-        <dl class="visit__facts">
-          <div><dt>Dirección</dt><dd>Calle Fernanda Calado Rosales, 1, local 16, 41020 Sevilla</dd></div>
-          <div><dt>Horario</dt><dd>De 10:00 a 14:00 y de 17:00 a 21:00. Los huecos, al día en la cita online.</dd></div>
-          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/la_dolorosa_tattoo_studio/" target="_blank" rel="noopener">@la_dolorosa_tattoo_studio</a></dd></div>
-        </dl>
-        <a class="btn" href="https://booksy.com/es-es/123262_la-dolorosa-tattoo-studio_barberia_29971_sevilla" target="_blank" rel="noopener">Pedir cita</a>
+    <section class="trabajos container" aria-labelledby="trabajos-title">
+      <div class="trabajos__head" data-reveal>
+        <h2 id="trabajos-title">Hecho aquí</h2>
+        <blockquote><p>“Mis cejas, siempre perfectas.”</p><footer>Carolina, depilación de cejas</footer></blockquote>
       </div>
+      <div class="trabajos__grid">
+        <figure data-reveal style="--i:0"><div data-slot="trabajo-1" data-alt="Trabajo de La Dolorosa"><img src="https://d375139ucebi94.cloudfront.net/region2/es/123262/inspiration/975d518ad37a493b9e1e98f3de9092-la-dolorosa-tattoo-studio-inspiration-77f1acc596324963925bc4ccb7e4db-booksy.jpeg" alt="Trabajo de La Dolorosa" loading="lazy"></div></figure>
+        <figure data-reveal style="--i:1"><div data-slot="trabajo-2" data-alt="Trabajo de La Dolorosa"><img src="https://d375139ucebi94.cloudfront.net/region2/es/123262/inspiration/7ca44fdca77a416da8364e59812661-la-dolorosa-tattoo-studio-inspiration-7e3ac9b72a714f009ebb43018415a6-booksy.jpeg" alt="Trabajo de La Dolorosa" loading="lazy"></div></figure>
+        <figure data-reveal style="--i:2"><div data-slot="trabajo-3" data-alt="Trabajo de La Dolorosa"><img src="https://d375139ucebi94.cloudfront.net/region2/es/123262/inspiration/e7402667302f405281b7121e035bdf-la-dolorosa-tattoo-studio-inspiration-9c68a21485f743418c3dfeebf3fb74-booksy.jpeg" alt="Trabajo de La Dolorosa" loading="lazy"></div></figure>
+        <figure data-reveal style="--i:3"><div data-slot="trabajo-4" data-alt="Trabajo de La Dolorosa"><img src="https://d375139ucebi94.cloudfront.net/region2/es/123262/inspiration/e6c16a25c9314b0aa8dbddbac5da65-la-dolorosa-tattoo-studio-inspiration-dfc0b62ee94b4ed3852a53fc7dec86-booksy.jpeg" alt="Trabajo de La Dolorosa" loading="lazy"></div></figure>
+        <figure data-reveal style="--i:4"><div data-slot="trabajo-5" data-alt="Trabajo de La Dolorosa"><img src="https://d375139ucebi94.cloudfront.net/region2/es/123262/inspiration/567f0839b7b3448ca95825798346f0-la-dolorosa-tattoo-studio-inspiration-8a68d167475d49b39890ddf09d594f-booksy.jpeg" alt="Trabajo de La Dolorosa" loading="lazy"></div></figure>
+      </div>
+    </section>
+
+    <section id="donde" class="donde container" aria-labelledby="donde-title">
+      <h2 id="donde-title" data-reveal>Fernanda Calado Rosales, 1</h2>
+      <dl class="donde__rows">
+        <div data-reveal style="--i:0"><dt>Dirección</dt><dd>Calle Fernanda Calado Rosales, 1, local 16. 41020 Sevilla. <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Fernanda%20Calado%20Rosales%201%2C%2041020%20Sevilla" target="_blank" rel="noopener">Cómo llegar</a></dd></div>
+        <div data-reveal style="--i:1"><dt>Horario</dt><dd>De 10:00 a 14:00 y de 17:00 a 21:00. Los huecos, al día en la <a class="link" href="https://booksy.com/es-es/123262_la-dolorosa-tattoo-studio_barberia_29971_sevilla" target="_blank" rel="noopener">cita online</a>.</dd></div>
+        <div data-reveal style="--i:2"><dt>Instagram</dt><dd><a class="link" href="https://www.instagram.com/la_dolorosa_tattoo_studio/" target="_blank" rel="noopener">@la_dolorosa_tattoo_studio</a></dd></div>
+      </dl>
     </section>
   </main>
 
-  <footer class="footer container">
-    <p class="footer__statement">La Dolorosa</p>
-    <p>Barbería y cejas en Sevilla.</p>
+  <div class="bookbar" role="region" aria-label="Cita">
+    <div class="container bookbar__inner">
+      <p>Corte 11 €</p>
+      <a class="btn btn--ink btn--small" href="https://booksy.com/es-es/123262_la-dolorosa-tattoo-studio_barberia_29971_sevilla" target="_blank" rel="noopener">Pedir cita</a>
+    </div>
+  </div>
+
+  <footer class="mast">
+    <div class="container">
+      <p class="mast__word">La Dolorosa</p>
+      <div class="mast__links">
+        <p>Fernanda Calado Rosales, 1, local 16, Sevilla</p>
+        <p><a class="link" href="https://www.instagram.com/la_dolorosa_tattoo_studio/" target="_blank" rel="noopener">Instagram</a></p>
+        <p>Fotos: La Dolorosa</p>
+      </div>
+    </div>
   </footer>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
   <script src="main.js" defer></script>
   <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="308" defer></script>
 </body>
