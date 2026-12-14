@@ -14,7 +14,7 @@ window.addEventListener('scroll', () => {
   ticking = true;
   requestAnimationFrame(() => {
     const y = window.scrollY;
-    if (nav) nav.classList.toggle('is-hidden', y > last && y > 240 && !nav.contains(document.activeElement));
+    if (nav) nav.classList.toggle('is-hidden', y > last && y > 80 && !nav.contains(document.activeElement));
     last = y;
     ticking = false;
   });
