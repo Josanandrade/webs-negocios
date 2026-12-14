@@ -1,5 +1,29 @@
 [
  {
+  "shape": "Manifesto",
+  "theme": "brutal",
+  "axes": "light/grotesk-heavy/chromatic-yellow",
+  "hero": "Banner",
+  "nav": "banner",
+  "footer": "mast",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/linea-tres/index.html",
+  "fingerprint": "linea-tres",
+  "sections": [
+   "hero",
+   "index",
+   "bento",
+   "visit",
+   "mast"
+  ],
+  "signature": "two prices as the headline",
+  "waived": [],
+  "prompt": "Línea Tres demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
   "shape": "Letter",
   "theme": "loom",
   "axes": "light/roman-serif/cool",
