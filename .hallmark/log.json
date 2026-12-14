@@ -1,5 +1,31 @@
 [
  {
+  "shape": "Letter",
+  "theme": "loom",
+  "axes": "light/roman-serif/cool",
+  "hero": "Index",
+  "nav": "banner",
+  "footer": "index columns",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/javier-fernandez-osteopata/index.html",
+  "fingerprint": "javier-fernandez-osteopata",
+  "sections": [
+   "hero",
+   "spec",
+   "compare",
+   "letter",
+   "visit",
+   "bookbar",
+   "footer"
+  ],
+  "signature": "one price for every hour of massage",
+  "waived": [],
+  "prompt": "Javier Fernández osteópata demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
   "shape": "Conversational FAQ",
   "theme": "halftone",
   "axes": "light/slab-serif/warm",
