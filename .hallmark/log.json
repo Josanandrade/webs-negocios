@@ -1,0 +1,31 @@
+[
+ {
+  "shape": "Long Document",
+  "theme": "manifesto",
+  "axes": "dark/display-condensed/warm",
+  "hero": "Banner",
+  "nav": "slab",
+  "footer": "colophon block",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/aura-barber-studio/index.html",
+  "fingerprint": "aura-barber-studio",
+  "sections": [
+   "hero",
+   "record",
+   "creed",
+   "poster",
+   "visit",
+   "red band",
+   "colophon"
+  ],
+  "signature": "price list as Anton record",
+  "waived": [
+   "38iii",
+   "55b"
+  ],
+  "prompt": "Aura Barber Studio demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ }
+]

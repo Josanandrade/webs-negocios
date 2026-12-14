@@ -1,0 +1,106 @@
+/* Hallmark · shape: Long Document · genre: editorial · theme: Manifesto (deal 2/3, seed barber-barrio-sevilla-aura-67de·79a46e04·2026-12-14·r0) · job: book · draw: cb34c8
+ * hero: Banner · nav: slab · footer: colophon block · imagery: none · signature: the price list as a broadsheet record of Anton rows
+ * axes: dark/display-condensed/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H2 E2 S2 R2 V2 · weakest: imagery, no photo of the shop exists yet, so type carries the page and slots wait for his photos */
+/* waive 38iii: the one red word in the hero head is the theme's rule */
+/* waive 55b: stacked display lines are nowrap and sized to the container */
+/* swap: draw asked for the room as a full-bleed photo and next free times as buttons; no real photo or live agenda, so the record and the booking link carry them */
+@import url("./tokens.css");
+@import url("./base.css");
+
+@font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("assets/fonts/public-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("assets/fonts/public-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("assets/fonts/public-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+body { color: var(--color-ink-2); }
+h1, h2, h3 { font-weight: 400; text-transform: uppercase; line-height: 1.02; color: var(--color-ink); }
+.bar { border-bottom: var(--rule-bar) solid var(--color-ink); }
+
+/* nav: slab */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); }
+.nav__inner { display: flex; align-items: center; gap: var(--space-xl); min-height: 72px; }
+.wordmark { white-space: nowrap; font-family: var(--font-display); font-size: var(--text-xl); text-transform: uppercase; color: var(--color-ink); text-decoration: none; letter-spacing: var(--tracking-display); }
+.nav__links { display: flex; gap: var(--space-lg); list-style: none; margin: 0; padding: 0; }
+.nav__links a { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); text-decoration: none; }
+.nav__links a:hover { color: var(--color-accent-text); }
+.nav__cta { margin-left: auto; }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border: var(--rule-hair) solid transparent; border-radius: var(--radius-pill); padding: var(--space-sm) var(--space-lg); font-weight: 600; font-size: var(--text-md); text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-deep); }
+.btn--secondary { border-color: var(--color-ink-2); color: var(--color-ink); }
+.btn--secondary:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--ground { background: var(--color-paper); color: var(--color-ink); }
+.btn--ground:hover { background: var(--color-paper-3); }
+.btn--ground:focus-visible { outline-color: var(--color-ink); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+a:not(.btn):not(.wordmark):hover { color: var(--color-accent-text); }
+
+/* hero: banner */
+.hero { padding-block: var(--space-2xl); display: grid; gap: var(--space-xl); align-content: center; min-height: calc(100svh - 76px); }
+.display { font-size: var(--text-display); line-height: var(--lh-tight); max-width: none; container-type: inline-size; }
+.display > span { display: block; white-space: nowrap; }
+.hero .display { font-size: clamp(3.5rem, 16vw, 15.5rem); }
+.hot { color: var(--color-accent-text); }
+.hero__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-lg); }
+.hero__foot .lead { max-width: 40ch; color: var(--color-ink-2); }
+.js .reveal { animation: wipe var(--dur-long) var(--ease-out) both; }
+@keyframes wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .js .reveal { animation: none; } }
+
+/* sections */
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-md); padding-bottom: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.section-head p { color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
+
+/* the record */
+.record { padding-block: var(--section-gap-s); }
+.record__list { list-style: none; margin: 0; padding: 0; }
+.record__row { display: grid; grid-template-columns: minmax(0, 5rem) minmax(0, 1fr) auto; align-items: baseline; gap: var(--gap-columns); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.record__n { font-family: var(--font-display); font-size: var(--text-section); color: var(--color-muted); line-height: 1; }
+.record__row h3 { font-size: var(--text-section); max-width: none; }
+.record__price { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--color-ink); white-space: nowrap; }
+
+/* stacked creed */
+.creed { background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--section-gap-s); }
+.creed__inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
+.creed__lines { font-size: clamp(3rem, 8vw, 8rem); }
+.creed__text { display: grid; gap: var(--space-md); justify-items: start; }
+.creed__text h3 { font-size: var(--text-title); }
+
+/* poster line */
+.poster { padding-block: var(--section-gap-s); display: grid; gap: var(--space-lg); }
+.poster__figure { font-size: clamp(8rem, 30vw, 26rem); line-height: 0.85; max-width: none; color: var(--color-ink); }
+.poster .lead { max-width: 46ch; }
+
+/* visit */
+.visit { padding-block: var(--section-gap-s); border-top: var(--rule-bar) solid var(--color-ink); }
+.visit h2 { font-size: var(--text-display-s); margin-bottom: var(--space-xl); }
+.visit__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; }
+.visit__facts div { border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-md); }
+.visit__facts dt { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); margin-bottom: var(--space-xs); }
+.visit__facts dd { margin: 0; color: var(--color-ink); }
+
+/* red band */
+.band--red { background: var(--color-accent); color: var(--color-accent-ink); }
+.close { padding-block: var(--space-3xl); }
+.close__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg); }
+.close h2 { color: var(--color-accent-ink); font-size: var(--text-display-s); }
+
+/* colophon */
+.colophon { padding-block: var(--space-2xl); }
+.colophon__inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); font-size: var(--text-sm); color: var(--color-muted); }
+.colophon__name { font-family: var(--font-display); text-transform: uppercase; color: var(--color-ink); font-size: var(--text-lg); }
+
+@media (max-width: 60rem) {
+  .nav__links { display: none; }
+  .wordmark { font-size: var(--text-lg); }
+  .nav__inner { gap: var(--space-md); }
+  .creed__inner, .visit__facts, .colophon__inner { grid-template-columns: minmax(0, 1fr); }
+  .record__row { grid-template-columns: minmax(0, 3rem) minmax(0, 1fr) auto; }
+  .record__row h3, .record__n { font-size: var(--text-2xl); }
+  .record__price { font-size: var(--text-xl); }
+}
