@@ -1,5 +1,33 @@
 [
  {
+  "shape": "Narrative Workflow",
+  "theme": "broadside",
+  "axes": "light/display-condensed/warm",
+  "hero": "Corridor",
+  "nav": "floating pill",
+  "footer": "colophon block",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/ponteguapa/index.html",
+  "fingerprint": "ponteguapa",
+  "sections": [
+   "hero",
+   "switcher",
+   "count",
+   "facts",
+   "bookbar",
+   "colophon"
+  ],
+  "signature": "name as fitted wood-type feria bill",
+  "waived": [
+   "38iii",
+   "55b"
+  ],
+  "prompt": "Ponteguapa demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
   "shape": "Manifesto",
   "theme": "brutal",
   "axes": "light/grotesk-heavy/chromatic-yellow",
