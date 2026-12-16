@@ -2,15 +2,202 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>Kiky Studio, medicina y estética avanzada en Triana</title>
+  <meta name="description" content="Labios, neuromodulador, faciales avanzados y remodelación corporal en la calle Evangelista 30, Triana. Reserva tu valoración.">
+  <meta name="theme-color" content="#14110d">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/antic-didone-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/josefin-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+  <a class="skip" href="#principal">Saltar al contenido</a>
+
+  <header class="nav">
+    <div class="container nav__row">
+      <a class="nav__brand" href="#inicio" aria-label="Kiky Studio, inicio">Kiky Studio</a>
+      <nav aria-label="Secciones">
+        <ul class="nav__links">
+          <li><a href="#resultados">Resultados</a></li>
+          <li><a href="#precios">Precios</a></li>
+          <li><a href="#resenas">Reseñas</a></li>
+          <li><a href="#visitanos">Dónde estamos</a></li>
+        </ul>
+      </nav>
+      <a class="nav__cta" href="https://booksy.com/es-es/63086_kiky-studio-medicina-estetica-remodelacion-corporal-avanzada-dra-patricia-lopez_medicina-estetica_29971_sevilla" target="_blank" rel="noopener" data-cta="booksy-nav">Reservar</a>
+    </div>
+  </header>
+
+  <main id="principal">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <img class="hero__logo" src="assets/img/logo-720.webp" srcset="assets/img/logo-360.webp 360w, assets/img/logo-720.webp 720w" sizes="(min-width: 60rem) 340px, 62vw" width="720" height="720" alt="Logotipo de Kiky Studio: monograma KS dorado, Kiky Studio, medicina y estética avanzada" fetchpriority="high">
+        <h1 id="hero-title" class="hero__title">Primero valoramos,<br> después tratamos</h1>
+        <p class="hero__lede">Labios, neuromodulador, faciales y corporal en la calle Evangelista, Triana.</p>
+        <div class="hero__actions" id="hero-actions">
+          <a class="btn" href="https://booksy.com/es-es/63086_kiky-studio-medicina-estetica-remodelacion-corporal-avanzada-dra-patricia-lopez_medicina-estetica_29971_sevilla" target="_blank" rel="noopener" data-cta="booksy-hero">Reservar cita</a>
+          <a class="btn btn--quiet" href="#precios">Ver precios</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof seam is-open" id="resultados" aria-labelledby="proof-title">
+      <div class="container proof__grid">
+        <figure class="frame frame--baked proof__photo" data-reveal>
+          <img src="assets/img/antes-despues.webp" srcset="assets/img/antes-despues-560.webp 563w, assets/img/antes-despues.webp 1127w" sizes="(min-width: 60rem) 46vw, 100vw" width="1127" height="1136" loading="lazy" alt="Entrecejo de una clienta antes y después del neuromodulador: las arrugas del ceño desaparecen">
+        </figure>
+        <div class="proof__text">
+          <h2 id="proof-title" data-reveal>El entrecejo, antes y después</h2>
+          <p class="proof__lede" data-reveal style="--i:1">Neuromodulador facial con valoración previa. Así es la carta.</p>
+          <ul class="rows" data-reveal style="--i:2">
+            <li><span>Valoración facial personalizada</span><span class="rows__min">30 min</span><b class="num">20 €</b></li>
+            <li><span>Diseño de mirada y elevación de ceja</span><span class="rows__min">30 min</span><b class="num">120 €</b></li>
+            <li><span>Corrección de surcos nasogenianos</span><span class="rows__min">30 min</span><b class="num">130 €</b></li>
+            <li><span>Bb Botox</span><span class="rows__min">30 min</span><b class="num">199 €</b></li>
+            <li><span>Armonización facial completa</span><span class="rows__min">30 min</span><b class="num">230 €</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="carta" id="precios" aria-labelledby="carta-title">
+      <div class="container">
+        <div class="carta__head">
+          <h2 id="carta-title" data-reveal>Lo que cuesta cada tratamiento</h2>
+          <p data-reveal style="--i:1">Precios de nuestra agenda en Booksy. Las valoraciones cuestan 20&nbsp;€.</p>
+        </div>
+
+        <div class="switch" data-switch>
+          <div class="tabs" role="tablist" aria-label="Tipo de tratamiento">
+            <button type="button" role="tab" id="t-faciales" aria-controls="p-faciales" aria-selected="true">Faciales avanzados</button>
+            <button type="button" role="tab" id="t-labios" aria-controls="p-labios" aria-selected="false" tabindex="-1">Labios</button>
+            <button type="button" role="tab" id="t-corporal" aria-controls="p-corporal" aria-selected="false" tabindex="-1">Corporal</button>
+            <button type="button" role="tab" id="t-ofertas" aria-controls="p-ofertas" aria-selected="false" tabindex="-1">Ofertas del mes</button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-faciales" aria-labelledby="t-faciales">
+            <h3 class="panel__title">Faciales avanzados</h3>
+            <ul class="rows rows--two">
+              <li><span>Bioestimulación con plasma (PRP)</span><span class="rows__min">50 min</span><b class="num">99 €</b></li>
+              <li><span>Lifting facial sin cirugía Ice face</span><span class="rows__min">45 min</span><b class="num">55 €</b></li>
+              <li><span>Glow Skin Repair con Dermapen</span><span class="rows__min">1 h</span><b class="num">55 €</b></li>
+              <li><span>Terapia lumínica de rejuvenecimiento facial</span><span class="rows__min">40 min</span><b class="num">55 €</b></li>
+              <li><span>Tratamiento dermovascular con IPL (rosácea)</span><span class="rows__min">40 min</span><b class="num">55 €</b></li>
+              <li><span>Microdermoabrasión facial con punta de diamante</span><span class="rows__min">40 min</span><b class="num">55 €</b></li>
+              <li><span>Mini HIFU facial, efecto firmeza</span><span class="rows__min">30 min</span><b class="num">55 €</b></li>
+              <li><span>Lifting de papada sin cirugía</span><span class="rows__min">45 min</span><b class="num">50 €</b></li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-labios" aria-labelledby="t-labios">
+            <h3 class="panel__title">Diseño y armonización labial</h3>
+            <ul class="rows rows--two">
+              <li><span>Valoración de armonización labial</span><span class="rows__min">30 min</span><b class="num">20 €</b></li>
+              <li><span>Perfilamiento labial</span><span class="rows__min">30 min</span><b class="num">130 €</b></li>
+              <li><span>Aumento de labios natural</span><span class="rows__min">30 min</span><b class="num">169 €</b></li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-corporal" aria-labelledby="t-corporal">
+            <h3 class="panel__title">Estética corporal avanzada</h3>
+            <table class="bonos">
+              <caption class="visually-hidden">Precio por sesión y por bono</caption>
+              <thead><tr><th scope="col">Tratamiento</th><th scope="col">Sesión</th><th scope="col">Bono de 6</th><th scope="col">Bono de 10</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Chao michelines <small>1 h</small></th><td class="num" data-l="Sesión">50 €</td><td class="num" data-l="Bono de 6">260 €</td><td class="num" data-l="Bono de 10">490 €</td></tr>
+                <tr><th scope="row">Barriga fuera <small>1 h</small></th><td class="num" data-l="Sesión">55 €</td><td class="num" data-l="Bono de 6">290 €</td><td class="num" data-l="Bono de 10">520 €</td></tr>
+                <tr><th scope="row">Sube glúteos ya <small>40 min</small></th><td class="num" data-l="Sesión">60 €</td><td class="num" data-l="Bono de 6">230 €</td><td class="num" data-l="Bono de 10">420 €</td></tr>
+                <tr><th scope="row">Cuerpo perfecto verano <small>1 h</small></th><td class="num" data-l="Sesión">70 €</td><td class="num" data-l="Bono de 6">360 €</td><td class="num" data-l="Bono de 10">590 €</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-ofertas" aria-labelledby="t-ofertas">
+            <h3 class="panel__title">Ofertas exclusivas del mes</h3>
+            <ul class="rows rows--two">
+              <li><span>Oferta Lips Glow Kiky</span><span class="rows__min">40 min</span><b class="num">70 €</b></li>
+              <li><span>Limpieza facial Aquapure H2O2</span><span class="rows__min">1 h</span><b class="num">45 €</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mas seam" aria-labelledby="mas-title">
+      <div class="container">
+        <div class="mas__head">
+          <h2 id="mas-title" data-reveal>Pestañas, uñas y melena</h2>
+          <p data-reveal style="--i:1">También lo hacemos en el estudio. Pregúntanos al reservar.</p>
+        </div>
+        <div class="mas__grid">
+          <figure class="frame mas__item mas__item--tall" data-reveal>
+            <img src="assets/img/melena.webp" srcset="assets/img/melena-560.webp 459w, assets/img/melena.webp 918w" sizes="(min-width: 60rem) 40vw, 100vw" width="918" height="944" loading="lazy" alt="Melena castaña con ondas y reflejos caramelo, de espaldas, frente a espejos dorados">
+            <figcaption>Melena</figcaption>
+          </figure>
+          <figure class="frame mas__item" data-reveal style="--i:1">
+            <img src="assets/img/pestanas.webp" srcset="assets/img/pestanas-560.webp 372w, assets/img/pestanas.webp 744w" sizes="(min-width: 60rem) 28vw, 100vw" width="744" height="690" loading="lazy" alt="Extensiones de pestañas con volumen en un ojo verde">
+            <figcaption>Pestañas</figcaption>
+          </figure>
+          <figure class="frame mas__item" data-reveal style="--i:2">
+            <img src="assets/img/unas.webp" srcset="assets/img/unas-560.webp 424w, assets/img/unas.webp 848w" sizes="(min-width: 60rem) 28vw, 100vw" width="848" height="798" loading="lazy" alt="Manicura francesa en uñas cortas con anillo dorado">
+            <figcaption>Uñas</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="resenas seam" id="resenas" aria-labelledby="resenas-title">
+      <div class="container resenas__grid">
+        <div class="resenas__score" data-reveal>
+          <p class="resenas__num num" aria-hidden="true">4,9</p>
+          <h2 id="resenas-title">173 reseñas en Booksy</h2>
+          <p class="resenas__note">Nota media sobre 5. Algunas, tal cual las escribieron:</p>
+        </div>
+        <ul class="quotes">
+          <li data-reveal><blockquote>“Me encantó la profesionalidad y el trato de KIKY.”</blockquote><p>Yuleidi</p></li>
+          <li data-reveal style="--i:1"><blockquote>“Muy contenta con el resultado y destacar el trato de la doctora.”</blockquote><p>Cristina Hernández</p></li>
+          <li data-reveal style="--i:2"><blockquote>“El trato ha sido super amable y te tratan con mucha delicadeza.”</blockquote><p>Yolanda</p></li>
+          <li data-reveal style="--i:3"><blockquote>“Muy buen trato y asesoramiento.”</blockquote><p>Marta</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="visita" id="visitanos" aria-labelledby="visita-title">
+      <div class="container visita__grid">
+        <div class="visita__text">
+          <h2 id="visita-title" data-reveal>Ven a vernos a Triana</h2>
+          <dl class="datos" data-reveal style="--i:1">
+            <div><dt>Dirección</dt><dd>C. Evangelista, 30, 41010 Sevilla</dd></div>
+            <div><dt>Horario</dt><dd>De 11:00 a 15:00 y de 16:00 a 20:00 <span class="fill" data-fill="dias">días por confirmar</span></dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/kikystudio.sevilla/" target="_blank" rel="noopener" data-cta="instagram">@kikystudio.sevilla</a></dd></div>
+          </dl>
+          <div class="visita__actions" data-reveal style="--i:2">
+            <a class="btn" href="https://booksy.com/es-es/63086_kiky-studio-medicina-estetica-remodelacion-corporal-avanzada-dra-patricia-lopez_medicina-estetica_29971_sevilla" target="_blank" rel="noopener" data-cta="booksy-visita">Reservar en Booksy</a>
+            <a class="btn btn--quiet" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Evangelista%2030%2C%2041010%20Sevilla" target="_blank" rel="noopener" data-cta="maps">Cómo llegar</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="foot">
+    <div class="container foot__row">
+      <p class="foot__brand">Kiky Studio</p>
+      <p>Medicina y estética avanzada. C. Evangelista, 30, 41010 Sevilla.</p>
+      <a href="https://www.instagram.com/kikystudio.sevilla/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <div class="dock" id="dock" aria-hidden="true">
+    <a class="btn" href="https://booksy.com/es-es/63086_kiky-studio-medicina-estetica-remodelacion-corporal-avanzada-dra-patricia-lopez_medicina-estetica_29971_sevilla" target="_blank" rel="noopener" tabindex="-1" data-cta="booksy-dock">Reservar cita</a>
+    <a class="btn btn--quiet" href="#precios" tabindex="-1">Precios</a>
+  </div>
+
+  <script src="main.js" defer></script>
+  <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="328" defer></script>
 </body>
 </html>
