@@ -2,15 +2,165 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>Luxury Face &amp; Body · Estética avanzada en Tomares</title>
+  <meta name="description" content="Luxury Face &amp; Body, estética avanzada facial y corporal en el Pasaje de la Almoneda de Tomares, con cita previa.">
+  <meta name="theme-color" content="#cfa082">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/forum-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <a class="skip" href="#resultados">Saltar al contenido</a>
+
+  <header class="top">
+    <div class="container top__bar">
+      <a class="brand" href="#" aria-label="Luxury Face &amp; Body, inicio">
+        <img src="assets/img/logo-160.webp" width="160" height="160" alt="" class="brand__seal">
+        <span class="brand__name">Luxury Face &amp; Body</span>
+      </a>
+      <nav class="top__links" aria-label="Secciones">
+        <a href="#resultados">Resultados</a>
+        <a href="#precios">Precios</a>
+        <a href="#donde">Dónde estamos</a>
+      </nav>
+      <a class="btn btn--line top__cta" href="https://wa.me/34722313176?text=Hola%2C%20quiero%20pedir%20cita%20en%20Luxury%20Face%20%26%20Body" target="_blank" rel="noopener">Pedir cita</a>
+    </div>
+  </header>
+
   <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title" data-reveal style="--i:0">La cabina del Pasaje de la Almoneda</h1>
+          <p class="hero__lede" data-reveal style="--i:1">Estética avanzada en Tomares: Indiba, HIFU 7D, Dermapen 4 y láser.</p>
+          <div class="hero__actions" data-reveal style="--i:2" id="hero-actions">
+            <a class="btn" href="https://wa.me/34722313176?text=Hola%2C%20quiero%20pedir%20cita%20en%20Luxury%20Face%20%26%20Body" target="_blank" rel="noopener">Pedir cita por WhatsApp</a>
+            <a class="btn btn--line" href="#precios">Ver precios</a>
+          </div>
+          <a class="proof" data-reveal style="--i:3" href="https://booksy.com/es-es/191240_luxury-face-body_cuidado-de-la-piel_29919_tomares" target="_blank" rel="noopener">
+            <span class="proof__fig num">5,0</span>
+            <span class="proof__txt">71 reseñas en Booksy,<br>todas de cinco estrellas</span>
+          </a>
+        </div>
+        <figure class="hero__figure">
+          <div class="hero__arch" data-slot="cabina" data-alt="La cabina: aro de luz, el logo iluminado en la pared y un tratamiento facial en curso">
+            <img src="assets/img/cabina.webp" width="1100" height="1939" alt="Tratamiento facial en la cabina de Luxury Face &amp; Body, bajo el aro de luz y el logo iluminado" fetchpriority="high">
+          </div>
+          <figcaption class="plate">Cabina con cita previa, Tomares</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="results" id="resultados" aria-labelledby="res-title">
+      <div class="container results__grid">
+        <div class="results__head">
+          <h2 id="res-title" data-reveal>Antes y después, en esta cabina</h2>
+          <p class="results__intro" data-reveal style="--i:1">Elige un tratamiento y mira el cambio en la piel de nuestras clientas.</p>
+          <div class="results__tabs" role="tablist" aria-label="Resultados" data-reveal style="--i:2">
+            <button class="plate plate--tab" type="button" role="tab" id="tab-r1" aria-controls="res-1" aria-selected="true">Iluminación + Indiba</button>
+            <button class="plate plate--tab" type="button" role="tab" id="tab-r2" aria-controls="res-2" aria-selected="false" tabindex="-1">Recuperación dérmica</button>
+            <button class="plate plate--tab" type="button" role="tab" id="tab-r3" aria-controls="res-3" aria-selected="false" tabindex="-1">Perfil, antes y después</button>
+            <button class="plate plate--tab" type="button" role="tab" id="tab-r4" aria-controls="res-4" aria-selected="false" tabindex="-1">Frente con acné</button>
+          </div>
+        </div>
+        <div class="results__stage">
+          <figure class="result" id="res-1" role="tabpanel" aria-labelledby="tab-r1">
+            <img src="assets/img/resultado-iluminacion-indiba.webp" width="1000" height="1464" alt="Antes y después de un tratamiento de iluminación con Indiba: a la izquierda la piel apagada, a la derecha más luminosa" loading="lazy">
+            <figcaption>Antes a la izquierda, después a la derecha. <span class="result__price">Indiba, sesión individual de 1&nbsp;h: <strong class="num">60&nbsp;€</strong></span></figcaption>
+          </figure>
+          <figure class="result" id="res-2" role="tabpanel" aria-labelledby="tab-r2" hidden>
+            <img src="assets/img/resultado-recuperacion-dermica.webp" width="1000" height="1715" alt="Antes y después de un tratamiento de recuperación dérmica: arriba la piel enrojecida, abajo más uniforme" loading="lazy">
+            <figcaption>Antes arriba, después abajo. <a class="result__price" href="#precios">Precios de los faciales</a></figcaption>
+          </figure>
+          <figure class="result" id="res-3" role="tabpanel" aria-labelledby="tab-r3" hidden>
+            <img src="assets/img/resultado-perfil.webp" width="1000" height="1446" alt="Perfil de una clienta antes y después: arriba la piel con manchas, abajo más lisa y uniforme" loading="lazy">
+            <figcaption>Antes arriba, después abajo. <a class="result__price" href="#precios">Precios de los faciales</a></figcaption>
+          </figure>
+          <figure class="result" id="res-4" role="tabpanel" aria-labelledby="tab-r4" hidden>
+            <img src="assets/img/resultado-acne.webp" width="1000" height="942" alt="Frente con granos de acné antes, y la misma frente limpia después" loading="lazy">
+            <figcaption>Antes arriba, después abajo. <a class="result__price" href="#precios">Precios de los faciales</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="prices" id="precios" aria-labelledby="pre-title">
+      <div class="container prices__grid">
+        <div class="prices__head">
+          <h2 id="pre-title" data-reveal>Indiba desde 60&nbsp;€, HIFU&nbsp;7D a 150&nbsp;€</h2>
+          <p data-reveal style="--i:1">Precios de nuestra ficha de Booksy. Allí tienes los 72 tratamientos, con microneedling Utsukusy y todas las zonas de láser.</p>
+          <a class="textlink" data-reveal style="--i:2" href="https://booksy.com/es-es/191240_luxury-face-body_cuidado-de-la-piel_29919_tomares" target="_blank" rel="noopener">Ver los 72 en Booksy</a>
+        </div>
+        <div class="prices__body" data-reveal style="--i:1">
+          <div class="prices__tabs" role="tablist" aria-label="Tipo de tratamiento">
+            <button class="seg" type="button" role="tab" id="tab-p1" aria-controls="pre-1" aria-selected="true">Facial</button>
+            <button class="seg" type="button" role="tab" id="tab-p2" aria-controls="pre-2" aria-selected="false" tabindex="-1">Corporal</button>
+            <button class="seg" type="button" role="tab" id="tab-p3" aria-controls="pre-3" aria-selected="false" tabindex="-1">Láser de diodo</button>
+          </div>
+          <div id="pre-1" role="tabpanel" aria-labelledby="tab-p1"><table class="carta"><caption class="visually-hidden">Tratamientos faciales</caption><thead><tr><th scope="col">Tratamiento</th><th scope="col">Duración</th><th scope="col">Precio</th></tr></thead><tbody><tr><th scope="row">Luxury Glow + Indiba<span class="dur num">1&nbsp;h 30&nbsp;min</span></th><td class="num">1&nbsp;h 30&nbsp;min</td><td class="num price">80&nbsp;€</td></tr><tr><th scope="row">Luxury Antiage &amp; Indiba<span class="dur num">1&nbsp;h 30&nbsp;min</span></th><td class="num">1&nbsp;h 30&nbsp;min</td><td class="num price">80&nbsp;€</td></tr><tr><th scope="row">Limpieza facial profunda + Indiba<span class="dur num">1&nbsp;h 30&nbsp;min</span></th><td class="num">1&nbsp;h 30&nbsp;min</td><td class="num price">80&nbsp;€</td></tr><tr><th scope="row">Hidra + Indiba<span class="dur num">1&nbsp;h 20&nbsp;min</span></th><td class="num">1&nbsp;h 20&nbsp;min</td><td class="num price">80&nbsp;€</td></tr><tr><th scope="row">Indiba, sesión individual<span class="dur num">1&nbsp;h</span></th><td class="num">1&nbsp;h</td><td class="num price">60&nbsp;€</td></tr><tr><th scope="row">Bono Indiba, 5 sesiones<span class="dur num">1&nbsp;h</span></th><td class="num">1&nbsp;h</td><td class="num price">270&nbsp;€</td></tr><tr><th scope="row">Piel Nueva Reset<span class="dur num">1&nbsp;h</span></th><td class="num">1&nbsp;h</td><td class="num price">60&nbsp;€</td></tr><tr><th scope="row">Firmeza antiflacidez<span class="dur num">1&nbsp;h</span></th><td class="num">1&nbsp;h</td><td class="num price">60&nbsp;€</td></tr><tr><th scope="row">Hidratación intensiva de labios<span class="dur num">45&nbsp;min</span></th><td class="num">45&nbsp;min</td><td class="num price">40&nbsp;€</td></tr><tr><th scope="row">HIFU 7D<span class="dur num">1&nbsp;h</span></th><td class="num">1&nbsp;h</td><td class="num price">150&nbsp;€</td></tr></tbody></table></div>
+          <div id="pre-2" role="tabpanel" aria-labelledby="tab-p2" hidden><table class="carta"><caption class="visually-hidden">Tratamientos corporales</caption><thead><tr><th scope="col">Tratamiento</th><th scope="col">Duración</th><th scope="col">Precio</th></tr></thead><tbody><tr><th scope="row">HIFU 7D Body, remodelación por zona<span class="dur num">1&nbsp;h</span></th><td class="num">1&nbsp;h</td><td class="num price">150&nbsp;€</td></tr><tr><th scope="row">Criolipólisis<span class="dur num">1&nbsp;h</span></th><td class="num">1&nbsp;h</td><td class="num price">80&nbsp;€</td></tr><tr><th scope="row">Bono criolipólisis, 3 sesiones<span class="dur num">1&nbsp;h</span></th><td class="num">1&nbsp;h</td><td class="num price">199&nbsp;€</td></tr><tr><th scope="row">Bono criolipólisis, 6 sesiones<span class="dur num">1&nbsp;h</span></th><td class="num">1&nbsp;h</td><td class="num price">360&nbsp;€</td></tr><tr><th scope="row">Cavi Sculpt, cavitación por zona<span class="dur num">30&nbsp;min</span></th><td class="num">30&nbsp;min</td><td class="num price">20&nbsp;€</td></tr><tr><th scope="row">Presoterapia y vendas frías, piernas ligeras<span class="dur num">1&nbsp;h</span></th><td class="num">1&nbsp;h</td><td class="num price">45&nbsp;€</td></tr><tr><th scope="row">Presoterapia, sesión individual<span class="dur num">30&nbsp;min</span></th><td class="num">30&nbsp;min</td><td class="num price">20&nbsp;€</td></tr><tr><th scope="row">Bono presoterapia, 5 sesiones<span class="dur num">30&nbsp;min</span></th><td class="num">30&nbsp;min</td><td class="num price">85&nbsp;€</td></tr></tbody></table></div>
+          <div id="pre-3" role="tabpanel" aria-labelledby="tab-p3" hidden><table class="carta"><caption class="visually-hidden">Depilación con láser de diodo</caption><thead><tr><th scope="col">Tratamiento</th><th scope="col">Duración</th><th scope="col">Precio</th></tr></thead><tbody><tr><th scope="row">Cuerpo entero, mujer<span class="dur num">1&nbsp;h 15&nbsp;min</span></th><td class="num">1&nbsp;h 15&nbsp;min</td><td class="num price">100&nbsp;€</td></tr></tbody></table><p class="prices__more">Hay 28 opciones de láser por zonas. Te las pasamos por WhatsApp o las ves en Booksy.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="voice" aria-labelledby="voz-title">
+      <div class="container voice__grid">
+        <div class="voice__text">
+          <h2 id="voz-title" data-reveal>Te atiende Mercedes Tercero</h2>
+          <blockquote class="voice__quote" data-reveal style="--i:1">
+            <p>“De diez, no defrauda nunca.”</p>
+            <footer>Esther, en Booksy</footer>
+          </blockquote>
+          <p class="voice__note" data-reveal style="--i:2">En cabina trabajamos con Indiba, HIFU 7D, Dermapen 4, HydraFacial, láser de diodo y criolipólisis.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="where" id="donde" aria-labelledby="donde-title">
+      <div class="container where__grid">
+        <div class="where__head">
+          <h2 id="donde-title" data-reveal>Cómo llegar a la cabina</h2>
+          <p class="where__town" data-reveal style="--i:1">Pasaje de la Almoneda, 10<br>41940 Tomares, Sevilla</p>
+          <div class="where__actions" data-reveal style="--i:2">
+            <a class="btn" href="https://wa.me/34722313176?text=Hola%2C%20quiero%20pedir%20cita%20en%20Luxury%20Face%20%26%20Body" target="_blank" rel="noopener">Pedir cita por WhatsApp</a>
+            <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Pasaje%20de%20la%20Almoneda%2010%2C%2041940%20Tomares" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
+        </div>
+        <dl class="where__facts" data-reveal style="--i:1">
+          <div><dt>Cita</dt><dd>Solo con cita previa. Escríbenos al <a href="https://wa.me/34722313176?text=Hola%2C%20quiero%20pedir%20cita%20en%20Luxury%20Face%20%26%20Body" target="_blank" rel="noopener" class="num">722 31 31 76</a>.</dd></div>
+          <div><dt>Horario</dt><dd>De 10:00 a 14:00 y de 16:00 a 19:00. Confirma el día por WhatsApp.</dd></div>
+          <div><dt>En el centro</dt><dd>Aparcamiento, pago con tarjeta y acceso para silla de ruedas.</dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/luxuryfacebody/" target="_blank" rel="noopener">@luxuryfacebody</a></dd></div>
+        </dl>
+      </div>
+    </section>
   </main>
+
+  <footer class="foot">
+    <div class="container foot__grid">
+      <img src="assets/img/logo-160.webp" width="160" height="160" alt="" class="foot__seal">
+      <p class="foot__name">Luxury Face &amp; Body<br><span>Estética avanzada</span></p>
+      <p class="foot__addr">Pasaje de la Almoneda, 10<br>41940 Tomares</p>
+      <ul class="foot__links">
+        <li><a href="https://wa.me/34722313176?text=Hola%2C%20quiero%20pedir%20cita%20en%20Luxury%20Face%20%26%20Body" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://www.instagram.com/luxuryfacebody/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://booksy.com/es-es/191240_luxury-face-body_cuidado-de-la-piel_29919_tomares" target="_blank" rel="noopener">Booksy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="bookbar" aria-hidden="false">
+    <a class="btn" href="https://wa.me/34722313176?text=Hola%2C%20quiero%20pedir%20cita%20en%20Luxury%20Face%20%26%20Body" target="_blank" rel="noopener">Pedir cita por WhatsApp</a>
+  </div>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  <script src="main.js" defer></script>
+  <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="329" defer></script>
 </body>
 </html>

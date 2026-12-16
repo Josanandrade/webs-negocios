@@ -1,0 +1,29 @@
+[
+ {
+  "shape": "la carta de cabina",
+  "theme": "custom",
+  "axes": "light/roman-serif/warm",
+  "hero": "text left on nude field, cabin photo in a gold-lined arch with a typewriter plate",
+  "nav": "seal + name, three links, quiet Pedir cita; static",
+  "footer": "peach band with seal, address, links",
+  "imagery": "photographs, the user own 5",
+  "photos": [],
+  "entry": "hero",
+  "fingerprint": "nude-field/arch/plates/table/quote/address",
+  "sections": [
+   "hero",
+   "results switcher",
+   "price table switcher",
+   "quote",
+   "where",
+   "footer"
+  ],
+  "signature": "before/after selector with typewriter labels on peach plates",
+  "waived": [
+   "64"
+  ],
+  "prompt": "Luxury Face & Body, estética avanzada, Tomares (demo comercial)",
+  "date": "2026-12-16",
+  "mode": "build"
+ }
+]
