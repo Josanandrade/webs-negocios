@@ -55,7 +55,10 @@
       bar.setAttribute('aria-hidden', on ? 'false' : 'true');
       bar.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', on ? '0' : '-1'));
     };
-    new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); }).observe(actions);
+    let raf = 0;
+    const check = () => { raf = 0; heroOut = actions.getBoundingClientRect().bottom < 0; sync(); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+    check();
     if (contact) new IntersectionObserver(([e]) => { contactIn = e.isIntersecting; sync(); }).observe(contact);
   }
 })();
