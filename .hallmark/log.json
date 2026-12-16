@@ -1,0 +1,27 @@
+[
+ {
+  "shape": "bajar a la piscina",
+  "theme": "custom",
+  "axes": "light/condensed-heavy/warm",
+  "hero": "text left on white deck, their green mosaic pool with steps right, dipping into the first water section",
+  "nav": "seal + name, three links, WhatsApp; static",
+  "footer": "deep water band with large seal, line and back to top",
+  "imagery": "photographs, the user own 3 + logo",
+  "photos": [],
+  "entry": "hero",
+  "fingerprint": "deck/water-picker/photo-split/figure/contact-list",
+  "sections": [
+   "hero",
+   "service picker composer",
+   "products photo",
+   "1997 figure",
+   "contact",
+   "footer"
+  ],
+  "signature": "service picker set large that writes the WhatsApp with live preview",
+  "waived": [],
+  "prompt": "HL Piscinas, mantenimiento de piscinas, Camas (demo comercial)",
+  "date": "2026-12-16",
+  "mode": "build"
+ }
+]
