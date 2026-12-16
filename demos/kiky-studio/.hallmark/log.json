@@ -1,0 +1,36 @@
+[
+ {
+  "shape": "custom lacquer night page",
+  "theme": "custom brand Kiky Studio",
+  "axes": "dark/high-contrast-serif/chromatic-gold",
+  "hero": "logo medallion centred in gold story frame",
+  "nav": "edge wordmark, links, Reservar",
+  "footer": "one line",
+  "imagery": "owner instagram photos",
+  "photos": [
+   "antes-despues",
+   "melena",
+   "pestanas",
+   "unas"
+  ],
+  "entry": "none",
+  "fingerprint": "black-gold-skin-band",
+  "sections": [
+   "hero",
+   "proof",
+   "carta",
+   "mas",
+   "resenas",
+   "visita",
+   "footer"
+  ],
+  "signature": "gold story hairline frame",
+  "waived": [
+   "6b",
+   "42"
+  ],
+  "prompt": "Kiky Studio estetica avanzada demo",
+  "date": "2026-12-16",
+  "mode": "build"
+ }
+]

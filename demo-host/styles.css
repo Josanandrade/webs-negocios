@@ -1,8 +1,10 @@
 /* Hallmark · shape: custom (lacquer night page, a skin-toned price band) · genre: editorial · theme: brand (Kiky Studio logo, user-supplied 2026-12-16)
- * paper: oklch(14.5% 0.009 75) · accent: oklch(75% 0.12 80) · display: Antic Didone · body: Josefin Sans · hero: the KS medallion melted into a black field, centred stack below it · nav: edge-aligned wordmark, four links and one action, static · footer: one line, wordmark, address and Instagram · signature: the gold hairline frame of her own Instagram stories, drawn inside every photograph and across each seam
+ * paper: oklch(14.5% 0.009 75) · accent: oklch(75% 0.12 80) · display: Antic Didone · body: Josefin Sans · hero: the KS medallion melted into a black field inside her gold story frame, centred stack below it · nav: edge-aligned wordmark, four links and one action, static · footer: one line, wordmark, address and Instagram · signature: the gold hairline frame of her own Instagram stories, drawn inside every photograph and across each seam
  * axes: dark/high-contrast-serif/chromatic-gold · posture: full palette (night field, skin band from her story backgrounds, gold signal from the logo) · contrast: pass · fold: pass · copy: verbatim (service names and prices from Booksy, reviews quoted literally) · job: book · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: H, the price list is long; split it into four tabs and moved the neuromodulator rows beside the before and after photo */
 /* Hallmark · waive 6b · logo, title, lede and actions on one centred axis · the KS medallion is round and symmetric, Kiky's own logo dictates the axis */
+/* Hallmark · hero-review: fix · 5 findings · 5 resolved (stack kept centred by the round logo, frame added) */
+/* Hallmark · finish-review: subagent · round 1 recapture + 6 findings, 6 resolved · round 2 ship · 3 polish resolved · gap: none */
 /* Hallmark · dismissed 23 · the seam is a 1px gold hairline, under 1% of any viewport */
 /* Hallmark · answered F4 · the tabs are text with an underline, the only filled button is .btn */
 /* Hallmark · waive 42 · nav is wordmark, four links and Reservar, no hairline · Booksy booking is the one action of the studio */
@@ -41,9 +43,10 @@ body { font-size: 1.0625rem; line-height: 1.6; }
 
 /* Hero */
 .hero { background: var(--color-black); color: var(--color-ink); padding-block: var(--space-md) var(--space-2xl); }
-.hero__inner { display: grid; justify-items: center; text-align: center; gap: var(--space-lg); }
-.hero__logo { width: min(340px, 40svh, 66vw); height: auto; animation: settle 0.8s var(--ease-out) both; }
-.hero__title { max-width: 17ch; font-size: clamp(2.5rem, 4.2vw + 0.5rem, 4.75rem); line-height: 1.04; }
+.hero__inner { position: relative; padding-block: var(--space-xl); display: grid; justify-items: center; text-align: center; gap: var(--space-lg); }
+.hero__inner::before { content: ""; position: absolute; inset: 0 var(--gutter); border: 1px solid color-mix(in oklab, var(--color-accent) 70%, transparent); pointer-events: none; }
+.hero__logo { width: min(320px, 36svh, 62vw); height: auto; -webkit-mask-image: radial-gradient(closest-side, black 93%, transparent 100%); mask-image: radial-gradient(closest-side, black 93%, transparent 100%); animation: settle 0.8s var(--ease-out) both; }
+.hero__title { max-width: 17ch; font-size: clamp(2.125rem, 4.2vw + 0.75rem, 4.75rem); line-height: 1.04; }
 .hero__lede { max-width: 40ch; font-size: var(--text-lead); color: var(--color-ink-2); }
 .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-top: var(--space-xs); }
 @keyframes settle { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
@@ -74,7 +77,7 @@ body { font-size: 1.0625rem; line-height: 1.6; }
 .rows b { font: 400 var(--text-xl)/1 var(--font-display); color: var(--color-accent-2); min-width: 4.5ch; text-align: right; }
 
 /* Price band on skin */
-.carta { background: var(--color-skin); color: var(--color-skin-ink); padding-block: var(--section-gap-s) var(--section-gap); }
+.carta { background: var(--color-skin); color: var(--color-skin-ink); padding-block: var(--section-gap-s); }
 .carta__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-2xl); }
 .carta__head h2 { grid-column: 1 / span 7; }
 .carta__head p { grid-column: 9 / span 4; color: var(--color-skin-ink-2); }
@@ -111,7 +114,7 @@ body { font-size: 1.0625rem; line-height: 1.6; }
 .mas__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); align-items: end; }
 .mas__item { aspect-ratio: 4 / 4.4; }
 .mas__item--tall { aspect-ratio: 918 / 944; }
-.mas__item figcaption { position: absolute; left: var(--space-lg); bottom: var(--space-lg); z-index: 2; padding: var(--space-2xs) var(--space-sm); background: var(--color-black); color: var(--color-ink); font-size: var(--text-sm); }
+.mas__item figcaption { position: absolute; left: calc(var(--frame-inset) + var(--space-sm)); bottom: calc(var(--frame-inset) + var(--space-sm)); z-index: 2; padding: var(--space-2xs) var(--space-sm); background: var(--color-black); color: var(--color-ink); font-size: var(--text-sm); }
 
 /* Reviews */
 .resenas { padding-block: var(--section-gap); background: var(--color-paper); }
@@ -127,8 +130,10 @@ body { font-size: 1.0625rem; line-height: 1.6; }
 /* Visit */
 .visita { background: var(--color-paper-2); padding-block: var(--section-gap-s); }
 .visita__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; }
-.visita__text { grid-column: 1 / span 7; display: grid; gap: var(--space-xl); }
-.visita__logo { grid-column: 9 / span 4; justify-self: end; width: min(100%, 400px); }
+.visita__text { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: start; }
+.visita__text h2 { grid-column: 1 / span 5; }
+.visita__text .datos { grid-column: 7 / span 6; }
+.visita__actions { grid-column: 7 / span 6; }
 .datos { display: grid; gap: var(--space-md); margin: 0; }
 .datos div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
 .datos dt { color: var(--color-muted); font-size: var(--text-sm); }
@@ -162,8 +167,7 @@ body { font-size: 1.0625rem; line-height: 1.6; }
   .mas__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .mas__item--tall { grid-column: 1 / -1; aspect-ratio: 4 / 3.4; }
   .resenas__score, .quotes { grid-column: 1 / -1; }
-  .visita__text { grid-column: 1 / -1; }
-  .visita__logo { grid-column: 1 / -1; justify-self: center; width: min(70vw, 320px); }
+  .visita__text h2, .visita__text .datos, .visita__actions { grid-column: 1 / -1; }
   .dock { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-xs); position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky); padding: var(--space-xs) var(--space-md) calc(var(--space-xs) + env(safe-area-inset-bottom)); background: color-mix(in oklab, var(--color-black) 94%, transparent); border-top: 1px solid var(--color-rule); }
   .js .dock { visibility: hidden; opacity: 0; transform: translateY(100%); transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out), visibility 0s linear var(--dur-long); }
   .js .dock.is-on { visibility: visible; opacity: 1; transform: none; transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out), visibility 0s; }
@@ -172,6 +176,11 @@ body { font-size: 1.0625rem; line-height: 1.6; }
 @media (max-width: 40rem) {
   :root { --frame-inset: 8px; }
   .hero { padding-bottom: var(--space-xl); }
+  .hero__inner { padding-block: var(--space-lg); padding-inline: calc(var(--gutter) + var(--space-sm)); gap: var(--space-md); }
+  .hero__logo { width: min(52vw, 32svh); }
+  .hero__lede { font-size: var(--text-md); padding-inline: var(--space-sm); }
+  .tabs { flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); overflow-x: visible; }
+  .tabs button { min-height: 44px; }
   .quotes { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .quotes blockquote { text-indent: 0; }
   .mas__grid { grid-template-columns: minmax(0, 1fr); }

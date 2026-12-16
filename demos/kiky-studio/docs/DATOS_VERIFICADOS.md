@@ -17,3 +17,9 @@ Corporal (sesión / bono 6 / bono 10): Chao michelines 50/260/490 · Barriga fue
 
 ## Reseñas (texto literal Booksy)
 Jackolyn, Cristina Hernández, Yuleidi, Marta, Yolanda, Ana (ver memoria del hilo).
+
+## Demo (2026-12-16)
+- Lead Supabase 328 (creado por Claude). Tracking en demo-host/index.html.
+- Identidad: negro laca + dorado del logo KS + banda piel (#f7d2bf, fondo de sus stories). Antic Didone + Josefin Sans (autoalojadas).
+- Fotos: las 5 imágenes de Instagram que pasó Jose (logo recortado en círculo; antes/después entrecejo; pestañas, uñas y melena recortadas dentro de su marco dorado).
+- Pendiente: horario semanal completo, teléfono/WhatsApp, confirmar Evangelista 30 vs 14, si hace pestañas/uñas/pelo (no están en Booksy), y si las fotos de melena y uñas son suyas.
