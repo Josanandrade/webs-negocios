@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La escalera del día</title>
+<meta name="claude:search" content="Prototipo de juego diario de palabras en español: tres escaleras al día en las que se cambia una letra en cada paso para pasar de una palabra a otra, contrarreloj. Tiene teclado en pantalla con Ñ, pistas, pausa publicitaria simulada entre escaleras y resultado para compartir. Parecido a un juego de palabras diario tipo escalera de Lewis Carroll.">
+<meta name="description" content="Tres escaleras de palabras cada día. Cambia una letra en cada paso y llega a la palabra final en el menor tiempo. Juega por tu provincia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#17153b);--card:light-dark(#fffdf5,#24215a);--ink:light-dark(#17153b,#fff6d6);--mute:light-dark(#4a4670,#c9c3f0);--acc:#ff5a36;--ok:light-dark(#1e9e6a,#3ddc97);--rung:light-dark(#17153b,#ffd23f);--key:light-dark(#fff,#33307a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 10px}
+.logo{font:800 22px/1 Rubik,sans-serif;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.logo svg{flex:none}
+.num{font:700 13px Rubik,sans-serif;background:var(--ink);color:var(--bg);padding:4px 9px;border-radius:99px}
+main{flex:1;display:flex;flex-direction:column}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 var(--ink)}
+h1{font:800 clamp(30px,8vw,42px)/1.05 Rubik,sans-serif;margin:6px 0 10px;letter-spacing:-1px}
+h2{font:800 24px/1.1 Rubik,sans-serif;margin:0 0 8px}
+p{margin:0 0 12px}
+.big{font-size:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:3px solid var(--ink);border-radius:14px;background:var(--acc);color:#fff;font:800 19px Rubik,sans-serif;box-shadow:4px 4px 0 var(--ink);margin-top:12px}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.sec{background:var(--card);color:var(--ink)}
+.rules{list-style:none;padding:0;margin:12px 0}
+.rules li{display:flex;gap:10px;margin:8px 0;align-items:flex-start}
+.rules b{font-family:Rubik,sans-serif}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 14px/26px Rubik,sans-serif;text-align:center}
+.ex{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:700 15px Rubik,sans-serif;margin:6px 0 2px}
+.ex span{background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:1px 6px}
+.ex i{font-style:normal;color:var(--acc)}
+label{font-weight:700;display:block;margin-top:14px}
+input[type=text]{width:100%;font:700 20px Rubik,sans-serif;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);margin-top:6px;letter-spacing:2px}
+.hint{color:var(--mute);font-size:14px;margin-top:6px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.step3{display:flex;gap:6px}
+.step3 i{width:30px;height:8px;border-radius:9px;background:light-dark(#17153b33,#ffffff33)}
+.step3 i.on{background:var(--ink)}.step3 i.ok{background:var(--ok)}
+.clock{font:800 26px Rubik,sans-serif;font-variant-numeric:tabular-nums}
+.par{font-weight:700;color:var(--mute);font-size:14px}
+.ladder{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;flex:1;justify-content:center}
+.ladder::before,.ladder::after{content:"";position:absolute;top:0;bottom:0;width:6px;background:var(--rung);border-radius:6px;opacity:.9}
+.ladder::before{left:calc(50% - var(--half) - 16px)}.ladder::after{left:calc(50% + var(--half) + 10px)}
+.row{display:flex;gap:6px;position:relative;z-index:1}
+.t{width:var(--t);height:var(--t);display:grid;place-items:center;border:3px solid var(--ink);border-radius:10px;background:var(--card);font:800 calc(var(--t)*.5) Rubik,sans-serif;text-transform:uppercase;transition:transform .15s}
+.row.start .t{background:var(--ink);color:var(--bg)}
+.row.goal .t{background:var(--acc);color:#fff;border-color:var(--ink)}
+.row.step .t.m{background:var(--ok);color:#fff}
+.row.step .t.ch{box-shadow:inset 0 -6px 0 var(--acc)}
+.row.cur .t{border-style:dashed}
+.row.cur .t.f{border-style:solid;transform:scale(1.04)}
+.row.ghost .t{border-style:dotted;opacity:.35;background:transparent}
+.row.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.msg{min-height:26px;text-align:center;font-weight:700;margin:4px 0}
+.msg.err{color:var(--acc)}
+.tools{display:flex;gap:8px;margin:4px 0 8px}
+.tools button{flex:1;min-height:44px;border:3px solid var(--ink);border-radius:12px;background:var(--card);font-weight:800;font-family:Rubik,sans-serif}
+.kb{display:flex;flex-direction:column;gap:6px;user-select:none}
+.kr{display:flex;gap:5px;justify-content:center}
+.k{flex:1;max-width:44px;min-height:52px;border:2px solid var(--ink);border-radius:9px;background:var(--key);font:800 18px Rubik,sans-serif;text-transform:uppercase;padding:0}
+.k.w{max-width:76px;flex:1.6;font-size:13px}
+.k.go{background:var(--acc);color:#fff}
+.k:active{transform:translateY(2px)}
+.ad{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.adbox{border:3px dashed var(--ink);border-radius:16px;padding:28px 14px;margin:14px 0;background:light-dark(#fff9,#0003)}
+.cd{font:800 56px Rubik,sans-serif}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.res div{border:3px solid var(--ink);border-radius:12px;padding:8px;text-align:center;background:var(--bg)}
+.res b{display:block;font:800 20px Rubik,sans-serif}
+.res small{font-size:12px;color:var(--mute);display:block}
+.total{font:800 52px/1 Rubik,sans-serif;text-align:center;margin:6px 0}
+.sub{text-align:center;color:var(--mute);font-weight:700}
+pre.share{white-space:pre-wrap;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:10px;font:600 14px/1.4 ui-monospace,monospace;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:2px solid light-dark(#17153b22,#ffffff22);text-align:left}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.me td{font-weight:800;color:var(--acc)}
+.tag{display:inline-block;font-size:12px;font-weight:800;background:var(--acc);color:#fff;border-radius:99px;padding:1px 8px;vertical-align:middle}
+.stats{display:flex;gap:8px;margin:10px 0}
+.stats div{flex:1;text-align:center}.stats b{display:block;font:800 26px Rubik,sans-serif}.stats span{font-size:13px;color:var(--mute)}
+.proto{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><rect x="2" y="0" width="4" height="30" rx="2" fill="currentColor"/><rect x="20" y="0" width="4" height="30" rx="2" fill="currentColor"/><rect x="4" y="5" width="18" height="3.5" rx="1.5" fill="#ff5a36"/><rect x="4" y="13" width="18" height="3.5" rx="1.5" fill="currentColor"/><rect x="4" y="21" width="18" height="3.5" rx="1.5" fill="currentColor"/></svg>La escalera del día</div>
+  <span class="num" id="num"></span>
+</header>
+<main id="main"><p>Cargando la escalera de hoy…</p></main>
+<p class="proto">Prototipo · sin cuentas ni clasificación real todavía</p>
+</div>
+<script id="datos" type="application/json">__DATOS__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('datos').textContent);
+const SETS = {}, COM = {};
+for (const n of ['4','5']) { SETS[n] = new Set(D.palabras[n].split(' ')); COM[n] = new Set(D.comunes[n].split(' ')); }
+const ABC = 'abcdefghijklmnñopqrstuvwxyz';
+const PEN_PASO = 10, PEN_PISTA = 30, AD_SEG = 5;
+const PROV = {'01':'Álava','02':'Albacete','03':'Alicante','04':'Almería','05':'Ávila','06':'Badajoz','07':'Illes Balears','08':'Barcelona','09':'Burgos','10':'Cáceres','11':'Cádiz','12':'Castellón','13':'Ciudad Real','14':'Córdoba','15':'A Coruña','16':'Cuenca','17':'Girona','18':'Granada','19':'Guadalajara','20':'Gipuzkoa','21':'Huelva','22':'Huesca','23':'Jaén','24':'León','25':'Lleida','26':'La Rioja','27':'Lugo','28':'Madrid','29':'Málaga','30':'Murcia','31':'Navarra','32':'Ourense','33':'Asturias','34':'Palencia','35':'Las Palmas','36':'Pontevedra','37':'Salamanca','38':'Santa Cruz de Tenerife','39':'Cantabria','40':'Segovia','41':'Sevilla','42':'Soria','43':'Tarragona','44':'Teruel','45':'Toledo','46':'Valencia','47':'Valladolid','48':'Bizkaia','49':'Zamora','50':'Zaragoza','51':'Ceuta','52':'Melilla'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.toLowerCase().replace(/ñ/g,'\0').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\0/g,'ñ');
+const pad = n => String(n).padStart(2,'0');
+const hoyISO = () => { const d = new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+const fmt = ms => { const s = Math.max(0, Math.round(ms/1000)); return Math.floor(s/60)+':'+pad(s%60); };
+const store = { get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+
+// Reto del día (en el prototipo, si la fecha queda fuera de la lista, se recicla)
+const hoy = hoyISO();
+const ini = new Date(D.dias[0].fecha+'T00:00:00'), act = new Date(hoy+'T00:00:00');
+const dif = Math.round((act - ini) / 864e5);
+const DIA = D.dias[((dif % D.dias.length) + D.dias.length) % D.dias.length];
+const NUM = dif + 1;
+$('num').textContent = 'Nº ' + NUM;
+
+const KEY = 'escalera-' + hoy;
+let st = store.get(KEY, null) || (window.claude?.hot?.data?.dia === hoy ? window.claude.hot.data.st : null) || { fase:'intro', i:0, esc: DIA.retos.map(()=>({pasos:[], ms:0, pistas:0, hecho:false})), desde:null, adFin:null };
+let tecleo = '', msg = '', msgErr = false, tick = null;
+let perfil = store.get('escalera-perfil', { cp:'', jugadas:0, racha:0, ultimo:'' });
+
+const guardar = () => { store.set(KEY, st); };
+window.claude?.hot?.snapshot?.(() => ({ dia: hoy, st }));
+
+const reto = () => DIA.retos[st.i];
+const E = () => st.esc[st.i];
+const actual = () => { const p = E().pasos; return p.length ? p[p.length-1] : reto().inicio; };
+const transcurrido = i => st.esc[i].ms + (i === st.i && st.desde && st.fase === 'juego' ? Date.now() - st.desde : 0);
+const penal = i => { const e = st.esc[i], r = DIA.retos[i]; return (Math.max(0, e.pasos.length - r.minimo) * PEN_PASO + e.pistas * PEN_PISTA) * 1000; };
+const total = () => st.esc.reduce((a, _, i) => a + transcurrido(i) + penal(i), 0);
+
+function difiereUna(a, b){ if (a.length !== b.length) return false; let d = 0; for (let k=0;k<a.length;k++) if (a[k]!==b[k]) d++; return d === 1; }
+function vecinos(w, S){ const out = []; for (let k=0;k<w.length;k++) for (const c of ABC) if (c !== w[k]) { const x = w.slice(0,k)+c+w.slice(k+1); if (S.has(x)) out.push(x); } return out; }
+function siguientePista(){
+  const r = reto(), n = String(r.fin.length), S = SETS[n], C = COM[n];
+  const dist = new Map([[r.fin, 0]]), q = [r.fin];
+  while (q.length) { const x = q.shift(); if (x === actual()) break; for (const y of vecinos(x, S)) if (!dist.has(y)) { dist.set(y, dist.get(x)+1); q.push(y); } }
+  const d = dist.get(actual()); if (d == null) return null;
+  const op = vecinos(actual(), S).filter(y => dist.get(y) === d-1 && !E().pasos.includes(y));
+  op.sort((a,b) => (C.has(b)?1:0) - (C.has(a)?1:0));
+  return op[0] || null;
+}
+
+// ---------- Pantallas ----------
+function render(){
+  clearInterval(tick); tick = null;
+  if (st.fase === 'intro') return pIntro();
+  if (st.fase === 'juego') return pJuego();
+  if (st.fase === 'anuncio') return pAnuncio();
+  return pFin();
+}
+
+function pIntro(){
+  const r0 = DIA.retos[0];
+  $('main').innerHTML = `<div class="card">
+    <h1>3 escaleras.<br>1 cronómetro.</h1>
+    <p class="big">Pasa de una palabra a otra cambiando <b>una sola letra</b> en cada paso. Gana quien llega antes.</p>
+    <ul class="rules">
+      <li><span class="dot">1</span><div>Cada paso tiene que ser una palabra válida en español (valen plurales y conjugaciones).<div class="ex"><span>gato</span><i>→</i><span>pato</span><i>→</i><span>palo</span><i>→</i><span>pelo</span></div></div></li>
+      <li><span class="dot">2</span><div>Cada escalera tiene un <b>mínimo de pasos</b>. Cada paso de más suma <b>+${PEN_PASO} s</b>; cada pista, <b>+${PEN_PISTA} s</b>.</div></li>
+      <li><span class="dot">3</span><div>Las tildes no cuentan; la Ñ, sí. Hoy empiezas con <b>${esc(r0.inicio.toUpperCase())} → ${esc(r0.fin.toUpperCase())}</b>.</div></li>
+    </ul>
+    <label for="cp">Tu código postal <span class="hint">(opcional en el prototipo)</span></label>
+    <input id="cp" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="28001" value="${esc(perfil.cp)}">
+    <div class="hint" id="cpinfo">${provTexto(perfil.cp)}</div>
+    <button class="btn" id="go">Empezar</button>
+  </div>`;
+  $('cp').addEventListener('input', e => { const v = e.target.value.replace(/\D/g,'').slice(0,5); e.target.value = v; perfil.cp = v; store.set('escalera-perfil', perfil); $('cpinfo').textContent = provTexto(v); });
+  $('go').addEventListener('click', () => { st.fase = 'juego'; st.desde = Date.now(); guardar(); render(); });
+}
+function provTexto(cp){ if (!cp || cp.length < 2) return 'Con tu código postal sumarás puntos para tu provincia.'; const p = PROV[cp.slice(0,2)]; return p ? 'Jugarás por ' + p + '.' : 'Ese código postal no corresponde a ninguna provincia.'; }
+
+function pJuego(){
+  const r = reto(), e = E(), n = r.fin.length;
+  $('main').innerHTML = `
+    <div class="bar"><div><div class="step3">${DIA.retos.map((_,k)=>`<i class="${st.esc[k].hecho?'ok':k===st.i?'on':''}"></i>`).join('')}</div><div class="par">Escalera ${st.i+1} de 3 · mínimo ${r.minimo} pasos</div></div><div class="clock" id="clock" aria-live="off">0:00</div></div>
+    <div class="ladder" id="ladder" style="--t:min(58px,calc((100vw - 120px)/${n}));--half:calc((min(58px,calc((100vw - 120px)/${n})) * ${n} + ${6*(n-1)}px)/2)"></div>
+    <div class="msg ${msgErr?'err':''}" id="msg" role="status">${esc(msg)}</div>
+    <div class="tools"><button id="undo" ${e.pasos.length?'':'disabled'}>↩ Deshacer</button><button id="pista">💡 Pista +${PEN_PISTA} s</button></div>
+    <div class="kb" id="kb"></div>`;
+  dibujarEscalera();
+  const filas = ['qwertyuiop','asdfghjklñ','<zxcvbnm>'];
+  $('kb').innerHTML = filas.map(f => `<div class="kr">${[...f].map(c => c==='<' ? '<button class="k w go" data-k="enter">Subir</button>' : c==='>' ? '<button class="k w" data-k="del" aria-label="Borrar">⌫</button>' : `<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
+  $('kb').addEventListener('click', ev => { const b = ev.target.closest('[data-k]'); if (b) tecla(b.dataset.k); });
+  $('undo').addEventListener('click', () => { if (E().pasos.length) { E().pasos.pop(); tecleo=''; aviso(''); guardar(); pJuego(); } });
+  $('pista').addEventListener('click', () => { const p = siguientePista(); if (!p) return; E().pistas++; tecleo = p; aviso('Pista: prueba con ' + p.toUpperCase() + ' (+' + PEN_PISTA + ' s)'); guardar(); dibujarEscalera(); });
+  const upd = () => { const c = $('clock'); if (c) c.textContent = fmt(transcurrido(st.i) + penal(st.i)); };
+  upd(); tick = setInterval(upd, 250);
+}
+function dibujarEscalera(){
+  const r = reto(), e = E(), n = r.fin.length;
+  const fila = (w, cls, prev) => `<div class="row ${cls}">${[...Array(n)].map((_,k) => { const c = w[k] || ''; const m = cls==='step' && c === r.fin[k] ? ' m' : ''; const ch = cls==='step' && prev && c !== prev[k] ? ' ch' : ''; const f = cls==='cur' && c ? ' f' : ''; return `<div class="t${m}${ch}${f}">${esc(c)}</div>`; }).join('')}</div>`;
+  let h = fila(r.inicio, 'start'); let prev = r.inicio;
+  for (const w of e.pasos) { if (w === r.fin) break; h += fila(w, 'step', prev); prev = w; }
+  h += `<div id="cur">${fila(tecleo, 'cur')}</div>`;
+  const faltan = Math.max(0, r.minimo - 1 - e.pasos.length);
+  for (let k = 0; k < Math.min(faltan, 4); k++) h += fila('', 'ghost');
+  h += fila(r.fin, 'goal');
+  $('ladder').innerHTML = h;
+  const m = $('msg'); if (m) { m.textContent = msg; m.className = 'msg' + (msgErr ? ' err' : ''); }
+}
+function aviso(t, err){ msg = t; msgErr = !!err; const m = $('msg'); if (m) { m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); } }
+function sacudir(){ const c = $('cur')?.firstElementChild; if (c) { c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); } }
+function tecla(k){
+  if (st.fase !== 'juego') return;
+  const r = reto(), n = r.fin.length;
+  if (k === 'del') { tecleo = tecleo.slice(0,-1); aviso(''); return dibujarEscalera(); }
+  if (k === 'enter') return subir();
+  if (ABC.includes(k) && tecleo.length < n) { tecleo += k; aviso(''); dibujarEscalera(); }
+}
+function subir(){
+  const r = reto(), w = tecleo, prev = actual(), n = String(r.fin.length);
+  if (w.length < r.fin.length) { aviso('Faltan letras', true); return sacudir(); }
+  if (!difiereUna(prev, w)) { aviso('Tienes que cambiar exactamente una letra de ' + prev.toUpperCase(), true); return sacudir(); }
+  if (!SETS[n].has(w)) { aviso(w.toUpperCase() + ' no está en el diccionario', true); return sacudir(); }
+  if (w === r.inicio || E().pasos.includes(w)) { aviso('Esa palabra ya la has usado', true); return sacudir(); }
+  E().pasos.push(w); tecleo = '';
+  if (w === r.fin) return terminarEscalera();
+  aviso(w === prev ? '' : '¡Bien! Sigue subiendo'); guardar(); pJuego();
+}
+function terminarEscalera(){
+  const e = E(); e.ms += Date.now() - st.desde; st.desde = null; e.hecho = true; msg = ''; msgErr = false;
+  if (st.i < DIA.retos.length - 1) { st.fase = 'anuncio'; st.adFin = Date.now() + AD_SEG*1000; }
+  else { st.fase = 'fin'; perfilFin(); }
+  guardar(); render();
+}
+// Pausa publicitaria. En producción: adBreak({type:'next', name:'entre-escaleras', beforeAd, afterAd, adBreakDone}) de H5 Games Ads.
+function pAnuncio(){
+  const r = DIA.retos[st.i], e = st.esc[st.i];
+  $('main').innerHTML = `<div class="ad card">
+    <h2>¡Escalera ${st.i+1} completada!</h2>
+    <p class="sub">${fmt(e.ms + penal(st.i))} · ${e.pasos.length} pasos (mínimo ${r.minimo})</p>
+    <div class="adbox"><b>Pausa publicitaria</b><p class="hint">Aquí irá un anuncio corto de Google. El cronómetro está parado.</p><div class="cd" id="cd">${AD_SEG}</div></div>
+    <button class="btn" id="seguir" disabled>Siguiente escalera</button></div>`;
+  const b = $('seguir');
+  const upd = () => { const s = Math.ceil((st.adFin - Date.now())/1000); if (s <= 0) { $('cd').textContent = '✓'; b.disabled = false; clearInterval(tick); } else $('cd').textContent = s; };
+  upd(); tick = setInterval(upd, 200);
+  b.addEventListener('click', () => { st.i++; st.fase = 'juego'; st.desde = Date.now(); st.adFin = null; tecleo = ''; guardar(); render(); });
+}
+function perfilFin(){
+  if (perfil.ultimo === hoy) return;
+  const ayer = new Date(); ayer.setDate(ayer.getDate()-1);
+  const ay = ayer.getFullYear()+'-'+pad(ayer.getMonth()+1)+'-'+pad(ayer.getDate());
+  perfil.racha = perfil.ultimo === ay ? perfil.racha + 1 : 1; perfil.jugadas++; perfil.ultimo = hoy;
+  store.set('escalera-perfil', perfil);
+}
+function textoCompartir(){
+  const em = ['1️⃣','2️⃣','3️⃣'];
+  return `La escalera del día nº ${NUM} 🪜\n⏱️ ${fmt(total())}\n` + DIA.retos.map((r,i) => `${em[i]} ${st.esc[i].pasos.length}/${r.minimo} pasos · ${fmt(transcurrido(i)+penal(i))}${st.esc[i].pistas?' · 💡'+st.esc[i].pistas:''}`).join('\n') + (PROV[perfil.cp.slice(0,2)] ? `\nJuego por ${PROV[perfil.cp.slice(0,2)]}` : '') + '\nlaescaleradeldia.com';
+}
+function pFin(){
+  const prov = PROV[(perfil.cp||'').slice(0,2)];
+  const ejemplo = [['Soria',151],['Teruel',158],['Lugo',163],['Cádiz',170],['Madrid',176]];
+  const mio = Math.round(total()/1000);
+  $('main').innerHTML = `<div class="card">
+    <h2>¡Escaleras de hoy completadas!</h2>
+    <div class="total">${fmt(total())}</div>
+    <p class="sub">tiempo total con penalizaciones</p>
+    <div class="res">${DIA.retos.map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${st.esc[i].pasos.length}/${r.minimo} pasos${st.esc[i].pistas?' · '+st.esc[i].pistas+' pista':''}</small></div>`).join('')}</div>
+    <div class="stats"><div><b>${perfil.jugadas}</b><span>días jugados</span></div><div><b>${perfil.racha}</b><span>racha</span></div><div><b id="next">--:--</b><span>próxima escalera</span></div></div>
+    <pre class="share" id="share">${esc(textoCompartir())}</pre>
+    <button class="btn" id="copiar">Copiar resultado</button>
+    <details style="margin-top:12px"><summary><b>Soluciones de hoy</b></summary>${DIA.retos.map(r=>`<p class="ex">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>Clasificación de provincias <span class="tag">Ejemplo</span></h2>
+    <p class="hint">Así se verá cuando haya cuentas. Los datos de esta tabla son inventados.</p>
+    <table><tr><th>#</th><th>Provincia</th><th>Mediana</th></tr>${ejemplo.map((p,i)=>`<tr><td>${i+1}</td><td>${p[0]}</td><td>${fmt(p[1]*1000)}</td></tr>`).join('')}${prov?`<tr class="me"><td>—</td><td>${esc(prov)} (tú: ${fmt(mio*1000)})</td><td>…</td></tr>`:''}</table>
+    ${prov?'':'<p class="hint">Añade tu código postal en la portada para ver por qué provincia juegas.</p>'}
+  </div>`;
+  $('copiar').addEventListener('click', async () => { const t = textoCompartir(); try { await navigator.clipboard.writeText(t); $('copiar').textContent = '¡Copiado!'; } catch(e) { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($('share')); sel.removeAllRanges(); sel.addRange(rg); $('copiar').textContent = 'Selecciona y copia el texto'; } });
+  const upd = () => { const m = new Date(); m.setHours(24,0,0,0); const s = Math.floor((m - Date.now())/1000); const el = $('next'); if (el) el.textContent = Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60)); };
+  upd(); tick = setInterval(upd, 30000);
+}
+
+document.addEventListener('keydown', ev => {
+  if (st.fase !== 'juego' || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.tagName === 'INPUT') return;
+  if (ev.key === 'Enter') { ev.preventDefault(); tecla('enter'); }
+  else if (ev.key === 'Backspace') { ev.preventDefault(); tecla('del'); }
+  else { const k = norm(ev.key); if (k.length === 1 && ABC.includes(k)) tecla(k); }
+});
+render();
+}
+</script>
+</body>
+</html>
