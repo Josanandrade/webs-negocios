@@ -89,6 +89,16 @@ tr.me td{font-weight:800;color:var(--acc)}
 .tag{display:inline-block;font-size:12px;font-weight:800;background:var(--acc);color:#fff;border-radius:99px;padding:1px 8px;vertical-align:middle}
 .stats{display:flex;gap:8px;margin:10px 0}
 .stats div{flex:1;text-align:center}.stats b{display:block;font:800 26px Rubik,sans-serif}.stats span{font-size:13px;color:var(--mute)}
+input[type=email]{width:100%;font:600 17px Nunito,sans-serif;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);margin-top:6px}
+input.u{letter-spacing:0;font-size:17px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:600;font-size:14px;margin-top:12px}
+.chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.reg{border-color:var(--acc)}
+.reg h2{margin-bottom:4px}
+.o{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:12px 0 0}.o::before,.o::after{content:"";flex:1;height:2px;background:light-dark(#17153b22,#ffffff22)}
+.btn.g{background:var(--card);color:var(--ink);font:700 17px Nunito,sans-serif}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;font:600 14px Nunito,sans-serif;display:block;margin:10px auto 0;padding:6px}
+.ok-box{border:3px solid var(--ok);border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:700}
 .proto{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -100,7 +110,7 @@ tr.me td{font-weight:800;color:var(--acc)}
   <span class="num" id="num"></span>
 </header>
 <main id="main"><p>Cargando la escalera de hoy…</p></main>
-<p class="proto">Prototipo · sin cuentas ni clasificación real todavía</p>
+<p class="proto">Prototipo · las cuentas son simuladas (se guardan solo en este navegador) y la clasificación es de ejemplo</p>
 </div>
 <script id="datos" type="application/json">__DATOS__</script>
 <script>
@@ -131,6 +141,9 @@ const KEY = 'escalera-' + hoy;
 let st = store.get(KEY, null) || (window.claude?.hot?.data?.dia === hoy ? window.claude.hot.data.st : null) || { fase:'intro', i:0, esc: DIA.retos.map(()=>({pasos:[], ms:0, pistas:0, hecho:false})), desde:null, adFin:null };
 let tecleo = '', msg = '', msgErr = false, tick = null;
 let perfil = store.get('escalera-perfil', { cp:'', jugadas:0, racha:0, ultimo:'' });
+// Cuenta simulada: { usuario, email, cp, creada:'AAAA-MM-DD' }. En producción: Supabase Auth (usuario anónimo que se convierte en cuenta con email).
+let cuenta = store.get('escalera-cuenta', null);
+let regOculto = false;
 
 const guardar = () => { store.set(KEY, st); };
 window.claude?.hot?.snapshot?.(() => ({ dia: hoy, st }));
@@ -172,13 +185,16 @@ function pIntro(){
       <li><span class="dot">2</span><div>Cada escalera tiene un <b>mínimo de pasos</b>. Cada paso de más suma <b>+${PEN_PASO} s</b>; cada pista, <b>+${PEN_PISTA} s</b>.</div></li>
       <li><span class="dot">3</span><div>Las tildes no cuentan; la Ñ, sí. Las palabras de hoy se descubren al pulsar <b>Empezar</b>, y el cronómetro arranca en ese momento.</div></li>
     </ul>
+    ${cuenta ? `<div class="ok-box">Juegas como <b>@${esc(cuenta.usuario)}</b> por <b>${esc(PROV[cuenta.cp.slice(0,2)])}</b>. Tu tiempo de hoy contará para la clasificación.</div>` : `
     <label for="cp">Tu código postal <span class="hint">(España)</span></label>
     <input id="cp" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="28001" value="${esc(perfil.cp)}">
-    <div class="hint" id="cpinfo">${provTexto(perfil.cp)}</div>
-    <button class="btn" id="go" ${cpValido(perfil.cp)?'':'disabled'}>Empezar</button>
+    <div class="hint" id="cpinfo">${provTexto(perfil.cp)}</div>`}
+    <button class="btn" id="go" ${cuenta || cpValido(perfil.cp)?'':'disabled'}>Empezar</button>
+    ${cuenta ? '' : '<p class="hint">Puedes jugar sin cuenta. Al terminar te diremos cómo hacer que tu tiempo cuente para tu provincia.</p>'}
   </div>`;
-  $('cp').addEventListener('input', e => { const v = e.target.value.replace(/\D/g,'').slice(0,5); e.target.value = v; perfil.cp = v; store.set('escalera-perfil', perfil); $('cpinfo').textContent = provTexto(v); $('cpinfo').classList.toggle('bad', v.length===5 && !cpValido(v)); $('go').disabled = !cpValido(v); });
-  $('go').addEventListener('click', () => { if (!cpValido(perfil.cp)) return; st.fase = 'juego'; st.desde = Date.now(); guardar(); render(); });
+  if (cuenta) { perfil.cp = cuenta.cp; }
+  else   $('cp').addEventListener('input', e => { const v = e.target.value.replace(/\D/g,'').slice(0,5); e.target.value = v; perfil.cp = v; store.set('escalera-perfil', perfil); $('cpinfo').textContent = provTexto(v); $('cpinfo').classList.toggle('bad', v.length===5 && !cpValido(v)); $('go').disabled = !cpValido(v); });
+  $('go').addEventListener('click', () => { if (!cuenta && !cpValido(perfil.cp)) return; st.fase = 'juego'; st.desde = Date.now(); guardar(); render(); });
 }
 // CP español: 5 cifras y las dos primeras de 01 a 52 (provincia). Los que acaban en 000 no se usan para repartos.
 function cpValido(cp){ return /^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/.test(cp||'') && !/000$/.test(cp); }
@@ -279,15 +295,58 @@ function pFin(){
     <button class="btn" id="copiar">Copiar resultado</button>
     <details style="margin-top:12px"><summary><b>Soluciones de hoy</b></summary>${DIA.retos.map(r=>`<p class="ex">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
   </div>
+  ${tarjetaCuenta(prov)}
   <div class="card" style="margin-top:16px">
     <h2>Clasificación de provincias <span class="tag">Ejemplo</span></h2>
     <p class="hint">Así se verá cuando haya cuentas. Los datos de esta tabla son inventados.</p>
-    <table><tr><th>#</th><th>Provincia</th><th>Mediana</th></tr>${ejemplo.map((p,i)=>`<tr><td>${i+1}</td><td>${p[0]}</td><td>${fmt(p[1]*1000)}</td></tr>`).join('')}${prov?`<tr class="me"><td>—</td><td>${esc(prov)} (tú: ${fmt(mio*1000)})</td><td>…</td></tr>`:''}</table>
-    ${prov?'':'<p class="hint">Añade tu código postal en la portada para ver por qué provincia juegas.</p>'}
+    <table><tr><th>#</th><th>Provincia</th><th>Mediana</th></tr>${ejemplo.map((p,i)=>`<tr><td>${i+1}</td><td>${p[0]}</td><td>${fmt(p[1]*1000)}</td></tr>`).join('')}${prov?`<tr class="me"><td>—</td><td>${esc(prov)} (${cuenta?'@'+esc(cuenta.usuario):'tú'}: ${fmt(mio*1000)}${cuenta?'':' · no cuenta'})</td><td>…</td></tr>`:''}</table>
   </div>`;
+  enlazarCuenta();
   $('copiar').addEventListener('click', async () => { const t = textoCompartir(); try { await navigator.clipboard.writeText(t); $('copiar').textContent = '¡Copiado!'; } catch(e) { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($('share')); sel.removeAllRanges(); sel.addRange(rg); $('copiar').textContent = 'Selecciona y copia el texto'; } });
   const upd = () => { const m = new Date(); m.setHours(24,0,0,0); const s = Math.floor((m - Date.now())/1000); const el = $('next'); if (el) el.textContent = Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60)); };
   upd(); tick = setInterval(upd, 30000);
+}
+
+// ---------- Registro tras la partida (simulado) ----------
+const usuarioValido = u => /^[a-z0-9_]{3,20}$/i.test(u);
+const emailValido = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+function tarjetaCuenta(prov){
+  if (cuenta) return `<div class="card" style="margin-top:16px"><div class="ok-box" style="margin:0">✅ Tu ${fmt(total())} cuenta para <b>${esc(PROV[cuenta.cp.slice(0,2)])}</b> como <b>@${esc(cuenta.usuario)}</b>.${cuenta.creada===hoy?' Te hemos enviado un enlace a '+esc(cuenta.email)+' para confirmar la cuenta (simulado).':''}</div></div>`;
+  if (regOculto) return `<div class="card" style="margin-top:16px"><p class="hint" style="margin:0">Tu tiempo de hoy no cuenta para la clasificación.</p><button class="btn sec" id="reabrir">Hacer que cuente</button></div>`;
+  return `<div class="card reg" style="margin-top:16px">
+    <h2>¿Quieres que tu ${fmt(total())} cuente${prov?' para '+esc(prov):''}?</h2>
+    <p class="hint" style="margin-top:0">Crea tu cuenta en 20 segundos. Sin contraseñas: te enviamos un enlace al email. Solo cuenta la primera partida del día de cada cuenta.</p>
+    <label for="ru">Nombre de usuario</label>
+    <input id="ru" class="u" type="text" maxlength="20" autocomplete="username" placeholder="ej. lucia_sevilla" autocapitalize="off" spellcheck="false">
+    <label for="re">Email</label>
+    <input id="re" type="email" autocomplete="email" placeholder="tu@email.com">
+    <label for="rc">Código postal</label>
+    <input id="rc" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" value="${esc(perfil.cp)}">
+    <div class="hint" id="rcinfo">${provTexto(perfil.cp)}</div>
+    <label class="chk"><input type="checkbox" id="rok"><span>Tengo 14 años o más y acepto las condiciones y la política de privacidad.</span></label>
+    <div class="hint bad" id="rerr" role="alert"></div>
+    <button class="btn" id="rgo">Crear cuenta y sumar</button>
+    <div class="o">o</div>
+    <button class="btn g" id="rgoogle">Continuar con Google</button>
+    <button class="link" id="rno">Ahora no</button>
+  </div>`;
+}
+function enlazarCuenta(){
+  const re = $('reabrir'); if (re) re.addEventListener('click', () => { regOculto = false; pFin(); });
+  if (!$('rgo')) return;
+  $('rc').addEventListener('input', e => { const v = e.target.value.replace(/\D/g,'').slice(0,5); e.target.value = v; $('rcinfo').textContent = provTexto(v); });
+  $('rno').addEventListener('click', () => { regOculto = true; pFin(); });
+  const crear = (usuario, email) => {
+    const cp = $('rc').value, err = $('rerr');
+    if (!usuarioValido(usuario)) return err.textContent = 'El usuario debe tener de 3 a 20 letras, números o guion bajo (sin espacios ni tildes).';
+    if (!emailValido(email)) return err.textContent = 'Revisa el email.';
+    if (!cpValido(cp)) return err.textContent = 'Pon un código postal válido de España.';
+    if (!$('rok').checked) return err.textContent = 'Marca la casilla de edad y privacidad para continuar.';
+    cuenta = { usuario, email, cp, creada: hoy }; perfil.cp = cp;
+    store.set('escalera-cuenta', cuenta); store.set('escalera-perfil', perfil); pFin();
+  };
+  $('rgo').addEventListener('click', () => crear($('ru').value.trim(), $('re').value.trim()));
+  $('rgoogle').addEventListener('click', () => { const u = $('ru').value.trim() || 'jugador_' + Math.floor(Math.random()*9000+1000); crear(u, $('re').value.trim() || u + '@gmail.com'); });
 }
 
 document.addEventListener('keydown', ev => {
