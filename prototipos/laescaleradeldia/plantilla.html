@@ -99,6 +99,10 @@ input.u{letter-spacing:0;font-size:17px}
 .btn.g{background:var(--card);color:var(--ink);font:700 17px Nunito,sans-serif}
 .link{background:none;border:0;color:var(--mute);text-decoration:underline;font:600 14px Nunito,sans-serif;display:block;margin:10px auto 0;padding:6px}
 .ok-box{border:3px solid var(--ok);border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:700}
+.cargas{display:flex;gap:6px;align-items:center;margin-top:8px}
+.cargas i{width:26px;height:26px;border-radius:7px;border:3px solid var(--ink);background:transparent}
+.cargas i.on{background:var(--ok)}
+.cargas span{margin-left:6px;font-weight:700}
 .proto{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -110,7 +114,7 @@ input.u{letter-spacing:0;font-size:17px}
   <span class="num" id="num"></span>
 </header>
 <main id="main"><p>Cargando la escalera de hoy…</p></main>
-<p class="proto">Prototipo · las cuentas son simuladas (se guardan solo en este navegador) y la clasificación es de ejemplo</p>
+<p class="proto">Prototipo · las cuentas son simuladas (se guardan solo en este navegador) y la clasificación es de ejemplo · <a href="admin.html" style="color:inherit">panel de administración</a></p>
 </div>
 <script id="datos" type="application/json">__DATOS__</script>
 <script>
@@ -119,7 +123,47 @@ const D = JSON.parse(document.getElementById('datos').textContent);
 const SETS = {}, COM = {};
 for (const n of ['4','5']) { SETS[n] = new Set(D.palabras[n].split(' ')); COM[n] = new Set(D.comunes[n].split(' ')); }
 const ABC = 'abcdefghijklmnñopqrstuvwxyz';
-const PEN_PASO = 10, PEN_PISTA = 30, AD_SEG = 5;
+const store0 = { get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+
+// ---------- Configuración (la edita el panel de administración, sin tocar el código) ----------
+// En producción se descarga del servidor al abrir la página (función config_para en Supabase).
+// En el prototipo, admin.html la guarda en este navegador (clave escalera-admin).
+const CFG_BASE = {
+  escaleras: ['4-3', '4-4', '5-5'],          // escaleras del día, en orden (letras-pasos mínimos)
+  penal_paso: 10, penal_pista: 30,           // segundos
+  anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },  // 0 = nunca
+  entreno: { activo: true, requiere_diario: true, tipos: ['4-3', '4-4', '5-4', '5-5'],
+             modo: 'intervalo', cada_horas: 3, horarios: ['09:00', '14:00', '21:00'],
+             por_recarga: 1, maximo: 3, inicial: 3 },
+  ranking: { minimo_jugadores: 15 }
+};
+const esObj = x => x && typeof x === 'object' && !Array.isArray(x);
+const fundir = (a, b) => { const o = { ...a }; for (const k in b || {}) o[k] = esObj(a[k]) && esObj(b[k]) ? fundir(a[k], b[k]) : b[k]; return o; };
+const ID = store0.get('escalera-id', null) || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); store0.set('escalera-id', v); return v; })();
+const unidad = t => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+// Cada jugador cae siempre en la misma variante de cada experimento (reparto por pesos).
+function cargarConfig(){
+  const adm = store0.get('escalera-admin', null) || {};
+  let c = fundir(CFG_BASE, adm.base), asign = {};
+  for (const ex of adm.experimentos || []) {
+    if (!ex.activo || !(ex.variantes || []).length) continue;
+    const tot = ex.variantes.reduce((a, v) => a + (+v.peso || 0), 0) || 1;
+    let u = unidad(ID + ':' + ex.id) * tot, v = ex.variantes[ex.variantes.length - 1];
+    for (const x of ex.variantes) { u -= (+x.peso || 0); if (u < 0) { v = x; break; } }
+    c = fundir(c, v.cambios); asign[ex.id] = v.nombre;
+  }
+  return { c, asign };
+}
+const { c: CFG, asign: VARIANTES } = cargarConfig();
+const PEN_PASO = CFG.penal_paso, PEN_PISTA = CFG.penal_pista, AD_SEG = CFG.anuncios.segundos;
+const EC = CFG.entreno, CARGA_MAX = EC.maximo, CARGA_MS = EC.cada_horas * 3600e3;
+
+// Métricas: en producción, cada evento va a la tabla eventos (función registrar_evento).
+function registrar(tipo, datos){
+  const ev = store0.get('escalera-eventos', []);
+  ev.push({ t: Date.now(), id: ID, tipo, var: VARIANTES, ...datos });
+  store0.set('escalera-eventos', ev.slice(-3000));
+}
 const PROV = {'01':'Álava','02':'Albacete','03':'Alicante','04':'Almería','05':'Ávila','06':'Badajoz','07':'Illes Balears','08':'Barcelona','09':'Burgos','10':'Cáceres','11':'Cádiz','12':'Castellón','13':'Ciudad Real','14':'Córdoba','15':'A Coruña','16':'Cuenca','17':'Girona','18':'Granada','19':'Guadalajara','20':'Gipuzkoa','21':'Huelva','22':'Huesca','23':'Jaén','24':'León','25':'Lleida','26':'La Rioja','27':'Lugo','28':'Madrid','29':'Málaga','30':'Murcia','31':'Navarra','32':'Ourense','33':'Asturias','34':'Palencia','35':'Las Palmas','36':'Pontevedra','37':'Salamanca','38':'Santa Cruz de Tenerife','39':'Cantabria','40':'Segovia','41':'Sevilla','42':'Soria','43':'Tarragona','44':'Teruel','45':'Toledo','46':'Valencia','47':'Valladolid','48':'Bizkaia','49':'Zamora','50':'Zaragoza','51':'Ceuta','52':'Melilla'};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -133,26 +177,30 @@ const store = { get(k, d){ try { const v = localStorage.getItem(k); return v ? J
 const hoy = hoyISO();
 const ini = new Date(D.dias[0].fecha+'T00:00:00'), act = new Date(hoy+'T00:00:00');
 const dif = Math.round((act - ini) / 864e5);
-const DIA = D.dias[((dif % D.dias.length) + D.dias.length) % D.dias.length];
+const DIA0 = D.dias[((dif % D.dias.length) + D.dias.length) % D.dias.length];
+const DIA = { ...DIA0, retos: CFG.escaleras.map(t => DIA0.tipos[t] && { ...DIA0.tipos[t], tipo: t }).filter(Boolean) };
 const NUM = dif + 1;
 $('num').textContent = 'Nº ' + NUM;
 
 const KEY = 'escalera-' + hoy;
-let st = store.get(KEY, null) || (window.claude?.hot?.data?.dia === hoy ? window.claude.hot.data.st : null) || { fase:'intro', i:0, esc: DIA.retos.map(()=>({pasos:[], ms:0, pistas:0, hecho:false})), desde:null, adFin:null };
+let modo = 'diario';
+let stDia = store.get(KEY, null) || (window.claude?.hot?.data?.dia === hoy ? window.claude.hot.data.st : null) || { fase:'intro', i:0, retos: DIA.retos, esc: DIA.retos.map(()=>({pasos:[], ms:0, pistas:0, hecho:false})), desde:null, adFin:null };
 let tecleo = '', msg = '', msgErr = false, tick = null;
 let perfil = store.get('escalera-perfil', { cp:'', jugadas:0, racha:0, ultimo:'' });
 // Cuenta simulada: { usuario, email, cp, creada:'AAAA-MM-DD' }. En producción: Supabase Auth (usuario anónimo que se convierte en cuenta con email).
 let cuenta = store.get('escalera-cuenta', null);
 let regOculto = false;
 
-const guardar = () => { store.set(KEY, st); };
-window.claude?.hot?.snapshot?.(() => ({ dia: hoy, st }));
+let st = stDia;
+const guardar = () => { if (modo === 'diario') store.set(KEY, st); else { ent.partida = st; store.set('escalera-entreno', ent); } };
+window.claude?.hot?.snapshot?.(() => ({ dia: hoy, st: stDia }));
 
-const reto = () => DIA.retos[st.i];
+const RS = () => st.retos || DIA.retos;
+const reto = () => RS()[st.i];
 const E = () => st.esc[st.i];
 const actual = () => { const p = E().pasos; return p.length ? p[p.length-1] : reto().inicio; };
 const transcurrido = i => st.esc[i].ms + (i === st.i && st.desde && st.fase === 'juego' ? Date.now() - st.desde : 0);
-const penal = i => { const e = st.esc[i], r = DIA.retos[i]; return (Math.max(0, e.pasos.length - r.minimo) * PEN_PASO + e.pistas * PEN_PISTA) * 1000; };
+const penal = i => { const e = st.esc[i], r = RS()[i]; return (Math.max(0, e.pasos.length - r.minimo) * PEN_PASO + e.pistas * PEN_PISTA) * 1000; };
 const total = () => st.esc.reduce((a, _, i) => a + transcurrido(i) + penal(i), 0);
 
 function difiereUna(a, b){ if (a.length !== b.length) return false; let d = 0; for (let k=0;k<a.length;k++) if (a[k]!==b[k]) d++; return d === 1; }
@@ -172,13 +220,13 @@ function render(){
   clearInterval(tick); tick = null;
   if (st.fase === 'intro') return pIntro();
   if (st.fase === 'juego') return pJuego();
-  if (st.fase === 'anuncio') return pAnuncio();
-  return pFin();
+  if (st.fase === 'anuncio') return modo === 'diario' ? pAnuncio() : pAnuncioEnt();
+  return modo === 'diario' ? pFin() : pFinEnt();
 }
 
 function pIntro(){
   $('main').innerHTML = `<div class="card">
-    <h1>3 escaleras.<br>1 cronómetro.</h1>
+    <h1>${RS().length} escalera${RS().length>1?'s':''}.<br>1 cronómetro.</h1>
     <p class="big">Pasa de una palabra a otra cambiando <b>una sola letra</b> en cada paso. Gana quien llega antes.</p>
     <ul class="rules">
       <li><span class="dot">1</span><div>Cada paso tiene que ser una palabra válida en español (valen plurales y conjugaciones).<div class="ex"><span>gato</span><i>→</i><span>pato</span><i>→</i><span>palo</span><i>→</i><span>pelo</span></div></div></li>
@@ -194,7 +242,8 @@ function pIntro(){
   </div>`;
   if (cuenta) { perfil.cp = cuenta.cp; }
   else   $('cp').addEventListener('input', e => { const v = e.target.value.replace(/\D/g,'').slice(0,5); e.target.value = v; perfil.cp = v; store.set('escalera-perfil', perfil); $('cpinfo').textContent = provTexto(v); $('cpinfo').classList.toggle('bad', v.length===5 && !cpValido(v)); $('go').disabled = !cpValido(v); });
-  $('go').addEventListener('click', () => { if (!cuenta && !cpValido(perfil.cp)) return; st.fase = 'juego'; st.desde = Date.now(); guardar(); render(); });
+  if (!EC.requiere_diario) { $('main').insertAdjacentHTML('beforeend', tarjetaEntreno()); enlazarEntreno(); }
+  $('go').addEventListener('click', () => { if (!cuenta && !cpValido(perfil.cp)) return; registrar('dia_inicio', { escaleras: RS().map(r => r.tipo) }); st.fase = 'juego'; st.desde = Date.now(); guardar(); render(); });
 }
 // CP español: 5 cifras y las dos primeras de 01 a 52 (provincia). Los que acaban en 000 no se usan para repartos.
 function cpValido(cp){ return /^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/.test(cp||'') && !/000$/.test(cp); }
@@ -206,7 +255,7 @@ function provTexto(cp){ if (!cp) return 'Escribe tu código postal para jugar po
 function pJuego(){
   const r = reto(), e = E(), n = r.fin.length;
   $('main').innerHTML = `
-    <div class="bar"><div><div class="step3">${DIA.retos.map((_,k)=>`<i class="${st.esc[k].hecho?'ok':k===st.i?'on':''}"></i>`).join('')}</div><div class="par">Escalera ${st.i+1} de 3 · mínimo ${r.minimo} pasos</div></div><div class="clock" id="clock" aria-live="off">0:00</div></div>
+    <div class="bar"><div>${modo==='diario'?`<div class="step3">${RS().map((_,k)=>`<i class="${st.esc[k].hecho?'ok':k===st.i?'on':''}"></i>`).join('')}</div><div class="par">Escalera ${st.i+1} de ${RS().length} · mínimo ${r.minimo} pasos</div>`:`<div class="par"><span class="tag">Entrenamiento</span> no cuenta para el ranking · mínimo ${r.minimo} pasos</div>`}</div><div class="clock" id="clock" aria-live="off">0:00</div></div>
     <div class="ladder" id="ladder" style="--t:min(58px,calc((100vw - 120px)/${n}));--half:calc((min(58px,calc((100vw - 120px)/${n})) * ${n} + ${6*(n-1)}px)/2)"></div>
     <div class="msg ${msgErr?'err':''}" id="msg" role="status">${esc(msg)}</div>
     <div class="tools"><button id="undo" ${e.pasos.length?'':'disabled'}>↩ Deshacer</button><button id="pista">💡 Pista +${PEN_PISTA} s</button></div>
@@ -253,13 +302,17 @@ function subir(){
 }
 function terminarEscalera(){
   const e = E(); e.ms += Date.now() - st.desde; st.desde = null; e.hecho = true; msg = ''; msgErr = false;
-  if (st.i < DIA.retos.length - 1) { st.fase = 'anuncio'; st.adFin = Date.now() + AD_SEG*1000; }
-  else { st.fase = 'fin'; perfilFin(); }
+  registrar('escalera_fin', { modo, tipo: reto().tipo || (reto().fin.length + '-' + reto().minimo), ms: e.ms, pasos: e.pasos.length, minimo: reto().minimo, pistas: e.pistas });
+  if (st.i < RS().length - 1) {
+    if (CFG.anuncios.entre_escaleras) { st.fase = 'anuncio'; st.adFin = Date.now() + AD_SEG*1000; registrar('anuncio', { posicion: 'entre_escaleras' }); }
+    else { st.i++; st.desde = Date.now(); tecleo = ''; }
+  }
+  else { st.fase = 'fin'; if (modo === 'diario') { perfilFin(); registrar('dia_fin', { total: total() }); } else registrarEntreno(); }
   guardar(); render();
 }
 // Pausa publicitaria. En producción: adBreak({type:'next', name:'entre-escaleras', beforeAd, afterAd, adBreakDone}) de H5 Games Ads.
 function pAnuncio(){
-  const r = DIA.retos[st.i], e = st.esc[st.i];
+  const r = RS()[st.i], e = st.esc[st.i];
   $('main').innerHTML = `<div class="ad card">
     <h2>¡Escalera ${st.i+1} completada!</h2>
     <p class="sub">${fmt(e.ms + penal(st.i))} · ${e.pasos.length} pasos (mínimo ${r.minimo})</p>
@@ -278,8 +331,8 @@ function perfilFin(){
   store.set('escalera-perfil', perfil);
 }
 function textoCompartir(){
-  const em = ['1️⃣','2️⃣','3️⃣'];
-  return `La escalera del día nº ${NUM} 🪜\n⏱️ ${fmt(total())}\n` + DIA.retos.map((r,i) => `${em[i]} ${st.esc[i].pasos.length}/${r.minimo} pasos · ${fmt(transcurrido(i)+penal(i))}${st.esc[i].pistas?' · 💡'+st.esc[i].pistas:''}`).join('\n') + (PROV[perfil.cp.slice(0,2)] ? `\nJuego por ${PROV[perfil.cp.slice(0,2)]}` : '') + '\nlaescaleradeldia.com';
+  const em = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣'];
+  return `La escalera del día nº ${NUM} 🪜\n⏱️ ${fmt(total())}\n` + RS().map((r,i) => `${em[i]} ${st.esc[i].pasos.length}/${r.minimo} pasos · ${fmt(transcurrido(i)+penal(i))}${st.esc[i].pistas?' · 💡'+st.esc[i].pistas:''}`).join('\n') + (PROV[perfil.cp.slice(0,2)] ? `\nJuego por ${PROV[perfil.cp.slice(0,2)]}` : '') + '\nlaescaleradeldia.com';
 }
 function pFin(){
   const prov = PROV[(perfil.cp||'').slice(0,2)];
@@ -289,22 +342,142 @@ function pFin(){
     <h2>¡Escaleras de hoy completadas!</h2>
     <div class="total">${fmt(total())}</div>
     <p class="sub">tiempo total con penalizaciones</p>
-    <div class="res">${DIA.retos.map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${st.esc[i].pasos.length}/${r.minimo} pasos${st.esc[i].pistas?' · '+st.esc[i].pistas+' pista':''}</small></div>`).join('')}</div>
+    <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${st.esc[i].pasos.length}/${r.minimo} pasos${st.esc[i].pistas?' · '+st.esc[i].pistas+' pista':''}</small></div>`).join('')}</div>
     <div class="stats"><div><b>${perfil.jugadas}</b><span>días jugados</span></div><div><b>${perfil.racha}</b><span>racha</span></div><div><b id="next">--:--</b><span>próxima escalera</span></div></div>
     <pre class="share" id="share">${esc(textoCompartir())}</pre>
     <button class="btn" id="copiar">Copiar resultado</button>
-    <details style="margin-top:12px"><summary><b>Soluciones de hoy</b></summary>${DIA.retos.map(r=>`<p class="ex">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
+    <details style="margin-top:12px"><summary><b>Soluciones de hoy</b></summary>${RS().map(r=>`<p class="ex">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
   </div>
+  ${tarjetaEntreno()}
   ${tarjetaCuenta(prov)}
   <div class="card" style="margin-top:16px">
     <h2>Clasificación de provincias <span class="tag">Ejemplo</span></h2>
     <p class="hint">Así se verá cuando haya cuentas. Los datos de esta tabla son inventados.</p>
     <table><tr><th>#</th><th>Provincia</th><th>Mediana</th></tr>${ejemplo.map((p,i)=>`<tr><td>${i+1}</td><td>${p[0]}</td><td>${fmt(p[1]*1000)}</td></tr>`).join('')}${prov?`<tr class="me"><td>—</td><td>${esc(prov)} (${cuenta?'@'+esc(cuenta.usuario):'tú'}: ${fmt(mio*1000)}${cuenta?'':' · no cuenta'})</td><td>…</td></tr>`:''}</table>
   </div>`;
-  enlazarCuenta();
+  enlazarCuenta(); enlazarEntreno();
   $('copiar').addEventListener('click', async () => { const t = textoCompartir(); try { await navigator.clipboard.writeText(t); $('copiar').textContent = '¡Copiado!'; } catch(e) { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($('share')); sel.removeAllRanges(); sel.addRange(rg); $('copiar').textContent = 'Selecciona y copia el texto'; } });
   const upd = () => { const m = new Date(); m.setHours(24,0,0,0); const s = Math.floor((m - Date.now())/1000); const el = $('next'); if (el) el.textContent = Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60)); };
-  upd(); tick = setInterval(upd, 30000);
+  const updE = () => { const el = $('recarga'); if (el) el.textContent = textoRecarga(); };
+  upd(); updE(); tick = setInterval(() => { upd(); updE(); if ($('entrenar') && $('entrenar').disabled && ent.cargas > 0) { $('tent').outerHTML = tarjetaEntreno(); enlazarEntreno(); } }, 1000);
+}
+
+// ---------- Entrenamiento (no cuenta para la clasificación) ----------
+// En producción las escaleras y las recargas las daría el servidor (como el reto diario), para que no se puedan saltar.
+let ent = store.get('escalera-entreno', null);
+if (!ent || typeof ent.cargas !== 'number') ent = { cargas: Math.min(EC.inicial, CARGA_MAX), desde: Date.now(), hechas: 0, mejor: {}, partida: null, n: 0 };
+ent.cargas = Math.min(ent.cargas, CARGA_MAX);
+// Momentos de recarga entre dos instantes. Modo "intervalo": cada X horas desde la última recarga.
+// Modo "horarios": a las horas fijas del día (p. ej. 09:00, 14:00, 21:00), igual para todos.
+function horariosEntre(a, b){
+  const out = [], d = new Date(a); d.setHours(0,0,0,0);
+  for (; d.getTime() <= b; d.setDate(d.getDate() + 1))
+    for (const h of [...EC.horarios].sort()) { const [hh, mm] = h.split(':').map(Number); const x = new Date(d); x.setHours(hh, mm || 0, 0, 0); if (x.getTime() > a && x.getTime() <= b) out.push(x.getTime()); }
+  return out;
+}
+function proximaRecarga(){
+  if (EC.modo === 'horarios') { const n = Date.now(); return horariosEntre(n, n + 2 * 864e5)[0]; }
+  return ent.desde + CARGA_MS;
+}
+function recargar(){
+  const ahora = Date.now();
+  let veces;
+  if (EC.modo === 'horarios') { veces = horariosEntre(ent.desde, ahora).length; ent.desde = ahora; }
+  else if (ent.cargas >= CARGA_MAX) { ent.desde = ahora; return false; }
+  else { veces = Math.floor((ahora - ent.desde) / CARGA_MS); if (veces > 0) ent.desde += veces * CARGA_MS; }
+  if (veces <= 0) { store.set('escalera-entreno', ent); return false; }
+  const antes = ent.cargas;
+  ent.cargas = Math.min(CARGA_MAX, ent.cargas + veces * EC.por_recarga);
+  if (ent.cargas >= CARGA_MAX && EC.modo !== 'horarios') ent.desde = ahora;
+  store.set('escalera-entreno', ent); return ent.cargas > antes;
+}
+function textoRecarga(){
+  recargar();
+  if (ent.cargas >= CARGA_MAX) return 'Tienes el máximo acumulado (' + CARGA_MAX + ').';
+  const s = Math.max(0, Math.ceil((proximaRecarga() - Date.now()) / 1000));
+  return (EC.por_recarga > 1 ? EC.por_recarga + ' escaleras nuevas en ' : 'Nueva escalera en ') + Math.floor(s/3600) + ':' + pad(Math.floor(s%3600/60)) + ':' + pad(s%60);
+}
+// Pares del calendario diario: nunca salen en el entrenamiento (así no se adelantan retos).
+const PARES_DIARIOS = new Set(D.dias.flatMap(d => Object.values(d.tipos).flatMap(r => [r.inicio+'>'+r.fin, r.fin+'>'+r.inicio])));
+function azar(semilla){ let h = 2166136261; for (const c of semilla) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1e9) / 1e9; }; }
+function bfs(desde, S){ const dist = new Map([[desde, 0]]), padre = new Map(), q = [desde]; while (q.length) { const x = q.shift(); for (const y of vecinos(x, S)) if (!dist.has(y)) { dist.set(y, dist.get(x)+1); padre.set(y, x); q.push(y); } } return { dist, padre }; }
+function escaleraEntreno(semilla){
+  const rnd = azar(semilla);
+  const tipos = EC.tipos.map(t => t.split('-').map(Number)).filter(([n]) => SETS[n]);
+  for (let intento = 0; intento < 200; intento++) {
+    const [n, k] = tipos[Math.floor(rnd() * tipos.length)];
+    const C = COM[n], S = SETS[n], lista = [...C];
+    const ini = lista[Math.floor(rnd() * lista.length)];
+    const total = bfs(ini, S).dist, com = bfs(ini, C);
+    const fines = lista.filter(w => total.get(w) === k && com.dist.get(w) === k && !PARES_DIARIOS.has(ini+'>'+w));
+    if (!fines.length) continue;
+    const fin = fines[Math.floor(rnd() * fines.length)];
+    const sol = [fin]; while (sol[0] !== ini) sol.unshift(com.padre.get(sol[0]));
+    return { inicio: ini, fin, minimo: k, solucion: sol };
+  }
+  return null;
+}
+function tarjetaEntreno(){
+  if (!EC.activo) return '';
+  recargar();
+  const c = ent.cargas;
+  return `<div class="card" id="tent" style="margin-top:16px">
+    <h2>Entrenamiento <span class="tag">no cuenta</span></h2>
+    <p class="hint" style="margin-top:0">Escaleras extra para practicar. ${EC.modo === 'horarios' ? (EC.por_recarga > 1 ? EC.por_recarga + ' nuevas' : 'Una nueva') + ' a las ' + EC.horarios.join(', ') : 'Se recarga' + (EC.por_recarga > 1 ? 'n ' + EC.por_recarga : ' una') + ' cada ' + EC.cada_horas + ' h'} (máximo ${CARGA_MAX}).</p>
+    <div class="cargas" aria-label="${c} de ${CARGA_MAX} disponibles">${[...Array(CARGA_MAX)].map((_,k)=>`<i class="${k<c?'on':''}"></i>`).join('')}<span><b>${c}</b> de ${CARGA_MAX} disponibles</span></div>
+    <p class="hint" id="recarga">${textoRecarga()}</p>
+    <button class="btn sec" id="entrenar" ${c>0?'':'disabled'}>${c>0?'Entrenar':'Sin escaleras: vuelve más tarde'}</button>
+  </div>`;
+}
+function enlazarEntreno(){ const b = $('entrenar'); if (b) b.addEventListener('click', empezarEntreno); }
+function empezarEntreno(){
+  recargar(); if (ent.cargas <= 0) return;
+  const r = escaleraEntreno(hoy + '#' + (ent.n || 0)); if (!r) return;
+  if (ent.cargas === CARGA_MAX && EC.modo !== 'horarios') ent.desde = Date.now();
+  ent.cargas--;
+  ent.n = (ent.n || 0) + 1;
+  // Pausa publicitaria antes de la escalera de entrenamiento, cada N entrenamientos (configurable).
+  const cada = CFG.anuncios.antes_entreno_cada, conAnuncio = cada > 0 && (ent.n - 1) % cada === 0;
+  ent.partida = { fase: conAnuncio ? 'anuncio' : 'juego', i: 0, retos: [{ ...r, tipo: r.fin.length + '-' + r.minimo }], esc: [{pasos:[], ms:0, pistas:0, hecho:false}], desde: conAnuncio ? null : Date.now(), adFin: Date.now() + AD_SEG*1000 };
+  registrar('entreno_inicio', { tipo: r.fin.length + '-' + r.minimo }); if (conAnuncio) registrar('anuncio', { posicion: 'antes_entreno' });
+  modo = 'entreno'; st = ent.partida; tecleo = ''; msg = ''; store.set('escalera-entreno', ent); render(); scrollTo(0, 0);
+}
+function registrarEntreno(){
+  const r = st.retos[0], t = transcurrido(0) + penal(0), clave = r.fin.length + '-' + r.minimo;
+  st.record = !ent.mejor[clave] || t < ent.mejor[clave];
+  if (st.record) ent.mejor[clave] = t;
+  ent.hechas = (ent.hechas || 0) + 1;
+}
+function volverAlDiario(){ modo = 'diario'; st = stDia; ent.partida = null; store.set('escalera-entreno', ent); render(); scrollTo(0, 0); }
+function pAnuncioEnt(){
+  $('main').innerHTML = `<div class="ad card">
+    <h2>Entrenamiento</h2>
+    <p class="sub">Una escalera extra. No cuenta para el ranking.</p>
+    <div class="adbox"><b>Pausa publicitaria</b><p class="hint">Aquí irá un anuncio corto de Google antes de la escalera.</p><div class="cd" id="cd">${AD_SEG}</div></div>
+    <button class="btn" id="seguir" disabled>Empezar</button>
+    <button class="link" id="volver">Volver a la escalera del día</button></div>`;
+  const b = $('seguir');
+  const upd = () => { const s = Math.ceil((st.adFin - Date.now())/1000); if (s <= 0) { $('cd').textContent = '✓'; b.disabled = false; clearInterval(tick); } else $('cd').textContent = s; };
+  upd(); tick = setInterval(upd, 200);
+  b.addEventListener('click', () => { st.fase = 'juego'; st.desde = Date.now(); st.adFin = null; tecleo = ''; guardar(); render(); });
+  $('volver').addEventListener('click', volverAlDiario);
+}
+function pFinEnt(){
+  const r = st.retos[0], e = st.esc[0], t = transcurrido(0) + penal(0);
+  recargar();
+  $('main').innerHTML = `<div class="card">
+    <h2>Escalera de entrenamiento completada</h2>
+    <div class="total">${fmt(t)}</div>
+    <p class="sub">${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())} · ${e.pasos.length}/${r.minimo} pasos${e.pistas?' · '+e.pistas+' pista':''}</p>
+    ${st.record?'<div class="ok-box">🏅 Tu mejor marca en escaleras de '+r.fin.length+' letras y '+r.minimo+' pasos.</div>':''}
+    <p class="ex" style="justify-content:center;margin-top:12px">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>
+    <div class="stats"><div><b>${ent.hechas}</b><span>entrenamientos</span></div><div><b>${ent.cargas}</b><span>disponibles</span></div></div>
+    <p class="hint" id="recarga" style="text-align:center">${textoRecarga()}</p>
+    <button class="btn" id="entrenar" ${ent.cargas>0?'':'disabled'}>${ent.cargas>0?'Otra escalera':'Sin escaleras: vuelve más tarde'}</button>
+    <button class="btn sec" id="volver">Volver a la escalera del día</button>
+  </div>`;
+  enlazarEntreno(); $('volver').addEventListener('click', volverAlDiario);
+  tick = setInterval(() => { const el = $('recarga'); if (el) el.textContent = textoRecarga(); if ($('entrenar').disabled && ent.cargas > 0) pFinEnt(); }, 1000);
 }
 
 // ---------- Registro tras la partida (simulado) ----------
@@ -342,7 +515,7 @@ function enlazarCuenta(){
     if (!emailValido(email)) return err.textContent = 'Revisa el email.';
     if (!cpValido(cp)) return err.textContent = 'Pon un código postal válido de España.';
     if (!$('rok').checked) return err.textContent = 'Marca la casilla de edad y privacidad para continuar.';
-    cuenta = { usuario, email, cp, creada: hoy }; perfil.cp = cp;
+    cuenta = { usuario, email, cp, creada: hoy }; registrar('registro', {}); perfil.cp = cp;
     store.set('escalera-cuenta', cuenta); store.set('escalera-perfil', perfil); pFin();
   };
   $('rgo').addEventListener('click', () => crear($('ru').value.trim(), $('re').value.trim()));
@@ -355,6 +528,8 @@ document.addEventListener('keydown', ev => {
   else if (ev.key === 'Backspace') { ev.preventDefault(); tecla('del'); }
   else { const k = norm(ev.key); if (k.length === 1 && ABC.includes(k)) tecla(k); }
 });
+registrar('sesion', { ref: document.referrer ? new URL(document.referrer).hostname : '' });
+if (ent.partida && (stDia.fase === 'fin' || !EC.requiere_diario)) { modo = 'entreno'; st = ent.partida; }
 render();
 }
 </script>

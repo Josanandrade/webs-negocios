@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · La escalera del día</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ea,#14132a);--card:light-dark(#fff,#1e1c3d);--ink:light-dark(#17153b,#f3f0ff);--mute:light-dark(#5b587a,#aaa6cc);--line:light-dark(#17153b22,#ffffff22);--acc:#ff5a36;--ok:#1f9d6b;--yel:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#17153b;color:#fff;padding:14px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1}
+header a{color:var(--yel)}
+.wrap{max-width:1080px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+section.ancho{grid-column:1/-1}
+h2{font-size:16px;margin:0 0 4px}
+p.n{color:var(--mute);font-size:13px;margin:0 0 10px}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+label span{flex:1}
+input[type=number]{width:80px}
+input[type=text]{width:200px}
+input,select,textarea{font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{width:100%;font:13px ui-monospace,monospace;min-height:60px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:6px 0}
+.chips label{border:1px solid var(--line);border-radius:99px;padding:3px 10px;border-bottom:1px solid var(--line)}
+.orden{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 0}
+button{font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.barra{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.barra .estado{flex:1;color:var(--mute);font-size:13px}
+.exp{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0}
+.exp .cab{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.var{display:grid;grid-template-columns:110px 70px 1fr 32px;gap:6px;align-items:start;margin-top:6px}
+.var input[type=text]{width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+.aviso{background:light-dark(#fff4cf,#3a3410);border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:10px}
+.err{color:var(--acc);font-size:13px}
+#met{overflow-x:auto}
+</style>
+</head>
+<body>
+<header><h1>Panel de administración · La escalera del día</h1><a href="index.html">Abrir el juego →</a></header>
+<div class="wrap" id="app"></div>
+<div class="barra"><span class="estado" id="estado"></span><button id="reset">Volver a los valores por defecto</button><button class="p" id="guardar">Guardar configuración</button></div>
+<script>
+{
+// Prototipo: la configuración se guarda en este navegador (localStorage "escalera-admin") y el juego la lee al abrirse.
+// En producción, este panel escribe en las tablas config y experimentos de Supabase (solo usuarios con rol admin)
+// y el juego la descarga al cargar: los cambios se aplican sin tocar el código ni desplegar.
+const TIPOS = ['4-3','4-4','4-5','5-4','5-5'];
+const NOMBRE_TIPO = t => { const [n,k] = t.split('-'); return `${n} letras · ${k} pasos`; };
+const BASE = {
+  escaleras: ['4-3','4-4','5-5'], penal_paso: 10, penal_pista: 30,
+  anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
+  entreno: { activo: true, requiere_diario: true, tipos: ['4-3','4-4','5-4','5-5'], modo: 'intervalo', cada_horas: 3, horarios: ['09:00','14:00','21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
+  ranking: { minimo_jugadores: 15 }
+};
+const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esObj = x => x && typeof x === 'object' && !Array.isArray(x);
+const fundir = (a, b) => { const o = { ...a }; for (const k in b || {}) o[k] = esObj(a[k]) && esObj(b[k]) ? fundir(a[k], b[k]) : b[k]; return o; };
+let adm = get('escalera-admin', null) || { base: {}, experimentos: [] };
+let c = fundir(BASE, adm.base);
+let exps = JSON.parse(JSON.stringify(adm.experimentos || []));
+const $ = id => document.getElementById(id);
+
+const num = (id, txt, v, min, max, paso) => `<label><span>${txt}</span><input type="number" id="${id}" value="${v}" min="${min}" max="${max}" step="${paso||1}"></label>`;
+const chk = (id, txt, v) => `<label><span>${txt}</span><input type="checkbox" id="${id}" ${v?'checked':''}></label>`;
+
+function pintar(){
+  $('app').innerHTML = `
+  <section>
+    <h2>Partida diaria</h2>
+    <p class="n">Escaleras que se juegan cada día, en orden. Los cambios se aplican a partir del día siguiente para no romper la clasificación del día en curso.</p>
+    <div class="orden" id="orden">${c.escaleras.map((t,i)=>`<select data-i="${i}">${TIPOS.map(x=>`<option value="${x}" ${x===t?'selected':''}>${NOMBRE_TIPO(x)}</option>`).join('')}</select>`).join('')}
+      <button id="mas" ${c.escaleras.length>=5?'disabled':''}>+</button><button id="menos" ${c.escaleras.length<=1?'disabled':''}>−</button></div>
+    ${num('penal_paso','Penalización por paso de más (s)',c.penal_paso,0,120)}
+    ${num('penal_pista','Penalización por pista (s)',c.penal_pista,0,300)}
+    ${num('minimo_jugadores','Jugadores mínimos para que puntúe una provincia',c.ranking.minimo_jugadores,1,1000)}
+  </section>
+  <section>
+    <h2>Anuncios</h2>
+    <p class="n">Posiciones de la pausa publicitaria (H5 Games Ads). La duración real la marca Google; aquí solo la espera del prototipo.</p>
+    ${chk('entre_escaleras','Entre las escaleras del día',c.anuncios.entre_escaleras)}
+    ${num('antes_entreno_cada','Antes del entrenamiento: cada N escaleras (0 = nunca)',c.anuncios.antes_entreno_cada,0,20)}
+    ${num('segundos','Duración de la pausa en el prototipo (s)',c.anuncios.segundos,0,60)}
+  </section>
+  <section>
+    <h2>Entrenamiento</h2>
+    <p class="n">Escaleras extra que no cuentan para el ranking, con un límite que se recarga.</p>
+    ${chk('e_activo','Entrenamiento activado',c.entreno.activo)}
+    ${chk('e_req','Solo después de jugar la escalera del día',c.entreno.requiere_diario)}
+    <label><span>Cómo se desbloquean</span><select id="e_modo"><option value="intervalo" ${c.entreno.modo==='intervalo'?'selected':''}>Cada X horas</option><option value="horarios" ${c.entreno.modo==='horarios'?'selected':''}>A horas fijas</option></select></label>
+    ${num('e_horas','Cada cuántas horas (modo "cada X horas")',c.entreno.cada_horas,0.25,24,0.25)}
+    <label><span>Horas fijas (modo "horas fijas")</span><input type="text" id="e_horarios" value="${esc(c.entreno.horarios.join(', '))}" placeholder="09:00, 14:00, 21:00"></label>
+    ${num('e_por','Escaleras que se desbloquean cada vez',c.entreno.por_recarga,1,10)}
+    ${num('e_max','Máximo acumulado',c.entreno.maximo,1,20)}
+    ${num('e_ini','Disponibles la primera vez',c.entreno.inicial,0,20)}
+    <div class="n" style="margin-top:8px">Tipos de escalera del entrenamiento</div>
+    <div class="chips">${TIPOS.map(t=>`<label><input type="checkbox" class="e_tipo" value="${t}" ${c.entreno.tipos.includes(t)?'checked':''}> ${NOMBRE_TIPO(t)}</label>`).join('')}</div>
+  </section>
+  <section class="ancho">
+    <h2>Experimentos A/B</h2>
+    <p class="n">Cada jugador cae siempre en la misma variante (reparto por pesos). En "cambios" se escribe solo lo que cambia respecto a la configuración de arriba, en JSON. Ejemplo: <code>{"entreno":{"cada_horas":2}}</code>.</p>
+    <div id="exps">${exps.map((e,i)=>`<div class="exp" data-i="${i}">
+      <div class="cab"><input type="text" class="x_id" value="${esc(e.id)}" placeholder="id-del-experimento"><label style="border:0"><input type="checkbox" class="x_act" ${e.activo?'checked':''}>&nbsp;activo</label><button class="x_del">Borrar</button><button class="x_var">+ variante</button></div>
+      ${e.variantes.map((v,j)=>`<div class="var" data-j="${j}"><input type="text" class="v_nom" value="${esc(v.nombre)}" placeholder="nombre"><input type="number" class="v_peso" value="${v.peso}" min="0" title="peso"><textarea class="v_cam" placeholder="{}">${esc(JSON.stringify(v.cambios||{}))}</textarea><button class="v_del" title="Borrar variante">×</button></div>`).join('')}
+    </div>`).join('') || '<p class="n">No hay experimentos.</p>'}</div>
+    <button id="nuevo">+ Nuevo experimento</button> <button id="ejemplo">+ Ejemplo: recarga cada 2 h vs 3 h</button>
+    <div class="err" id="xerr"></div>
+  </section>
+  <section class="ancho">
+    <h2>Métricas</h2>
+    <div class="aviso">En el prototipo solo se ven los eventos de <b>este navegador</b>. En producción salen de la tabla de eventos de todos los jugadores, con retención D1/D7 y por variante.</div>
+    <div id="met"></div>
+  </section>`;
+  enlazar(); metricas();
+}
+
+function leer(){
+  const n = id => +$(id).value;
+  c.penal_paso = n('penal_paso'); c.penal_pista = n('penal_pista'); c.ranking.minimo_jugadores = n('minimo_jugadores');
+  c.escaleras = [...document.querySelectorAll('#orden select')].map(s => s.value);
+  c.anuncios = { entre_escaleras: $('entre_escaleras').checked, antes_entreno_cada: n('antes_entreno_cada'), segundos: n('segundos') };
+  c.entreno = { activo: $('e_activo').checked, requiere_diario: $('e_req').checked, modo: $('e_modo').value, cada_horas: n('e_horas'),
+    horarios: $('e_horarios').value.split(/[,\s]+/).filter(h => /^\d{1,2}:\d{2}$/.test(h)).map(h => h.padStart(5,'0')),
+    por_recarga: n('e_por'), maximo: n('e_max'), inicial: n('e_ini'),
+    tipos: [...document.querySelectorAll('.e_tipo:checked')].map(x => x.value) };
+  let error = '';
+  exps = [...document.querySelectorAll('.exp')].map(d => ({
+    id: d.querySelector('.x_id').value.trim(), activo: d.querySelector('.x_act').checked,
+    variantes: [...d.querySelectorAll('.var')].map(v => { let cam = {}; try { cam = JSON.parse(v.querySelector('.v_cam').value || '{}'); } catch(e) { error = 'JSON no válido en la variante "' + v.querySelector('.v_nom').value + '".'; } return { nombre: v.querySelector('.v_nom').value.trim(), peso: +v.querySelector('.v_peso').value, cambios: cam }; })
+  }));
+  if (!c.entreno.tipos.length) error = 'Elige al menos un tipo de escalera para el entrenamiento.';
+  if (c.entreno.modo === 'horarios' && !c.entreno.horarios.length) error = 'Escribe al menos una hora fija (HH:MM).';
+  if (exps.some(e => !e.id)) error = 'Cada experimento necesita un id.';
+  return error;
+}
+function enlazar(){
+  $('mas').onclick = () => { leer(); c.escaleras.push('5-5'); pintar(); };
+  $('menos').onclick = () => { leer(); c.escaleras.pop(); pintar(); };
+  $('nuevo').onclick = () => { leer(); exps.push({ id: 'exp-' + (exps.length + 1), activo: false, variantes: [{ nombre: 'control', peso: 50, cambios: {} }, { nombre: 'variante', peso: 50, cambios: {} }] }); pintar(); };
+  $('ejemplo').onclick = () => { leer(); exps.push({ id: 'recarga-entreno', activo: true, variantes: [{ nombre: 'cada-3h', peso: 50, cambios: {} }, { nombre: 'cada-2h', peso: 50, cambios: { entreno: { cada_horas: 2 } } }] }); pintar(); };
+  document.querySelectorAll('.exp').forEach(d => {
+    const i = +d.dataset.i;
+    d.querySelector('.x_del').onclick = () => { leer(); exps.splice(i, 1); pintar(); };
+    d.querySelector('.x_var').onclick = () => { leer(); exps[i].variantes.push({ nombre: 'variante-' + (exps[i].variantes.length + 1), peso: 50, cambios: {} }); pintar(); };
+    d.querySelectorAll('.v_del').forEach(b => b.onclick = () => { leer(); exps[i].variantes.splice(+b.closest('.var').dataset.j, 1); pintar(); });
+  });
+}
+$('guardar').onclick = () => {
+  const e = leer(); $('xerr').textContent = e;
+  if (e) { $('estado').textContent = 'No se ha guardado: ' + e; return; }
+  // Se guarda solo lo que difiere de los valores por defecto.
+  adm = { base: c, experimentos: exps, guardado: new Date().toISOString() };
+  localStorage.setItem('escalera-admin', JSON.stringify(adm));
+  $('estado').textContent = 'Guardado a las ' + new Date().toLocaleTimeString('es-ES') + '. El juego lo aplicará la próxima vez que se abra.';
+};
+$('reset').onclick = () => { if (!confirm('¿Volver a la configuración por defecto y borrar los experimentos?')) return; localStorage.removeItem('escalera-admin'); adm = { base: {}, experimentos: [] }; c = fundir(BASE, {}); exps = []; pintar(); $('estado').textContent = 'Configuración por defecto restablecida.'; };
+
+function metricas(){
+  const ev = get('escalera-eventos', []);
+  if (!ev.length) { $('met').innerHTML = '<p class="n">Aún no hay eventos. Juega una partida en este navegador y vuelve.</p>'; return; }
+  const clave = e => Object.entries(e.var || {}).map(([k,v]) => k + ': ' + v).join(' · ') || 'sin experimento';
+  const grupos = {};
+  for (const e of ev) (grupos[clave(e)] ||= []).push(e);
+  const media = a => a.length ? a.reduce((x,y)=>x+y,0) / a.length : 0;
+  const fmt = ms => { const s = Math.round(ms/1000); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+  const filas = Object.entries(grupos).map(([g, es]) => {
+    const t = tipo => es.filter(e => e.tipo === tipo);
+    const dias = new Set(es.map(e => new Date(e.t).toDateString())).size;
+    const fins = t('escalera_fin');
+    return `<tr><td>${esc(g)}</td><td>${t('sesion').length}</td><td>${dias}</td><td>${(t('sesion').length / dias).toFixed(1)}</td><td>${t('dia_fin').length}</td><td>${fins.filter(e=>e.modo==='entreno').length}</td><td>${fmt(media(fins.filter(e=>e.modo==='diario').map(e=>e.ms)))}</td><td>${fmt(media(fins.filter(e=>e.modo==='entreno').map(e=>e.ms)))}</td><td>${t('anuncio').length}</td><td>${(t('anuncio').length / Math.max(1, t('sesion').length)).toFixed(1)}</td><td>${t('registro').length}</td></tr>`;
+  }).join('');
+  $('met').innerHTML = `<table><tr><th>Grupo</th><th>Sesiones</th><th>Días activos</th><th>Sesiones/día</th><th>Días completados</th><th>Entrenamientos</th><th>Escalera diaria (media)</th><th>Entrenamiento (media)</th><th>Anuncios</th><th>Anuncios/sesión</th><th>Registros</th></tr>${filas}</table>
+  <p class="n" style="margin-top:8px">${ev.length} eventos. Ingresos: Google no da ingresos por jugador; en producción se estiman con anuncios mostrados × RPM real de AdSense, o asignando un canal de anuncios distinto a cada variante.</p>`;
+}
+pintar();
+}
+</script>
+</body>
+</html>

@@ -11,8 +11,10 @@ from collections import deque
 DIC, FREQ, OUT = sys.argv[1:4]
 INICIO = datetime.date(2026, 12, 17)   # reto nº 1
 DIAS = 120
-# (longitud, pasos mínimos) de los 3 retos diarios: calentamiento, medio, difícil
-RETOS = [(4, 3), (4, 4), (5, 5)]
+# Tipos de escalera (longitud, pasos mínimos). Cada día se genera una escalera de cada tipo;
+# el panel de administración elige cuántas y cuáles se juegan (p. ej. ["4-3", "4-4", "5-5"]).
+RETOS = [(4, 3), (4, 4), (4, 5), (5, 4), (5, 5)]
+VENTANA = {4: 100, 5: 160}   # cuántas palabras recientes no se repiten como inicio/fin, por longitud
 BLOQUEO = set("puta puto puta coño pene culo joder polla nazi nazis teta tetas caca pedo mear pis follar ojete ano anal sexo cagar zorra porno mamar verga cipote chocho".split())
 
 def norm(w):
@@ -78,9 +80,11 @@ def bfs(g, a):
                 d[y] = d[x] + 1; q.append(y)
     return d
 
+GC = {n: {w: G[n][w] & comun[n] for w in comun[n] if w in G[n]} for n in G}   # grafo solo de palabras comunes
+
 def camino_comun(n, a, b, k):
     """Camino de longitud k de a a b solo por palabras comunes (o None)."""
-    gc = {w: G[n][w] & comun[n] for w in comun[n] if w in G[n]}
+    gc = GC[n]
     db = bfs(gc, b)
     if db.get(a) != k:
         return None
@@ -93,28 +97,29 @@ rnd = random.Random(20261217)
 usadas, dias = [], []
 for d in range(DIAS):
     fecha = INICIO + datetime.timedelta(days=d)
-    retos = []
+    retos = {}
     for n, k in RETOS:
-        cand = sorted(muy[n] - set(usadas[-240:]))
+        recientes = set([w for w in usadas if len(w) == n][-VENTANA[n]:])
+        cand = sorted(muy[n] - recientes)
         for _ in range(20000):
             a = rnd.choice(cand)
             da = bfs(G[n], a)
-            fin = [b for b, v in da.items() if v == k and b in muy[n] and b not in usadas[-240:]]
+            fin = [b for b, v in da.items() if v == k and b in muy[n] and b not in recientes]
             if not fin:
                 continue
             b = rnd.choice(sorted(fin))
             p = camino_comun(n, a, b, k)
             if p:
-                retos.append({"inicio": a, "fin": b, "minimo": k, "solucion": p})
+                retos[f"{n}-{k}"] = ({"inicio": a, "fin": b, "minimo": k, "solucion": p})
                 usadas += [a, b]
                 break
         else:
             raise SystemExit(f"Sin reto para {fecha} longitud {n}")
-    dias.append({"n": d + 1, "fecha": fecha.isoformat(), "retos": retos})
+    dias.append({"n": d + 1, "fecha": fecha.isoformat(), "tipos": retos})
 
 json.dump({"palabras": {str(n): " ".join(sorted(s)) for n, s in acept.items()},
            "comunes": {str(n): " ".join(sorted(s)) for n, s in comun.items()},  # preferidas para pistas
            "dias": dias}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print({n: (len(acept[n]), len(base[n]), len(comun[n]), len(muy[n])) for n in acept})
 for x in dias[:3]:
-    print(x["fecha"], [" > ".join(r["solucion"]) for r in x["retos"]])
+    print(x["fecha"], {t: " > ".join(r["solucion"]) for t, r in x["tipos"].items()})
