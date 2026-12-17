@@ -14,7 +14,7 @@
   /* Contact links: WhatsApp when the number exists */
   if (WHATSAPP_NUMBER) {
     document.querySelectorAll('[data-ig-link]').forEach((a) => {
-      a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola, quería pedir cita para micropigmentación de cejas.')}`;
+      a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola, quería pedir cita en Versátil Glow.')}`;
       a.textContent = 'Pedir cita por WhatsApp';
     });
     const send = document.querySelector('[data-send-label]');
@@ -46,6 +46,23 @@
         : `Escribe esto en el chat de Instagram: «${text}»`;
     });
   }
+
+  /* Services switcher: arrows move between tabs; without script every list shows */
+  document.querySelectorAll('[data-switch]').forEach((sw) => {
+    const tabs = [...sw.querySelectorAll('[role="tab"]')];
+    const show = (t, focus) => {
+      tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
+    });
+    show(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
+  });
 
   /* Mobile booking bar: only once the hero buttons are gone, and not over the booking card */
   const bar = document.querySelector('[data-mbar]');
