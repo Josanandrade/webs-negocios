@@ -2,15 +2,172 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>Versátil Glow · Micropigmentación de cejas</title>
+  <meta name="description" content="Micropigmentación de cejas en Versátil Glow: ves el diseño dibujado en tu cara antes de empezar.">
+  <meta name="theme-color" content="#e9e4de">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/spectral-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="nav" id="inicio">
+    <div class="container nav__bar">
+      <a class="brand" href="#inicio" aria-label="Versátil Glow, inicio">
+        <img class="brand__disc" src="assets/img/logo-av-160.webp" width="44" height="44" alt="">
+        <span class="brand__name">Versátil Glow</span>
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#trabajo">Antes y después</a>
+        <a href="#cejas">Cejas</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <a class="btn btn--line nav__cta" href="#cita">Pedir cita</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="air" data-air aria-hidden="true"></canvas>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title" data-reveal style="--i:0">Tus cejas, dibujadas antes de pigmentar.</h1>
+          <p class="lead" data-reveal style="--i:1">Micropigmentación de cejas: ves el diseño en tu cara antes de empezar.</p>
+          <div class="hero__actions" data-reveal style="--i:2" data-hero-actions>
+            <a class="btn btn--line" href="https://ig.me/m/versatil.glow" target="_blank" rel="noopener" data-ig-link>Pedir cita por Instagram</a>
+            <a class="link" href="#trabajo">Ver antes y después</a>
+          </div>
+        </div>
+        <figure class="print print--hero" data-reveal style="--i:1">
+          <div class="print__mat stock">
+            <div class="print__win" data-slot="diseno-antes" data-alt="Ceja con el diseño dibujado en lápiz blanco antes de pigmentar" style="aspect-ratio: 1150 / 668">
+              <img src="assets/img/diseno-antes-960.webp" srcset="assets/img/diseno-antes-480.webp 480w, assets/img/diseno-antes-960.webp 960w" sizes="(min-width: 60rem) 400px, 88vw" width="1150" height="668" alt="Antes: la ceja con el diseño dibujado en lápiz blanco, con las líneas de inicio, arco y cola" fetchpriority="high">
+            </div>
+            <p class="print__label"><span>Antes, con el diseño en lápiz blanco</span></p>
+            <div class="print__win" data-slot="diseno-despues" data-alt="La misma ceja ya micropigmentada" style="aspect-ratio: 1150 / 689">
+              <img src="assets/img/diseno-despues-960.webp" srcset="assets/img/diseno-despues-480.webp 480w, assets/img/diseno-despues-960.webp 960w" sizes="(min-width: 60rem) 400px, 88vw" width="1150" height="689" alt="Después: la misma ceja micropigmentada siguiendo el diseño">
+            </div>
+            <p class="print__label"><span>Después</span><span class="print__muted">Trabajo de Versátil Glow</span></p>
+          </div>
+        </figure>
+      </div>
+      <button class="air__toggle" type="button" data-air-toggle>Pausar fondo</button>
+    </section>
+
+    <section class="statement paper" aria-labelledby="statement-title">
+      <div class="container statement__grid">
+        <h2 id="statement-title" class="statement__line" data-reveal>El trazo blanco marca dónde empieza, sube y termina cada ceja.</h2>
+        <p class="statement__text dropcap" data-reveal style="--i:1">Las líneas de la foto son ese mapa. Se miden el inicio, el arco y la cola sobre la cara de la clienta y, cuando la forma está decidida, se trabaja con pigmento siguiendo el dibujo.</p>
+      </div>
+    </section>
+
+    <section class="work paper" id="trabajo" aria-labelledby="work-title">
+      <div class="container work__grid">
+        <figure class="print print--work" data-reveal>
+          <div class="print__mat stock print__pair">
+            <div class="print__cell">
+              <div class="print__win" data-slot="pelo-antes" data-alt="Ceja antes del tratamiento" style="aspect-ratio: 600 / 1000">
+                <img src="assets/img/pelo-antes-600.webp" srcset="assets/img/pelo-antes-480.webp 480w, assets/img/pelo-antes-600.webp 600w" sizes="(min-width: 60rem) 26vw, 44vw" width="600" height="1000" alt="Antes: ceja poco poblada, con huecos hacia la cola" loading="lazy">
+              </div>
+              <p class="print__label"><span>Antes</span></p>
+            </div>
+            <div class="print__cell">
+              <div class="print__win" data-slot="pelo-despues" data-alt="La misma ceja después" style="aspect-ratio: 600 / 1000">
+                <img src="assets/img/pelo-despues-600.webp" srcset="assets/img/pelo-despues-480.webp 480w, assets/img/pelo-despues-600.webp 600w" sizes="(min-width: 60rem) 26vw, 44vw" width="600" height="1000" alt="Después: la misma ceja más poblada y definida hasta la cola" loading="lazy">
+              </div>
+              <p class="print__label"><span>Después</span><span class="print__muted">Trabajo de Versátil Glow</span></p>
+            </div>
+          </div>
+        </figure>
+        <div class="work__side">
+          <h2 id="work-title" data-reveal>La misma ceja, antes y después.</h2>
+          <p data-reveal style="--i:1">Más densidad donde faltaba pelo y una línea limpia hasta la cola, sin perder el aire natural de la ceja.</p>
+          <a class="link" href="https://www.instagram.com/versatil.glow/" target="_blank" rel="noopener" data-reveal style="--i:2">Más trabajos en @versatil.glow</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="brows paper" id="cejas" aria-labelledby="brows-title">
+      <div class="container brows__grid">
+        <div class="brows__head">
+          <h2 id="brows-title" data-reveal>Se dibuja, se pigmenta y se revisa.</h2>
+        </div>
+        <dl class="ruled brows__list">
+          <div data-reveal style="--i:1"><dt>Diseño</dt><dd>Se dibuja sobre tu piel con lápiz blanco y se ajusta contigo.</dd></div>
+          <div data-reveal style="--i:2"><dt>Pigmento</dt><dd>Se trabaja siguiendo ese dibujo, en un tono elegido para ti.</dd></div>
+          <div data-reveal style="--i:3"><dt>Revisión</dt><dd>Con la piel ya curada, se revisa y se retoca lo necesario.</dd></div>
+          <div data-reveal style="--i:4"><dt>Precio</dt><dd><span class="fill" data-fill="precio">precio por confirmar</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="faq paper" id="preguntas" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <h2 id="faq-title" data-reveal>Antes de reservar.</h2>
+        <dl class="faq__list">
+          <div data-reveal style="--i:1"><dt>¿Puedo ver la forma antes de empezar?</dt><dd>Sí. Se dibuja sobre tu cara y no se pigmenta nada sin tu visto bueno.</dd></div>
+          <div data-reveal style="--i:2"><dt>¿Cuánto dura?</dt><dd>Suele durar entre uno y dos años, según la piel y los cuidados.</dd></div>
+          <div data-reveal style="--i:3"><dt>¿Qué cuidados hay después?</dt><dd>Los primeros días, limpia y seca, sin sol directo ni maquillaje.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="cita" id="cita" aria-labelledby="cita-title">
+      <div class="container cita__grid">
+        <div class="cita__mark" data-reveal>
+          <img src="assets/img/logo-av-512.png" width="512" height="512" alt="Logotipo de Versátil Glow: monograma AV en un círculo marfil" loading="lazy">
+        </div>
+        <form class="card stock" data-booking novalidate data-reveal style="--i:1">
+          <h2 id="cita-title" class="card__title">Pide tu cita.</h2>
+          <p class="card__note">Estudio en <span class="fill fill--card" data-fill="localidad">localidad por confirmar</span></p>
+          <div class="field">
+            <label for="b-name">Tu nombre</label>
+            <input id="b-name" name="nombre" type="text" autocomplete="given-name" required>
+          </div>
+          <fieldset class="seg">
+            <legend>Qué te interesa</legend>
+            <div class="seg__row">
+              <input type="radio" name="motivo" id="m1" value="micropigmentación de cejas" checked><label for="m1">Cejas</label>
+              <input type="radio" name="motivo" id="m2" value="un retoque de cejas"><label for="m2">Retoque</label>
+              <input type="radio" name="motivo" id="m3" value="una consulta"><label for="m3">Una consulta</label>
+            </div>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Cuándo te viene mejor</legend>
+            <div class="seg__row">
+              <input type="radio" name="cuando" id="c1" value="por la mañana" checked><label for="c1">Mañanas</label>
+              <input type="radio" name="cuando" id="c2" value="por la tarde"><label for="c2">Tardes</label>
+              <input type="radio" name="cuando" id="c3" value="cuando haya hueco"><label for="c3">Me da igual</label>
+            </div>
+          </fieldset>
+          <button class="btn btn--line card__send" type="submit" data-send-label>Enviar por Instagram</button>
+          <p class="card__help" id="b-help" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <footer class="close">
+    <div class="container close__grid">
+      <p class="close__sign">Un saludo,<br>Versátil Glow</p>
+      <div class="close__meta">
+        <a class="link" href="https://www.instagram.com/versatil.glow/" target="_blank" rel="noopener">Instagram @versatil.glow</a>
+        <p>Fotografías: trabajos de Versátil Glow.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mbar" data-mbar>
+    <a class="btn btn--line" href="https://ig.me/m/versatil.glow" target="_blank" rel="noopener" data-ig-link>Pedir cita por Instagram</a>
+  </div>
+
+  <script src="main.js" defer></script>
+  <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="333" defer></script>
 </body>
 </html>

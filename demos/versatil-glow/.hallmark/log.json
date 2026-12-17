@@ -1,0 +1,30 @@
+[
+ {
+  "shape": "catalogue (swapped: print-led single page)",
+  "theme": "atelier",
+  "axes": "light/roman-serif/warm",
+  "hero": "split, matted print right",
+  "nav": "edge-aligned",
+  "footer": "letter close",
+  "imagery": "client photographs",
+  "photos": 0,
+  "entry": "reveal 28px",
+  "fingerprint": "atelier-print-taupe-night",
+  "sections": [
+   "hero",
+   "statement",
+   "before-after",
+   "service rows",
+   "faq rows",
+   "booking on night",
+   "letter close"
+  ],
+  "signature": "white-pencil brow map as matted print",
+  "waived": [
+   "37"
+  ],
+  "prompt": "Versátil Glow micropigmentación de cejas demo",
+  "date": "2026-12-17",
+  "mode": "build"
+ }
+]
