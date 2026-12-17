@@ -2,15 +2,284 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>Nemes · Estética y tatuaje de línea fina en Sevilla</title>
+  <meta name="description" content="Nemes, el estudio de Alba Cañete en Sevilla: cejas, pestañas, micropigmentación, faciales, maderoterapia y tatuaje de línea fina. Precios y cita en Booksy.">
+  <meta name="theme-color" content="#fdfdfb">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/epilogue-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/epilogue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="slab">
+    <div class="container slab__bar">
+      <a class="brand" href="#main" aria-label="Nemes, inicio">
+        <span class="brand__name">Nemes</span>
+        <span class="brand__sub">Estética, tattoo y formaciones</span>
+      </a>
+      <nav class="slab__links" aria-label="Principal">
+        <a href="#trabajos">Trabajos</a>
+        <a href="#precios">Precios</a>
+        <a href="#resenas">Reseñas</a>
+        <a href="#estudio">Dónde estamos</a>
+      </nav>
+      <a class="btn btn--paper slab__cta" href="https://booksy.com/es-es/dl/show-business/180670" target="_blank" rel="noopener">Reservar en Booksy</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title" data-reveal>Cejas, pestañas y tatuaje de línea fina.</h1>
+          <p class="lead" data-reveal style="--i:1">El estudio de Alba Cañete en Sevilla, con cita por Booksy.</p>
+          <div class="hero__actions" data-reveal style="--i:2" data-hero-actions>
+            <a class="btn btn--primary" href="https://booksy.com/es-es/dl/show-business/180670" target="_blank" rel="noopener">Reservar en Booksy</a>
+            <a class="btn btn--quiet" href="#precios">Ver todos los precios</a>
+          </div>
+        </div>
+        <div class="offers" data-reveal style="--i:1">
+          <h2 class="offers__head">Ofertas del mes</h2>
+          <ul class="ruled offers__list">
+            <li><span class="offers__name">Micropigmentación de cejas</span><span class="offers__dur">1 h 30 min</span><span class="offers__price num">140 €</span></li>
+            <li><span class="offers__name">Bono 4 sesiones madero</span><span class="offers__dur">1 h</span><span class="offers__price num">110 €</span></li>
+            <li><span class="offers__name">Bono 3 sesiones RF corporal</span><span class="offers__dur">45 min</span><span class="offers__price num">100 €</span></li>
+            <li><span class="offers__name">Bono 3 RF facial</span><span class="offers__dur">40 min</span><span class="offers__price num">80 €</span></li>
+            <li><span class="offers__name">Limpieza profunda + dermapen</span><span class="offers__dur">2 h</span><span class="offers__price num">50 €</span></li>
+          </ul>
+          <p class="offers__note">En la carta, la micropigmentación de cejas está a 160 €.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="trabajos" aria-labelledby="work-title">
+      <div class="container work__head">
+        <h2 id="work-title" data-reveal>Trabajos hechos en Nemes</h2>
+        <a class="link" href="https://www.instagram.com/nemes.beauty/" target="_blank" rel="noopener" data-reveal style="--i:1">Más en Instagram, @nemes.beauty</a>
+      </div>
+      <ul class="rail work__rail" tabindex="0" aria-label="Fotos de trabajos de Nemes">
+        <li class="work__item">
+          <figure class="photo" data-slot="trabajo-1" data-alt="Trabajo de Nemes, foto 1 de su perfil de Booksy">
+            <img src="https://d375139ucebi94.cloudfront.net/region2/es/180670/inspiration/b64ab4c91bfc4c81b7f52ef42524ec-nemes-estetica-tattoo-y-formac-inspiration-0ea27618eb404cfc9164123952abc5-booksy.jpeg?size=720x720" width="720" height="720" alt="Trabajo de Nemes, foto 1 de su perfil de Booksy" loading="lazy">
+          </figure>
+        </li>
+        <li class="work__item">
+          <figure class="photo" data-slot="trabajo-2" data-alt="Trabajo de Nemes, foto 2 de su perfil de Booksy">
+            <img src="https://d375139ucebi94.cloudfront.net/region2/es/180670/inspiration/6356df26db20436fb7a57919d3686b-nemes-estetica-tattoo-y-formac-inspiration-23da0d91d164479a97c94e4e63317c-booksy.jpeg?size=720x720" width="720" height="720" alt="Trabajo de Nemes, foto 2 de su perfil de Booksy" loading="lazy">
+          </figure>
+        </li>
+        <li class="work__item">
+          <figure class="photo" data-slot="trabajo-3" data-alt="Trabajo de Nemes, foto 3 de su perfil de Booksy">
+            <img src="https://d375139ucebi94.cloudfront.net/region2/es/180670/inspiration/fb7399ae042648e7bdb9d733e6f844-nemes-estetica-tattoo-y-formac-inspiration-cb4b6e00e22842e3aac390900f75a9-booksy.jpeg?size=720x720" width="720" height="720" alt="Trabajo de Nemes, foto 3 de su perfil de Booksy" loading="lazy">
+          </figure>
+        </li>
+        <li class="work__item">
+          <figure class="photo" data-slot="trabajo-4" data-alt="Trabajo de Nemes, foto 4 de su perfil de Booksy">
+            <img src="https://d375139ucebi94.cloudfront.net/region2/es/180670/inspiration/60761c86f7ff4c15b1722dfd96df50-nemes-estetica-tattoo-y-formac-inspiration-fa066b223a584ac394ad09a0efcaed-booksy.jpeg?size=720x720" width="720" height="720" alt="Trabajo de Nemes, foto 4 de su perfil de Booksy" loading="lazy">
+          </figure>
+        </li>
+        <li class="work__item">
+          <figure class="photo" data-slot="trabajo-5" data-alt="Trabajo de Nemes, foto 5 de su perfil de Booksy">
+            <img src="https://d375139ucebi94.cloudfront.net/region2/es/180670/inspiration/950fc2dc6a8241699c6b20accc45d5-nemes-estetica-tattoo-y-formac-inspiration-0f8d87a2312f4de4b96c1a000fcf49-booksy.jpeg?size=720x720" width="720" height="720" alt="Trabajo de Nemes, foto 5 de su perfil de Booksy" loading="lazy">
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <section class="carta" id="precios" aria-labelledby="carta-title">
+      <div class="container carta__grid">
+        <div class="carta__side">
+          <h2 id="carta-title" data-reveal>Lo que cuesta cada cosa</h2>
+          <p data-reveal style="--i:1">Los 45 servicios con precio de su Booksy, con su duración.</p>
+          <div class="field" data-reveal style="--i:2">
+            <label for="q">Buscar un servicio</label>
+            <input id="q" type="search" placeholder="Lifting, cera, minitattoo" autocomplete="off" data-filter>
+          </div>
+          <p class="carta__empty" data-empty hidden>No hay ningún servicio con ese nombre. Prueba con otra palabra.</p>
+          <a class="btn btn--primary carta__book" href="https://booksy.com/es-es/dl/show-business/180670" target="_blank" rel="noopener">Reservar en Booksy</a>
+        </div>
+        <div class="carta__list">
+          <div class="chips" role="group" aria-label="Elegir una categoría" data-chips>
+<button type="button" class="chip" aria-pressed="false" data-cat="ofertas">Ofertas del mes</button>
+<button type="button" class="chip" aria-pressed="false" data-cat="micro">Microblading y micropigmentación</button>
+<button type="button" class="chip" aria-pressed="false" data-cat="pestanas">Pestañas</button>
+<button type="button" class="chip" aria-pressed="false" data-cat="cejas">Cejas</button>
+<button type="button" class="chip" aria-pressed="false" data-cat="madero">Maderoterapia y masajes</button>
+<button type="button" class="chip" aria-pressed="false" data-cat="facial">Tratamientos faciales</button>
+<button type="button" class="chip" aria-pressed="false" data-cat="corporal">Tratamientos corporales</button>
+<button type="button" class="chip" aria-pressed="false" data-cat="labios">Labios</button>
+<button type="button" class="chip" aria-pressed="false" data-cat="tattoo">Tatuaje de línea fina</button>
+<button type="button" class="chip" aria-pressed="false" data-cat="cera">Depilación con cera</button>
+<button type="button" class="chip" aria-pressed="false" data-cat="all">Ver todo</button>
+          </div>
+<section class="cat" data-cat="ofertas" aria-labelledby="cat-ofertas">
+  <h3 id="cat-ofertas" class="cat__name">Ofertas del mes</h3>
+  <ul class="ruled rows">
+    <li class="row" data-name="bono 3 rf facial"><span class="row__name">Bono 3 RF facial</span><span class="row__dur">40 min</span><span class="row__price num">80 €</span></li>
+    <li class="row" data-name="bono 3 sesiones rf corporal"><span class="row__name">Bono 3 sesiones RF corporal</span><span class="row__dur">45 min</span><span class="row__price num">100 €</span></li>
+    <li class="row" data-name="bono 4 sesiones madero"><span class="row__name">Bono 4 sesiones madero</span><span class="row__dur">1 h</span><span class="row__price num">110 €</span></li>
+    <li class="row" data-name="micropigmentación de cejas"><span class="row__name">Micropigmentación de cejas</span><span class="row__dur">1 h 30 min</span><span class="row__price num">140 €</span></li>
+    <li class="row" data-name="limpieza profunda + dermapen"><span class="row__name">Limpieza profunda + dermapen</span><span class="row__dur">2 h</span><span class="row__price num">50 €</span></li>
+  </ul>
+</section>
+<section class="cat" data-cat="micro" aria-labelledby="cat-micro">
+  <h3 id="cat-micro" class="cat__name">Microblading y micropigmentación</h3>
+  <ul class="ruled rows">
+    <li class="row" data-name="microblading"><span class="row__name">Microblading</span><span class="row__dur">1 h 15 min</span><span class="row__price num">150 €</span></li>
+    <li class="row" data-name="micropigmentación cejas"><span class="row__name">Micropigmentación cejas</span><span class="row__dur">1 h 15 min</span><span class="row__price num">160 €</span></li>
+    <li class="row" data-name="repaso micropigmentación"><span class="row__name">Repaso micropigmentación</span><span class="row__dur">1 h</span><span class="row__price num">40 €</span></li>
+  </ul>
+</section>
+<section class="cat" data-cat="pestanas" aria-labelledby="cat-pestanas">
+  <h3 id="cat-pestanas" class="cat__name">Pestañas</h3>
+  <ul class="ruled rows">
+    <li class="row" data-name="primera puesta de pestañas"><span class="row__name">Primera puesta de pestañas</span><span class="row__dur">1 h 45 min</span><span class="row__price num">35 €</span><span class="tag tag--in">con descuento, 31,50 €</span></li>
+    <li class="row" data-name="relleno extensiones"><span class="row__name">Relleno extensiones</span><span class="row__dur">1 h</span><span class="row__price num">20 €</span></li>
+    <li class="row" data-name="lifting pestañas"><span class="row__name">Lifting pestañas</span><span class="row__dur">1 h 10 min</span><span class="row__price num">23 €</span><span class="tag tag--in">con descuento, 20,70 €</span></li>
+  </ul>
+</section>
+<section class="cat" data-cat="cejas" aria-labelledby="cat-cejas">
+  <h3 id="cat-cejas" class="cat__name">Cejas</h3>
+  <ul class="ruled rows">
+    <li class="row" data-name="cejas con hilo"><span class="row__name">Cejas con hilo</span><span class="row__dur">30 min</span><span class="row__price num">7 €</span><span class="tag tag--in">con descuento, 6,30 €</span></li>
+    <li class="row" data-name="laminado cejas"><span class="row__name">Laminado cejas</span><span class="row__dur">1 h</span><span class="row__price num">23 €</span><span class="tag tag--in">con descuento, 20,70 €</span></li>
+    <li class="row" data-name="diseño cejas y henna"><span class="row__name">Diseño cejas y henna</span><span class="row__dur">30 min</span><span class="row__price num">12 €</span><span class="tag tag--in">con descuento, 10,80 €</span></li>
+  </ul>
+</section>
+<section class="cat" data-cat="madero" aria-labelledby="cat-madero">
+  <h3 id="cat-madero" class="cat__name">Maderoterapia y masajes</h3>
+  <ul class="ruled rows">
+    <li class="row" data-name="sesión maderoterapia"><span class="row__name">Sesión maderoterapia</span><span class="row__dur">1 h</span><span class="row__price num">35 €</span><span class="tag tag--in">con descuento, 31,50 €</span></li>
+    <li class="row" data-name="sesión madero bono"><span class="row__name">Sesión madero bono</span><span class="row__dur">1 h</span><span class="row__price num">25 €</span></li>
+    <li class="row" data-name="masaje descontracturante + rf"><span class="row__name">Masaje descontracturante + RF</span><span class="row__dur">1 h</span><span class="row__price num">40 €</span><span class="row__note">según zonas</span></li>
+    <li class="row" data-name="masaje relajante"><span class="row__name">Masaje relajante</span><span class="row__dur">50 min</span><span class="row__price num">30 €</span><span class="tag tag--in">con descuento, 27 €</span></li>
+    <li class="row" data-name="masaje descarga 45 m"><span class="row__name">Masaje descarga 45 m</span><span class="row__dur">50 min</span><span class="row__price num">30 €</span></li>
+    <li class="row" data-name="sesión lipolíticos madero"><span class="row__name">Sesión lipolíticos madero</span><span class="row__dur">30 min</span><span class="row__price num">25 €</span><span class="tag tag--in">con descuento, 22,50 €</span></li>
+  </ul>
+</section>
+<section class="cat" data-cat="facial" aria-labelledby="cat-facial">
+  <h3 id="cat-facial" class="cat__name">Tratamientos faciales</h3>
+  <ul class="ruled rows">
+    <li class="row" data-name="sesión hilos tensores"><span class="row__name">Sesión hilos tensores</span><span class="row__dur">1 h 15 min</span><span class="row__price num">40 €</span></li>
+    <li class="row" data-name="limpieza facial básica"><span class="row__name">Limpieza facial básica</span><span class="row__dur">1 h 20 min</span><span class="row__price num">30 €</span></li>
+    <li class="row" data-name="limpieza facial profunda"><span class="row__name">Limpieza facial profunda</span><span class="row__dur">1 h 45 min</span><span class="row__price num">40 €</span><span class="tag tag--in">con descuento, 36 €</span></li>
+    <li class="row" data-name="dermaplaning facial"><span class="row__name">Dermaplaning facial</span><span class="row__dur">30 min</span><span class="row__price num">20 €</span></li>
+    <li class="row" data-name="limpieza facial + dermapen"><span class="row__name">Limpieza facial + dermapen</span><span class="row__dur">2 h</span><span class="row__price num">60 €</span></li>
+    <li class="row" data-name="radiofrecuencia facial"><span class="row__name">Radiofrecuencia facial</span><span class="row__dur">45 min</span><span class="row__price num">30 €</span><span class="tag tag--in">con descuento, 27 €</span></li>
+    <li class="row" data-name="sesión dermapen"><span class="row__name">Sesión dermapen</span><span class="row__dur">45 min</span><span class="row__price num">40 €</span><span class="tag tag--in">con descuento, 36 €</span></li>
+  </ul>
+</section>
+<section class="cat" data-cat="corporal" aria-labelledby="cat-corporal">
+  <h3 id="cat-corporal" class="cat__name">Tratamientos corporales</h3>
+  <ul class="ruled rows">
+    <li class="row" data-name="limpieza espalda detox"><span class="row__name">Limpieza espalda detox</span><span class="row__dur">1 h 30 min</span><span class="row__price num">40 €</span><span class="tag tag--in">con descuento, 36 €</span></li>
+    <li class="row" data-name="limpieza espalda detox + masaje relax"><span class="row__name">Limpieza espalda detox + masaje relax</span><span class="row__dur">1 h 50 min</span><span class="row__price num">55 €</span><span class="tag tag--in">con descuento, 49,50 €</span></li>
+    <li class="row" data-name="radiofrecuencia y cavitación corporal"><span class="row__name">Radiofrecuencia y cavitación corporal</span><span class="row__dur">45 min</span><span class="row__price num">35 €</span></li>
+  </ul>
+</section>
+<section class="cat" data-cat="labios" aria-labelledby="cat-labios">
+  <h3 id="cat-labios" class="cat__name">Labios</h3>
+  <ul class="ruled rows">
+    <li class="row" data-name="hialuronpen labios"><span class="row__name">Hialuronpen labios</span><span class="row__dur">45 min</span><span class="row__price num">100 €</span><span class="tag tag--in">con descuento, 90 €</span></li>
+    <li class="row" data-name="hidratación labial"><span class="row__name">Hidratación labial</span><span class="row__dur">30 min</span><span class="row__price num">30 €</span><span class="tag tag--in">con descuento, 27 €</span></li>
+  </ul>
+</section>
+<section class="cat" data-cat="tattoo" aria-labelledby="cat-tattoo">
+  <h3 id="cat-tattoo" class="cat__name">Tatuaje de línea fina</h3>
+  <ul class="ruled rows">
+    <li class="row" data-name="tatuajes línea fina"><span class="row__name">Tatuajes línea fina</span><span class="row__dur">35 min</span><span class="row__price num">desde 30 €</span></li>
+    <li class="row" data-name="minitattoo"><span class="row__name">Minitattoo</span><span class="row__dur">50 min</span><span class="row__price num">50 €</span></li>
+    <li class="row" data-name="2 minitattoo"><span class="row__name">2 minitattoo</span><span class="row__dur">1 h</span><span class="row__price num">60 €</span></li>
+    <li class="row" data-name="3 minitattoo"><span class="row__name">3 minitattoo</span><span class="row__dur">2 h</span><span class="row__price num">100 €</span></li>
+    <li class="row" data-name="sesión 2 horas lineal"><span class="row__name">Sesión 2 horas lineal</span><span class="row__dur">3 h</span><span class="row__price num">150 €</span></li>
+  </ul>
+</section>
+<section class="cat" data-cat="cera" aria-labelledby="cat-cera">
+  <h3 id="cat-cera" class="cat__name">Depilación con cera</h3>
+  <ul class="ruled rows">
+    <li class="row" data-name="cejas"><span class="row__name">Cejas</span><span class="row__dur">15 min</span><span class="row__price num">5 €</span></li>
+    <li class="row" data-name="axilas"><span class="row__name">Axilas</span><span class="row__dur">15 min</span><span class="row__price num">5 €</span></li>
+    <li class="row" data-name="bozo + cejas"><span class="row__name">Bozo + cejas</span><span class="row__dur">15 min</span><span class="row__price num">8 €</span></li>
+    <li class="row" data-name="ingles"><span class="row__name">Ingles</span><span class="row__dur">15 min</span><span class="row__price num">10 €</span></li>
+    <li class="row" data-name="medias piernas"><span class="row__name">Medias piernas</span><span class="row__dur">25 min</span><span class="row__price num">15 €</span></li>
+    <li class="row" data-name="piernas completas"><span class="row__name">Piernas completas</span><span class="row__dur">40 min</span><span class="row__price num">22 €</span></li>
+    <li class="row" data-name="medias piernas + ingles"><span class="row__name">Medias piernas + ingles</span><span class="row__dur">40 min</span><span class="row__price num">23 €</span></li>
+    <li class="row" data-name="medias piernas + ingles + axilas"><span class="row__name">Medias piernas + ingles + axilas</span><span class="row__dur">1 h</span><span class="row__price num">28 €</span></li>
+  </ul>
+</section>
+          <p class="carta__note">Precios y descuentos de su perfil de Booksy el 17 de diciembre. La sesión de 3 horas de línea fina se consulta.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="resenas" aria-labelledby="reviews-title">
+      <div class="container reviews__grid">
+        <div class="reviews__score" data-reveal>
+          <h2 id="reviews-title" class="visually-hidden">Reseñas</h2>
+          <p class="score"><b class="num">5,0</b><span>de 5 en Booksy, con 37 reseñas, todas de cinco estrellas</span></p>
+        </div>
+        <figure class="quote quote--lead" data-reveal style="--i:1">
+          <blockquote><p>«Chica encantadora muy buena atención y un trabajo estupendo»</p></blockquote>
+          <figcaption>Daniela, lifting y laminado</figcaption>
+        </figure>
+        <div class="quotes">
+          <figure class="quote" data-reveal style="--i:2">
+            <blockquote><p>«La experiencia con Alba siempre es una maravilla porque cuida cada detalle…»</p></blockquote>
+            <figcaption>Francisco, cejas con hilo y masaje relajante</figcaption>
+          </figure>
+          <figure class="quote" data-reveal style="--i:3">
+            <blockquote><p>«Encantada totalmente recomendable»</p></blockquote>
+            <figcaption>Hipolita, cejas con hilo</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio" id="estudio" aria-labelledby="studio-title">
+      <div class="container studio__grid">
+        <div class="studio__main">
+          <h2 id="studio-title" data-reveal>Calle Caminos 4, oficina 9</h2>
+          <p class="lead" data-reveal style="--i:1">41020 Sevilla. La cita se reserva en Booksy.</p>
+          <div class="studio__actions" data-reveal style="--i:2">
+            <a class="btn btn--paper" href="https://booksy.com/es-es/dl/show-business/180670" target="_blank" rel="noopener">Reservar en Booksy</a>
+            <a class="link link--paper" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Caminos+4%2C+41020+Sevilla" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          </div>
+        </div>
+        <dl class="studio__facts">
+          <div data-reveal style="--i:1"><dt>Horario</dt><dd>10:00 a 14:00 y 16:00 a 21:00, el día que lo consultamos. Los demás días, en <a class="link link--paper" href="https://booksy.com/es-es/dl/show-business/180670" target="_blank" rel="noopener">su Booksy</a>.</dd></div>
+          <div data-reveal style="--i:2"><dt>Al llegar</dt><dd>Aparcamiento, acceso en silla de ruedas y wifi. Se aceptan niños y mascotas.</dd></div>
+          <div data-reveal style="--i:3"><dt>Pago</dt><dd>Se puede pagar con tarjeta.</dd></div>
+        </dl>
+      </div>
+    </section>
   </main>
+
+  <footer class="mast">
+    <div class="container">
+      <p class="mast__word">Nemes</p>
+      <div class="mast__row">
+        <p>Estética, tattoo y formaciones. Alba Cañete Fernández, Calle Caminos 4, oficina 9, 41020 Sevilla.</p>
+        <ul class="mast__links">
+          <li><a href="https://booksy.com/es-es/dl/show-business/180670" target="_blank" rel="noopener">Booksy</a></li>
+          <li><a href="https://www.instagram.com/nemes.beauty/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <p class="mast__credit">Fotografías: trabajos de Nemes publicados en su perfil de Booksy.</p>
+    </div>
+  </footer>
+
+  <div class="mbar" data-mbar>
+    <a class="btn btn--primary" href="https://booksy.com/es-es/dl/show-business/180670" target="_blank" rel="noopener">Reservar en Booksy</a>
+  </div>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  <script src="main.js" defer></script>
+  <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="336" defer></script>
 </body>
 </html>
