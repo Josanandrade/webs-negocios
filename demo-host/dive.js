@@ -362,8 +362,7 @@ void main(){
     .to(canvas, { opacity: 1, duration: 0.9 }, 3.5)
     .to(photo, { autoAlpha: 0, duration: 0.9 }, 3.75)
     .fromTo(state, { gp: 0 }, { gp: 1, duration: 6.0, ease: 'power1.inOut' }, 3.4)
-    .to(canvas, { opacity: 0, duration: 0.7, ease: 'power1.in' }, 9.0)
-    .to({}, { duration: 0.3 });
+    .to(canvas, { opacity: 0.45, duration: 0.8, ease: 'power1.in' }, 9.2);
 
   if (film) {
     window.__diveDraw = (t) => { state.on = true; draw(t); };
