@@ -34,22 +34,27 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="container hero__in">
-        <div class="hero__text">
-          <h1 id="hero-title">Técnicos de piscinas en Camas desde 1997</h1>
-          <p class="hero__lede">Mantenimiento, reparación y productos de primeras marcas para tu piscina.</p>
-          <div class="hero__actions" data-hero-actions>
-            <a class="btn" href="#servicios">Preparar mi WhatsApp</a>
-            <a class="btn btn--quiet" href="tel:+34696606965">Llamar al 696&nbsp;60&nbsp;69&nbsp;65</a>
-          </div>
-        </div>
-        <figure class="hero__photo">
+    <section class="dive" id="inicio" aria-labelledby="hero-title" data-dive>
+      <div class="dive__stage" data-dive-stage>
+        <canvas class="dive__gl" data-dive-gl aria-hidden="true"></canvas>
+        <figure class="dive__photo" data-dive-photo>
           <picture>
-            <source type="image/webp" srcset="assets/img/piscina-gresite-verde-900.webp 900w, assets/img/piscina-gresite-verde-1500.webp 1500w" sizes="(min-width: 60rem) 46vw, 100vw">
-            <img src="assets/img/piscina-gresite-verde-900.jpg" srcset="assets/img/piscina-gresite-verde-900.jpg 900w, assets/img/piscina-gresite-verde-1500.jpg 1500w" sizes="(min-width: 60rem) 46vw, 100vw" width="1500" height="2000" alt="Piscina de gresite verde con escalera de obra y un recuadro de mosaico en el fondo, rodeada de césped y seto" fetchpriority="high">
+            <source type="image/webp" srcset="assets/img/piscina-gresite-verde-900.webp 900w, assets/img/piscina-gresite-verde-1500.webp 1500w" sizes="100vw">
+            <img src="assets/img/piscina-gresite-verde-1500.jpg" srcset="assets/img/piscina-gresite-verde-900.jpg 900w, assets/img/piscina-gresite-verde-1500.jpg 1500w" sizes="100vw" width="1500" height="2000" alt="Piscina de gresite verde con escalera de obra y un recuadro de mosaico en el fondo, rodeada de césped y seto" fetchpriority="high" data-dive-img>
           </picture>
         </figure>
+        <div class="dive__plate" data-dive-plate>
+          <div class="container dive__in">
+            <h1 id="hero-title">Técnicos de piscinas en Camas desde 1997</h1>
+            <div class="dive__side">
+              <p class="dive__lede">Mantenimiento, reparación y productos de primeras marcas para tu piscina.</p>
+              <div class="dive__actions" data-hero-actions>
+                <a class="btn" href="#servicios">Preparar mi WhatsApp</a>
+                <a class="btn btn--quiet" href="tel:+34696606965">Llamar al 696&nbsp;60&nbsp;69&nbsp;65</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -162,6 +167,9 @@
     <a class="btn btn--quiet-dark" href="tel:+34696606965" aria-label="Llamar">Llamar</a>
   </div>
 
+  <script src="assets/js/gsap.min.js" defer></script>
+  <script src="assets/js/ScrollTrigger.min.js" defer></script>
+  <script src="dive.js" defer></script>
   <script src="main.js" defer></script>
   <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="330" defer></script>
 </body>

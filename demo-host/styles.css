@@ -1,8 +1,9 @@
 /* Hallmark · shape: bajar a la piscina (cubierta blanca, agua cada vez más honda hasta el contacto) · genre: editorial · theme: custom · job: hire · idea: "La web se baja como la escalera del logo: de la cubierta blanca al agua honda, y en cada escalón lo que HL Piscinas hace" · vibe: "cubierta clara, agua que se hace honda, rojo de escalera"
- * paper: oklch(98% 0.006 230) blanco de cubierta · accent: oklch(52% 0.2 27) rojo de los pasamanos HL del logo · water: oklch(87% .07 222) a oklch(22% .055 256), del aro azul del logo a lo hondo · display: Antonio (condensada, como el rótulo PISCINAS y la franja de su portada) · body: Onest · hero: texto a la izquierda sobre cubierta; a la derecha su piscina de gresite verde con la escalera, el sello del logo sobre el seto, y la foto baja hasta el agua de la sección siguiente · nav: sello + nombre, tres enlaces, WhatsApp; estática · footer: franja honda con sello, frase y volver arriba · imagery: photographs, the user's own 3 + logo (Google ficha y Facebook; la foto de stock que mandó no se usa) · signature: el selector de servicios en letra grande que deja el WhatsApp escrito al 696 60 69 65, con la vista previa del mensaje
+ * paper: oklch(98% 0.006 230) blanco de cubierta · accent: oklch(52% 0.2 27) rojo de los pasamanos HL del logo · water: oklch(87% .07 222) a oklch(22% .055 256), del aro azul del logo a lo hondo · display: Antonio (condensada, como el rótulo PISCINAS y la franja de su portada) · body: Onest · hero: la cubierta blanca (titular, frase y dos acciones) sobre su foto de la piscina de gresite verde a pantalla completa; al hacer scroll la cubierta se retira, la foto entra en el recuadro de mosaico del fondo y funde con la misma piscina en WebGL que cruza la superficie y acaba bajo el agua (redesign: hero, v2 2026-12-17) · nav: sello + nombre, tres enlaces, WhatsApp; estática · footer: franja honda con sello, frase y volver arriba · imagery: photographs, the user's own 3 + logo (Google ficha y Facebook; la foto de stock que mandó no se usa) · signature: el selector de servicios en letra grande que deja el WhatsApp escrito al 696 60 69 65, con la vista previa del mensaje
  * axes: light/condensed-heavy/warm · posture: full palette (cuatro aguas por profundidad, un rojo para la acción) · contrast: pass · fold: pass · copy: verbatim (servicios de su Facebook y Google) · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: S, un azul de piscina es lo esperado; el argumento es la profundidad (cada sección un agua más honda) y el rojo de la escalera de su propio logo, más el selector que escribe el WhatsApp */
-/* Hallmark · hero-review: fix · 5 findings · 3 resolved 2 partial (the split stays because their pool photo and the fold need it; the descent shows as the tile waterline and the deepening waters, not as literal steps) · finish-review: subagent · 8 findings · 7 resolved 1 partial (the idea reads as depth more than as a stair) · gap: none */
+/* Hallmark · hero-review: v1 fix · 5 findings · 3 resolved 2 partial · v2 (the dive) finish-review: subagent · fix · 6 findings · 5 resolved (rest framing shows the frame below the plate, square-tile mosaic + softer waves + hazed horizon, mirror without mosaic, pin 3.2→2.6 screens with a final glide, canvas fades into water-1, stamp) 1 partial (the dive carries no business content: the services start right after it) · gap: none */
+/* Hallmark · reworded hero img src piscina-gresite-verde-900.jpg to the 1500 file (both stay in srcset) · the dive zooms 2.4-4x into it */
 /* Hallmark · dismissed render-fallback · the file:// shots miss the fonts; the served shots at 127.0.0.1 show Antonio and Onest loaded */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -18,6 +19,7 @@
   --text-section: clamp(2.5rem, 3vw + 1.2rem, 4.5rem);
   --text-pick: clamp(2.25rem, 2.6vw + 1.2rem, 4rem);
   --text-figure: clamp(7rem, 19vw, 17rem);
+  --text-hero: clamp(2.5rem, 3.4vw + 1rem, 5.25rem);
   --nav-h: 80px;
   --radius-card: 6px;
 }
@@ -58,15 +60,25 @@ h2 { font-size: var(--text-section); max-width: 16ch; }
 .nav__links a:hover { color: var(--color-accent); }
 .nav__links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* Hero: deck */
-.hero { position: relative; z-index: var(--z-raised); background: var(--color-paper); padding-top: var(--space-lg); }
-.hero__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: center; }
-.hero__text { grid-column: 1 / span 6; padding-block: var(--space-xl) var(--space-3xl); }
-.hero h1 { font-size: var(--text-display); max-width: 11ch; color: var(--color-ink); }
-.hero__lede { margin-top: var(--space-lg); max-width: 34ch; font-size: var(--text-lead); color: var(--color-ink-2); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
-.hero__photo { position: relative; grid-column: 7 / span 6; margin: 0 0 calc(-1 * var(--space-3xl)); }
-.hero__photo picture img { width: 100%; height: min(calc(100svh - var(--nav-h) - var(--space-xl)), 820px); min-height: 520px; object-fit: cover; object-position: 50% 60%; border-radius: var(--radius-card); }
+/* Hero: the deck, then the dive. Base = static (no JS, reduced motion, no WebGL); .dive-live layers it for the scroll. */
+.dive { position: relative; z-index: var(--z-raised); background: var(--color-paper); }
+.dive__stage { display: flex; flex-direction: column; }
+.dive__plate { order: -1; background: var(--color-paper); border-bottom: 4px solid var(--color-tile); }
+.dive__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: end; padding-block: var(--space-lg) var(--space-xl); }
+.dive h1 { grid-column: 1 / span 7; font-size: var(--text-hero); max-width: 15ch; color: var(--color-ink); }
+.dive__side { grid-column: 8 / span 5; }
+.dive__lede { max-width: 34ch; font-size: var(--text-lead); color: var(--color-ink-2); }
+.dive__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.dive__photo { margin: 0; }
+.dive__photo img { width: 100%; height: min(60svh, 640px); object-fit: cover; object-position: 50% 58%; }
+.dive__gl { display: none; }
+
+.dive-live .dive__stage { display: block; position: relative; height: 100lvh; overflow: hidden; background: var(--color-water-1); }
+.dive-live .dive__photo, .dive-live .dive__gl { position: absolute; inset: 0; }
+.dive-live .dive__photo { z-index: 1; overflow: hidden; }
+.dive-live .dive__photo img { height: 100%; object-position: 50% 24%; transform-origin: 0 0; will-change: transform; }
+.dive-live .dive__gl { display: block; width: 100%; height: 100%; opacity: 0; }
+.dive-live .dive__plate { position: absolute; inset: 0 0 auto 0; z-index: 2; will-change: transform; }
 
 /* Water sections: each one deeper */
 [data-fill] { position: relative; isolation: isolate; }
@@ -75,7 +87,7 @@ h2 { font-size: var(--text-section); max-width: 16ch; }
 .js [data-fill]:not(.is-filled)::before { transform: scaleY(0.82); }
 @media (prefers-reduced-motion: reduce) { [data-fill]::before { transition: none; } .js [data-fill]:not(.is-filled)::before { transform: scaleY(0); } }
 
-.pool { --water: var(--color-water-1); --above: var(--color-paper); box-shadow: inset 0 4px 0 var(--color-tile); color: var(--color-ink); padding-block: calc(var(--space-3xl) + var(--space-2xl)) var(--section-gap); }
+.pool { --water: var(--color-water-1); --above: var(--color-water-1); box-shadow: inset 0 4px 0 var(--color-tile); color: var(--color-ink); padding-block: calc(var(--space-3xl) + var(--space-2xl)) var(--section-gap); }
 .pool__head h2 { max-width: 20ch; }
 .pool__head p { margin-top: var(--space-md); color: var(--color-ink-2); max-width: 40ch; font-size: var(--text-lead); }
 
@@ -163,13 +175,13 @@ h2 { font-size: var(--text-section); max-width: 16ch; }
   .wordmark { font-size: 1.375rem; }
   .nav__brand { gap: var(--space-xs); }
   .nav__brand img { width: 48px; height: 48px; }
-  .hero__in, .composer, .shop__in, .years__in, .contact__in { grid-template-columns: minmax(0, 1fr); }
+  .dive__in, .composer, .shop__in, .years__in, .contact__in { grid-template-columns: minmax(0, 1fr); }
   .contact__photo, .lines { grid-row: auto; }
-  .hero__text, .hero__photo, .picks, .note, .shop__photo, .shop__side, .years__figure, .years__text, .contact__photo, .lines { grid-column: 1 / -1; }
-  .hero { padding-top: 0; }
-  .hero__photo { order: -1; margin: 0; }
-  .hero__photo picture img { height: auto; min-height: 0; aspect-ratio: 4 / 3; object-position: 50% 78%; }
-  .hero__text { padding-block: var(--space-lg) var(--space-2xl); }
+  .dive h1, .dive__side, .picks, .note, .shop__photo, .shop__side, .years__figure, .years__text, .contact__photo, .lines { grid-column: 1 / -1; }
+  .dive__in { padding-block: var(--space-sm) var(--space-lg); row-gap: var(--space-sm); }
+  .dive__actions { margin-top: var(--space-md); }
+  .dive__photo img { height: auto; aspect-ratio: 3 / 4; }
+  .dive-live .dive__photo img { height: 100%; aspect-ratio: auto; }
   .pool { padding-top: var(--section-gap-s); }
   .pick label { flex-direction: column; gap: var(--space-2xs); padding: var(--space-md) var(--space-sm); }
   .years__text { padding-bottom: 0; margin-top: var(--space-lg); }
@@ -183,5 +195,5 @@ h2 { font-size: var(--text-section); max-width: 16ch; }
 }
 @media (prefers-reduced-motion: reduce) { .bar { transition: none; } .bar.is-on { transition: none; } }
 @media (max-width: 26rem) {
-  .hero__actions .btn { width: 100%; }
+  .dive__actions .btn { flex: 1 1 100%; }
 }
