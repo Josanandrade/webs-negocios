@@ -1,0 +1,30 @@
+[
+ {
+  "shape": "index-first (draw said letter)",
+  "theme": "ink",
+  "axes": "light/grotesk-sans/chromatic-teal",
+  "hero": "index, offers list",
+  "nav": "slab",
+  "footer": "mast",
+  "imagery": "client Booksy photographs, hotlinked",
+  "photos": 0,
+  "entry": "reveal 28px",
+  "fingerprint": "ink-slab-pricelist-mast",
+  "sections": [
+   "hero offers index",
+   "work rail",
+   "price index with search",
+   "reviews score + quotes",
+   "address band on ink",
+   "mast"
+  ],
+  "signature": "whole Booksy price list as a ruled searchable index",
+  "waived": [
+   "22",
+   "81"
+  ],
+  "prompt": "Nemes estética, micropigmentación, pestañas, cejas, madero y tatuaje de línea fina en Sevilla",
+  "date": "2026-12-17",
+  "mode": "build"
+ }
+]
