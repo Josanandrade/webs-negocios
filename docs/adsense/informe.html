@@ -1,0 +1,1757 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio de mercado AdSense</title>
+<meta name="claude:search" content="Informe de estudio de mercado para dos webs monetizadas con Google AdSense, una en España y otra en Estados Unidos. Compara diez nichos con una matriz de puntuación, elige dos ganadores y detalla previsiones de ingresos, competencia, arquitectura, automatización y un plan de 26 semanas. Página larga de lectura con gráficos de barras y de crecimiento.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06222e);--ice:light-dark(#dff1f7,#0b3343);--ink:light-dark(#06222e,#e6f3f8);--mute:light-dark(#3d5a66,#9fbfcc);--pink:#ff2e7e;--line:light-dark(#c4dde6,#1d4a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1}
+h1{font-size:clamp(32px,5vw,50px);margin:0 0 12px}h2{font-size:clamp(24px,3.2vw,32px);margin:56px 0 14px;padding-top:12px;border-top:2px solid var(--ink)}h3{font-size:20px;margin:32px 0 8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--ice);padding:36px 0 28px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:18px;max-width:62ch}.lead b{color:var(--pink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:22px}
+.kpi b{display:block;font:600 30px/1.1 "Space Grotesk",sans-serif}.kpi span{color:var(--mute);font-size:14px}
+.bars div.r{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.bars i{display:block;height:14px;background:var(--line)}.bars .w i{background:var(--pink)}.bars .w{font-weight:600}
+figure{margin:0}figcaption{color:var(--mute);font-size:13px;margin-top:6px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px 0;border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:4px;background:var(--ice)}nav a:focus-visible,nav a:hover{outline:2px solid var(--pink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+main{padding-bottom:80px}main p,main li{max-width:75ch}
+table{border-collapse:collapse;font-size:14px;margin:12px 0;width:100%}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--ice);font-weight:600}
+td:has(strong){}blockquote{margin:16px 0;padding:12px 16px;background:var(--ice);border-left:4px solid var(--pink)}
+pre{background:var(--ice);padding:14px;font-size:13px}a{color:inherit}
+#growth{width:100%;height:260px;display:block}
+.chart{background:var(--bg);padding:14px;border:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}}
+</style></head><body>
+<header><div class="wrap"><div class="hero"><div>
+<h1>Calendario laboral en España y jardín por ZIP en EE. UU.: los dos nichos ganadores</h1>
+<p class="lead">Diez nichos analizados. Propuesta: <b>calendario laboral por municipio + calculadoras de fechas</b> (España) y <b>planificación de jardín por ZIP + calculadoras de jardín</b> (EE. UU.), con un motor técnico compartido, coste de ~25-35 €/mes y unos 30-40 min/semana de tu tiempo una vez estable. Pendiente de tu aprobación.</p>
+<div class="kpis"><div class="kpi"><b>~1.160 €/mes</b><span>ingresos conjuntos realistas al mes 12 (no garantizados)</span></div><div class="kpi"><b>3 € · 10 $</b><span>RPM de página supuesto ES · US</span></div><div class="kpi"><b>~25 €</b><span>inversión inicial (dominios)</span></div><div class="kpi"><b>180 días</b><span>primer punto de decisión de continuar o pivotar</span></div></div>
+</div><div>
+<figure class="chart"><svg id="growth" role="img" aria-label="Visitas diarias previstas, escenario realista"></svg><figcaption>Visitas/día previstas, escenario realista (<span style="color:var(--pink)">EE. UU.</span> · España). Hipótesis propias.</figcaption></figure>
+</div></div></div></header>
+<nav class="scroll" aria-label="Secciones"><div class="wrap" style="display:flex;gap:6px"><a href="#s1">Resumen ejecutivo</a><a href="#s2">Metodología y limitaciones</a><a href="#s3">Análisis del mercado español</a><a href="#s4">Análisis del mercado estadounidense</a><a href="#s5">Las diez oportunidades analizadas</a><a href="#s6">Estudio de la competencia</a><a href="#s7">Matriz comparativa de puntuaciones</a><a href="#s8">Selección y justificación</a><a href="#s9">Estimación de tráfico</a><a href="#s10">Previsión económica</a><a href="#s11">Estrategia SEO</a><a href="#s12">Estrategia de captación de tráfico</a><a href="#s13">Arquitectura técnica</a><a href="#s14">Sistema de automatización</a><a href="#s15">Panel de control</a><a href="#s16">Plan de trabajo de 26 semanas</a><a href="#s17">Presupuesto</a><a href="#s18">Riesgos y escenarios de fracaso</a><a href="#s19">Tu dedicación estimada</a><a href="#s20">Criterios de éxito y abandono</a><a href="#s21">Conclusiones y próximos pasos</a></div></nav>
+<main class="wrap">
+<h2 id="matriz-visual">Puntuación de los diez nichos</h2>
+<div class="bars"><div class="r w"><span>US1 Jardín por ZIP</span><i style="width:67.5%"></i><span>67.5</span></div><div class="r w"><span>ES1 Calendario laboral</span><i style="width:63.5%"></i><span>63.5</span></div><div class="r"><span>US2 Calculadoras DIY</span><i style="width:62.8%"></i><span>62.8</span></div><div class="r"><span>US5 Pesca solunar</span><i style="width:61.8%"></i><span>61.8</span></div><div class="r"><span>ES3 Luz PVPC</span><i style="width:60.5%"></i><span>60.5</span></div><div class="r"><span>ES4 Carburantes</span><i style="width:59.8%"></i><span>59.8</span></div><div class="r"><span>ES2 Nómina/IRPF</span><i style="width:59.5%"></i><span>59.5</span></div><div class="r"><span>US3 Sales tax</span><i style="width:55.8%"></i><span>55.8</span></div><div class="r"><span>US4 Mascotas</span><i style="width:54.5%"></i><span>54.5</span></div><div class="r"><span>ES5 Notas PAU</span><i style="width:50.5%"></i><span>50.5</span></div></div>
+<h1>Estudio de mercado y plan de negocio: dos webs monetizadas con Google AdSense</h1>
+<p><strong>Fecha del estudio:</strong> 17-12-2026 · <strong>Versión:</strong> 1.0 · <strong>Estado:</strong> pendiente de aprobación (nichos y presupuesto)</p>
+<blockquote>
+<p><strong>Cómo leer las cifras.</strong> Cada dato lleva una etiqueta:
+<strong>[V]</strong> dato verificado en fuente primaria u oficial · <strong>[T]</strong> estimación de terceros (Semrush, Ahrefs, Similarweb: modelos, no analítica real) · <strong>[P]</strong> cálculo o hipótesis propia · <strong>[N/D]</strong> no se ha podido obtener.
+Confianza: <strong>alta / media / baja</strong>. Todas las fuentes se consultaron el 17-12-2026 (ver <code>FUENTES.md</code>).</p>
+</blockquote>
+<hr />
+<h2 id="s1">1. Resumen ejecutivo</h2>
+<p><strong>Decisión.</strong> Tras analizar diez nichos (cinco por mercado) con una matriz ponderada, propongo:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Proyecto A · España (ES)</th>
+<th>Proyecto B · Estados Unidos (EN)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nicho</strong></td>
+<td><strong>Calendario laboral por municipio</strong> + calculadoras de fechas y plazos laborales (días hábiles, vacaciones, finiquito, plazos administrativos, puentes)</td>
+<td><strong>Planificación de huerto y jardín por código postal (ZIP)</strong>: fechas de helada, calendario de siembra por cultivo, zona de rusticidad USDA + calculadoras de jardín (mulch, tierra, grava, bancales, riego)</td>
+</tr>
+<tr>
+<td><strong>Puntuación</strong></td>
+<td>63,5 / 100 (1.º de 5 en ES)</td>
+<td>67,5 / 100 (1.º de 10 en total)</td>
+</tr>
+<tr>
+<td><strong>Por qué</strong></td>
+<td>Demanda nacional y recurrente (cada municipio tiene 2 festivos locales distintos → ~8.100 páginas con datos únicos), competencia formada sobre todo por webs pequeñas y prensa genérica, datos públicos oficiales (BOE y boletines autonómicos/provinciales), coste casi nulo</td>
+<td>Datos públicos de calidad (NOAA, USDA), ~30.000+ localidades con respuesta única, líder (almanac.com) lento y saturado de anuncios, nicho hogar/jardín con RPM alto en EE. UU., Pinterest como segundo canal natural</td>
+</tr>
+<tr>
+<td><strong>Riesgo principal</strong></td>
+<td>Google y la IA responden directamente "festivos Madrid 2027" → la web debe aportar lo que la respuesta directa no da (exportar a calendario, planificador de puentes, avisos, cálculo de días hábiles)</td>
+<td>Fuerte estacionalidad (pico febrero-mayo) y dominio nuevo: la primera primavera (2027) servirá para indexar; el retorno fuerte llegará en la segunda (2028)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Infraestructura compartida.</strong> Ambos proyectos son el mismo producto técnico: <em>"datos públicos por localidad + herramientas interactivas + contenido explicativo"</em>. Un único monorepo (Astro, sitio estático, Cloudflare Pages, GitHub Actions) sirve los dos. Ahorro estimado <strong>[P]</strong>: 40-50 % del esfuerzo de desarrollo del segundo sitio.</p>
+<p><strong>Economía (hipótesis realistas [P], no garantizadas).</strong>
+- RPM de página AdSense: ES ≈ <strong>3 €</strong> (rango 1,5-5 €); EE. UU. ≈ <strong>10 $</strong> (rango 5-18 $).
+- Cada 1.000 visitas/día rinden ≈ <strong>146 €/mes</strong> en ES y ≈ <strong>578 $/mes</strong> en EE. UU. Por euro de tráfico, <strong>el visitante estadounidense vale ~3,4 veces más</strong>.
+- Previsión realista a <strong>12 meses</strong>: ~1.800 visitas/día por sitio → <strong>~260 €/mes (ES) + ~890 €/mes (EE. UU.)</strong>. A <strong>24 meses</strong>: ~730 € + ~2.700 €/mes.
+- Coste operativo recomendado: <strong>≈ 30-45 €/mes para ambos</strong> (dominios + API de IA). Inversión inicial: <strong>≈ 25-30 €</strong> (dos dominios). Sin hosting de pago.
+- Punto de equilibrio: ~210 visitas/día (ES) o ~55 visitas/día (EE. UU.) cubren el coste mensual de su sitio.</p>
+<p><strong>Dedicación humana.</strong> ~4-6 h las dos primeras semanas (cuentas, dominios, verificaciones), ~1-2 h/semana hasta AdSense, y <strong>30-45 min/semana</strong> una vez estable.</p>
+<p><strong>Criterio de abandono.</strong> Si a los <strong>180 días</strong> un sitio no supera <strong>10.000 impresiones/semana en Search Console</strong> y <strong>40 % de páginas útiles indexadas</strong>, se replantea el enfoque; si a los <strong>12 meses</strong> no cubre su coste, se pivota al siguiente nicho de la matriz (ES3/ES4 en España; US2/US5 en EE. UU.).</p>
+<p><strong>Lo que necesito de ti para empezar (≈ 2 h en un solo bloque):</strong> aprobar nichos y presupuesto, comprar 2 dominios, crear/verificar Search Console, GA4, Cloudflare y (más adelante) AdSense, y decidir la identidad legal del titular. Detalle en §19.</p>
+<hr />
+<h2 id="s2">2. Metodología y limitaciones</h2>
+<p><strong>Fuentes usadas:</strong> búsquedas en Google/Bing, páginas públicas de resumen de Semrush, Ahrefs y Similarweb (versión gratuita), documentación oficial de Google (AdSense, Search Central), catálogos de datos abiertos (datos.gob.es, NOAA/NCEI, USDA), boletines oficiales, estudios publicados (Ahrefs, Pew, SSRN) y artículos de mercado.</p>
+<p><strong>Limitaciones (importante):</strong>
+1. <strong>No tengo acceso a Google Keyword Planner, Google Trends con API, ni cuentas de pago de Semrush/Ahrefs/Similarweb.</strong> Los volúmenes de búsqueda de este informe son <strong>estimaciones propias [P] de confianza baja-media</strong>, derivadas del tráfico estimado de los competidores y de la estructura del nicho. <strong>La primera tarea de la semana 1</strong> es validarlos con Keyword Planner (gratis con cuenta de Google Ads sin gastar) y con Search Console de los propios sitios a partir de la semana 3-4.
+2. Las cifras de tráfico de competidores son <strong>[T]</strong>: modelos de terceros que pueden desviarse ±50 % o más. Además, varias instantáneas son de 2025.
+3. No hay datos públicos oficiales de RPM por país y temática. Los RPM usados son <strong>hipótesis [P]</strong> triangulando informes de redes publicitarias, anuncios de venta de webs y experiencia de mercado. Se corregirán con datos reales en cuanto AdSense muestre los primeros 30 días.
+4. No he podido verificar antigüedad de dominios (WHOIS no disponible desde este entorno) ni páginas indexadas de cada competidor: aparecen como <strong>[N/D]</strong> y quedan como tarea de la semana 1.</p>
+<p><strong>Contexto de mercado verificado que condiciona todo el estudio:</strong>
+- <strong>La IA reduce los clics informativos.</strong> Ahrefs (actualizado feb-2026) relaciona la presencia de AI Overviews con un <strong>CTR un 58 % menor</strong> para el primer resultado [T, media]. Un experimento aleatorizado (ISB/CMU, borrador en SSRN 2026, sin revisión por pares) mide una caída <strong>causal del 38 %</strong> en clics a webs externas [T, media]. Pew: 8 % de clics con AI Overview frente a 15 % sin él [T, media]. <strong>Conclusión:</strong> se descartan los nichos de "pregunta-respuesta" y se priorizan <strong>herramientas, datos locales y utilidades</strong> que el usuario necesita <em>usar</em>, no solo leer.
+- <strong>Política de Google sobre contenido a escala.</strong> La política de <em>scaled content abuse</em> sigue vigente y entra en las actualizaciones antispam de 2026 (septiembre de 2026, entre otras) [T, media]. El SEO programático solo es viable si <strong>cada página aporta datos o funcionalidad únicos</strong>. Esto descarta "miles de artículos generados".
+- <strong>Consentimiento en el EEE.</strong> Para servir anuncios personalizados a usuarios del EEE/Reino Unido/Suiza, Google exige una <strong>CMP certificada e integrada con IAB TCF</strong> (desde el 16-01-2024) [V, alta]. Usaremos la CMP gratuita de Google ("Privacidad y mensajes" de AdSense).</p>
+<hr />
+<h2 id="s3">3. Análisis del mercado español</h2>
+<p><strong>Características [P, media]:</strong>
+- RPM bajo comparado con EE. UU. (en publicidad de vídeo, Dynamoi sitúa a España en ~1,5-2,1 $/1.000 vistas, puesto 29 de 87 mercados [T, baja: es YouTube, no web]). El dinero está en <strong>volumen</strong> y en <strong>temáticas con anunciantes</strong> (empleo, finanzas personales, energía, seguros, formación).
+- Las búsquedas <strong>útiles y repetitivas</strong> con más tracción en España giran alrededor de la <strong>administración y el calendario</strong>: festivos, plazos, nóminas, ayudas, precios regulados (luz, carburantes) y educación (PAU, oposiciones).
+- Competencia: en temas de dinero dominan <strong>bancos, SaaS de RR. HH. y grandes medios</strong> (CaixaBank, BBVA, Santander, Factorial, Payfit, Taxdown) [V: aparecen en el top de "calculadora sueldo neto"]. En temas de <strong>datos locales</strong> la competencia es <strong>más fragmentada y de menor calidad</strong>: webs independientes, prensa local con artículos de una página y boletines oficiales poco usables.
+- <strong>Ventaja estructural en España:</strong> gran cantidad de datos públicos reutilizables (datos.gob.es, BOE, REE/ESIOS, Geoportal de hidrocarburos), con licencias de reutilización abiertas.</p>
+<h2 id="s4">4. Análisis del mercado estadounidense</h2>
+<p><strong>Características [P, media]:</strong>
+- RPM de 3 a 6 veces el español en temáticas comparables. Hogar y jardín es una categoría con alto gasto publicitario y fuerte estacionalidad en primavera [T, media: Playwire].
+- Competencia mucho más profesionalizada (Omni Calculator, calculator.net, Dotdash Meredith), pero el <strong>long-tail local</strong> (ZIP, condado, ciudad) sigue mal resuelto en muchos verticales.
+- <strong>Datos federales de dominio público</strong> (NOAA, USDA, Census) sin restricciones de licencia: base ideal para SEO programático con valor real.
+- Pinterest es un canal de tráfico real en hogar, jardín, recetas y bricolaje (en otros nichos es irrelevante).</p>
+<hr />
+<h2 id="s5">5. Las diez oportunidades analizadas</h2>
+<p>Volúmenes = <strong>estimación propia [P], confianza baja</strong> salvo que se indique. "Resistencia IA" = probabilidad de que el usuario aún necesite entrar a una web.</p>
+<h3>ES1 · Calendario laboral por municipio + calculadoras de fechas laborales ✅ GANADOR ES</h3>
+<ul>
+<li><strong>Necesidad:</strong> cada municipio tiene hasta 14 festivos: 12 nacionales/autonómicos + <strong>2 locales</strong> aprobados por la comunidad y publicados en su boletín, no en el BOE [V, alta]. No existe un calendario único para España.</li>
+<li><strong>Palabras clave:</strong> "calendario laboral 2027 [municipio]", "festivos [ciudad] 2027", "puentes 2027", "días hábiles entre fechas", "calcular días hábiles", "días de vacaciones que me corresponden", "festivo local [ciudad]", "es festivo mañana en [ciudad]".</li>
+<li><strong>Volumen [P, baja]:</strong> 1,5-4 M búsquedas/año en España para todo el grupo, con pico entre octubre y enero (publicación de calendarios) y repuntes antes de cada puente y de cada fiesta local (distribuidos todo el año).</li>
+<li><strong>Tendencia:</strong> estable y estructural (ligada a la ley, no a modas). <strong>Estacionalidad:</strong> alta (pico dic-ene), con demanda local repartida durante el año.</li>
+<li><strong>Intención:</strong> consulta y planificación (transaccional-útil). Visitas repetidas: alta (consultas en varias fechas del año).</li>
+<li><strong>Dificultad:</strong> media. Prensa (20minutos, Vozpópuli, Demócrata) posiciona con artículos genéricos por comunidad. Las páginas por municipio las cubren webs pequeñas (calendarioslaborales.com, cuestioneslaborales.es, diainternacionalde.com) [V: aparecen en SERP].</li>
+<li><strong>RPM estimado:</strong> 2-4 € (empleo/RR. HH. tiene anunciantes) [P, baja].</li>
+<li><strong>Automatización:</strong> alta (extracción anual de boletines con IA + verificación cruzada); intervención humana: revisión de muestras y de casos dudosos.</li>
+<li><strong>Riesgo IA:</strong> medio-alto en la consulta simple, bajo en herramientas (exportar .ics, planificador de puentes, avisos por email, calculadora de días hábiles por municipio, que sí tiene en cuenta los festivos locales).</li>
+<li><strong>Riesgo legal/AdSense:</strong> bajo. Datos públicos. Aviso de "fuente oficial" y fecha de verificación en cada página.</li>
+<li><strong>Expansión:</strong> México, Colombia, Argentina, Chile (festivos y días hábiles por país); calendario escolar por comunidad.</li>
+</ul>
+<h3>ES2 · Calculadoras de nómina, IRPF, finiquito y paro</h3>
+<ul>
+<li><strong>Volumen [P, baja]:</strong> muy alto (millones/año). <strong>Competencia:</strong> bancos y SaaS con autoridad muy alta (CaixaBank, BBVA, Santander, Factorial, Payfit, Taxdown) [V: SERP]. <strong>RPM:</strong> alto (finanzas). <strong>Riesgo:</strong> YMYL (dinero), exige precisión normativa y actualización por cambios fiscales. <strong>Veredicto:</strong> buen nicho de ingresos, pero muy difícil de posicionar para un dominio nuevo. <strong>Se integrará parcialmente en ES1</strong> (finiquito, vacaciones, días hábiles) en lugar de competir de frente con "sueldo neto".</li>
+</ul>
+<h3>ES3 · Precio de la luz PVPC por horas</h3>
+<ul>
+<li><strong>Competencia:</strong> tarifaluzhora.es, con <strong>2,2 M de tráfico orgánico (Ahrefs, abr-2025)</strong> y <strong>2,97 M de visitas/mes (Semrush, ago-2026)</strong> [T, media]; apaga-luz.com, preciodelaluz.org, comparadoras (Selectra) y toda la prensa. <strong>Resistencia IA:</strong> muy alta (dato horario en tiempo real). <strong>Recurrencia:</strong> diaria. <strong>Veredicto:</strong> demostración de que una web pequeña de datos puede lograr millones de visitas, pero el mercado está maduro y saturado. Alternativa nº 1 si ES1 falla.</li>
+</ul>
+<h3>ES4 · Precio de carburantes por municipio y gasolinera</h3>
+<ul>
+<li><strong>Competencia:</strong> dieselogasolina.com, con <strong>1,39-1,71 M de visitas/mes (Semrush)</strong> [T, media; año no indicado]; Geoportal del Ministerio, apps, OCU. <strong>Datos:</strong> servicio REST público del Ministerio (XML/JSON con problemas de formato y caídas según el foro de datos.gob.es) [V/T, media]. <strong>Riesgo:</strong> Google Maps y las apps capturan la intención; la fuente de datos es inestable. <strong>Veredicto:</strong> viable pero con un riesgo de plataforma alto.</li>
+</ul>
+<h3>ES5 · Notas de corte y calculadora de nota PAU/FP</h3>
+<ul>
+<li><strong>Competencia:</strong> yaq.es, uniscopio.com, notasdecorte.es, simuladores de las universidades y prensa [V: SERP]. <strong>Estacionalidad:</strong> extrema (junio-julio). <strong>RPM:</strong> bajo (público joven). <strong>Datos:</strong> dispersos en unas 80 universidades con formatos distintos. <strong>Veredicto:</strong> descartado.</li>
+</ul>
+<h3>US1 · Planificación de jardín por ZIP + calculadoras de jardín ✅ GANADOR EE. UU.</h3>
+<ul>
+<li><strong>Necesidad:</strong> "when to plant tomatoes in [city]", "last frost date [ZIP/city]", "what growing zone am I", "first frost date", "when to plant garlic zone 6", además de "how much mulch do I need" o "raised bed soil calculator".</li>
+<li><strong>Datos:</strong> normales climáticas NOAA 1991-2020 con probabilidades de helada por estación meteorológica [V, alta: documentación NCEI y PDF del NWS]; mapa de zonas de rusticidad USDA 2023 con buscador por ZIP y datos descargables [V, alta]; Census (ZIP ↔ localidad).</li>
+<li><strong>Volumen [P, baja]:</strong> decenas de millones de búsquedas al año en el clúster. El líder, almanac.com, registró <strong>3,94 M (feb) → 6,94 M (mar) → 4,75 M (abr) visitas en 2025 (Semrush)</strong> [T, media], lo que confirma volumen y pico primaveral.</li>
+<li><strong>Estacionalidad:</strong> alta (feb-may; segundo pico en ago-oct por la siembra de otoño y la primera helada). Las calculadoras de jardín y paisajismo suavizan la curva (temporada mar-oct).</li>
+<li><strong>Dificultad:</strong> media. almanac.com tiene autoridad muy alta, pero sus páginas son lentas, están cargadas de anuncios y se limitan a la probabilidad del 30 % [V: su metodología]. garden.org, gardenia.net, groworganic.com y el propio USDA ofrecen consultas sin planificador por cultivo. <strong>Hueco:</strong> un planificador por cultivo y localidad (siembra interior, trasplante, siembra directa, cosecha) con probabilidades de helada del 10-90 %, exportable a calendario y con avisos.</li>
+<li><strong>RPM [P, baja-media]:</strong> 6-15 $ en AdSense para tráfico de EE. UU. (las redes premium declaran 18-35 $ en hogar y jardín [T, baja]).</li>
+<li><strong>Resistencia IA:</strong> media-alta. La IA puede dar una fecha aproximada, pero no un calendario de siembra personalizado, interactivo y exportable.</li>
+<li><strong>Riesgo:</strong> bajo. Datos de dominio público, sin YMYL.</li>
+<li><strong>Expansión:</strong> Canadá (datos de Environment Canada), Reino Unido, Australia; versión en español para EE. UU. (hispanohablantes).</li>
+</ul>
+<h3>US2 · Calculadoras de bricolaje y reformas (DIY)</h3>
+<ul>
+<li><strong>Caso de éxito:</strong> inchcalculator.com, con <strong>~7,8 M de visitas/mes (Semrush, oct-2025)</strong>, ~51 % de Google orgánico y ~5.200 páginas (Ahrefs, feb-2025) [T, media]. Competencia: Omni Calculator, calculator.net, thecalculatorsite.com, Home Depot. <strong>Veredicto:</strong> el mejor ejemplo de modelo "herramientas + contenido" escalado por un equipo pequeño, pero el mercado ya está cubierto por actores fuertes. <strong>Se incorporan sus calculadoras de exterior (mulch, grava, tierra, hormigón para jardín) a US1</strong> para aprovechar su intención con menos competencia directa.</li>
+</ul>
+<h3>US3 · Impuesto sobre ventas por ZIP/ciudad</h3>
+<ul>
+<li><strong>Competencia:</strong> salestaxhandbook.com (independiente), Avalara, TaxJar, Zamp, tax-rates.org [V: listados de Similarweb]. <strong>Riesgo:</strong> la precisión a nivel de ZIP necesita datos de pago o una recopilación compleja; errores con consecuencias económicas (YMYL). <strong>Veredicto:</strong> descartado.</li>
+</ul>
+<h3>US4 · Calculadoras para mascotas</h3>
+<ul>
+<li><strong>Competencia:</strong> Omni, PetMD, AKC, calculator.net. <strong>Riesgo:</strong> salud animal (YMYL veterinario) y riesgo de desinformación. <strong>Veredicto:</strong> descartado.</li>
+</ul>
+<h3>US5 · Tablas solunares y mejores días de pesca por ubicación</h3>
+<ul>
+<li><strong>Competencia:</strong> solunarforecast.com, tides4fishing.com, fishingreminder.com, farmersalmanac.com, Fishbrain [N/D tráfico]. <strong>Ventajas:</strong> resistencia a la IA muy alta (cálculo diario por ubicación), recurrencia diaria y automatización total (efemérides astronómicas calculables). <strong>Inconvenientes:</strong> RPM moderado y demanda menor. <strong>Veredicto:</strong> 4.º en la matriz; buen candidato como <strong>tercer sitio</strong> o pivote, porque reutilizaría el 80 % del código de US1.</li>
+</ul>
+<hr />
+<h2 id="s6">6. Estudio de la competencia</h2>
+<h3>6.1 Proyecto A (ES1): competidores directos</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Competidor</th>
+<th>Tráfico estimado</th>
+<th>Media diaria (aprox.)</th>
+<th>Fuentes de tráfico</th>
+<th>Modelo</th>
+<th>Fortalezas</th>
+<th>Debilidades / hueco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>calendarioslaborales.com</td>
+<td>85,6 K (jun) · 172,5 K (jul) · 145,1 K (ago-2025) visitas/mes [T Semrush, media]</td>
+<td>~2.800-5.700/día en verano (temporada baja); pico invernal [N/D]</td>
+<td>50,6 % Google orgánico, 43,2 % directo [T]</td>
+<td>Display (AdSense/programática) [N/D detalle]</td>
+<td>Antigüedad, marca, mucho tráfico directo (recurrencia)</td>
+<td>Diseño anticuado, sin herramientas de cálculo ni exportación</td>
+</tr>
+<tr>
+<td>cuestioneslaborales.es</td>
+<td>[N/D]</td>
+<td>[N/D]</td>
+<td>Orgánico (posiciona URLs por municipio, p. ej. /calendario-laboral/2027/madrid/madrid/) [V: SERP]</td>
+<td>Display + contenido laboral</td>
+<td>Combina calendario con calculadora de sueldo neto (exactamente nuestro modelo)</td>
+<td>Por verificar en la semana 1 (velocidad, cobertura, calidad)</td>
+</tr>
+<tr>
+<td>diainternacionalde.com</td>
+<td>[N/D] (existe ficha en Ahrefs)</td>
+<td>[N/D]</td>
+<td>Orgánico</td>
+<td>Display</td>
+<td>Amplia cobertura temática de fechas</td>
+<td>Contenido genérico; avisa de que faltan municipios por publicar [V]</td>
+</tr>
+<tr>
+<td>icalendario.net / calendario-365.es</td>
+<td>[N/D] (fichas en Semrush)</td>
+<td>[N/D]</td>
+<td>Orgánico</td>
+<td>Display</td>
+<td>Calendarios imprimibles</td>
+<td>Poco detalle local y laboral</td>
+</tr>
+<tr>
+<td>Prensa (20minutos, Vozpópuli, Demócrata, diarios locales)</td>
+<td>Muy alto a nivel de dominio</td>
+<td>n/a</td>
+<td>Discover + orgánico</td>
+<td>Display premium</td>
+<td>Autoridad, Discover</td>
+<td>Artículo de una página por comunidad, sin herramienta; se queda obsoleto</td>
+</tr>
+<tr>
+<td>Boletines oficiales (BOE, BOJA, BORM…)</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>Público</td>
+<td>Fuente primaria</td>
+<td>PDF difíciles de consultar: es justo la necesidad que cubrimos</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Respuestas a las 8 preguntas (ES1):</strong>
+1. <em>¿Cuánto tráfico?</em> calendarioslaborales.com: 85-172 K visitas/mes en temporada baja de 2025 [T]. El pico (dic-ene) probablemente multiplica esa cifra [P, baja].
+2. <em>¿Cómo?</em> Antigüedad, una página por municipio y año, y recurrencia (43 % de tráfico directo).
+3. <em>¿Cuánto tardaron?</em> [N/D]: no verificable sin WHOIS ni archivo histórico (tarea de la semana 1 con web.archive.org).
+4. <em>¿Qué hacen mejor?</em> Cobertura completa y marca reconocida.
+5. <em>¿Qué podemos hacer mejor?</em> Velocidad (Core Web Vitals), calculadora de días hábiles que tiene en cuenta los festivos locales, planificador de puentes ("con X días de vacaciones consigues Y días libres"), exportación .ics a Google/Apple Calendar, avisos por email antes de cada festivo, fecha de verificación y enlace al boletín oficial en cada municipio, y un calendario escolar por comunidad.
+6. <em>¿Es realista alcanzar sus cifras?</em> Sí en 18-24 meses en el escenario realista (≈ 150 K visitas/mes ≈ 5.000/día).
+7. <em>¿Recursos?</em> Monorepo, pipeline de extracción de boletines con IA y verificación, y unas 2-4 h humanas al año para revisar datos dudosos.
+8. <em>¿Ingresos con su volumen?</em> 150 K visitas/mes × 1,6 páginas por visita × 3 €/1.000 ≈ <strong>720 €/mes</strong> [P]. Con un pico de 500 K visitas/mes ≈ 2.400 € en esos meses.</p>
+<p><strong>Proyectos de referencia que demuestran la viabilidad en España (datos y utilidades de nicho):</strong> tarifaluzhora.es (2-3 M visitas/mes [T]) y dieselogasolina.com (1,4-1,7 M visitas/mes [T]) son webs de datos públicos sin gran estructura corporativa aparente [P: no verificado]. Demuestran que una web de utilidad basada en datos oficiales puede alcanzar millones de visitas en España.</p>
+<h3>6.2 Proyecto B (US1): competidores directos</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Competidor</th>
+<th>Tráfico estimado</th>
+<th>Media diaria (aprox.)</th>
+<th>Fuentes</th>
+<th>Modelo</th>
+<th>Fortalezas</th>
+<th>Debilidades / hueco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>almanac.com (Old Farmer's Almanac)</td>
+<td>3,94 M (feb) · 6,94 M (mar) · 4,75 M (abr-2025) [T Semrush] · "44 M usuarios/año" (declarado en su media kit)</td>
+<td>~130-230 K/día en primavera</td>
+<td>Orgánico + marca + newsletter</td>
+<td>Display premium + venta del almanaque</td>
+<td>Marca centenaria, herramientas por ZIP, calendario de siembra (más de 100 cultivos)</td>
+<td>Páginas pesadas; probabilidad de helada fija del 30 %; experiencia saturada de anuncios</td>
+</tr>
+<tr>
+<td>garden.org (National Gardening Association)</td>
+<td>[N/D]; ranking global Similarweb #104.672 (abr-2026) [T]</td>
+<td>[N/D]</td>
+<td>Orgánico, foros</td>
+<td>Display + comunidad</td>
+<td>Base de datos de plantas, foros, buscador de zona por ZIP</td>
+<td>Interfaz antigua, sin planificador moderno</td>
+</tr>
+<tr>
+<td>planthardiness.ars.usda.gov (USDA)</td>
+<td>[N/D]</td>
+<td>[N/D]</td>
+<td>Orgánico</td>
+<td>Público</td>
+<td>Fuente oficial de la zona por ZIP</td>
+<td>Solo la zona, sin planificación</td>
+</tr>
+<tr>
+<td>farmersalmanac.com</td>
+<td>[N/D]</td>
+<td>[N/D]</td>
+<td>Orgánico, Discover, social</td>
+<td>Display + publicación</td>
+<td>Marca, contenido estacional</td>
+<td>Poco dato local</td>
+</tr>
+<tr>
+<td>gardenia.net / groworganic.com / epicgardening.com</td>
+<td>[N/D]</td>
+<td>[N/D]</td>
+<td>Orgánico, Pinterest, YouTube</td>
+<td>Display + ecommerce</td>
+<td>Contenido editorial de calidad</td>
+<td>Herramientas locales básicas</td>
+</tr>
+<tr>
+<td>plantmaps.com</td>
+<td>[N/D]</td>
+<td>[N/D]</td>
+<td>Orgánico</td>
+<td>Display</td>
+<td>Mapas por condado/ZIP (proyecto aparentemente independiente [P])</td>
+<td>Diseño anticuado</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Respuestas a las 8 preguntas (US1):</strong>
+1. <em>Tráfico:</em> el líder supera 4-7 M visitas/mes en primavera [T].
+2. <em>Cómo:</em> autoridad de marca y una página por localidad o herramienta por ZIP.
+3. <em>Tiempo:</em> no aplica (marcas de décadas). Para webs nuevas de datos locales, nuestra referencia es 12-24 meses [P].
+4. <em>Qué hacen mejor:</em> confianza y cobertura de cultivos.
+5. <em>Qué haremos mejor:</em> probabilidades de helada del 10 al 90 % (elige tu nivel de riesgo), planificador por cultivo con fechas concretas, exportación .ics, recordatorios por email ("siembra tus tomates en interior esta semana"), páginas de menos de 100 KB y calculadoras de materiales para pasar a la acción.
+6. <em>¿Realista?</em> Captar el 1-2 % del volumen del líder (40-100 K visitas/mes en temporada) en 18-24 meses es un objetivo realista-optimista [P].
+7. <em>Recursos:</em> datos NOAA + USDA + Census (gratis), pipeline estático y ~40 guías de cultivo de calidad.
+8. <em>Ingresos:</em> 100 K visitas/mes × 1,9 páginas por visita × 10 $ = <strong>1.900 $/mes</strong> en temporada [P].</p>
+<p><strong>Referencia de viabilidad para equipos pequeños:</strong> inchcalculator.com (~7,8 M visitas/mes [T]) demuestra que un catálogo de calculadoras útiles, enlazadas entre sí y acompañadas de explicaciones breves, puede escalar sin un gran equipo editorial.</p>
+<h3>6.3 Competidores del resto de nichos (resumen)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Nicho</th>
+<th>5 competidores relevantes</th>
+<th>Dato clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ES2</td>
+<td>CaixaBank, BBVA, Santander, Taxdown, Factorial, Payfit, cuestioneslaborales.es, nettocalc.com</td>
+<td>Primeras posiciones de bancos y SaaS con autoridad muy alta [V: SERP]</td>
+</tr>
+<tr>
+<td>ES3</td>
+<td>tarifaluzhora.es, apaga-luz.com, preciodelaluz.org, Selectra, REE/ESIOS</td>
+<td>tarifaluzhora.es: 2,2-7 M visitas/mes según fuente [T]</td>
+</tr>
+<tr>
+<td>ES4</td>
+<td>dieselogasolina.com, Geoportal MITECO, gasolinabarata.info, OCU, apps</td>
+<td>dieselogasolina.com: 1,39-1,71 M visitas/mes [T]</td>
+</tr>
+<tr>
+<td>ES5</td>
+<td>yaq.es, uniscopio.com, notasdecorte.es, simuladores universitarios, prensa</td>
+<td>Pico casi exclusivo en junio-julio [V: calendario PAU 2026]</td>
+</tr>
+<tr>
+<td>US2</td>
+<td>inchcalculator.com, omnicalculator.com, calculator.net, thecalculatorsite.com, homedepot.com</td>
+<td>inchcalculator.com: 7,8 M visitas/mes [T]</td>
+</tr>
+<tr>
+<td>US3</td>
+<td>salestaxhandbook.com, avalara.com, taxjar.com, zamp.com, tax-rates.org</td>
+<td>Datos a nivel de ZIP complejos o de pago</td>
+</tr>
+<tr>
+<td>US4</td>
+<td>omnicalculator.com, petmd.com, akc.org, calculator.net, dogfoodadvisor.com</td>
+<td>YMYL veterinario</td>
+</tr>
+<tr>
+<td>US5</td>
+<td>solunarforecast.com, tides4fishing.com, fishingreminder.com, farmersalmanac.com, Fishbrain</td>
+<td>Totalmente automatizable; RPM moderado</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pendiente (semana 1, con herramientas gratuitas):</strong> completar en <code>COMPETIDORES.md</code>, para los 5 competidores de cada ganador, la antigüedad del dominio (archivo de web.archive.org), las páginas indexadas aproximadas (<code>site:</code>), la frecuencia de publicación (sitemap), la presencia en redes sociales y la densidad de anuncios (visita manual automatizada con Playwright).</p>
+<hr />
+<h2 id="s7">7. Matriz comparativa de puntuaciones</h2>
+<p>Ponderación: la propuesta, <strong>sin cambios</strong>. Se valoró subir "Resistencia a la IA" al 15 %, pero el resultado de los ganadores no cambia (ES1 y US1 siguen primeros en sus mercados), así que se mantiene la ponderación original por simplicidad.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Nicho</th>
+<th style="text-align: right;">Facilidad 20 %</th>
+<th style="text-align: right;">Ingresos 20 %</th>
+<th style="text-align: right;">Automat. 15 %</th>
+<th style="text-align: right;">Velocidad 15 %</th>
+<th style="text-align: right;">Demanda 10 %</th>
+<th style="text-align: right;">Resist. IA 10 %</th>
+<th style="text-align: right;">Coste 5 %</th>
+<th style="text-align: right;">Riesgo 5 %</th>
+<th style="text-align: right;"><strong>Total</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>US1</strong> Jardín por ZIP + calculadoras</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;"><strong>67,5</strong></td>
+</tr>
+<tr>
+<td><strong>ES1</strong> Calendario laboral por municipio + fechas</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;"><strong>63,5</strong></td>
+</tr>
+<tr>
+<td>US2 Calculadoras DIY</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">62,8</td>
+</tr>
+<tr>
+<td>US5 Tablas solunares de pesca</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">61,8</td>
+</tr>
+<tr>
+<td>ES3 Precio de la luz PVPC</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">60,5</td>
+</tr>
+<tr>
+<td>ES4 Carburantes por municipio</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">59,8</td>
+</tr>
+<tr>
+<td>ES2 Calculadoras de nómina/IRPF</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">59,5</td>
+</tr>
+<tr>
+<td>US3 Impuesto sobre ventas por ZIP</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">55,8</td>
+</tr>
+<tr>
+<td>US4 Calculadoras de mascotas</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">54,5</td>
+</tr>
+<tr>
+<td>ES5 Notas de corte PAU</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">50,5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Puntuaciones parciales = juicio experto [P] basado en los datos de §5-6 (reproducible en <code>scripts/modelo.py</code>). <strong>Sensibilidad:</strong> el margen de ES1 sobre ES3 es corto (3 puntos). Si en la semana 1 Keyword Planner mostrase un volumen de "festivos/calendario laboral" inferior a 1 M/año, se reevaluaría frente a ES3 antes de comprar el dominio.</p>
+<hr />
+<h2 id="s8">8. Selección y justificación</h2>
+<p><strong>España: ES1.</strong> No es el nicho con más volumen (lo es ES2 o ES3), sino el que <strong>mejor combina demanda real, competencia batible y datos únicos por página</strong>. La competencia por municipio es pequeña y con un producto mejorable, y ofrece ~8.100 páginas con datos que <strong>no son intercambiables</strong> entre sí (cumple la política de contenido a escala). Además, de ES1 parte una ampliación natural hacia las calculadoras laborales de ES2 a medida que ganemos autoridad.</p>
+<p><strong>EE. UU.: US1.</strong> Las mismas cualidades estructurales que ES1 (dato local oficial + herramienta + recurrencia anual), con <strong>RPM 3-4 veces mayor</strong> y Pinterest como canal secundario natural. Incluye las calculadoras de exterior de US2 para cubrir los meses sin pico.</p>
+<p><strong>Sinergia (decisión clave):</strong> ambos sitios comparten el patrón <em>"entidad geográfica × dataset oficial × herramienta"</em>. Un mismo motor (plantillas, generador de páginas, sitemaps, validadores de calidad, pipeline de datos, panel) sirve a los dos. Si un sitio funciona y el otro no, el motor se reutiliza para el pivote (ES3/US5) en semanas, no en meses.</p>
+<hr />
+<h2 id="s9">9. Estimación de tráfico</h2>
+<p>Supuestos [P]: lanzamiento técnico en la semana 4. Indexación progresiva. ES tiene la ventaja de que la temporada de calendarios 2028 (oct-2027 a ene-2028) coincide con los meses 10-13. US tiene la desventaja de que la primavera de 2027 llega con un dominio de solo 2-4 meses.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Visitas/día</th>
+<th style="text-align: right;">Día 30</th>
+<th style="text-align: right;">Día 60</th>
+<th style="text-align: right;">Día 90</th>
+<th style="text-align: right;">Día 180</th>
+<th style="text-align: right;">Día 365</th>
+<th style="text-align: right;">Día 730</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ES conservador</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">1.200</td>
+</tr>
+<tr>
+<td><strong>ES realista</strong></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">1.800</td>
+<td style="text-align: right;">5.000</td>
+</tr>
+<tr>
+<td>ES optimista</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">1.500</td>
+<td style="text-align: right;">5.500</td>
+<td style="text-align: right;">15.000</td>
+</tr>
+<tr>
+<td>US conservador</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">1.300</td>
+</tr>
+<tr>
+<td><strong>US realista</strong></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">1.800</td>
+<td style="text-align: right;">5.500</td>
+</tr>
+<tr>
+<td>US optimista</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">1.400</td>
+<td style="text-align: right;">5.500</td>
+<td style="text-align: right;">18.000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Valores medios: en temporada alta pueden ser 2-3 veces mayores y en temporada baja, 0,5 veces.</p>
+<p><strong>Qué tiene que pasar para cada escenario:</strong>
+- <em>Conservador:</em> indexación lenta (&lt;40 % a 6 meses), pocos enlaces externos y AI Overviews en la mayoría de consultas.
+- <em>Realista:</em> &gt;60 % de páginas indexadas a 6 meses, 10-20 enlaces externos naturales (ayuntamientos, blogs de RR. HH./jardinería), CTR del 3-5 % en long-tail local y el 20 % de los usuarios repite.
+- <em>Optimista:</em> aparición en Discover (ES, artículos de "puentes"), una herramienta que se viraliza en Pinterest o Reddit (US) y enlaces desde medios.</p>
+<hr />
+<h2 id="s10">10. Previsión económica</h2>
+<p><strong>Fórmula AdSense:</strong> <code>Ingresos = (Páginas vistas / 1.000) × RPM de página</code>, con <code>Páginas vistas = Visitas × páginas por sesión</code>.</p>
+<p><strong>Hipótesis [P]:</strong> páginas por sesión ES 1,6 y US 1,9. RPM de página ES 1,5 / <strong>3,0</strong> / 5,0 € (conservador/realista/optimista); US 5 / <strong>10</strong> / 18 $. Tipo de cambio 1 $ = 0,86 € (a revisar). Costes por sitio: 25 €/mes (dominio prorrateado + parte de la IA + margen), +30 € desde 5.000 visitas/día y +100 € desde 25.000 (herramientas SEO de pago y monitorización).</p>
+<h3>10.1 España (€)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Visitas/día</th>
+<th style="text-align: right;">Visitas/mes</th>
+<th style="text-align: right;">Páginas vistas/mes</th>
+<th style="text-align: right;">€/día real</th>
+<th style="text-align: right;">€/mes cons.</th>
+<th style="text-align: right;"><strong>€/mes real</strong></th>
+<th style="text-align: right;">€/mes opt.</th>
+<th style="text-align: right;">€/año real</th>
+<th style="text-align: right;">Coste/mes</th>
+<th style="text-align: right;">Beneficio/mes real</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">3.040</td>
+<td style="text-align: right;">4.864</td>
+<td style="text-align: right;">0,48</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">175</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">−10</td>
+</tr>
+<tr>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">15.200</td>
+<td style="text-align: right;">24.320</td>
+<td style="text-align: right;">2,40</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;"><strong>73</strong></td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">876</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">30.400</td>
+<td style="text-align: right;">48.640</td>
+<td style="text-align: right;">4,80</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;"><strong>146</strong></td>
+<td style="text-align: right;">243</td>
+<td style="text-align: right;">1.751</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">121</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.500</td>
+<td style="text-align: right;">76.000</td>
+<td style="text-align: right;">121.600</td>
+<td style="text-align: right;">12,00</td>
+<td style="text-align: right;">182</td>
+<td style="text-align: right;"><strong>365</strong></td>
+<td style="text-align: right;">608</td>
+<td style="text-align: right;">4.378</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">340</td>
+</tr>
+<tr>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">152.000</td>
+<td style="text-align: right;">243.200</td>
+<td style="text-align: right;">24,00</td>
+<td style="text-align: right;">365</td>
+<td style="text-align: right;"><strong>730</strong></td>
+<td style="text-align: right;">1.216</td>
+<td style="text-align: right;">8.755</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">675</td>
+</tr>
+<tr>
+<td style="text-align: right;">10.000</td>
+<td style="text-align: right;">304.000</td>
+<td style="text-align: right;">486.400</td>
+<td style="text-align: right;">48,00</td>
+<td style="text-align: right;">730</td>
+<td style="text-align: right;"><strong>1.459</strong></td>
+<td style="text-align: right;">2.432</td>
+<td style="text-align: right;">17.510</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">1.404</td>
+</tr>
+<tr>
+<td style="text-align: right;">25.000</td>
+<td style="text-align: right;">760.000</td>
+<td style="text-align: right;">1.216.000</td>
+<td style="text-align: right;">120,00</td>
+<td style="text-align: right;">1.824</td>
+<td style="text-align: right;"><strong>3.648</strong></td>
+<td style="text-align: right;">6.080</td>
+<td style="text-align: right;">43.776</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">3.523</td>
+</tr>
+<tr>
+<td style="text-align: right;">50.000</td>
+<td style="text-align: right;">1.520.000</td>
+<td style="text-align: right;">2.432.000</td>
+<td style="text-align: right;">240,00</td>
+<td style="text-align: right;">3.648</td>
+<td style="text-align: right;"><strong>7.296</strong></td>
+<td style="text-align: right;">12.160</td>
+<td style="text-align: right;">87.552</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">7.171</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">3.040.000</td>
+<td style="text-align: right;">4.864.000</td>
+<td style="text-align: right;">480,00</td>
+<td style="text-align: right;">7.296</td>
+<td style="text-align: right;"><strong>14.592</strong></td>
+<td style="text-align: right;">24.320</td>
+<td style="text-align: right;">175.104</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">14.467</td>
+</tr>
+</tbody>
+</table></div>
+<h3>10.2 Estados Unidos ($; beneficio en €)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Visitas/día</th>
+<th style="text-align: right;">Visitas/mes</th>
+<th style="text-align: right;">Páginas vistas/mes</th>
+<th style="text-align: right;">$/día real</th>
+<th style="text-align: right;">$/mes cons.</th>
+<th style="text-align: right;"><strong>$/mes real</strong></th>
+<th style="text-align: right;">$/mes opt.</th>
+<th style="text-align: right;">$/año real</th>
+<th style="text-align: right;">Coste/mes €</th>
+<th style="text-align: right;">Beneficio/mes € real</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">3.040</td>
+<td style="text-align: right;">5.776</td>
+<td style="text-align: right;">1,90</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;"><strong>58</strong></td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">693</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">15.200</td>
+<td style="text-align: right;">28.880</td>
+<td style="text-align: right;">9,50</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;"><strong>289</strong></td>
+<td style="text-align: right;">520</td>
+<td style="text-align: right;">3.466</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">223</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">30.400</td>
+<td style="text-align: right;">57.760</td>
+<td style="text-align: right;">19,00</td>
+<td style="text-align: right;">289</td>
+<td style="text-align: right;"><strong>578</strong></td>
+<td style="text-align: right;">1.040</td>
+<td style="text-align: right;">6.931</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">472</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.500</td>
+<td style="text-align: right;">76.000</td>
+<td style="text-align: right;">144.400</td>
+<td style="text-align: right;">47,50</td>
+<td style="text-align: right;">722</td>
+<td style="text-align: right;"><strong>1.444</strong></td>
+<td style="text-align: right;">2.599</td>
+<td style="text-align: right;">17.328</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">1.217</td>
+</tr>
+<tr>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">152.000</td>
+<td style="text-align: right;">288.800</td>
+<td style="text-align: right;">95,00</td>
+<td style="text-align: right;">1.444</td>
+<td style="text-align: right;"><strong>2.888</strong></td>
+<td style="text-align: right;">5.198</td>
+<td style="text-align: right;">34.656</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">2.429</td>
+</tr>
+<tr>
+<td style="text-align: right;">10.000</td>
+<td style="text-align: right;">304.000</td>
+<td style="text-align: right;">577.600</td>
+<td style="text-align: right;">190,00</td>
+<td style="text-align: right;">2.888</td>
+<td style="text-align: right;"><strong>5.776</strong></td>
+<td style="text-align: right;">10.397</td>
+<td style="text-align: right;">69.312</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">4.912</td>
+</tr>
+<tr>
+<td style="text-align: right;">25.000</td>
+<td style="text-align: right;">760.000</td>
+<td style="text-align: right;">1.444.000</td>
+<td style="text-align: right;">475,00</td>
+<td style="text-align: right;">7.220</td>
+<td style="text-align: right;"><strong>14.440</strong></td>
+<td style="text-align: right;">25.992</td>
+<td style="text-align: right;">173.280</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">12.293</td>
+</tr>
+<tr>
+<td style="text-align: right;">50.000</td>
+<td style="text-align: right;">1.520.000</td>
+<td style="text-align: right;">2.888.000</td>
+<td style="text-align: right;">950,00</td>
+<td style="text-align: right;">14.440</td>
+<td style="text-align: right;"><strong>28.880</strong></td>
+<td style="text-align: right;">51.984</td>
+<td style="text-align: right;">346.560</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">24.712</td>
+</tr>
+<tr>
+<td style="text-align: right;">100.000</td>
+<td style="text-align: right;">3.040.000</td>
+<td style="text-align: right;">5.776.000</td>
+<td style="text-align: right;">1.900,00</td>
+<td style="text-align: right;">28.880</td>
+<td style="text-align: right;"><strong>57.760</strong></td>
+<td style="text-align: right;">103.968</td>
+<td style="text-align: right;">693.120</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">49.549</td>
+</tr>
+</tbody>
+</table></div>
+<h3>10.3 Tráfico necesario por objetivo de ingresos (escenario realista; entre paréntesis, conservador)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Objetivo/mes</th>
+<th style="text-align: right;">ES visitas/día</th>
+<th style="text-align: right;">US visitas/día</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">100 €</td>
+<td style="text-align: right;">685 (1.371)</td>
+<td style="text-align: right;">201 (403)</td>
+</tr>
+<tr>
+<td style="text-align: right;">500 €</td>
+<td style="text-align: right;">3.427 (6.853)</td>
+<td style="text-align: right;">1.007 (2.013)</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000 €</td>
+<td style="text-align: right;">6.853 (13.706)</td>
+<td style="text-align: right;">2.013 (4.026)</td>
+</tr>
+<tr>
+<td style="text-align: right;">3.000 €</td>
+<td style="text-align: right;">20.559 (41.118)</td>
+<td style="text-align: right;">6.039 (12.079)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5.000 €</td>
+<td style="text-align: right;">34.265 (68.531)</td>
+<td style="text-align: right;">10.066 (20.131)</td>
+</tr>
+<tr>
+<td style="text-align: right;">10.000 €</td>
+<td style="text-align: right;">68.531 (137.061)</td>
+<td style="text-align: right;">20.131 (40.263)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>10.4 Previsión conjunta (escenario realista)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Hito</th>
+<th style="text-align: right;">ES €/mes</th>
+<th style="text-align: right;">US €/mes</th>
+<th style="text-align: right;"><strong>Total €/mes</strong></th>
+<th style="text-align: right;">Coste €/mes</th>
+<th style="text-align: right;">Beneficio €/mes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Día 90</td>
+<td style="text-align: right;">0 (sin AdSense aún)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">−30</td>
+</tr>
+<tr>
+<td>Día 180</td>
+<td style="text-align: right;">~66</td>
+<td style="text-align: right;">~223</td>
+<td style="text-align: right;"><strong>~290</strong></td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">~255</td>
+</tr>
+<tr>
+<td>Día 365</td>
+<td style="text-align: right;">~263</td>
+<td style="text-align: right;">~894</td>
+<td style="text-align: right;"><strong>~1.157</strong></td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">~1.110</td>
+</tr>
+<tr>
+<td>Día 730</td>
+<td style="text-align: right;">~730</td>
+<td style="text-align: right;">~2.732</td>
+<td style="text-align: right;"><strong>~3.460</strong></td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">~3.350</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Inversión necesaria:</strong> ~25-30 € (dos dominios el primer año) + ~30-45 €/mes de operación = <strong>~300-400 € el primer año</strong> en el presupuesto recomendado. <strong>Punto de equilibrio realista:</strong> mes 5-7 para el conjunto (dominado por US).</p>
+<p><strong>Mejora de RPM a medio plazo:</strong> cuando cada sitio supere el umbral de las redes premium (Ezoic, Journey by Mediavine, Raptive; requisitos a verificar en su momento), el RPM puede multiplicarse por 1,5-3 [T, baja]. No se incluye en las previsiones.</p>
+<p><strong>Escenarios de fracaso:</strong> (a) RPM de ES &lt; 1 € y tráfico &lt; 400/día a 12 meses → ES no cubre costes, se pasa a modo mantenimiento (coste ~1 €/mes) y se pivota; (b) US sin indexar en la primavera de 2027 → se espera a la de 2028 solo si las impresiones crecen mes a mes; si no, se pivota a US5/US2 con el mismo motor.</p>
+<hr />
+<h2 id="s11">11. Estrategia SEO</h2>
+<p><strong>Arquitectura de URLs</strong>
+- ES: <code>/calendario-laboral/2027/</code> → <code>/calendario-laboral/2027/{comunidad}/</code> → <code>/calendario-laboral/2027/{comunidad}/{provincia}/{municipio}/</code>; herramientas en <code>/calculadora/dias-habiles/</code>, <code>/calculadora/vacaciones/</code>, <code>/calculadora/finiquito/</code>, <code>/puentes/2027/</code>; guías en <code>/guias/</code>.
+- US: <code>/frost-dates/{state}/{city}/</code>, <code>/planting-calendar/{state}/{city}/</code>, <code>/planting-calendar/{state}/{city}/{crop}/</code> (solo para los 20-30 cultivos con demanda contrastada), <code>/zones/{zone}/</code>, <code>/calculators/{tool}/</code>, <code>/grow/{crop}/</code>.</p>
+<p><strong>Principios</strong>
+1. <strong>Una página = un dato o herramienta único.</strong> No se publica ninguna página de localidad sin datos verificados. Las localidades sin datos propios no se generan, o se marcan <code>noindex</code> hasta que los tengan.
+2. <strong>Despliegue escalonado por demanda:</strong> primero capitales y municipios de más de 20.000 habitantes (ES, ~400) y las 1.000 localidades de EE. UU. más pobladas. Se amplía solo si la indexación supera el 70 %.
+3. <strong>Enlazado interno geográfico:</strong> municipio ↔ provincia ↔ comunidad, municipios cercanos, cultivo ↔ zona ↔ ciudad, y herramienta ↔ página de datos.
+4. <strong>Datos estructurados:</strong> <code>Dataset</code> y <code>Place</code> donde aplique, <code>BreadcrumbList</code>, <code>FAQPage</code> solo si hay preguntas reales visibles, <code>WebApplication</code> para las herramientas. Sin marcado engañoso.
+5. <strong>E-E-A-T:</strong> página de metodología con fuentes oficiales, fecha de verificación por página, enlace al boletín o dataset original, página "Quiénes somos" con responsable identificable y canal para reportar errores.
+6. <strong>Técnico:</strong> HTML estático, &lt;100 KB por página antes de anuncios, LCP &lt; 2 s en 4G, CLS ≈ 0 (espacios de anuncio reservados), sitemaps por sección, IndexNow (Bing/Yandex) en cada publicación, y Search Console + Bing Webmaster.
+7. <strong>Contenido editorial (pocas páginas y buenas):</strong> ES: "puentes 2027", "cómo se calculan los días hábiles", "festivos recuperables", "calendario escolar". US: guías de los 30 cultivos principales con fechas relativas a la helada.
+8. <strong>Antícanibalización:</strong> registro de keyword → URL en <code>data/keyword-map.json</code>, validado en la CI (dos páginas no pueden apuntar a la misma keyword principal).</p>
+<h2 id="s12">12. Estrategia de captación de tráfico</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Canal</th>
+<th>ES1</th>
+<th>US1</th>
+<th>Coste</th>
+<th>Automatización</th>
+<th>KPI / criterio de abandono</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Search</td>
+<td><strong>Principal</strong></td>
+<td><strong>Principal</strong></td>
+<td>0</td>
+<td>Alta</td>
+<td>Impresiones y clics en GSC</td>
+</tr>
+<tr>
+<td>Bing (IndexNow)</td>
+<td>Sí</td>
+<td>Sí (Bing ≈ 5-10 % del mercado en EE. UU.)</td>
+<td>0</td>
+<td>Total</td>
+<td>Clics en Bing Webmaster</td>
+</tr>
+<tr>
+<td>Google Discover</td>
+<td>Sí (artículos de "puentes", "calendario 2028")</td>
+<td>Secundario</td>
+<td>0</td>
+<td>Media</td>
+<td>Abandonar si 0 clics a 6 meses</td>
+</tr>
+<tr>
+<td><strong>Pinterest</strong></td>
+<td>No (irrelevante en el nicho)</td>
+<td><strong>Sí, canal 2</strong> (pines por cultivo y zona)</td>
+<td>0</td>
+<td>Alta vía API v5 (requiere aprobación de la app)</td>
+<td>&gt;1.000 clics/mes al 6.º mes o se reduce a mantenimiento</td>
+</tr>
+<tr>
+<td>Newsletter / avisos por email</td>
+<td><strong>Sí</strong> ("tu festivo local se acerca")</td>
+<td><strong>Sí</strong> ("siembra esta semana en tu zona")</td>
+<td>0 hasta ~1.000 suscriptores (Buttondown/Brevo gratis, a verificar)</td>
+<td>Total</td>
+<td>Tasa de apertura &gt;35 %; recurrencia</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Opcional: 1 publicación/día automatizada de "festivos de mañana"</td>
+<td>No</td>
+<td>0 (API gratuita muy limitada; publicar requiere un plan que puede ser de pago, a verificar)</td>
+<td>Media</td>
+<td>Abandonar si &lt;100 clics/mes a 3 meses</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td>No (no hay comunidad adecuada)</td>
+<td>Puntual en r/vegetablegardening y r/gardening, solo con aportaciones genuinas y manuales</td>
+<td>0</td>
+<td>Ninguna (prohibido automatizar)</td>
+<td>Solo si aporta enlaces naturales</td>
+</tr>
+<tr>
+<td>Facebook / Instagram / TikTok / Shorts</td>
+<td>No en la fase 1</td>
+<td>No en la fase 1</td>
+<td>—</td>
+<td>—</td>
+<td>Se revisa en el mes 6</td>
+</tr>
+<tr>
+<td>Enlaces externos</td>
+<td>Ayuntamientos, asesorías, sindicatos (widget embebible de "calendario laboral de tu municipio")</td>
+<td>Extensiones agrarias, clubes de jardinería (widget de "frost date")</td>
+<td>0</td>
+<td>Media (detección y propuesta automáticas; el contacto lo envías tú o se aprueba antes)</td>
+<td>Enlaces/mes</td>
+</tr>
+<tr>
+<td>Distribución de herramientas</td>
+<td>Widget y .ics gratuitos con atribución</td>
+<td>Widget gratuito + calendario imprimible en PDF</td>
+<td>0</td>
+<td>Alta</td>
+<td>Embeds activos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Prohibido en todo momento: compra de tráfico, intercambio de clics, bots de interacción, spam en foros y tráfico incentivado.</p>
+<h2 id="s13">13. Arquitectura técnica</h2>
+<p><strong>Reutilización de lo existente (sin tocar proyectos actuales):</strong> GitHub (nuevo repositorio privado), Cloudflare (Pages + Registrar + Access), y opcionalmente Supabase solo si más adelante hacen falta suscripciones; en la fase 1 la newsletter usa un proveedor externo gratuito. <strong>No se usan Vercel ni Railway</strong> (ya alojan otros proyectos y no aportan nada aquí). Este repositorio (<code>webs-negocios</code>) solo guarda la documentación del estudio en <code>docs/adsense/</code> (excluida del despliegue de Vercel por <code>.vercelignore</code>).</p>
+<pre><code>repo: adsense-sites (nuevo, privado)
+├── apps/
+│   ├── es-calendario/      Astro → Cloudflare Pages (dominio .es)
+│   ├── us-garden/          Astro → Cloudflare Pages (dominio .com)
+│   └── panel/              Astro estático protegido con Cloudflare Access (gratis hasta 50 usuarios)
+├── packages/
+│   ├── core/               plantillas, SEO, schema, sitemaps, enlazado, componentes de anuncio con espacio reservado
+│   ├── data-pipeline/      extracción → normalización → validación → JSON versionado
+│   └── quality/            validadores: duplicados, canibalización, datos faltantes, longitud, enlaces rotos, Lighthouse
+├── data/                   datasets versionados en git (la &quot;base de datos&quot;)
+├── automation/             scripts de las tareas diarias, semanales y mensuales
+└── .github/workflows/      cron + CI + despliegue
+</code></pre>
+<ul>
+<li><strong>Sin base de datos en producción:</strong> los datos son JSON/CSV versionados en git, y Astro genera HTML estático en la compilación. Escala a decenas de miles de páginas (Cloudflare Pages: límite de 20.000 archivos por despliegue en el plan gratuito, a verificar; si se supera, se pasa a Workers con assets estáticos, también gratis).</li>
+<li><strong>Herramientas interactivas:</strong> JavaScript del lado del cliente (cálculo local, sin servidor).</li>
+<li><strong>Cumplimiento:</strong> CMP certificada de Google (Privacidad y mensajes), Consent Mode v2, mensajes de normativa de estados de EE. UU., <code>ads.txt</code>, política de privacidad y cookies, aviso legal (LSSI-CE en ES) y página de contacto.</li>
+<li><strong>Accesibilidad:</strong> WCAG 2.2 AA (contraste, teclado, etiquetas y tablas accesibles).</li>
+</ul>
+<h2 id="s14">14. Sistema de automatización</h2>
+<h3>14.1 Qué hace cada pieza</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Herramienta</th>
+<th>Coste</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programador</td>
+<td><strong>GitHub Actions</strong> (cron)</td>
+<td>0 (2.000 min/mes en repo privado; uso estimado: 300-600)</td>
+<td>Tareas diarias, semanales y mensuales</td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Cloudflare Pages</td>
+<td>0</td>
+<td>Despliegue automático al hacer merge en <code>main</code></td>
+</tr>
+<tr>
+<td>IA</td>
+<td>API de Claude (modelo económico para clasificar y extraer; modelo superior solo para redactar y revisar)</td>
+<td>10-30 €/mes con <strong>tope duro</strong></td>
+<td>Extracción de boletines, borradores, revisión de calidad</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td>NOAA, USDA, BOE y boletines, Census</td>
+<td>0</td>
+<td>Fuentes primarias</td>
+</tr>
+<tr>
+<td>SEO</td>
+<td>Search Console API, Bing Webmaster API, IndexNow</td>
+<td>0</td>
+<td>Rendimiento, indexación, avisos</td>
+</tr>
+<tr>
+<td>Analítica</td>
+<td>GA4 Data API (o Cloudflare Web Analytics, más ligero)</td>
+<td>0</td>
+<td>Visitas y usuarios recurrentes</td>
+</tr>
+<tr>
+<td>Ingresos</td>
+<td>AdSense Management API</td>
+<td>0</td>
+<td>Ingresos, RPM</td>
+</tr>
+<tr>
+<td>Alertas</td>
+<td>Issues de GitHub + email / Telegram bot</td>
+<td>0</td>
+<td>Errores y aprobaciones pendientes</td>
+</tr>
+<tr>
+<td>Copias de seguridad</td>
+<td>Git (código y datos) + exportación mensual de métricas a un release</td>
+<td>0</td>
+<td>Recuperación</td>
+</tr>
+</tbody>
+</table></div>
+<h3>14.2 Flujo de publicación con controles</h3>
+<p><code>detectar oportunidad → crear tarea (issue) → generar datos/contenido en una rama → validadores automáticos → PR → auto-merge si es de "riesgo bajo" (actualización de datos que pasa la verificación cruzada) / revisión humana si es "riesgo alto" (contenido nuevo de tipo guía, normativa, primeras 20 páginas de cada plantilla) → despliegue → ping a IndexNow → seguimiento de indexación a los 7, 14 y 28 días → informe</code></p>
+<p><strong>Controles anti-error:</strong> (1) verificación cruzada de cada festivo con al menos dos fuentes o con el boletín original y su URL guardada; (2) esquema JSON estricto; (3) límite de páginas nuevas por día (de 20 a 50, según la indexación); (4) diff máximo por PR (si cambia más del 10 % de los datos de golpe, se bloquea y se avisa); (5) interruptor general (<code>AUTOMATION_ENABLED=false</code> en variables del repositorio) que detiene todas las tareas; (6) reversión con un clic desde Cloudflare Pages.</p>
+<p><strong>Presupuestos:</strong> límite mensual en la consola de la API de IA y contador propio de tokens por ejecución (si se supera el presupuesto diario, la tarea se detiene y abre una incidencia).</p>
+<p><strong>Credenciales:</strong> solo en GitHub Secrets y en las variables de Cloudflare, con cuentas de servicio de Google de alcance mínimo (solo lectura de Search Console, GA4 y AdSense). Nunca en el código.</p>
+<h3>14.3 Calendario de tareas</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Frecuencia</th>
+<th>Tareas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diaria</td>
+<td>Comprobación de disponibilidad y Core Web Vitals; descarga de métricas (GSC, GA4, AdSense) al panel; revisión de errores 404/5xx; vigilancia de los sitemaps de competidores (solo URLs nuevas, respetando robots.txt); revisión de boletines nuevos (ES, temporada sep-ene); pings a IndexNow</td>
+</tr>
+<tr>
+<td>Semanal</td>
+<td>Informe ejecutivo (Markdown en el repo + email); detección de consultas con impresiones sin página dedicada (<em>query gaps</em>); propuestas de contenido o herramienta puntuadas por impacto/coste; actualización del backlog; comprobación de canibalización</td>
+</tr>
+<tr>
+<td>Mensual</td>
+<td>Rentabilidad y costes; actualización de previsiones; auditoría de páginas sin impresiones a 90 días (mejorar, consolidar o <code>noindex</code>); copia de seguridad de métricas; revisión de criterios de continuar o pivotar</td>
+</tr>
+</tbody>
+</table></div>
+<h3>14.4 Inteligencia competitiva (dentro de lo permitido)</h3>
+<ul>
+<li><strong>Fuentes legítimas:</strong> sitemaps XML y feeds RSS públicos (respetando robots.txt, con 1 solicitud cada pocos segundos como máximo y un user-agent identificable), consultas propias en Search Console, Google Trends (manual o con la API de Trends si se obtiene acceso; está en fase alfa [T]) y fichas públicas gratuitas de Semrush/Similarweb consultadas manualmente cada mes.</li>
+<li><strong>Detecta:</strong> URLs nuevas de competidores, nuevas herramientas (patrón <code>/calculator/</code>, <code>/calculadora/</code>), cambios de título y consultas emergentes en nuestro GSC.</li>
+<li><strong>Clasifica</strong> cada oportunidad por impacto (1-5), dificultad (1-5), tiempo, coste y probabilidad de éxito. Si el impacto es ≥ 4 y la dificultad ≤ 2, entra automáticamente en el backlog de la semana.</li>
+<li><strong>Nunca</strong> copia textos, diseños ni código: solo patrones (qué herramienta existe y qué intención cubre).</li>
+</ul>
+<h3>14.5 Qué puede hacer cada parte (sin promesas de más)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Lo hago yo en conversación (Claude)</th>
+<th>Lo hace la infraestructura sola (sin abrir Claude)</th>
+<th>Lo tienes que hacer tú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diseño, desarrollo, contenido de alta calidad, revisión de informes, decisiones estratégicas, nuevas herramientas</td>
+<td>Cron de GitHub Actions: recogida de datos, validaciones, despliegues, informes, alertas, borradores con IA (vía API con tu clave y presupuesto)</td>
+<td>Cuentas con tu identidad, pagos, dominios, AdSense, aprobaciones de gastos, decisiones legales y fiscales, revisar PR marcadas como de "riesgo alto" (o delegarlo)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Límite honesto:</strong> la parte "inteligente" autónoma (redactar o decidir sin ti ni sin mí) solo existe si autorizas una <strong>clave de API de IA con presupuesto</strong>. Sin ella, las tareas automáticas cubren datos, validación, despliegue y métricas (~70 % de la operación), y el contenido nuevo se produce cuando abres una sesión conmigo.</p>
+<h2 id="s15">15. Panel de control</h2>
+<p><strong>Solución:</strong> un sitio estático <code>apps/panel</code> regenerado cada día por GitHub Actions con los datos de GSC, GA4/Cloudflare Analytics y AdSense, protegido con <strong>Cloudflare Access</strong> (inicio de sesión con tu email, gratis). Coste 0 €.</p>
+<p><strong>Contenido (una pantalla, lectura en &lt;2 min):</strong> semáforo por sitio (en línea, errores, indexación); visitas de hoy/7 días/30 días frente al objetivo; impresiones, clics, CTR y posición; páginas publicadas frente a indexadas; ingresos, RPM, coste y beneficio del mes; top 5 de páginas que suben o bajan; oportunidades nuevas puntuadas; ejecuciones de automatización (OK/fallidas); <strong>"Te necesito para…"</strong> (lista agrupada de intervenciones humanas con el tiempo estimado de cada una).</p>
+<h2 id="s16">16. Plan de trabajo de 26 semanas</h2>
+<p><strong>Convenciones:</strong> S = semana. "Tú" = intervención humana con su tiempo estimado. Los objetivos de impresiones y tráfico se recalibran cada 4 semanas con datos reales.</p>
+<h3>Fase 0-1 (S1-S12), con detalle</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Sem.</th>
+<th>Objetivo</th>
+<th>Tareas (yo)</th>
+<th>Entregables</th>
+<th>Páginas/herramientas</th>
+<th>Objetivos medibles</th>
+<th>Tú (tiempo)</th>
+<th>Coste</th>
+<th>Éxito / corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S1</strong></td>
+<td>Validar la demanda y montar las cuentas</td>
+<td>Validar volúmenes con Keyword Planner y Trends (con tu cuenta); completar la ficha de competidores (archivo histórico, <code>site:</code>, sitemaps, densidad de anuncios); prototipo de los datos de ES (festivos 2027 de 3 comunidades) y US (heladas de 1 estado)</td>
+<td><code>VALIDACION_KEYWORDS.md</code>, <code>COMPETIDORES.md</code> completo, muestra de datos</td>
+<td>0</td>
+<td>Volumen ES ≥ 1 M/año y US ≥ 5 M/año en el clúster</td>
+<td>Aprobar nichos y presupuesto; crear la cuenta de Google Ads sin campaña para Keyword Planner; comprar 2 dominios en Cloudflare Registrar; decidir el titular legal (<strong>~90 min</strong>)</td>
+<td>~25 €</td>
+<td>Si la validación no alcanza el umbral: cambio a ES3/US2 <strong>antes</strong> de comprar el dominio</td>
+</tr>
+<tr>
+<td><strong>S2</strong></td>
+<td>Motor común</td>
+<td>Monorepo Astro, <code>core</code> (plantillas, SEO, schema, sitemaps), CI con validadores y Lighthouse, despliegue en Cloudflare Pages</td>
+<td>Repositorio <code>adsense-sites</code>, CI en verde</td>
+<td>Esqueleto de los 2 sitios</td>
+<td>Lighthouse ≥ 95 en móvil</td>
+<td>Dar acceso al repositorio y a Cloudflare (token de alcance limitado) (<strong>15 min</strong>)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>Pipeline de datos de ES</td>
+<td>Extracción de festivos nacionales/autonómicos 2027 + locales de las comunidades ya publicadas; verificación cruzada; esquema</td>
+<td><code>data/es/festivos-2027.json</code></td>
+<td>—</td>
+<td>≥ 1.500 municipios verificados</td>
+<td>—</td>
+<td>IA ~5 €</td>
+<td>Precisión del 100 % en una muestra de 50 revisada a mano (por mí); si &lt;98 %, se refuerza la validación</td>
+</tr>
+<tr>
+<td><strong>S4</strong></td>
+<td>Lanzamiento técnico de ES</td>
+<td>Plantillas de municipio, provincia y comunidad; calculadora de días hábiles; .ics; páginas legales; Search Console + sitemap; IndexNow</td>
+<td>Sitio ES en producción</td>
+<td>~400 municipios (&gt;20 K hab.) + 3 herramientas + 6 guías</td>
+<td>Indexación: 20 % a los 14 días</td>
+<td>Verificar el dominio en Search Console y Bing (<strong>15 min</strong>)</td>
+<td>0</td>
+<td>Si a los 14 días &lt;10 % indexado: revisar la calidad de la plantilla y los enlaces internos</td>
+</tr>
+<tr>
+<td><strong>S5</strong></td>
+<td>Pipeline de datos de US</td>
+<td>Normales NOAA 1991-2020 (probabilidades de helada por estación), zonas USDA por ZIP, cruce ZIP→ciudad→estación más cercana con control de distancia y altitud</td>
+<td><code>data/us/*.json</code></td>
+<td>—</td>
+<td>1.000 ciudades con datos completos</td>
+<td>—</td>
+<td>0</td>
+<td>Contraste con los PDF del NWS en 20 ciudades (desviación ≤ 3 días)</td>
+</tr>
+<tr>
+<td><strong>S6</strong></td>
+<td>Lanzamiento técnico de US</td>
+<td>Plantillas de frost dates, planting calendar (20 cultivos) y zonas; 4 calculadoras (mulch, soil, gravel, raised bed); legal + Search Console</td>
+<td>Sitio US en producción</td>
+<td>~1.000 ciudades × 2 + 4 herramientas + 10 guías de cultivo</td>
+<td>20 % indexado a los 14 días</td>
+<td>Verificar en Search Console y Bing (<strong>15 min</strong>)</td>
+<td>0</td>
+<td>Igual que en S4</td>
+</tr>
+<tr>
+<td><strong>S7</strong></td>
+<td>Medición y panel</td>
+<td>GA4/Cloudflare Analytics; panel v1 con datos de GSC; alertas; informe semanal automático</td>
+<td>Panel privado en línea</td>
+<td>—</td>
+<td>Panel actualizado cada día</td>
+<td>Crear la propiedad GA4 y la cuenta de servicio, y dar acceso de solo lectura (<strong>20 min</strong>)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>S8</strong></td>
+<td>Ampliación de ES</td>
+<td>Municipios de 5-20 K hab. (si la indexación de S4 ≥ 50 %); calculadora de vacaciones y finiquito; página "puentes 2027"</td>
+<td>+1.500 páginas</td>
+<td>+2 herramientas</td>
+<td>1.000-3.000 impresiones/semana (ES)</td>
+<td>—</td>
+<td>IA ~5 €</td>
+<td>Si la indexación &lt;50 %: no se amplía; se mejora el enlazado y el contenido único por página</td>
+</tr>
+<tr>
+<td><strong>S9</strong></td>
+<td>Captación de enlaces</td>
+<td>Widget embebible de "calendario de tu municipio" y "frost date"; lista de 100 destinatarios (asesorías, ayuntamientos, extensiones agrarias)</td>
+<td>Widgets + borradores de email</td>
+<td>2 widgets</td>
+<td>—</td>
+<td>Aprobar el texto de contacto y enviarlo desde tu email (o autorizar un remitente) (<strong>20 min</strong>)</td>
+<td>0</td>
+<td>≥ 5 enlaces en 4 semanas; si no, se cambia el ángulo (datos abiertos o notas de prensa)</td>
+</tr>
+<tr>
+<td><strong>S10</strong></td>
+<td>Pinterest (US)</td>
+<td>Cuenta de empresa, plantillas de pin por cultivo y zona, solicitud de acceso a la API v5</td>
+<td>50 pines preparados</td>
+<td>—</td>
+<td>—</td>
+<td>Crear la cuenta de Pinterest Business y autorizar la app (<strong>20 min</strong>)</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>S11</strong></td>
+<td>Preparación para AdSense</td>
+<td>Revisión de políticas, páginas Sobre/Contacto/Metodología, CMP de Google, <code>ads.txt</code>, espacios reservados; auditoría de calidad de las 50 páginas principales</td>
+<td>Checklist de AdSense completo</td>
+<td>—</td>
+<td>100 % de páginas legales; 0 errores críticos</td>
+<td>—</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>S12</strong></td>
+<td>Solicitud de AdSense + revisión del día 90</td>
+<td>Revisión de los criterios del día 90; recalibrar previsiones; plan S13-S26</td>
+<td>Informe del día 90</td>
+<td>Ampliación según los datos</td>
+<td>ES 3-10 K impresiones/semana, US 2-8 K</td>
+<td><strong>Solicitar AdSense</strong> (identidad y datos fiscales; <strong>~45 min</strong>) y configurar CMP/mensajes en la cuenta</td>
+<td>0</td>
+<td>Ver los hitos del día 90 y §20</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Objetivos de indexación S1-S12:</strong> ≥ 60 % de las páginas publicadas al final de S12. Impresiones: ES 3-10 K/semana y US 2-8 K/semana en S12 [P]. Ingresos: 0 (AdSense en revisión).</p>
+<h3>Fase 2 (S13-S26), plan semanal resumido</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Sem.</th>
+<th>Objetivo principal</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S13</td>
+<td>Aprobación de AdSense</td>
+<td>Si se aprueba: activar Auto ads con densidad baja-media y espacios fijos sin CLS. Si se rechaza: corregir el motivo y volver a solicitar a las 2-4 semanas</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Calendario 2028 (preparación ES)</td>
+<td>Pipeline de vigilancia de boletines para 2028 (publicaciones desde jul-sep 2027); plantilla de "año siguiente"</td>
+</tr>
+<tr>
+<td>S15</td>
+<td>Contenido de US para el verano y otoño</td>
+<td>Guías de siembra de otoño y "first frost date"; calculadoras de riego y fertilizante</td>
+</tr>
+<tr>
+<td>S16</td>
+<td>Experimento A/B de CTR</td>
+<td>Títulos con año, municipio y "oficial", medido en GSC durante 4 semanas</td>
+</tr>
+<tr>
+<td>S17</td>
+<td>Avisos por email (ES + US)</td>
+<td>Formulario de doble confirmación; envío automático por municipio o zona</td>
+</tr>
+<tr>
+<td>S18</td>
+<td>Auditoría de las páginas débiles</td>
+<td>Sin impresiones a 60 días → mejorar, consolidar o <code>noindex</code></td>
+</tr>
+<tr>
+<td>S19</td>
+<td>Ampliación de US</td>
+<td>1.000 → 3.000 ciudades si la indexación ≥ 60 %</td>
+</tr>
+<tr>
+<td>S20</td>
+<td>Calculadoras laborales (ES)</td>
+<td>Horas extra, permisos retribuidos, plazos administrativos (Ley 39/2015)</td>
+</tr>
+<tr>
+<td>S21</td>
+<td>Optimización de anuncios</td>
+<td>Ajuste de la densidad según RPM y Web Vitals; anuncios fijos en lugar de Auto ads si mejora el RPM</td>
+</tr>
+<tr>
+<td>S22</td>
+<td>Enlaces, ronda 2</td>
+<td>Basada en lo que funcionó en S9</td>
+</tr>
+<tr>
+<td>S23</td>
+<td>Discover / noticias de ES</td>
+<td>Pieza "Puentes 2028" en cuanto haya datos oficiales</td>
+</tr>
+<tr>
+<td>S24</td>
+<td>Pinterest: revisión</td>
+<td>Mantener o abandonar según el KPI (§12)</td>
+</tr>
+<tr>
+<td>S25</td>
+<td>Revisión del día 180</td>
+<td>Criterios de continuar, aumentar o pivotar</td>
+</tr>
+<tr>
+<td>S26</td>
+<td>Plan del semestre 2</td>
+<td>Presupuesto, posible tercer sitio (US5) reutilizando el motor</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Hitos</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Día</th>
+<th>ES</th>
+<th>US</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30</td>
+<td>Sitio en producción, ≥ 400 páginas, Search Console activo</td>
+<td>Datos validados, sitio a punto de salir</td>
+<td>—</td>
+</tr>
+<tr>
+<td>60</td>
+<td>≥ 50 % indexado, ≥ 1.000 impresiones/semana</td>
+<td>≥ 40 % indexado, primeras impresiones</td>
+<td>Si hay 0 impresiones: revisión técnica urgente</td>
+</tr>
+<tr>
+<td>90</td>
+<td>3-10 K impresiones/semana, ≥ 60 % indexado, AdSense solicitado</td>
+<td>2-8 K impresiones/semana</td>
+<td>Continuar / ajustar</td>
+</tr>
+<tr>
+<td>180</td>
+<td>≥ 400 visitas/día (realista), AdSense activo</td>
+<td>≥ 400 visitas/día (si llega la temporada)</td>
+<td><strong>Continuar / aumentar / cambiar de enfoque</strong> (ver §20)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s17">17. Presupuesto</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th style="text-align: right;">Mínimo</th>
+<th style="text-align: right;"><strong>Recomendado</strong></th>
+<th style="text-align: right;">Escalado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dominios (.es + .com, Cloudflare Registrar a precio de coste)</td>
+<td style="text-align: right;">~2 €/mes (≈ 25 €/año)</td>
+<td style="text-align: right;">~2 €/mes</td>
+<td style="text-align: right;">~2 €/mes</td>
+</tr>
+<tr>
+<td>Hosting (Cloudflare Pages)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0-5 € (Workers Paid si hiciera falta)</td>
+</tr>
+<tr>
+<td>Base de datos</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>API de IA (con tope duro)</td>
+<td style="text-align: right;">0 (contenido solo en sesiones conmigo)</td>
+<td style="text-align: right;"><strong>20-30 €</strong></td>
+<td style="text-align: right;">60-100 €</td>
+</tr>
+<tr>
+<td>Herramientas SEO</td>
+<td style="text-align: right;">0 (GSC, Bing, fichas gratuitas)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30-130 € (Semrush/Ahrefs Lite cuando el tráfico lo justifique)</td>
+</tr>
+<tr>
+<td>Email / newsletter</td>
+<td style="text-align: right;">0 (plan gratuito)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10-20 €</td>
+</tr>
+<tr>
+<td>GitHub Actions</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0-5 €</td>
+</tr>
+<tr>
+<td>Redes sociales</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>Total/mes</strong></td>
+<td style="text-align: right;"><strong>~2 €</strong></td>
+<td style="text-align: right;"><strong>~25-35 €</strong></td>
+<td style="text-align: right;"><strong>~100-250 €</strong></td>
+</tr>
+<tr>
+<td><strong>Límite de gasto</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">Tope de IA de 30 €/mes; alerta al 80 %</td>
+<td style="text-align: right;">Solo se activa si los ingresos superan 3 veces el coste</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ningún gasto se activa sin tu aprobación explícita. El paso a "escalado" requiere ingresos ≥ 3 × coste durante 2 meses seguidos.</p>
+<h2 id="s18">18. Riesgos y escenarios de fracaso</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Probabilidad [P]</th>
+<th>Impacto</th>
+<th>Prevención</th>
+<th>Plan B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google no posiciona las webs</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Despliegue escalonado, calidad por página, enlaces, Bing</td>
+<td>A los 180 días sin señales: pivotar con el mismo motor (ES3/US2/US5)</td>
+</tr>
+<tr>
+<td>AdSense rechaza la solicitud</td>
+<td>Media</td>
+<td>Medio</td>
+<td>Checklist de políticas, contenido sustancial, páginas legales, sin datos copiados</td>
+<td>Corregir y volver a solicitar; mientras tanto, Ezoic (sin mínimo de tráfico, a verificar) o afiliación (semillas y herramientas en US)</td>
+</tr>
+<tr>
+<td>RPM real inferior al previsto</td>
+<td>Alta en ES</td>
+<td>Medio</td>
+<td>Estimaciones conservadoras; contenido con intención comercial (calculadoras laborales)</td>
+<td>Priorizar US en esfuerzo; redes premium al alcanzar el umbral</td>
+</tr>
+<tr>
+<td>Competidores con más autoridad</td>
+<td>Media</td>
+<td>Medio</td>
+<td>Long-tail local y herramientas diferenciadas</td>
+<td>Nichos de localidades pequeñas y sin cubrir</td>
+</tr>
+<tr>
+<td>La IA reduce las búsquedas</td>
+<td>Alta</td>
+<td>Alto</td>
+<td>Herramientas, .ics y avisos (valor que la IA no sustituye); captura de email</td>
+<td>Canal propio (newsletter) + Pinterest</td>
+</tr>
+<tr>
+<td>Contenido sin indexar</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Limitar el volumen, enlazado interno, sitemaps, eliminar páginas débiles</td>
+<td>Consolidar en menos páginas más ricas</td>
+</tr>
+<tr>
+<td>Automatizaciones demasiado caras</td>
+<td>Baja</td>
+<td>Bajo</td>
+<td>Tope duro de presupuesto, modelos económicos, caché</td>
+<td>Modo mínimo (2 €/mes)</td>
+</tr>
+<tr>
+<td>Cambio del algoritmo de Google</td>
+<td>Media</td>
+<td>Alto</td>
+<td>Diversificación (Bing, email, Pinterest), calidad</td>
+<td>Auditoría y consolidación</td>
+</tr>
+<tr>
+<td>Una API restringe el acceso (Pinterest, X, Ministerio)</td>
+<td>Media</td>
+<td>Bajo-medio</td>
+<td>Datos en caché versionados en git; ningún canal crítico depende de una API social</td>
+<td>Publicación manual o abandono del canal</td>
+</tr>
+<tr>
+<td>Error en los datos (festivo incorrecto)</td>
+<td>Baja-media</td>
+<td><strong>Alto</strong> (confianza)</td>
+<td>Verificación cruzada, enlace a la fuente, botón "reportar error" y aviso de responsabilidad</td>
+<td>Corrección en &lt;24 h y registro público de cambios</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Límites:</strong> máximo <strong>12 meses y 500 € de gasto acumulado</strong> por sitio sin alcanzar el punto de equilibrio antes de pivotar. Revisión formal en los días 90, 180 y 365.</p>
+<h2 id="s19">19. Tu dedicación estimada</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Periodo</th>
+<th style="text-align: right;">Horas/semana</th>
+<th>Qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td style="text-align: right;">~1,5-2 h</td>
+<td>Aprobación, dominios, Google Ads (Keyword Planner), decisión legal</td>
+</tr>
+<tr>
+<td>S2-S7</td>
+<td style="text-align: right;">~30 min</td>
+<td>Verificaciones de Search Console y Bing, GA4, accesos</td>
+</tr>
+<tr>
+<td>S8-S12</td>
+<td style="text-align: right;">~30-45 min</td>
+<td>Enlaces (envío o aprobación), Pinterest, solicitud de AdSense</td>
+</tr>
+<tr>
+<td>S13-S26</td>
+<td style="text-align: right;">~30 min</td>
+<td>Revisión del panel y del informe semanal; aprobar las PR de "riesgo alto" (opcional)</td>
+</tr>
+<tr>
+<td>Estable (mes 7+)</td>
+<td style="text-align: right;"><strong>20-40 min</strong></td>
+<td>Lectura del informe, aprobaciones agrupadas y pagos</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decisiones legales y fiscales que te corresponden (no soy asesor):</strong> quién figura como titular (persona física o sociedad) en el aviso legal (LSSI-CE exige identificarlo) y en AdSense; cómo declarar los ingresos de AdSense (IRPF; posible alta en el RETA si hay habitualidad); y el formulario fiscal de EE. UU. en AdSense (W-8BEN para residentes en España, por el convenio de doble imposición). <strong>Recomiendo una consulta breve con un gestor</strong> antes de solicitar AdSense.</p>
+<h2 id="s20">20. Criterios de éxito y abandono</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Señal (evaluada a 90/180/365 días)</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Continuar</strong></td>
+<td>Impresiones con crecimiento &gt;20 % mes a mes e indexación ≥ 60 %</td>
+<td>Mantener el plan</td>
+</tr>
+<tr>
+<td><strong>Aumentar producción</strong></td>
+<td>Indexación ≥ 75 %, CTR ≥ 3 % y RPM ≥ escenario realista</td>
+<td>Ampliar páginas o herramientas y subir el presupuesto de IA (con tu aprobación)</td>
+</tr>
+<tr>
+<td><strong>Cambiar el enfoque</strong></td>
+<td>Impresiones planas 8 semanas seguidas pese a la indexación</td>
+<td>Más herramientas y menos páginas; otros clústeres del nicho</td>
+</tr>
+<tr>
+<td><strong>Reducir costes</strong></td>
+<td>Ingresos &lt; coste 3 meses después de AdSense</td>
+<td>Modo mínimo (2 €/mes)</td>
+</tr>
+<tr>
+<td><strong>Abandonar un canal</strong></td>
+<td>KPI del canal por debajo del umbral de §12 en la fecha indicada</td>
+<td>Cerrar el canal y documentarlo en <code>DECISIONES.md</code></td>
+</tr>
+<tr>
+<td><strong>Pivotar de nicho</strong></td>
+<td>A los 180 días &lt;10 K impresiones/semana, o a los 365 días sin cubrir costes</td>
+<td>Siguiente nicho de la matriz reutilizando el motor</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s21">21. Conclusiones y próximos pasos</h2>
+<ol>
+<li><strong>Recomendación:</strong> aprobar <strong>ES1 (calendario laboral por municipio + calculadoras de fechas)</strong> y <strong>US1 (planificación de jardín por ZIP + calculadoras de jardín)</strong> con el <strong>presupuesto recomendado (~25-35 €/mes, tope de IA de 30 €)</strong>.</li>
+<li><strong>US1 es el motor económico</strong> (RPM ~3,4 veces superior); <strong>ES1 es el de menor riesgo y el más rápido</strong> gracias a la competencia débil por municipio y a la temporada 2028, que coincide con los meses 10-13.</li>
+<li><strong>Lo primero tras tu aprobación (S1):</strong> validación de volúmenes con Keyword Planner antes de comprar los dominios. Si la validación contradice el estudio, te lo diré y cambiaremos de nicho <strong>antes</strong> de gastar.</li>
+<li><strong>Para aprobar, responde con:</strong> "Apruebo ES1 + US1, presupuesto recomendado". A partir de ahí ejecuto S1-S2 y te envío un único bloque de tareas.</li>
+</ol>
+<p><em>Documentos vinculados:</em> <code>PROJECT_STATUS.md</code>, <code>DECISIONES.md</code>, <code>FUENTES.md</code>, <code>scripts/modelo.py</code>, <code>modelo_salida.md</code>.</p>
+</main>
+<script>{
+const g={"days": [0, 30, 60, 90, 180, 365, 730], "es": [0, 10, 40, 120, 450, 1800, 5000], "us": [0, 8, 30, 100, 450, 1800, 5500]};const svg=document.getElementById('growth');
+const draw=()=>{const W=svg.clientWidth||600,H=svg.clientHeight||260,p={l:48,r:16,t:16,b:30};const mx=6000;
+const x=d=>p.l+(W-p.l-p.r)*d/730,y=v=>H-p.b-(H-p.t-p.b)*v/mx;const css=getComputedStyle(document.documentElement);
+const ink=css.getPropertyValue('--ink').trim()||'#06222e',line=css.getPropertyValue('--line').trim()||'#ccc';
+const path=k=>g.days.map((d,i)=>(i?'L':'M')+x(d).toFixed(1)+' '+y(g[k][i]).toFixed(1)).join('');
+let s='';[0,2000,4000,6000].forEach(v=>{s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="${line}"/><text x="${p.l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="currentColor">${v.toLocaleString('es-ES')}</text>`});
+[0,180,365,730].forEach(d=>{s+=`<text x="${x(d)}" y="${H-8}" text-anchor="${d==730?'end':d?'middle':'start'}" font-size="12" fill="currentColor">día ${d}</text>`});
+s+=`<path d="${path('es')}" fill="none" stroke="${ink}" stroke-width="2.5"/><path d="${path('us')}" fill="none" stroke="#ff2e7e" stroke-width="3"/>`;
+s+=`<text x="${x(730)-4}" y="${y(5500)-8}" text-anchor="end" font-size="13" fill="#ff2e7e">EE. UU. 5.500</text><text x="${x(730)-4}" y="${y(5000)+26}" text-anchor="end" font-size="13" fill="currentColor">España 5.000</text>`;
+svg.innerHTML=s};const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+}</script></body></html>
