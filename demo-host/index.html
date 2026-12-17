@@ -2,15 +2,206 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>Versátil Glow · Estética facial y cejas en Sevilla</title>
+  <meta name="description" content="Versátil Glow, en Av. de Hytasa 12 (Sevilla): limpiezas faciales, Dermapen, cejas, tratamiento corporal y capilar, con cita previa.">
+  <meta name="theme-color" content="#e9e4de">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/spectral-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="nav" id="inicio">
+    <div class="container nav__bar">
+      <a class="brand" href="#inicio" aria-label="Versátil Glow, inicio">
+        <img class="brand__disc" src="assets/img/logo-av-160.webp" width="44" height="44" alt="">
+        <span class="brand__name">Versátil Glow</span>
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#trabajo">Antes y después</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#donde">Dónde estamos</a>
+      </nav>
+      <a class="btn btn--line nav__cta" href="#cita">Pedir cita</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="air" data-air aria-hidden="true"></canvas>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title" data-reveal style="--i:0">Tus cejas, dibujadas antes de empezar.</h1>
+          <p class="lead" data-reveal style="--i:1">Facial, cejas, corporal y capilar con cita previa, en Hytasa (Sevilla).</p>
+          <div class="hero__actions" data-reveal style="--i:2" data-hero-actions>
+            <a class="btn btn--line" href="https://booksy.com/es-es/198485_versatil-glow_spa_29971_sevilla" target="_blank" rel="noopener">Reservar en Booksy</a>
+            <a class="link" href="#trabajo">Ver antes y después</a>
+          </div>
+        </div>
+        <figure class="print print--hero" data-reveal style="--i:1">
+          <div class="print__mat stock">
+            <div class="print__win" data-slot="diseno-antes" data-alt="Ceja con el diseño dibujado en lápiz blanco antes de empezar" style="aspect-ratio: 1150 / 668">
+              <img src="assets/img/diseno-antes-960.webp" srcset="assets/img/diseno-antes-480.webp 480w, assets/img/diseno-antes-960.webp 960w" sizes="(min-width: 60rem) 400px, 88vw" width="1150" height="668" alt="Antes: la ceja con el diseño dibujado en lápiz blanco, con las líneas de inicio, arco y cola" fetchpriority="high">
+            </div>
+            <p class="print__label"><span>Antes, con el diseño en lápiz blanco</span></p>
+            <div class="print__win" data-slot="diseno-despues" data-alt="La misma ceja terminada" style="aspect-ratio: 1150 / 689">
+              <img src="assets/img/diseno-despues-960.webp" srcset="assets/img/diseno-despues-480.webp 480w, assets/img/diseno-despues-960.webp 960w" sizes="(min-width: 60rem) 400px, 88vw" width="1150" height="689" alt="Después: la misma ceja terminada siguiendo el diseño">
+            </div>
+            <p class="print__label"><span>Después</span><span class="print__muted">Trabajo de Versátil Glow</span></p>
+          </div>
+        </figure>
+      </div>
+      <button class="air__toggle" type="button" data-air-toggle>Pausar fondo</button>
+    </section>
+
+    <section class="statement paper" aria-labelledby="statement-title">
+      <div class="container statement__grid">
+        <h2 id="statement-title" class="statement__line" data-reveal>El trazo blanco marca dónde empieza, sube y termina cada ceja.</h2>
+        <p class="statement__text dropcap" data-reveal style="--i:1">Es el visajismo: se analizan la forma y las proporciones de tu rostro, se dibujan el inicio, el arco y la cola con lápiz blanco y, cuando el diseño está decidido, se trabaja con cera y henna siguiendo el dibujo.</p>
+      </div>
+    </section>
+
+    <section class="work paper" id="trabajo" aria-labelledby="work-title">
+      <div class="container work__grid">
+        <figure class="print print--work" data-reveal>
+          <div class="print__mat stock print__pair">
+            <div class="print__cell">
+              <div class="print__win" data-slot="pelo-antes" data-alt="Ceja antes del tratamiento" style="aspect-ratio: 600 / 1000">
+                <img src="assets/img/pelo-antes-600.webp" srcset="assets/img/pelo-antes-480.webp 480w, assets/img/pelo-antes-600.webp 600w" sizes="(min-width: 60rem) 26vw, 44vw" width="600" height="1000" alt="Antes: ceja poco poblada, con huecos hacia la cola" loading="lazy">
+              </div>
+              <p class="print__label"><span>Antes</span></p>
+            </div>
+            <div class="print__cell">
+              <div class="print__win" data-slot="pelo-despues" data-alt="La misma ceja después" style="aspect-ratio: 600 / 1000">
+                <img src="assets/img/pelo-despues-600.webp" srcset="assets/img/pelo-despues-480.webp 480w, assets/img/pelo-despues-600.webp 600w" sizes="(min-width: 60rem) 26vw, 44vw" width="600" height="1000" alt="Después: la misma ceja más poblada y definida hasta la cola" loading="lazy">
+              </div>
+              <p class="print__label"><span>Después</span><span class="print__muted">Trabajo de Versátil Glow</span></p>
+            </div>
+          </div>
+        </figure>
+        <div class="work__side">
+          <h2 id="work-title" data-reveal>La misma ceja, antes y después.</h2>
+          <p data-reveal style="--i:1">Más densidad donde faltaba pelo y una línea limpia hasta la cola, sin perder el aire natural de la ceja.</p>
+          <a class="link" href="https://www.instagram.com/versatil.glow/" target="_blank" rel="noopener" data-reveal style="--i:2">Más trabajos en @versatil.glow</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services paper" id="servicios" aria-labelledby="services-title">
+      <div class="container services__grid">
+        <div class="services__head">
+          <h2 id="services-title" data-reveal>Lo que cuesta cada tratamiento.</h2>
+          <p data-reveal style="--i:1">Con Johana, con cita previa. <a class="link" href="https://booksy.com/es-es/198485_versatil-glow_spa_29971_sevilla" target="_blank" rel="noopener">Reservar en Booksy</a></p>
+        </div>
+        <div class="switch" data-switch data-reveal style="--i:1">
+          <div class="switch__tabs" role="tablist" aria-label="Servicios">
+            <button type="button" role="tab" id="t-facial" aria-controls="p-facial" aria-selected="true">Facial</button>
+            <button type="button" role="tab" id="t-cejas" aria-controls="p-cejas" aria-selected="false" tabindex="-1">Cejas</button>
+            <button type="button" role="tab" id="t-corporal" aria-controls="p-corporal" aria-selected="false" tabindex="-1">Corporal</button>
+            <button type="button" role="tab" id="t-capilar" aria-controls="p-capilar" aria-selected="false" tabindex="-1">Capilar</button>
+          </div>
+                    <ul class="ruled svc" role="tabpanel" id="p-facial" aria-labelledby="t-facial">
+            <li><span class="svc__name">Limpieza facial profunda Glow Puro</span><span class="svc__meta">90 min</span><span class="svc__price">40 €</span></li>
+            <li><span class="svc__name">Limpieza facial Nutri Glow</span><span class="svc__meta">60 min</span><span class="svc__price">35 €</span></li>
+            <li><span class="svc__name">Tratamiento especializado cicatriz acné, Dermapen</span><span class="svc__meta">40 min</span><span class="svc__price">50 €</span></li>
+            <li><span class="svc__name">Tratamiento Derma Lift, Dermapen</span><span class="svc__meta">1 h</span><span class="svc__price">50 €</span></li>
+            <li><span class="svc__name">Derma Lift, pack de 3 sesiones</span><span class="svc__meta">1 h</span><span class="svc__price">120 €</span></li>
+          </ul>
+          <ul class="ruled svc" role="tabpanel" id="p-cejas" aria-labelledby="t-cejas">
+            <li><span class="svc__name">Visajismo, cera y henna</span><span class="svc__meta">40 min</span><span class="svc__price">20 €</span></li>
+            <li><span class="svc__name">Brow lift, laminado de ceja</span><span class="svc__meta">40 min</span><span class="svc__price">20 €</span></li>
+            <li><span class="svc__name">Depilación de ceja y bozo con cera</span><span class="svc__meta">30 min</span><span class="svc__price">15 €</span></li>
+            <li><span class="svc__name">Depilación de ceja con cera</span><span class="svc__meta">15 min</span><span class="svc__price">7 €</span></li>
+            <li><span class="svc__name">Depilación de bozo</span><span class="svc__meta">15 min</span><span class="svc__price">7 €</span></li>
+          </ul>
+          <ul class="ruled svc" role="tabpanel" id="p-corporal" aria-labelledby="t-corporal">
+            <li><span class="svc__name">Tratamiento corporal regenerador de estrías</span><span class="svc__meta">1 h 30 min</span><span class="svc__price">60 €</span></li>
+            <li><span class="svc__name">Regenerador de estrías, pack de 3</span><span class="svc__meta">1 h 30 min</span><span class="svc__price">200 €</span></li>
+          </ul>
+          <ul class="ruled svc" role="tabpanel" id="p-capilar" aria-labelledby="t-capilar">
+            <li><span class="svc__name">Capilar Vital, alta frecuencia capilar</span><span class="svc__meta">30 min</span><span class="svc__price">20 €</span></li>
+            <li><span class="svc__name">Capilar Vital, pack de 3 sesiones</span><span class="svc__meta">30 min</span><span class="svc__price">50 €</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="donde paper" id="donde" aria-labelledby="donde-title">
+      <div class="container donde__grid">
+        <div class="donde__head">
+          <h2 id="donde-title" data-reveal>Av. de Hytasa, 12, en Sevilla.</h2>
+          <blockquote class="quote" data-reveal style="--i:1"><p>«Sin duda, un sitio totalmente recomendable, tanto por el trato como por la profesionalidad.»</p><footer>Karina, reseña en Booksy</footer></blockquote>
+        </div>
+        <dl class="ruled donde__list">
+          <div data-reveal style="--i:1"><dt>Dirección</dt><dd>Av. de Hytasa, 12, 41006 Sevilla. <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20de%20Hytasa%2012%2C%2041006%20Sevilla" target="_blank" rel="noopener">Abrir en el mapa</a></dd></div>
+          <div data-reveal style="--i:3"><dt>El local</dt><dd>Plaza de aparcamiento, acceso sin escalones y wifi.</dd></div>
+          <div data-reveal style="--i:4"><dt>Horario</dt><dd>Jueves, de 9:00 a 14:00 y de 16:00 a 19:00. <span class="fill" data-fill="horario">resto de la semana por confirmar</span></dd></div>
+          <div data-reveal style="--i:5"><dt>En Booksy</dt><dd>5,0 de 5, con 4 reseñas. <a class="link" href="https://booksy.com/es-es/198485_versatil-glow_spa_29971_sevilla" target="_blank" rel="noopener">Ver la ficha</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="cita" id="cita" aria-labelledby="cita-title">
+      <div class="container cita__grid">
+        <div class="cita__mark" data-reveal>
+          <img src="assets/img/logo-av-512.png" width="512" height="512" alt="Logotipo de Versátil Glow: monograma AV en un círculo marfil" loading="lazy">
+        </div>
+        <form class="card stock" data-booking novalidate data-reveal style="--i:1">
+          <h2 id="cita-title" class="card__title">Pide tu cita.</h2>
+          <p class="card__note">Av. de Hytasa, 12, Sevilla. Solo con cita previa.</p>
+          <div class="field">
+            <label for="b-name">Tu nombre</label>
+            <input id="b-name" name="nombre" type="text" autocomplete="given-name" required>
+          </div>
+          <fieldset class="seg">
+            <legend>Qué te interesa</legend>
+            <div class="seg__row">
+              <input type="radio" name="motivo" id="m1" value="un tratamiento facial" checked><label for="m1">Facial</label>
+              <input type="radio" name="motivo" id="m2" value="las cejas"><label for="m2">Cejas</label>
+              <input type="radio" name="motivo" id="m3" value="un tratamiento corporal"><label for="m3">Corporal</label>
+              <input type="radio" name="motivo" id="m4" value="un tratamiento capilar"><label for="m4">Capilar</label>
+            </div>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Cuándo te viene mejor</legend>
+            <div class="seg__row">
+              <input type="radio" name="cuando" id="c1" value="por la mañana" checked><label for="c1">Mañanas</label>
+              <input type="radio" name="cuando" id="c2" value="por la tarde"><label for="c2">Tardes</label>
+              <input type="radio" name="cuando" id="c3" value="cuando haya hueco"><label for="c3">Me da igual</label>
+            </div>
+          </fieldset>
+          <button class="btn btn--line card__send" type="submit" data-send-label>Enviar por Instagram</button>
+          <p class="card__help" id="b-help" aria-live="polite"></p>
+          <p class="card__alt">¿Prefieres elegir tú la hora? <a class="link" href="https://booksy.com/es-es/198485_versatil-glow_spa_29971_sevilla" target="_blank" rel="noopener">Reserva en Booksy</a></p>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <footer class="close">
+    <div class="container close__grid">
+      <p class="close__sign">Un saludo,<br>Versátil Glow</p>
+      <div class="close__meta">
+        <a class="link" href="https://www.instagram.com/versatil.glow/" target="_blank" rel="noopener">Instagram @versatil.glow</a>
+        <a class="link" href="https://www.tiktok.com/@versatilglow" target="_blank" rel="noopener">TikTok @versatilglow</a>
+        <a class="link" href="https://booksy.com/es-es/198485_versatil-glow_spa_29971_sevilla" target="_blank" rel="noopener">Reservas en Booksy</a>
+        <p>Av. de Hytasa, 12, 41006 Sevilla.</p>
+        <p>Fotografías: trabajos de Versátil Glow.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mbar" data-mbar>
+    <a class="btn btn--line" href="https://booksy.com/es-es/198485_versatil-glow_spa_29971_sevilla" target="_blank" rel="noopener">Reservar en Booksy</a>
+  </div>
+
+  <script src="main.js" defer></script>
+  <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="333" defer></script>
 </body>
 </html>
