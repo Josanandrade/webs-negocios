@@ -2,16 +2,20 @@
 Todas las cifras de RPM y crecimiento son HIPÓTESIS propias (ver informe, sección 10)."""
 W = dict(facilidad=.20, ingresos=.20, automat=.15, velocidad=.15, demanda=.10, ia=.10, coste=.05, riesgo=.05)
 N = {
- "ES1 Calendario laboral por municipio + calculadoras de fechas/plazos": (60,55,75,60,70,50,90,75),
- "ES2 Calculadoras de nómina / IRPF / finiquito / paro":                 (30,75,75,35,80,65,90,60),
- "ES3 Precio de la luz PVPC por horas":                                  (20,70,90,30,85,85,85,65),
- "ES4 Precio de carburantes por municipio y gasolinera":                 (40,55,85,45,70,75,80,55),
- "ES5 Notas de corte y calculadora de nota PAU/FP":                      (45,40,50,45,55,60,85,70),
- "US1 Garden planning by ZIP (frost dates, planting calendar, zones) + yard calculators": (55,70,80,55,70,65,90,85),
- "US2 DIY / home-improvement calculators":                               (35,75,70,40,85,70,90,85),
- "US3 Sales-tax rates by ZIP/city + calculators":                        (35,70,65,40,70,55,75,55),
- "US4 Pet-care calculators (food, age, toxicity)":                       (40,60,60,45,65,55,90,45),
- "US5 Solunar fishing times & best fishing days by location":            (50,45,85,50,55,85,90,80),
+ # --- v2: nichos nuevos (presupuesto mínimo: "automatización" = automatizable SIN API de IA) ---
+ "ES6 Buscador de ayudas y subvenciones (API BDNS)":                     (55,70,85,60,75,80,95,60),
+ "ES7 Buscador de oposiciones y empleo público (API BOE + boletines)":   (45,50,70,50,75,80,95,75),
+ "ES8 Tablas de mareas de España":                                       (40,40,55,45,55,90,90,60),
+ "ES9 Farmacias de guardia por municipio":                               (50,40,35,50,65,90,85,50),
+ "ES10 Calendario de pagos de prestaciones por banco":                   (30,55,30,45,85,50,95,50),
+ "US6 Tide charts + fishing times by station (NOAA CO-OPS)":             (45,55,95,50,75,95,95,85),
+ "US7 NPI healthcare-provider lookup (NPPES)":                           (40,75,95,45,70,85,85,45),
+ "US8 SNAP/benefit deposit schedules by state":                          (35,55,40,50,85,55,95,40),
+ "US9 Nonprofit/charity lookup (IRS data)":                              (25,60,85,35,55,80,85,75),
+ "US10 Grants finder (Grants.gov API)":                                  (40,80,80,40,60,75,95,50),
+ # --- v1 re-puntuados con presupuesto mínimo (sin IA: baja automatización) ---
+ "ES1 (v1) Calendario laboral por municipio":                            (60,55,50,60,70,50,90,75),
+ "US1 (v1) Garden planning by ZIP":                                      (55,70,65,55,70,65,90,85),
 }
 print("## Matriz de puntuación\n")
 print("| Nicho | Facilidad 20% | Ingresos 20% | Automat. 15% | Velocidad 15% | Demanda 10% | Resist. IA 10% | Coste 5% | Riesgo 5% | **Total** |")
@@ -26,13 +30,13 @@ for n, t in sorted(res, key=lambda x: -x[1]): print(f"- {t:.1f} — {n}")
 # ---------- Finanzas ----------
 USD_EUR = 0.86  # hipótesis de tipo de cambio; revisar
 SITES = {
- "ES": dict(pps=1.6, rpm=(1.5, 3.0, 5.0), cur="€", costs=(15, 25, 40)),       # RPM página en € (AdSense)
- "US": dict(pps=1.9, rpm=(5.0, 10.0, 18.0), cur="$", costs=(15, 25, 40)),     # RPM página en $ (AdSense); costes en €
+ "ES": dict(pps=2.0, rpm=(2.0, 3.5, 6.0), cur="€", costs=(1, 1, 1)),        # ayudas: RPM página en € (AdSense)
+ "US": dict(pps=1.8, rpm=(4.0, 7.0, 12.0), cur="$", costs=(1, 1, 1)),        # tides/fishing: RPM página en $; coste €/mes (presupuesto mínimo)
 }
 LEVELS = [100,500,1000,2500,5000,10000,25000,50000,100000]
 def cost_at(level, base):
     # coste mensual en €: base + herramientas a partir de cierto tráfico
-    return base + (0 if level < 5000 else 30 if level < 25000 else 100)
+    return base + (0 if level < 10000 else 30 if level < 50000 else 100)  # herramientas SEO solo si se aprueba escalar
 for k, s in SITES.items():
     print(f"\n## Ingresos {k} (pps={s['pps']}, RPM página {s['cur']} cons/real/opt={s['rpm']})\n")
     print(f"| Visitas/día | Visitas/mes | PV/mes | Ingreso/día cons | real | opt | Ingreso/mes cons | real | opt | Ingreso/año real | Coste/mes € (real) | Beneficio/mes € real |")
@@ -52,8 +56,8 @@ for k, s in SITES.items():
         print(f"| {g:,} € | {vm:,.0f} | {vm/30.4:,.0f} | {vmc/30.4:,.0f} |")
 
 GROWTH = {  # visitas/día en día 30,60,90,180,365,730
- "ES": dict(cons=(5,15,40,120,400,1200), real=(10,40,120,450,1800,5000), opt=(30,120,350,1500,5500,15000)),
- "US": dict(cons=(3,10,30,120,450,1300), real=(8,30,100,450,1800,5500), opt=(25,100,300,1400,5500,18000)),
+ "ES": dict(cons=(5,15,40,150,500,1500), real=(10,50,150,600,2200,6000), opt=(30,150,450,1800,7000,20000)),
+ "US": dict(cons=(3,10,30,150,500,1500), real=(10,40,120,600,2200,6500), opt=(30,120,400,1800,7000,22000)),
 }
 print("\n## Previsión de crecimiento (visitas/día e ingreso mensual a ese ritmo)\n")
 print("| Sitio | Escenario | D30 | D60 | D90 | D180 | D365 | D730 | €/mes en D365 | €/mes en D730 |"); print("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")

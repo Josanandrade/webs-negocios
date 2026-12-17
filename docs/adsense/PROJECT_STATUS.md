@@ -1,26 +1,26 @@
 # PROJECT_STATUS — Webs AdSense (Proyecto A · ES, Proyecto B · US)
 
-**Última actualización:** 2026-12-17 · **Fase:** 0 — Estudio entregado, **esperando aprobación**
+**Última actualización:** 2026-12-17 · **Fase:** 0 — Estudio v2 entregado (nichos nuevos + presupuesto mínimo), **esperando aprobación**
 
 > Vive en `docs/adsense/`, que está excluida del despliegue de Vercel, para que no se publique. Cuando exista el repositorio `adsense-sites`, se moverá a su raíz.
 
 ## Estado
 | Proyecto | Nicho propuesto | Estado | Dominio | AdSense | Visitas/día | Ingresos/mes |
 |---|---|---|---|---|---|---|
-| A · ES | Calendario laboral por municipio + calculadoras de fechas | Estudio entregado | — | — | 0 | 0 € |
-| B · US | Garden planning by ZIP + yard calculators | Estudio entregado | — | — | 0 | 0 $ |
+| A · ES | Buscador de ayudas y subvenciones (API BDNS) | Estudio v2 entregado | — | — | 0 | 0 € |
+| B · US | Tide charts + fishing times (NOAA CO-OPS) | Estudio v2 entregado | — | — | 0 | 0 $ |
 
 ## Documentos
-- Informe completo: `INFORME_ESTUDIO.md` (versión visual: `informe.html`)
+- Informe completo: `INFORME_ESTUDIO.md` (v2; la v1 en `INFORME_ESTUDIO_v1.md`) (versión visual: `informe.html`)
 - Decisiones: `DECISIONES.md` · Fuentes: `FUENTES.md`
 - Modelo de puntuación y finanzas: `scripts/modelo.py` → `modelo_salida.md`
 
 ## Esperando al humano (bloqueante)
-1. Aprobar los nichos ES1 + US1 y el presupuesto (recomendado ~25-35 €/mes, tope de IA de 30 €).
+1. Aprobar los nichos ES6 + US6 con el presupuesto mínimo (~2 €/mes, sin API de IA). Historial: la v1 (ES1 + US1) se rechazó con petición de nichos nuevos y menor gasto.
 2. Tras aprobar (bloque único, ~90 min): cuenta de Google Ads para Keyword Planner, compra de 2 dominios, decisión sobre el titular legal.
 
 ## Próximos pasos (tras la aprobación)
-- S1: validación de keywords, ficha de competidores completa, muestra de datos ES/US.
+- S1: validación de keywords, prueba en vivo de las APIs de la BDNS y NOAA, licencia de NOAA, ficha de competidores.
 - S2: monorepo `adsense-sites` + CI + Cloudflare Pages.
 
 ## Gastos acumulados
@@ -28,4 +28,5 @@
 
 ## Problemas abiertos
 - Volúmenes de búsqueda sin validar (no hay acceso a Keyword Planner).
-- Descarga masiva de las probabilidades de helada NOAA 1991-2020 por verificar.
+- Licencia de reutilización de las predicciones de NOAA por confirmar por escrito.
+- URL base y parámetros de la API de la BDNS por probar en vivo.

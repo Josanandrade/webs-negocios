@@ -13,3 +13,8 @@ Formato: fecha · decisión · motivo · datos que harían reabrirla.
 | D7 | 2026-12-17 | Ponderación de la matriz sin cambios | Variarla no cambia a los ganadores | — |
 | D8 | 2026-12-17 | Descartados ES5, US3 y US4 | Estacionalidad extrema / YMYL / datos de pago | Nuevos datos de demanda |
 | D9 | 2026-12-17 | Pivotes preferentes: ES3 (luz PVPC) y US5 (solunar) / US2 (DIY) | Reutilizan el motor | — |
+| D10 | 2026-12-17 | **Presupuesto mínimo (~2 €/mes, sin API de IA)** — decidido por el usuario | Petición expresa | Ingresos ≥ 3 × coste del nivel siguiente durante 2 meses |
+| D11 | 2026-12-17 | D1 y D2 **sustituidas**: nicho ES = **ES6 ayudas y subvenciones (BDNS)**; US = **US6 mareas + pesca (NOAA)** — *propuesta v2, pendiente de aprobación* | El usuario pidió nichos nuevos; con presupuesto mínimo ganan los nichos de API oficial automatizables sin IA (70,0 y 67,8) | S1: volumen ES < 1 M/año, API inestable o licencia NOAA no libre |
+| D12 | 2026-12-17 | Contenido editorial solo en sesiones semanales con Claude; operación diaria 100 % determinista | Sin API de IA | Se aprueba un presupuesto de IA |
+| D13 | 2026-12-17 | No publicar concesiones a personas físicas (BDNS) | RGPD | — |
+| D14 | 2026-12-17 | Pivotes: ES7 oposiciones; US1 jardín (v1); descartados US7 (riesgo de contenido duplicado), US8, ES9, ES10 | Matriz v2 | — |
