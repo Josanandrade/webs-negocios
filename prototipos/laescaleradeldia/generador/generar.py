@@ -1,6 +1,6 @@
-"""Genera las palabras válidas y los retos diarios de un idioma.
-Uso: python3 generar.py <idioma> <carpeta de fuentes> [salida.json]   (p. ej. generar.py en ~/fuentes)
-La configuración de cada idioma (alfabeto, diccionario, frecuencias, exclusiones, licencias) está en idiomas.json.
+"""Genera las palabras válidas y los retos diarios de una edición (idioma + país: cada país tiene sus palabras).
+Uso: python3 generar.py <edición> <carpeta de fuentes> [salida.json]   (p. ej. generar.py es-MX ~/fuentes)
+La configuración (alfabeto, diccionario de la variante, frecuencias, exclusiones, licencias) está en idiomas.json.
 - Diccionario Hunspell: formas base (singular, masculino, infinitivo...). Con spylls se aceptan además las formas
   flexionadas (plurales, conjugaciones) que aparecen en la lista de frecuencias y el diccionario reconoce.
 - Frecuencias: deciden qué palabras son "comunes". Inicio, fin y solución salen solo de palabras base comunes.
@@ -11,9 +11,10 @@ import sys, json, random, unicodedata, datetime, pathlib
 from collections import deque
 
 AQUI = pathlib.Path(__file__).parent
-IDIOMA, FUENTES = sys.argv[1], pathlib.Path(sys.argv[2])
-OUT = sys.argv[3] if len(sys.argv) > 3 else AQUI / "datos" / f"{IDIOMA}.json"
-CFG = json.loads((AQUI / "idiomas.json").read_text(encoding="utf-8"))[IDIOMA]
+from edicion import cargar
+EDICION, FUENTES = sys.argv[1], pathlib.Path(sys.argv[2])
+OUT = sys.argv[3] if len(sys.argv) > 3 else AQUI / "datos" / f"{EDICION}.json"
+CFG = cargar(EDICION)
 DIC, FREQ = str(FUENTES / CFG["hunspell"]), FUENTES / CFG["frecuencias"]
 INICIO = datetime.date(2026, 12, 17)   # reto nº 1 (el mismo día en todos los idiomas)
 DIAS = 120
@@ -115,6 +116,19 @@ def camino_comun(n, a, b, k):
     return p
 
 
+# Cada país juega retos propios: se evitan los retos que las ediciones anteriores del mismo idioma (en el orden de
+# idiomas.json) tienen ese mismo día. Así una edición ya publicada nunca cambia al añadir otra.
+from edicion import ediciones
+OTRAS = {}
+for e in ediciones():
+    if e == EDICION:
+        break
+    ruta = AQUI / "datos" / f"{e}.json"
+    if e.split("-")[0] == CFG["idioma"] and ruta.exists():
+        for dia in json.loads(ruta.read_text(encoding="utf-8"))["dias"]:
+            for r in dia["tipos"].values():
+                OTRAS.setdefault(dia["fecha"], set()).update({(r["inicio"], r["fin"]), (r["fin"], r["inicio"])})
+
 rnd = random.Random(CFG["semilla"])
 usadas, dias = [], []
 for d in range(DIAS):
@@ -130,6 +144,8 @@ for d in range(DIAS):
             if not fin:
                 continue
             b = rnd.choice(sorted(fin))
+            if (a, b) in OTRAS.get(fecha.isoformat(), ()):
+                continue
             p = camino_comun(n, a, b, k)
             if p:
                 retos[f"{n}-{k}"] = ({"inicio": a, "fin": b, "minimo": k, "solucion": p})
@@ -142,6 +158,6 @@ for d in range(DIAS):
 json.dump({"palabras": {str(n): " ".join(sorted(s)) for n, s in acept.items()},
            "comunes": {str(n): " ".join(sorted(s)) for n, s in comun.items()},  # preferidas para pistas
            "dias": dias}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-print(IDIOMA, {n: (len(acept[n]), len(base[n]), len(comun[n]), len(muy[n])) for n in acept})
+print(EDICION, {n: (len(acept[n]), len(base[n]), len(comun[n]), len(muy[n])) for n in acept})
 for x in dias[:3]:
     print(x["fecha"], {t: " > ".join(r["solucion"]) for t, r in x["tipos"].items()})

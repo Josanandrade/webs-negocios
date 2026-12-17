@@ -2,17 +2,23 @@
 
 Una sola plataforma (una web, un código, una base de datos) para todos los países e idiomas. Se lanza por países: España primero (activo), Estados Unidos en beta, y el resto se activa desde el panel cuando tenga su ficha.
 
-## Tres conceptos
+## Cuatro conceptos
 
 | Concepto | Qué decide | Dónde vive |
 |---|---|---|
-| **Idioma** (`es`, `en`) | Diccionario, retos diarios, banco de entrenamiento, teclado y textos | `generador/idiomas.json` + `generador/datos/<idioma>.json` → tablas `idiomas`, `palabras`, `retos`, `entreno_retos` |
+| **Idioma** (`es`, `en`) | Alfabeto, teclado y textos de la web | `generador/idiomas.json` → tabla `idiomas` |
+| **Edición** (`es-ES`, `es-US`, `en-US`...) | Las palabras válidas, los retos diarios y el banco de entrenamiento **de un idioma en un país** | bloque `ediciones` de `generador/idiomas.json` + `generador/datos/<edición>.json` → tablas `ediciones`, `palabras`, `retos`, `entreno_retos` |
 | **País** (`ES`, `US`) | Estado del lanzamiento (oculto/beta/activo), zona horaria y hora de reinicio, sistema de códigos postales, división que compite, configuración propia | `mercados/ajustes/XX.json` → `mercados/paises/XX.json` → tablas `paises`, `territorio_grupos`, `territorios` |
 | **Territorio** | La unidad que compite (provincia, estado, departamento, condado...) y su grupo opcional para filtrar (CCAA, región censal...) | Dentro de la ficha del país |
 
-**País e idioma son independientes.** Todos los países que juegan en español comparten los retos en español; un jugador de Estados Unidos puede jugar en inglés o en español. La clasificación se calcula por (país, idioma), y la clasificación entre países por idioma, para que la comparación sea siempre con las mismas palabras.
+**Cada país tiene sus propias palabras, aunque comparta idioma.** El español de México no es el de España: hay palabras que allí son normales y aquí no existen, y al revés. Cada edición usa:
+- **el diccionario de su variante regional.** RLA-ES publica uno por país: `es_MX` acepta *chido, güey, cuate, milpa, tamal, nomás*, que `es_ES` no tiene, y `es_ES` acepta formas de *vosotros* (*haced, ibais*) y palabras como *gofio* o *grelo*, que `es_MX` no tiene;
+- **sus propias palabras vetadas.** Por ejemplo, *coger* es malsonante en buena parte de América y normal en España: se quita de `es-US` y se mantiene en `es-ES`;
+- **su propia semilla**, así que sus retos son distintos. `generar.py` evita los retos que otra edición del mismo idioma ya tiene ese día, y `validar.py` comprueba que ningún reto se repite el mismo día entre ediciones.
 
-El selector de país e idioma (botón con la bandera) se puede cambiar en cualquier momento. La primera vez se deduce de `?pais=`/`?idioma=` en la URL, de la elección guardada o del idioma del navegador.
+La lista de frecuencias (qué palabras son "comunes") es por idioma, no por país: es la única pieza compartida.
+
+Un país ofrece los idiomas para los que tiene edición (EE. UU.: inglés y español; España: español). El selector de país e idioma (botón con la bandera) se puede cambiar en cualquier momento y solo muestra los idiomas del país elegido. La primera vez se deduce de `?pais=`/`?idioma=` en la URL, de la elección guardada o del idioma del navegador. Las clasificaciones son siempre de una edición: compiten entre sí los jugadores que han resuelto las mismas escaleras.
 
 ## Día, reinicio y participación oficial
 
@@ -31,7 +37,8 @@ El selector de país e idioma (botón con la bandera) se puede cambiar en cualqu
 
 - **Individual**: `clasificacion_jugadores(pais, idioma, fecha, territorio)`.
 - **Territorial**: `clasificacion_territorios(...)` (mediana del tiempo total; con un mínimo de jugadores, configurable por país) y `clasificacion_en_vivo(pais, idioma, grupo)`, que es la que consulta la web y se recalcula como mucho cada `ranking.refresco_min` minutos. `victorias()` para la semana y el mes.
-- **Nacional / internacional**: `clasificacion_paises(idioma, fecha, paises)` compara países que juegan el mismo idioma. La tabla `competiciones` está preparada para torneos entre países (sin uso todavía).
+- **Nacional**: `clasificacion_jugadores` sin territorio (todo el país).
+- **Internacional (preparado, sin uso todavía)**: como cada país juega retos distintos, sus tiempos no se comparan. Una competición entre países (tabla `competiciones`) jugará una **edición común** (`es-INT`, `en-INT`; tabla `ediciones` con país vacío), generada solo con palabras válidas en todas las ediciones participantes.
 
 ## Configuración y panel
 
@@ -39,7 +46,7 @@ El selector de país e idioma (botón con la bandera) se puede cambiar en cualqu
 - El panel (`admin.html`) permite: activar, ocultar o poner en beta cada país; cambiar su hora de reinicio y su mínimo de jugadores; experimentos por país; métricas por país, idioma y variante.
 - Métricas en producción: `metricas(desde, hasta, pais, experimento)` y `retencion(...)` dan usuarios, sesiones, días completados, entrenamientos, duración, impresiones de anuncios, ingresos (importados del informe de AdSense por país y día, tabla `ingresos`) y RPM, y retención D1/D7, todo por país.
 
-## Añadir un país con un idioma que ya existe (≈ 30–60 min de una persona)
+## Añadir un país con un idioma que ya existe (≈ 1–2 h de una persona, la mayor parte revisando palabras)
 
 ```bash
 python3 mercados/mercados.py descargar        # una vez: baja la fuente de Google (libaddressinput)
@@ -55,29 +62,44 @@ python3 mercados/mercados.py ficha MX
 python3 mercados/mercados.py sql ES US MX     # escribe supabase/mercados.sql; cargarlo en Supabase
 python3 generador/construir.py
 ```
-4. En el panel, poner el país en **beta**, probarlo y luego en **activo**.
+4. Crear su edición (diccionario de su variante y retos propios). En `generador/idiomas.json`, añadir al idioma una entrada `ediciones.MX` con su diccionario (`es/es_MX`), una semilla nueva, un `id_base` libre y las palabras vetadas propias del país. Después:
+```bash
+python3 generador/generar.py es-MX ~/fuentes
+python3 generador/validar.py es-MX ~/fuentes
+python3 generador/semilla_sql.py es-MX      # → supabase/semilla_es-MX.sql; cargarla antes que mercados.sql
+```
+   Una persona del país revisa las palabras vetadas y una muestra de las palabras de inicio y fin.
+5. En el panel, poner el país en **beta**, probarlo y luego en **activo**. La base de datos no deja sacar un país de "oculto" si falta la edición de alguno de sus idiomas.
 
-No hay que tocar el código del juego ni de la base de datos.
+No hay que tocar el código del juego ni el esquema de la base de datos.
 
 ## Añadir un idioma (≈ 1 día, la mayor parte revisando palabras)
 
-1. Elegir un diccionario Hunspell con licencia que permita el uso comercial y una lista de frecuencias; añadir el bloque del idioma a `generador/idiomas.json` (alfabeto, teclado, letras que se conservan como la ñ, umbrales de palabras comunes, licencias).
-2. Generar, validar y crear la semilla:
+1. Elegir un diccionario Hunspell con licencia que permita el uso comercial (uno por variante regional si existe) y una lista de frecuencias. Añadir el bloque del idioma a `generador/idiomas.json`: alfabeto, teclado, letras que se conservan como la ñ, umbrales de palabras comunes, licencias y una edición por país.
+2. Generar, validar y crear la semilla de cada edición:
 ```bash
-python3 generador/generar.py fr ~/fuentes
-python3 generador/validar.py fr ~/fuentes
-python3 generador/semilla_sql.py fr
+python3 generador/generar.py fr-FR ~/fuentes
+python3 generador/validar.py fr-FR ~/fuentes
+python3 generador/semilla_sql.py fr-FR
 ```
 3. Añadir los textos del idioma a la tabla `T` de `plantilla.html` y revisar a mano una muestra de las palabras de inicio y fin.
 
-`validar.py` comprueba cada día: que no falta ninguno, que cada paso cambia una letra y es palabra del diccionario, que el mínimo anunciado es el real (búsqueda en todo el diccionario) y que no aparecen palabras malsonantes.
+`validar.py` comprueba cada día:
+- que no falta ninguno;
+- que cada paso cambia una letra y es palabra del diccionario de la edición;
+- que el mínimo anunciado es el real (búsqueda en todo el diccionario);
+- que no aparecen palabras malsonantes;
+- que ningún reto coincide el mismo día con otra edición del mismo idioma.
 
 ## Licencias de los datos de idioma
 
-| Idioma | Diccionario | Frecuencias | Malsonantes |
+| Edición | Diccionario | Frecuencias | Malsonantes |
 |---|---|---|---|
-| es | RLA-ES es_ES (Hunspell; triple licencia GPL/LGPL/MPL 1.1, se usa la MPL) | hermitdave/FrequencyWords (CC BY-SA 4.0) | lista propia + LDNOOBW (CC BY 4.0) solo como control en `validar.py` |
-| en | SCOWL en_US (Hunspell, licencia permisiva tipo MIT/BSD) | hermitdave/FrequencyWords (CC BY-SA 4.0) | lista propia + LDNOOBW (CC BY 4.0), quitadas del diccionario |
+| es-ES | RLA-ES es_ES (Hunspell; triple licencia GPL/LGPL/MPL 1.1, se usa la MPL) | hermitdave/FrequencyWords es (CC BY-SA 4.0) | lista propia + LDNOOBW (CC BY 4.0) solo como control en `validar.py` |
+| es-US | RLA-ES es_US (misma licencia) | ídem | lo de es-ES + *coger* y sus formas |
+| en-US | SCOWL en_US (Hunspell, licencia permisiva tipo MIT/BSD) | hermitdave/FrequencyWords en (CC BY-SA 4.0) | lista propia + LDNOOBW (CC BY 4.0), quitadas del diccionario |
+
+RLA-ES también publica es_MX, es_AR, es_CO, es_CL y el resto de variantes de América, con la misma licencia.
 
 La lista de frecuencias exige atribución (y, si se publica la lista derivada, compartirla con la misma licencia): hay que citarla en los créditos de la web. Conviene una revisión legal antes de lanzar.
 
@@ -85,10 +107,11 @@ La lista de frecuencias exige atribución (y, si se publica la lista derivada, c
 
 | # | Fecha | Decisión | Motivo |
 |---|---|---|---|
-| E1 | 2026-12-17 | Idioma y país separados; retos por idioma, clasificaciones por (país, idioma) | Un diccionario sirve a 20 países; un país puede tener varios idiomas |
+| E1 | 2026-12-17 | Idioma (textos) y edición (palabras y retos de un idioma en un país) separados; clasificaciones por edición | Cada país tiene su vocabulario (pedido expreso del usuario: México no debe jugar las palabras de España); un país puede tener varios idiomas |
 | E2 | 2026-12-17 | Países y territorios como datos (fichas generadas de fuentes públicas), no como código | Abrir un país es cargar una ficha y activarlo en el panel |
 | E3 | 2026-12-17 | ES compite por provincia (filtro por CCAA); US por estado (filtro por región censal) | Ver `PAISES.md` |
 | E4 | 2026-12-17 | US en beta, con reinicio único a las 00:00 de Nueva York y retos en inglés y español | Todo el país con el mismo reto; mercado hispano de EE. UU. |
 | E5 | 2026-12-17 | Una participación oficial al día por cuenta, solo en su país | Evitar jugar el reto dos veces cambiando de país |
 | E6 | 2026-12-17 | En inglés se quitan del diccionario las palabras de la lista LDNOOBW; en español no (falsos positivos: asno, trío, orina) y solo se vigilan en la validación | Evitar palabras ofensivas sin vaciar el español |
 | E7 | 2026-12-17 | Marca en inglés provisional ("Daily Word Ladder") | Pendiente de decidir nombre y dominio |
+| E8 | 2026-12-17 | Sin comparación de tiempos entre países en el día a día; competiciones internacionales con una edición común | Con retos distintos por país, comparar tiempos no sería justo |

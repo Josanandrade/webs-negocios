@@ -81,7 +81,7 @@ Investigación para decidir, en cada país, qué división territorial genera m�
 - **ES** — provincia: La CCAA tiene más identidad política (Cataluña, País Vasco, Galicia, Andalucía), pero la provincia da 52 rivales de tamaño parecido, coincide con las 2 primeras cifras del CP y se filtra por CCAA. El Eurobarómetro 89 (2018) mostró que en España el apego a la ciudad/pueblo (93 %) supera al apego al país (86 %): la identidad local pesa.
 - **US** — estado: El estado es la identidad territorial dominante (deportes universitarios, matrículas, política). Las 4 regiones del Census Bureau sirven de filtro. Territorios (PR, GU, VI, AS, MP) y códigos militares quedan fuera del mercado US; PR puede ser mercado propio en español.
 
-### Fase 2: Siguiente ola (idioma ya disponible: español o inglés)
+### Fase 2: Siguiente ola (idioma ya disponible; cada país necesita su edición propia con su diccionario regional)
 
 - **MX** — estado: Identidad estatal muy marcada (gentilicios, fútbol). 32 rivales sin necesidad de agrupar.
 - **AR** — provincia: Provincias con fuerte identidad (porteños frente a provincias). La letra del código postal (CPA) identifica la provincia.

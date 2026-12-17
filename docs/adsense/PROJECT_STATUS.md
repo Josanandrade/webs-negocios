@@ -25,7 +25,7 @@
 
 ## La escalera del día (juego, `prototipos/laescaleradeldia/`)
 - 2026-12-17: arquitectura internacional (país e idioma independientes, fichas de país generadas de fuentes públicas, retos por idioma, clasificaciones individual/territorial/entre países, antitrampas, panel de mercados, métricas por país). Ver `ARQUITECTURA.md` y `PAISES.md` del prototipo.
-- Idiomas: es, en (validados). Países: ES activo, US beta.
+- Ediciones (palabras y retos propios de cada país e idioma): es-ES, es-US, en-US, validadas. Países: ES activo, US beta.
 - Pendiente: aplicar la migración internacional en Supabase y cargar los datos en inglés; proveedores de Auth (anónimo, email, Google); conectar la web a Supabase; nombre y dominio en inglés; solicitud de H5 Games Ads; revisión legal de licencias de diccionarios.
 
 ## Gastos acumulados

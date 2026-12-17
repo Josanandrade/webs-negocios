@@ -1,5 +1,5 @@
 """Validación automática de las escaleras de un idioma (se ejecuta después de generar.py y antes de cargar datos).
-Uso: python3 validar.py <idioma> [carpeta de fuentes]
+Uso: python3 validar.py <edición> [carpeta de fuentes]   (p. ej. validar.py es-ES ~/fuentes)
 Comprueba, día a día y tipo a tipo:
   - que no falta ningún día ni ningún tipo de escalera;
   - que inicio, fin y cada paso de la solución son palabras del diccionario del juego, solo con letras del alfabeto;
@@ -13,8 +13,9 @@ import sys, json, pathlib, datetime
 from collections import deque
 
 AQUI = pathlib.Path(__file__).parent
-IDIOMA = sys.argv[1]
-CFG = json.loads((AQUI / "idiomas.json").read_text(encoding="utf-8"))[IDIOMA]
+from edicion import cargar
+IDIOMA = sys.argv[1]   # código de la edición, p. ej. es-ES
+CFG = cargar(IDIOMA)
 D = json.loads((AQUI / "datos" / f"{IDIOMA}.json").read_text(encoding="utf-8"))
 TIPOS = ["4-3", "4-4", "4-5", "5-4", "5-5"]
 malas = set(CFG["bloqueo"].split())
@@ -84,6 +85,16 @@ for i, dia in enumerate(D["dias"]):
         dmin = distancia(a, b, s)
         if dmin != r["minimo"]:
             err.append(f"{f} {t}: el camino más corto real es {dmin}, no {r['minimo']}")
+
+# Cada país juega retos propios: ningún reto puede coincidir el mismo día con otra edición del mismo idioma.
+for otra in sorted((AQUI / "datos").glob(CFG["idioma"] + "-*.json")):
+    if otra.stem == IDIOMA:
+        continue
+    O = {d["fecha"]: {(r["inicio"], r["fin"]) for r in d["tipos"].values()} for d in json.loads(otra.read_text(encoding="utf-8"))["dias"]}
+    for dia in D["dias"]:
+        iguales = {(r["inicio"], r["fin"]) for r in dia["tipos"].values()} & O.get(dia["fecha"], set())
+        if iguales:
+            err.append(f"{dia['fecha']}: mismo reto que {otra.stem} {sorted(iguales)}")
 
 print(f"{IDIOMA}: {len(D['dias'])} días × {len(TIPOS)} tipos, {sum(len(s) for s in S.values())} palabras válidas")
 for a in avisos[:10]:

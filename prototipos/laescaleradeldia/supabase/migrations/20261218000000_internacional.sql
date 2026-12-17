@@ -1,12 +1,16 @@
 -- La escalera del día · plataforma internacional (multipaís, multiidioma).
 --
 -- Conceptos:
---   idioma  = diccionario + calendario de retos. Todos los países que juegan en un idioma comparten el reto de cada fecha.
+--   idioma  = alfabeto, teclado y textos (es, en).
+--   edición = diccionario + calendario de retos de un idioma EN UN PAÍS (es-ES, es-MX, es-US, en-US...). Cada país
+--             tiene sus propias palabras aunque comparta idioma (el español de México acepta "chido" y no "haced") y su
+--             propia semilla, así que los retos de cada país son distintos.
 --   país    = mercado: se activa o desactiva desde el panel (oculto / beta / activo), tiene su zona horaria y su hora de
 --             reinicio, su sistema de código postal, sus divisiones territoriales y su configuración (que pisa a la global).
 --   territorio = la división que compite (provincia, estado, condado...), opcionalmente agrupada (CCAA, región censal...).
--- Clasificaciones: individual, por territorio y nacional, siempre dentro de (país, idioma). Entre países, por idioma
--- (clasificacion_paises, base de las futuras competiciones internacionales).
+-- Clasificaciones: individual, territorial y nacional, siempre dentro de una edición (país + idioma). Como cada país
+-- juega retos distintos, no se comparan tiempos entre países: las futuras competiciones internacionales jugarán una
+-- edición común (es-INT...) con palabras válidas en todas las ediciones participantes (tabla competiciones).
 --
 -- Esta migración convierte el esquema inicial (solo España) sin perder lo cargado (palabras, retos y banco de
 -- entrenamiento del español). Las tablas de jugadores se rehacen: solo se puede aplicar antes del lanzamiento.
@@ -43,18 +47,34 @@ alter table public.idiomas enable row level security;
 create policy idiomas_publicos on public.idiomas for select to anon, authenticated using (true);
 create policy idiomas_admin    on public.idiomas for all to authenticated using (public.es_admin()) with check (public.es_admin());
 
-alter table public.palabras add column idioma text not null default 'es' references public.idiomas;
-alter table public.palabras drop constraint palabras_pkey, add primary key (idioma, palabra);
-alter table public.palabras alter column idioma drop default;
+-- Ediciones: diccionario y retos de un idioma en un país. pais null = edición común de una competición internacional.
+create table public.ediciones (
+  codigo       text primary key check (codigo ~ '^[a-z]{2,3}-([A-Z]{2}|INT)$'),
+  idioma       text not null references public.idiomas,
+  pais         char(2),
+  diccionario  text,                          -- variante del diccionario usada (es_ES, es_MX, en_US...)
+  activo       boolean not null default true,
+  licencias    jsonb not null default '[]',
+  check (codigo = idioma || '-' || coalesce(pais, 'INT'))
+);
+insert into public.ediciones (codigo, idioma, pais, diccionario) values ('es-ES', 'es', 'ES', 'es_ES');
+alter table public.ediciones enable row level security;
+create policy ediciones_publicas on public.ediciones for select to anon, authenticated using (true);
+create policy ediciones_admin    on public.ediciones for all to authenticated using (public.es_admin()) with check (public.es_admin());
 
-alter table public.retos add column idioma text not null default 'es' references public.idiomas;
-alter table public.retos drop constraint retos_pkey, add primary key (idioma, fecha, tipo);
-alter table public.retos alter column idioma drop default;
+-- Lo ya cargado (solo España) pasa a la edición es-ES.
+alter table public.palabras add column edicion text not null default 'es-ES' references public.ediciones;
+alter table public.palabras drop constraint palabras_pkey, add primary key (edicion, palabra);
+alter table public.palabras alter column edicion drop default;
+
+alter table public.retos add column edicion text not null default 'es-ES' references public.ediciones;
+alter table public.retos drop constraint retos_pkey, add primary key (edicion, fecha, tipo);
+alter table public.retos alter column edicion drop default;
 alter table public.retos drop constraint retos_tipo_check, add constraint retos_tipo_check check (tipo ~ '^[0-9]{1,2}-[0-9]{1,2}$');
 
-alter table public.entreno_retos add column idioma text not null default 'es' references public.idiomas;
-alter table public.entreno_retos alter column idioma drop default;
-create index entreno_retos_idioma on public.entreno_retos (idioma, tipo);
+alter table public.entreno_retos add column edicion text not null default 'es-ES' references public.ediciones;
+alter table public.entreno_retos alter column edicion drop default;
+create index entreno_retos_edicion on public.entreno_retos (edicion, tipo);
 
 -- =====================================================================
 -- Países (mercados) y territorios
@@ -93,24 +113,29 @@ create table public.territorios (
   foreign key (pais, grupo) references public.territorio_grupos (pais, codigo)
 );
 
--- Competiciones entre países que comparten idioma (preparado para el futuro; no hay ninguna activa).
+-- Competiciones entre países que comparten idioma (preparado para el futuro; no hay ninguna activa). Se juegan con
+-- una edición común (pais null), para que todos los países tengan las mismas palabras y retos.
 create table public.competiciones (
   id       text primary key check (id ~ '^[a-z0-9-]{2,40}$'),
   nombre   jsonb not null,
-  idioma   text not null references public.idiomas,
+  edicion  text not null references public.ediciones,
   paises   char(2)[] not null,
   desde    date not null,
   hasta    date not null check (hasta >= desde),
   activa   boolean not null default false
 );
 
--- Comprueba que la zona horaria existe y que los idiomas están dados de alta.
+-- Comprueba que la zona horaria existe y, si el país es visible, que tiene una edición activa por cada idioma.
 create or replace function public.paises_validar() returns trigger
 language plpgsql set search_path = '' as $$
 begin
   perform now() at time zone new.zona_horaria;
   if exists (select 1 from unnest(new.idiomas) i where i not in (select codigo from public.idiomas)) then
     raise exception 'Idioma no dado de alta: %', new.idiomas;
+  end if;
+  if new.estado <> 'oculto' and exists (select 1 from unnest(new.idiomas) i
+       where not exists (select 1 from public.ediciones e where e.codigo = i || '-' || new.codigo and e.activo)) then
+    raise exception 'Falta la edición (diccionario y retos) de algún idioma de %: %', new.codigo, new.idiomas;
   end if;
   if new.cp_modo = 'prefijo' and new.cp_regex is null then raise exception 'El modo prefijo necesita cp_regex'; end if;
   new.actualizado := now();
@@ -201,8 +226,8 @@ language sql stable security definer set search_path = '' as $$
   limit 1
 $$;
 
--- Comprueba una escalera completa en un idioma; devuelve el número de pasos o lanza un error.
-create or replace function public.validar_escalera(p_idioma text, p_inicio text, p_fin text, p_pasos text[]) returns int
+-- Comprueba una escalera completa con el diccionario de una edición; devuelve el número de pasos o lanza un error.
+create or replace function public.validar_escalera(p_edicion text, p_inicio text, p_fin text, p_pasos text[]) returns int
 language plpgsql stable set search_path = '' as $$
 declare ant text := p_inicio; w text; n int := coalesce(array_length(p_pasos, 1), 0);
 begin
@@ -213,7 +238,7 @@ begin
   end if;
   foreach w in array p_pasos loop
     if not public.difiere_una(ant, w) then raise exception 'Paso no válido: % → %', ant, w; end if;
-    if not exists (select 1 from public.palabras x where x.idioma = p_idioma and x.palabra = w) then
+    if not exists (select 1 from public.palabras x where x.edicion = p_edicion and x.palabra = w) then
       raise exception 'Palabra no válida: %', w;
     end if;
     ant := w;
@@ -256,6 +281,7 @@ create table public.partidas (
   fecha       date     not null,
   idx         smallint not null,
   idioma      text     not null references public.idiomas,
+  edicion     text     not null references public.ediciones,
   tipo        text     not null,
   empezada    timestamptz not null default now(),
   terminada   timestamptz,
@@ -373,19 +399,22 @@ begin
     raise exception 'Ya has jugado el reto de hoy en otro país';
   end if;
   if p_idx = 0 then
-    if not exists (select 1 from public.idiomas i where i.codigo = p_idioma and i.activo) then raise exception 'Idioma no disponible'; end if;
+    if not exists (select 1 from public.ediciones e where e.codigo = p_idioma || '-' || p_pais and e.activo) then
+      raise exception 'Ese idioma no se juega en este país';
+    end if;
   else
     select p.idioma into idi from public.partidas p where p.usuario_id = uid and p.pais = p_pais and p.fecha = d.fecha
       and p.idx = p_idx - 1 and p.terminada is not null;
     if not found then raise exception 'Termina antes la escalera anterior'; end if;
   end if;
-  insert into public.partidas (usuario_id, pais, fecha, idx, idioma, tipo) values (uid, p_pais, d.fecha, p_idx, idi, d.escaleras[p_idx + 1])
+  insert into public.partidas (usuario_id, pais, fecha, idx, idioma, edicion, tipo)
+    values (uid, p_pais, d.fecha, p_idx, idi, idi || '-' || p_pais, d.escaleras[p_idx + 1])
     on conflict do nothing;
   return query
     select r.inicio, r.fin, r.minimo, p.empezada, n::smallint, p.idioma
-    from public.partidas p join public.retos r on r.idioma = p.idioma and r.fecha = p.fecha and r.tipo = p.tipo
+    from public.partidas p join public.retos r on r.edicion = p.edicion and r.fecha = p.fecha and r.tipo = p.tipo
     where p.usuario_id = uid and p.pais = p_pais and p.fecha = d.fecha and p.idx = p_idx;
-  if not found then raise exception 'No hay reto para hoy en este idioma'; end if;
+  if not found then raise exception 'No hay reto para hoy en esta edición'; end if;
 end $$;
 
 create or replace function public.pedir_pista(p_pais char(2), p_idx smallint) returns smallint
@@ -416,8 +445,8 @@ begin
    where x.usuario_id = uid and x.pais = p_pais and x.fecha = d.fecha and x.idx = p_idx for update;
   if not found then raise exception 'Esa escalera no está empezada'; end if;
   if p.terminada is not null then raise exception 'Esa escalera ya está terminada'; end if;
-  select * into r from public.retos x where x.idioma = p.idioma and x.fecha = d.fecha and x.tipo = p.tipo;
-  n := public.validar_escalera(p.idioma, r.inicio, r.fin, p_pasos);
+  select * into r from public.retos x where x.edicion = p.edicion and x.fecha = d.fecha and x.tipo = p.tipo;
+  n := public.validar_escalera(p.edicion, r.inicio, r.fin, p_pasos);
   update public.partidas x set
     terminada = now(), pasos = p_pasos,
     ms        = (extract(epoch from (now() - x.empezada)) * 1000)::int,
@@ -492,6 +521,9 @@ declare
 begin
   if uid is null then raise exception 'Hace falta sesión'; end if;
   if not (ec ->> 'activo')::boolean then raise exception 'El entrenamiento está desactivado'; end if;
+  if not exists (select 1 from public.ediciones x where x.codigo = p_idioma || '-' || p_pais and x.activo) then
+    raise exception 'Ese idioma no se juega en este país';
+  end if;
   if (ec ->> 'requiere_diario')::boolean and (select count(*) from public.partidas p
         where p.usuario_id = uid and p.pais = p_pais and p.fecha = f and p.terminada is not null)
         < (select coalesce(array_length(escaleras, 1), 1) from public.dias where pais = p_pais and fecha = f) then
@@ -503,7 +535,7 @@ begin
   e := public.entreno_actualizar(uid, c, zona);
   if e.cargas <= 0 then raise exception 'No te quedan escaleras de entrenamiento'; end if;
   select * into r from public.entreno_retos x
-   where x.idioma = p_idioma and x.tipo in (select jsonb_array_elements_text(ec -> 'tipos'))
+   where x.edicion = p_idioma || '-' || p_pais and x.tipo in (select jsonb_array_elements_text(ec -> 'tipos'))
      and not exists (select 1 from public.entrenos t where t.usuario_id = uid and t.reto_id = x.id)
    order by random() limit 1;
   if not found then raise exception 'No quedan escaleras de entrenamiento nuevas'; end if;
@@ -522,7 +554,7 @@ begin
   select * into t from public.entrenos where id = p_id and usuario_id = auth.uid() and terminado is null for update;
   if not found then raise exception 'Entrenamiento no encontrado'; end if;
   select * into r from public.entreno_retos where id = t.reto_id;
-  perform public.validar_escalera(r.idioma, r.inicio, r.fin, p_pasos);
+  perform public.validar_escalera(r.edicion, r.inicio, r.fin, p_pasos);
   update public.entrenos set terminado = now(), pasos = p_pasos, pistas = p_pistas,
          ms = (extract(epoch from now() - empezado) * 1000)::int
    where id = p_id returning ms into res;
@@ -544,7 +576,9 @@ declare
   v_dias int := coalesce((public.config_pais(p_pais) -> 'antitrampas' ->> 'dias_cambio_territorio')::int, 30);
 begin
   if uid is null then raise exception 'Hace falta sesión'; end if;
-  if not exists (select 1 from public.idiomas i where i.codigo = p_idioma and i.activo) then raise exception 'Idioma no disponible'; end if;
+  if not exists (select 1 from public.ediciones e where e.codigo = p_idioma || '-' || p_pais and e.activo) then
+    raise exception 'Ese idioma no se juega en este país';
+  end if;
   if v_cp is not null and p.cp_regex is not null and v_cp !~ ('^(?:' || p.cp_regex || ')$') then
     raise exception 'Código postal no válido';
   end if;
@@ -756,19 +790,6 @@ language sql stable security definer set search_path = '' as $$
   order by 2 desc
 $$;
 
--- Entre países (base de las competiciones internacionales): mediana por país de quienes jugaron el reto de esa
--- fecha en ese idioma. Cada país juega su fecha local, así que la comparación es justa dentro del mismo idioma.
-create or replace function public.clasificacion_paises(p_idioma text, p_fecha date, p_paises char(2)[] default null,
-                                                      p_minimo int default 50)
-returns table (puesto bigint, pais char(2), mediana_ms integer, jugadores bigint)
-language sql stable security definer set search_path = '' as $$
-  with x as (select p.codigo pais, percentile_cont(0.5) within group (order by t.total_ms) med, count(*) n
-             from public.paises p, lateral public.tiempos_dia(p.codigo, p_idioma, p_fecha) t
-             where p.estado = 'activo' and p_idioma = any (p.idiomas) and (p_paises is null or p.codigo = any (p_paises))
-             group by p.codigo)
-  select rank() over (order by x.med), x.pais, x.med::int, x.n from x where x.n >= p_minimo order by x.med
-$$;
-
 -- =====================================================================
 -- Permisos de las funciones
 -- =====================================================================
@@ -784,5 +805,5 @@ grant execute on function public.es_admin(), public.config_para(char), public.em
 -- clasificacion_territorios no se expone: la web usa clasificacion_en_vivo (con caché).
 grant execute on function public.territorio_de_cp(char, text), public.dia_mercado(char), public.proximo_reinicio(char),
   public.clasificacion_en_vivo(char, text, text), public.clasificacion_jugadores(char, text, date, text, int),
-  public.victorias(char, text, date, date, int, text), public.clasificacion_paises(text, date, char[], int)
+  public.victorias(char, text, date, date, int, text)
   to anon, authenticated;
