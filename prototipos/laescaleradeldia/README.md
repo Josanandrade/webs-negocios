@@ -32,9 +32,17 @@ Decisión: se juega sin cuenta; al terminar la primera partida se ofrece registr
   - `terminar(idx, pasos)`: comprueba cada paso (una letra, palabra del diccionario, sin repetir, llega al final) y calcula el tiempo con el reloj del servidor. Una sola partida por cuenta y día.
   - `guardar_perfil(usuario, cp)`: usuario único; el código postal solo cambia una vez cada 30 días.
   - `clasificacion_provincias(fecha)`: mediana del tiempo total por provincia, con un mínimo de jugadores (15 por defecto). Solo cuentan cuentas con email confirmado que terminan las 3 escaleras.
-  - `clasificacion_jugadores(fecha, provincia)` y `victorias(desde, hasta)` para el ranking individual y las victorias semanales y mensuales.
+  - `clasificacion_en_vivo(ccaa)`: la que ve la web. Clasificación de hoy de toda España o de una comunidad autónoma (tabla `provincias` con su CCAA). Se guarda una copia y se recalcula como mucho cada `ranking.refresco_min` minutos (configurable), para aguantar miles de consultas.
+  - `clasificacion_jugadores(fecha, provincia)` y `victorias(desde, hasta, minimo, ccaa)` (máx. 2 meses por consulta) para el ranking individual y las victorias semanales y mensuales.
 - `generador/semilla_sql.py`: crea `supabase/seed.sql` (palabras y retos) desde `datos.json`.
 
 En el prototipo (`index.html`) el registro es simulado y se guarda solo en el navegador.
 
 Pendiente antes de lanzar: revisar la lista de palabras a mano, confirmar las licencias de los datos, cuentas con código postal, cronómetro en servidor, clasificación real (Supabase) y la solicitud de H5 Games Ads.
+
+## Supabase
+
+Proyecto `laescaleradeldia` (región eu-west-3, París) creado con la migración aplicada. Pendiente:
+- Cargar `supabase/seed.sql` (palabras, retos y banco de entrenamiento): en el editor SQL de Supabase o con `supabase db push` + `psql`.
+- Activar el acceso anónimo (Authentication → Sign In / Providers → Anonymous) y el login con email (enlace mágico) y Google.
+- Añadir tu usuario a la tabla `admins` para poder usar el panel.

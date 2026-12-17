@@ -52,7 +52,7 @@ insert into public.config (datos, autor) values ('{
   "entreno": {"activo": true, "requiere_diario": true, "tipos": ["4-3", "4-4", "5-4", "5-5"],
               "modo": "intervalo", "cada_horas": 3, "horarios": ["09:00", "14:00", "21:00"],
               "por_recarga": 1, "maximo": 3, "inicial": 3},
-  "ranking": {"minimo_jugadores": 15}
+  "ranking": {"minimo_jugadores": 15, "refresco_min": 5}
 }', null);
 
 -- Fusión profunda de JSON: b pisa a a, objeto a objeto.
@@ -139,6 +139,38 @@ create table public.entreno_retos (
   fin     text not null,
   minimo  smallint not null
 );
+
+-- Provincias y comunidades autónomas (los 2 primeros dígitos del código postal).
+create table public.provincias (
+  codigo  char(2) primary key,
+  nombre  text not null,
+  ccaa    text not null
+);
+insert into public.provincias values
+('01','Álava','País Vasco'),('02','Albacete','Castilla-La Mancha'),('03','Alicante','Comunitat Valenciana'),('04','Almería','Andalucía'),
+('05','Ávila','Castilla y León'),('06','Badajoz','Extremadura'),('07','Illes Balears','Illes Balears'),('08','Barcelona','Cataluña'),
+('09','Burgos','Castilla y León'),('10','Cáceres','Extremadura'),('11','Cádiz','Andalucía'),('12','Castellón','Comunitat Valenciana'),
+('13','Ciudad Real','Castilla-La Mancha'),('14','Córdoba','Andalucía'),('15','A Coruña','Galicia'),('16','Cuenca','Castilla-La Mancha'),
+('17','Girona','Cataluña'),('18','Granada','Andalucía'),('19','Guadalajara','Castilla-La Mancha'),('20','Gipuzkoa','País Vasco'),
+('21','Huelva','Andalucía'),('22','Huesca','Aragón'),('23','Jaén','Andalucía'),('24','León','Castilla y León'),('25','Lleida','Cataluña'),
+('26','La Rioja','La Rioja'),('27','Lugo','Galicia'),('28','Madrid','Comunidad de Madrid'),('29','Málaga','Andalucía'),
+('30','Murcia','Región de Murcia'),('31','Navarra','Navarra'),('32','Ourense','Galicia'),('33','Asturias','Asturias'),
+('34','Palencia','Castilla y León'),('35','Las Palmas','Canarias'),('36','Pontevedra','Galicia'),('37','Salamanca','Castilla y León'),
+('38','Santa Cruz de Tenerife','Canarias'),('39','Cantabria','Cantabria'),('40','Segovia','Castilla y León'),('41','Sevilla','Andalucía'),
+('42','Soria','Castilla y León'),('43','Tarragona','Cataluña'),('44','Teruel','Aragón'),('45','Toledo','Castilla-La Mancha'),
+('46','Valencia','Comunitat Valenciana'),('47','Valladolid','Castilla y León'),('48','Bizkaia','País Vasco'),('49','Zamora','Castilla y León'),
+('50','Zaragoza','Aragón'),('51','Ceuta','Ceuta'),('52','Melilla','Melilla');
+alter table public.provincias enable row level security;
+create policy provincias_publicas on public.provincias for select to anon, authenticated using (true);
+
+-- Clasificación en vivo ya calculada: se recalcula como mucho cada "refresco_min" minutos
+-- (configurable en el panel), así miles de jugadores mirándola no recalculan nada.
+create table public.clasificacion_cache (
+  fecha      date primary key,
+  calculada  timestamptz not null,
+  datos      jsonb not null
+);
+alter table public.clasificacion_cache enable row level security;
 
 -- =====================================================================
 -- Jugadores y partidas
@@ -537,15 +569,56 @@ language sql stable security definer set search_path = '' as $$
   having count(*) = array_length(d.escaleras, 1)
 $$;
 
-create or replace function public.clasificacion_provincias(p_fecha date, p_minimo int default null)
-returns table (puesto bigint, provincia char(2), mediana_ms integer, jugadores bigint)
+-- Clasificación de provincias de un día: mediana del tiempo total. Las provincias con menos jugadores
+-- que el mínimo aparecen sin puesto ("cuenta" = false) para que se vea que les faltan jugadores.
+-- p_ccaa filtra por comunidad autónoma (el puesto se calcula dentro de la comunidad).
+create or replace function public.clasificacion_provincias(p_fecha date, p_minimo int default null, p_ccaa text default null)
+returns table (puesto bigint, provincia char(2), nombre text, ccaa text, mediana_ms integer, jugadores bigint, cuenta boolean)
 language sql stable security definer set search_path = '' as $$
-  select rank() over (order by m), provincia, m::int, n
-  from (select t.provincia, percentile_cont(0.5) within group (order by t.total_ms) m, count(*) n
-        from public.tiempos_dia(p_fecha) t group by t.provincia) x
-  where n >= coalesce(p_minimo, (public.config_base() -> 'ranking' ->> 'minimo_jugadores')::int, 15)
-  order by m
+  with m as (select coalesce(p_minimo, (public.config_base() -> 'ranking' ->> 'minimo_jugadores')::int, 15) v),
+  x as (select t.provincia, percentile_cont(0.5) within group (order by t.total_ms) med, count(*) n
+        from public.tiempos_dia(p_fecha) t group by t.provincia)
+  select case when x.n >= m.v then rank() over (partition by x.n >= m.v order by x.med) end,
+         x.provincia, p.nombre, p.ccaa, x.med::int, x.n, x.n >= m.v
+  from x join public.provincias p on p.codigo = x.provincia, m
+  where p_ccaa is null or p.ccaa = p_ccaa
+  order by (x.n >= m.v) desc, x.med
 $$;
+
+-- Clasificación de hoy para la web, en vivo: devuelve la copia guardada si tiene menos de
+-- refresco_min minutos; si no, la recalcula. Incluye cuándo se calculó y cuándo se actualizará.
+create or replace function public.clasificacion_en_vivo(p_ccaa text default null)
+returns jsonb
+language plpgsql volatile security definer set search_path = '' as $$
+declare
+  f date := public.hoy_madrid();
+  refresco int := coalesce((public.config_base() -> 'ranking' ->> 'refresco_min')::int, 5);
+  c public.clasificacion_cache;
+  filas jsonb;
+begin
+  select * into c from public.clasificacion_cache where fecha = f;
+  if not found or c.calculada < now() - make_interval(mins => refresco) then
+    perform pg_advisory_xact_lock(hashtext('clasificacion_en_vivo'));
+    select * into c from public.clasificacion_cache where fecha = f;
+    if not found or c.calculada < now() - make_interval(mins => refresco) then
+      select coalesce(jsonb_agg(to_jsonb(r)), '[]') into filas from public.clasificacion_provincias(f) r;
+      insert into public.clasificacion_cache values (f, now(), filas)
+        on conflict (fecha) do update set calculada = excluded.calculada, datos = excluded.datos
+        returning * into c;
+    end if;
+  end if;
+  -- Filtro por comunidad: se recalcula el puesto dentro de la comunidad.
+  if p_ccaa is not null then
+    select coalesce(jsonb_agg(e || jsonb_build_object('puesto', case when ok then pos end) order by ok desc, med), '[]')
+      into filas
+      from (select e, (e ->> 'cuenta')::boolean ok, (e ->> 'mediana_ms')::int med,
+                   rank() over (partition by (e ->> 'cuenta')::boolean order by (e ->> 'mediana_ms')::int) pos
+            from jsonb_array_elements(c.datos) e where e ->> 'ccaa' = p_ccaa) x;
+  else filas := c.datos;
+  end if;
+  return jsonb_build_object('fecha', f, 'calculada', c.calculada,
+    'proxima', c.calculada + make_interval(mins => refresco), 'refresco_min', refresco, 'provincias', filas);
+end $$;
 
 create or replace function public.clasificacion_jugadores(p_fecha date, p_provincia char(2) default null, p_limite int default 100)
 returns table (puesto bigint, usuario text, provincia char(2), total_ms integer)
@@ -556,12 +629,12 @@ language sql stable security definer set search_path = '' as $$
   order by t.total_ms limit least(p_limite, 500)
 $$;
 
-create or replace function public.victorias(p_desde date, p_hasta date, p_minimo int default null)
+create or replace function public.victorias(p_desde date, p_hasta date, p_minimo int default null, p_ccaa text default null)
 returns table (provincia char(2), victorias bigint)
 language sql stable security definer set search_path = '' as $$
   select c.provincia, count(*)
-  from generate_series(p_desde, least(p_hasta, public.hoy_madrid() - 1), interval '1 day') d,
-       lateral public.clasificacion_provincias(d::date, p_minimo) c
+  from generate_series(greatest(p_desde, p_hasta - 62), least(p_hasta, public.hoy_madrid() - 1), interval '1 day') d,   -- máx. 2 meses
+       lateral public.clasificacion_provincias(d::date, p_minimo, p_ccaa) c
   where c.puesto = 1
   group by c.provincia
   order by 2 desc
@@ -577,5 +650,6 @@ grant execute on function public.es_admin(), public.config_para(), public.empeza
   public.terminar_entreno(bigint, text[], smallint), public.guardar_perfil(text, text),
   public.registrar_evento(text, jsonb), public.metricas(date, date, text), public.retencion(date, date, text)
   to authenticated;
-grant execute on function public.clasificacion_provincias(date, int), public.clasificacion_jugadores(date, char, int),
-  public.victorias(date, date, int) to anon, authenticated;
+-- clasificacion_provincias no se expone: la web usa clasificacion_en_vivo (con caché).
+grant execute on function public.clasificacion_en_vivo(text),
+  public.clasificacion_jugadores(date, char, int), public.victorias(date, date, int, text) to anon, authenticated;
