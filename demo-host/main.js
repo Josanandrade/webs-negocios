@@ -56,7 +56,9 @@
       bar.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', on ? '0' : '-1'));
     };
     let raf = 0;
-    const check = () => { raf = 0; heroOut = actions.getBoundingClientRect().bottom < 0; sync(); };
+    const stage = document.querySelector('[data-dive-stage]');
+    // During the pinned dive the stage fills the screen: the bar waits until the dive has scrolled away.
+    const check = () => { raf = 0; heroOut = actions.getBoundingClientRect().bottom < 0 && (!stage || stage.getBoundingClientRect().bottom < innerHeight * 0.6); sync(); };
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
     check();
     if (contact) new IntersectionObserver(([e]) => { contactIn = e.isIntersecting; sync(); }).observe(contact);

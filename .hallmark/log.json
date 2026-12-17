@@ -1,5 +1,31 @@
 [
  {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "bajar a la piscina",
+  "theme": "custom",
+  "axes": "light/condensed-heavy/warm",
+  "hero": "deck plate over own photo, pinned WebGL dive",
+  "nav": "static",
+  "footer": "deep band",
+  "imagery": "own photos + WebGL",
+  "photos": [],
+  "entry": "scroll dive",
+  "fingerprint": "hl-piscinas-v2",
+  "signature": "the dive into their own pool",
+  "sections": [
+   "dive",
+   "servicios",
+   "productos",
+   "1997",
+   "contacto"
+  ],
+  "waived": [],
+  "prompt": "HL Piscinas v2 scroll dive",
+  "date": "2026-12-17"
+ },
+ {
   "shape": "bajar a la piscina",
   "theme": "custom",
   "axes": "light/condensed-heavy/warm",
