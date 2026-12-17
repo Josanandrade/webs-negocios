@@ -364,6 +364,15 @@ void main(){
     .fromTo(state, { gp: 0 }, { gp: 1, duration: 6.0, ease: 'power1.inOut' }, 3.4)
     .to(canvas, { opacity: 0.45, duration: 0.8, ease: 'power1.in' }, 9.2);
 
+  // While diving, what HL Piscinas does: one card per step, so the scroll always carries information.
+  const cards = stage.querySelectorAll('[data-dive-card]');
+  const slots = [1.25, 3.4, 5.55, 7.7];
+  cards.forEach((card, i) => {
+    const at = slots[i];
+    tl.fromTo(card, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, at);
+    if (i < cards.length - 1) tl.to(card, { autoAlpha: 0, y: -28, duration: 0.4, ease: 'power2.in' }, slots[i + 1] - 0.1);
+  });
+
   if (film) {
     window.__diveDraw = (t) => { state.on = true; draw(t); };
   }
