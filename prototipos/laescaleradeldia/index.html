@@ -40,6 +40,8 @@ p{margin:0 0 12px}
 label{font-weight:700;display:block;margin-top:14px}
 input[type=text]{width:100%;font:700 20px Rubik,sans-serif;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);margin-top:6px;letter-spacing:2px}
 .hint{color:var(--mute);font-size:14px;margin-top:6px}
+.hint.bad{color:var(--acc);font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .step3{display:flex;gap:6px}
 .step3 i{width:30px;height:8px;border-radius:9px;background:light-dark(#17153b33,#ffffff33)}
@@ -162,24 +164,28 @@ function render(){
 }
 
 function pIntro(){
-  const r0 = DIA.retos[0];
   $('main').innerHTML = `<div class="card">
     <h1>3 escaleras.<br>1 cronómetro.</h1>
     <p class="big">Pasa de una palabra a otra cambiando <b>una sola letra</b> en cada paso. Gana quien llega antes.</p>
     <ul class="rules">
       <li><span class="dot">1</span><div>Cada paso tiene que ser una palabra válida en español (valen plurales y conjugaciones).<div class="ex"><span>gato</span><i>→</i><span>pato</span><i>→</i><span>palo</span><i>→</i><span>pelo</span></div></div></li>
       <li><span class="dot">2</span><div>Cada escalera tiene un <b>mínimo de pasos</b>. Cada paso de más suma <b>+${PEN_PASO} s</b>; cada pista, <b>+${PEN_PISTA} s</b>.</div></li>
-      <li><span class="dot">3</span><div>Las tildes no cuentan; la Ñ, sí. Hoy empiezas con <b>${esc(r0.inicio.toUpperCase())} → ${esc(r0.fin.toUpperCase())}</b>.</div></li>
+      <li><span class="dot">3</span><div>Las tildes no cuentan; la Ñ, sí. Las palabras de hoy se descubren al pulsar <b>Empezar</b>, y el cronómetro arranca en ese momento.</div></li>
     </ul>
-    <label for="cp">Tu código postal <span class="hint">(opcional en el prototipo)</span></label>
+    <label for="cp">Tu código postal <span class="hint">(España)</span></label>
     <input id="cp" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="28001" value="${esc(perfil.cp)}">
     <div class="hint" id="cpinfo">${provTexto(perfil.cp)}</div>
-    <button class="btn" id="go">Empezar</button>
+    <button class="btn" id="go" ${cpValido(perfil.cp)?'':'disabled'}>Empezar</button>
   </div>`;
-  $('cp').addEventListener('input', e => { const v = e.target.value.replace(/\D/g,'').slice(0,5); e.target.value = v; perfil.cp = v; store.set('escalera-perfil', perfil); $('cpinfo').textContent = provTexto(v); });
-  $('go').addEventListener('click', () => { st.fase = 'juego'; st.desde = Date.now(); guardar(); render(); });
+  $('cp').addEventListener('input', e => { const v = e.target.value.replace(/\D/g,'').slice(0,5); e.target.value = v; perfil.cp = v; store.set('escalera-perfil', perfil); $('cpinfo').textContent = provTexto(v); $('cpinfo').classList.toggle('bad', v.length===5 && !cpValido(v)); $('go').disabled = !cpValido(v); });
+  $('go').addEventListener('click', () => { if (!cpValido(perfil.cp)) return; st.fase = 'juego'; st.desde = Date.now(); guardar(); render(); });
 }
-function provTexto(cp){ if (!cp || cp.length < 2) return 'Con tu código postal sumarás puntos para tu provincia.'; const p = PROV[cp.slice(0,2)]; return p ? 'Jugarás por ' + p + '.' : 'Ese código postal no corresponde a ninguna provincia.'; }
+// CP español: 5 cifras y las dos primeras de 01 a 52 (provincia). Los que acaban en 000 no se usan para repartos.
+function cpValido(cp){ return /^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/.test(cp||'') && !/000$/.test(cp); }
+function provTexto(cp){ if (!cp) return 'Escribe tu código postal para jugar por tu provincia.'; const p = PROV[cp.slice(0,2)];
+  if (cp.length >= 2 && !p) return 'Ese código postal no es de España: las dos primeras cifras van de 01 a 52.';
+  if (cp.length < 5) return p ? 'Provincia: ' + p + '. Faltan ' + (5-cp.length) + ' cifras.' : 'El código postal tiene 5 cifras.';
+  return cpValido(cp) ? 'Jugarás por ' + p + '.' : 'Ese código postal no es válido.'; }
 
 function pJuego(){
   const r = reto(), e = E(), n = r.fin.length;
