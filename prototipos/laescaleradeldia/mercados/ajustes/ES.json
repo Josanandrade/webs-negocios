@@ -1,0 +1,25 @@
+{
+  "_leeme": "Lo que no sale automático de las fuentes para España. Todo lo demás (lista de provincias, códigos ISO 3166-2, prefijos postales) lo genera mercados.py.",
+  "estado": "activo",
+  "idiomas": ["es"],
+  "zona": "Europe/Madrid",
+  "reinicio": "00:00",
+  "unidad": {"es": ["provincia", "provincias"], "en": ["province", "provinces"]},
+  "grupo": {"es": ["comunidad autónoma", "comunidades autónomas", "Mi comunidad"], "en": ["region", "regions", "My region"]},
+  "cp_excluir": "\\d{2}000",
+  "nombres": {"SS": "Gipuzkoa", "PM": "Illes Balears", "BI": "Bizkaia"},
+  "grupos": {
+    "AN": "Andalucía", "AR": "Aragón", "AS": "Asturias", "CN": "Canarias", "CB": "Cantabria", "CL": "Castilla y León",
+    "CM": "Castilla-La Mancha", "CT": "Cataluña", "CE": "Ceuta", "EX": "Extremadura", "GA": "Galicia", "IB": "Illes Balears",
+    "RI": "La Rioja", "MD": "Comunidad de Madrid", "ML": "Melilla", "MC": "Región de Murcia", "NC": "Navarra",
+    "PV": "País Vasco", "VC": "Comunitat Valenciana"
+  },
+  "grupo_de": {
+    "AN": "AL CA CO GR H J MA SE", "AR": "HU TE Z", "AS": "O", "CN": "GC TF", "CB": "S", "CL": "AV BU LE P SA SG SO VA ZA",
+    "CM": "AB CR CU GU TO", "CT": "B GI L T", "CE": "CE", "EX": "BA CC", "GA": "C LU OR PO", "IB": "PM", "RI": "LO",
+    "MD": "M", "ML": "ML", "MC": "MU", "NC": "NA", "PV": "VI SS BI", "VC": "A CS V"
+  },
+  "fuentes": [
+    {"dato": "Comunidades autónomas (códigos ISO 3166-2:ES)", "fuente": "ISO 3166-2:ES; INE, relación de provincias y comunidades autónomas", "url": "https://www.ine.es/daco/daco42/codmun/cod_ccaa_provincia.htm"}
+  ]
+}

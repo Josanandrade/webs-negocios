@@ -1,0 +1,389 @@
+{
+ "codigo": "US",
+ "estado": "beta",
+ "idiomas": [
+  "en",
+  "es"
+ ],
+ "zona": "America/New_York",
+ "reinicio": "00:00",
+ "unidad": {
+  "es": [
+   "estado",
+   "estados"
+  ],
+  "en": [
+   "state",
+   "states"
+  ]
+ },
+ "grupo": {
+  "es": [
+   "región",
+   "regiones",
+   "Mi región"
+  ],
+  "en": [
+   "region",
+   "regions",
+   "My region"
+  ]
+ },
+ "cp": {
+  "regex": "\\d{5}([ \\-]\\d{4})?",
+  "ejemplo": "95014",
+  "modo": "prefijo",
+  "max": 10,
+  "numerico": true
+ },
+ "grupos": {
+  "NE": {
+   "en": "Northeast",
+   "es": "Noreste"
+  },
+  "MW": {
+   "en": "Midwest",
+   "es": "Medio Oeste"
+  },
+  "S": {
+   "en": "South",
+   "es": "Sur"
+  },
+  "W": {
+   "en": "West",
+   "es": "Oeste"
+  }
+ },
+ "territorios": [
+  {
+   "c": "AL",
+   "n": "Alabama",
+   "g": "S",
+   "cp": "3[56]"
+  },
+  {
+   "c": "AK",
+   "n": "Alaska",
+   "g": "W",
+   "cp": "99[5-9]"
+  },
+  {
+   "c": "AZ",
+   "n": "Arizona",
+   "g": "W",
+   "cp": "8[56]"
+  },
+  {
+   "c": "AR",
+   "n": "Arkansas",
+   "g": "S",
+   "cp": "71[6-9]|72"
+  },
+  {
+   "c": "CA",
+   "n": "California",
+   "g": "W",
+   "cp": "9[0-5]|96[01]"
+  },
+  {
+   "c": "CO",
+   "n": "Colorado",
+   "g": "W",
+   "cp": "8[01]"
+  },
+  {
+   "c": "CT",
+   "n": "Connecticut",
+   "g": "NE",
+   "cp": "06"
+  },
+  {
+   "c": "DE",
+   "n": "Delaware",
+   "g": "S",
+   "cp": "19[7-9]"
+  },
+  {
+   "c": "DC",
+   "n": "District of Columbia",
+   "g": "S",
+   "cp": "20[02-5]|569"
+  },
+  {
+   "c": "FL",
+   "n": "Florida",
+   "g": "S",
+   "cp": "3[23]|34[1-9]"
+  },
+  {
+   "c": "GA",
+   "n": "Georgia",
+   "g": "S",
+   "cp": "3[01]|398|39901"
+  },
+  {
+   "c": "HI",
+   "n": "Hawaii",
+   "g": "W",
+   "cp": "967[0-8]|9679[0-8]|968"
+  },
+  {
+   "c": "ID",
+   "n": "Idaho",
+   "g": "W",
+   "cp": "83[2-9]"
+  },
+  {
+   "c": "IL",
+   "n": "Illinois",
+   "g": "MW",
+   "cp": "6[0-2]"
+  },
+  {
+   "c": "IN",
+   "n": "Indiana",
+   "g": "MW",
+   "cp": "4[67]"
+  },
+  {
+   "c": "IA",
+   "n": "Iowa",
+   "g": "MW",
+   "cp": "5[0-2]"
+  },
+  {
+   "c": "KS",
+   "n": "Kansas",
+   "g": "MW",
+   "cp": "6[67]"
+  },
+  {
+   "c": "KY",
+   "n": "Kentucky",
+   "g": "S",
+   "cp": "4[01]|42[0-7]"
+  },
+  {
+   "c": "LA",
+   "n": "Louisiana",
+   "g": "S",
+   "cp": "70|71[0-5]"
+  },
+  {
+   "c": "ME",
+   "n": "Maine",
+   "g": "NE",
+   "cp": "039|04"
+  },
+  {
+   "c": "MD",
+   "n": "Maryland",
+   "g": "S",
+   "cp": "20[6-9]|21"
+  },
+  {
+   "c": "MA",
+   "n": "Massachusetts",
+   "g": "NE",
+   "cp": "01|02[0-7]|05501|05544"
+  },
+  {
+   "c": "MI",
+   "n": "Michigan",
+   "g": "MW",
+   "cp": "4[89]"
+  },
+  {
+   "c": "MN",
+   "n": "Minnesota",
+   "g": "MW",
+   "cp": "55|56[0-7]"
+  },
+  {
+   "c": "MS",
+   "n": "Mississippi",
+   "g": "S",
+   "cp": "38[6-9]|39[0-7]"
+  },
+  {
+   "c": "MO",
+   "n": "Missouri",
+   "g": "MW",
+   "cp": "6[3-5]"
+  },
+  {
+   "c": "MT",
+   "n": "Montana",
+   "g": "W",
+   "cp": "59"
+  },
+  {
+   "c": "NE",
+   "n": "Nebraska",
+   "g": "MW",
+   "cp": "6[89]"
+  },
+  {
+   "c": "NV",
+   "n": "Nevada",
+   "g": "W",
+   "cp": "889|89"
+  },
+  {
+   "c": "NH",
+   "n": "New Hampshire",
+   "g": "NE",
+   "cp": "03[0-8]"
+  },
+  {
+   "c": "NJ",
+   "n": "New Jersey",
+   "g": "NE",
+   "cp": "0[78]"
+  },
+  {
+   "c": "NM",
+   "n": "New Mexico",
+   "g": "W",
+   "cp": "87|88[0-4]"
+  },
+  {
+   "c": "NY",
+   "n": "New York",
+   "g": "NE",
+   "cp": "1[0-4]|06390|00501|00544"
+  },
+  {
+   "c": "NC",
+   "n": "North Carolina",
+   "g": "S",
+   "cp": "2[78]"
+  },
+  {
+   "c": "ND",
+   "n": "North Dakota",
+   "g": "MW",
+   "cp": "58"
+  },
+  {
+   "c": "OH",
+   "n": "Ohio",
+   "g": "MW",
+   "cp": "4[3-5]"
+  },
+  {
+   "c": "OK",
+   "n": "Oklahoma",
+   "g": "S",
+   "cp": "7[34]"
+  },
+  {
+   "c": "OR",
+   "n": "Oregon",
+   "g": "W",
+   "cp": "97"
+  },
+  {
+   "c": "PA",
+   "n": "Pennsylvania",
+   "g": "NE",
+   "cp": "1[5-8]|19[0-6]"
+  },
+  {
+   "c": "RI",
+   "n": "Rhode Island",
+   "g": "NE",
+   "cp": "02[89]"
+  },
+  {
+   "c": "SC",
+   "n": "South Carolina",
+   "g": "S",
+   "cp": "29"
+  },
+  {
+   "c": "SD",
+   "n": "South Dakota",
+   "g": "MW",
+   "cp": "57"
+  },
+  {
+   "c": "TN",
+   "n": "Tennessee",
+   "g": "S",
+   "cp": "37|38[0-5]"
+  },
+  {
+   "c": "TX",
+   "n": "Texas",
+   "g": "S",
+   "cp": "7[5-9]|885|73301|73344"
+  },
+  {
+   "c": "UT",
+   "n": "Utah",
+   "g": "W",
+   "cp": "84"
+  },
+  {
+   "c": "VT",
+   "n": "Vermont",
+   "g": "NE",
+   "cp": "05"
+  },
+  {
+   "c": "VA",
+   "n": "Virginia",
+   "g": "S",
+   "cp": "201|2[23]|24[0-6]"
+  },
+  {
+   "c": "WA",
+   "n": "Washington",
+   "g": "W",
+   "cp": "98|99[0-4]"
+  },
+  {
+   "c": "WV",
+   "n": "West Virginia",
+   "g": "S",
+   "cp": "24[7-9]|2[56]"
+  },
+  {
+   "c": "WI",
+   "n": "Wisconsin",
+   "g": "MW",
+   "cp": "5[34]"
+  },
+  {
+   "c": "WY",
+   "n": "Wyoming",
+   "g": "W",
+   "cp": "82|83[01]|83414"
+  }
+ ],
+ "fuentes": [
+  {
+   "dato": "Formato del código postal, divisiones (ISO 3166-2) y prefijos postales",
+   "fuente": "Google libaddressinput (Apache 2.0)",
+   "url": "https://raw.githubusercontent.com/google/libaddressinput/master/testdata/countryinfo.txt",
+   "sha256": "51a5da9ac621f3457b96b99de798a47a02004f57e4289c1dd587a95730dad720",
+   "fecha": "2026-12-17"
+  },
+  {
+   "dato": "Divisiones cuando la fuente anterior no las tiene",
+   "fuente": "ISO 3166-2 vía pycountry (Debian iso-codes, LGPL-2.1)",
+   "url": "https://salsa.debian.org/iso-codes-team/iso-codes"
+  },
+  {
+   "dato": "Zona horaria",
+   "fuente": "IANA tz database (zone.tab)",
+   "url": "https://www.iana.org/time-zones"
+  },
+  {
+   "dato": "Regiones censales",
+   "fuente": "U.S. Census Bureau, Census Regions and Divisions of the United States",
+   "url": "https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf"
+  }
+ ]
+}

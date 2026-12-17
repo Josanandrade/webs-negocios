@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La escalera del día</title>
-<meta name="claude:search" content="Prototipo de juego diario de palabras en español: tres escaleras al día en las que se cambia una letra en cada paso para pasar de una palabra a otra, contrarreloj. Tiene teclado en pantalla con Ñ, pistas, pausa publicitaria simulada entre escaleras y resultado para compartir. Parecido a un juego de palabras diario tipo escalera de Lewis Carroll.">
-<meta name="description" content="Tres escaleras de palabras cada día. Cambia una letra en cada paso y llega a la palabra final en el menor tiempo. Juega por tu provincia.">
+<meta name="claude:search" content="Prototipo de juego diario de palabras multipaís y multiidioma (español e inglés; España y Estados Unidos): escaleras en las que se cambia una letra en cada paso para pasar de una palabra a otra, contrarreloj, con clasificaciones por provincia o estado. Selector de país e idioma, teclado en pantalla, pistas, pausa publicitaria simulada y resultado para compartir. Parecido a un juego de palabras diario tipo escalera de Lewis Carroll.">
+<meta name="description" content="Tres escaleras de palabras cada día. Cambia una letra en cada paso y llega a la palabra final en el menor tiempo. Juega por tu provincia o tu estado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -116,53 +116,211 @@ td small{color:var(--mute);font-size:12px}
 .vivo b{color:var(--ink)}
 .dot-vivo{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:4px;vertical-align:middle}
 .proto{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+.mk{width:auto;padding:0 9px;font:700 13px Rubik,sans-serif;white-space:nowrap}
+select.sel{width:100%;font:700 17px Nunito,sans-serif;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);margin-top:6px}
+.logo span{white-space:nowrap}
+@media (max-width:380px){.logo{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
-  <div class="logo"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><rect x="2" y="0" width="4" height="30" rx="2" fill="currentColor"/><rect x="20" y="0" width="4" height="30" rx="2" fill="currentColor"/><rect x="4" y="5" width="18" height="3.5" rx="1.5" fill="#ff5a36"/><rect x="4" y="13" width="18" height="3.5" rx="1.5" fill="currentColor"/><rect x="4" y="21" width="18" height="3.5" rx="1.5" fill="currentColor"/></svg>La escalera del día</div>
-  <div class="hd"><button class="trofeo" id="verRanking" aria-label="Ver clasificación">🏆</button><span class="num" id="num"></span></div>
+  <div class="logo"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><rect x="2" y="0" width="4" height="30" rx="2" fill="currentColor"/><rect x="20" y="0" width="4" height="30" rx="2" fill="currentColor"/><rect x="4" y="5" width="18" height="3.5" rx="1.5" fill="#ff5a36"/><rect x="4" y="13" width="18" height="3.5" rx="1.5" fill="currentColor"/><rect x="4" y="21" width="18" height="3.5" rx="1.5" fill="currentColor"/></svg><span id="marca">La escalera del día</span></div>
+  <div class="hd"><button class="trofeo mk" id="mk">🌐</button><button class="trofeo" id="verRanking" aria-label="🏆">🏆</button><span class="num" id="num"></span></div>
 </header>
 <main id="main"><p>Cargando la escalera de hoy…</p></main>
-<p class="proto">Prototipo · las cuentas son simuladas (se guardan solo en este navegador) y la clasificación es de ejemplo · <a href="admin.html" style="color:inherit">panel de administración</a></p>
+<p class="proto" id="proto"></p>
 </div>
 <script id="datos" type="application/json">__DATOS__</script>
 <script>
 {
-const D = JSON.parse(document.getElementById('datos').textContent);
-const SETS = {}, COM = {};
-for (const n of ['4','5']) { SETS[n] = new Set(D.palabras[n].split(' ')); COM[n] = new Set(D.comunes[n].split(' ')); }
-const ABC = 'abcdefghijklmnñopqrstuvwxyz';
-const store0 = { get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
-
-// ---------- Configuración (la edita el panel de administración, sin tocar el código) ----------
-// En producción se descarga del servidor al abrir la página (función config_para en Supabase).
-// En el prototipo, admin.html la guarda en este navegador (clave escalera-admin).
-const CFG_BASE = {
-  escaleras: ['4-3', '4-4', '5-5'],          // escaleras del día, en orden (letras-pasos mínimos)
-  penal_paso: 10, penal_pista: 30,           // segundos
-  anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },  // 0 = nunca
-  entreno: { activo: true, requiere_diario: true, tipos: ['4-3', '4-4', '5-4', '5-5'],
-             modo: 'intervalo', cada_horas: 3, horarios: ['09:00', '14:00', '21:00'],
-             por_recarga: 1, maximo: 3, inicial: 3 },
-  ranking: { minimo_jugadores: 15, refresco_min: 5 }
-};
+const $ = id => document.getElementById(id);
+const DATOS = JSON.parse($('datos').textContent);
+const store = { get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
 const esObj = x => x && typeof x === 'object' && !Array.isArray(x);
 const fundir = (a, b) => { const o = { ...a }; for (const k in b || {}) o[k] = esObj(a[k]) && esObj(b[k]) ? fundir(a[k], b[k]) : b[k]; return o; };
-const ID = store0.get('escalera-id', null) || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); store0.set('escalera-id', v); return v; })();
-const unidad = t => { let h = 2166136261; for (const c of t) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
-// Cada jugador cae siempre en la misma variante de cada experimento (reparto por pesos).
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const fmt = ms => { const s = Math.max(0, Math.round(ms/1000)); return Math.floor(s/60)+':'+pad(s%60); };
+const hms = s => Math.floor(s/3600) + ':' + pad(Math.floor(s%3600/60)) + ':' + pad(s%60);
+
+// ---------- Mercado: país e idioma, independientes ----------
+// El país decide la clasificación, el código postal y la hora a la que cambia el reto; el idioma, las palabras y los textos.
+// Los países se activan o desactivan en el panel (oculto / beta / activo). En producción la lista sale de la tabla paises.
+const ADM = store.get('escalera-admin', null) || {};
+const estadoPais = c => ADM.paises?.[c]?.estado || DATOS.paises[c].estado;
+const PAISES = Object.keys(DATOS.paises).filter(c => estadoPais(c) !== 'oculto');
+const IDIOMAS = Object.keys(DATOS.idiomas);
+const URLP = new URLSearchParams(location.search);
+function mercadoInicial(){
+  const g = store.get('escalera-mercado', null) || {};
+  const nav = (navigator.languages || [navigator.language || 'es']).map(x => x.toLowerCase());
+  const ql = URLP.get('idioma'), qp = (URLP.get('pais') || '').toUpperCase();
+  let idioma = IDIOMAS.includes(ql) ? ql : IDIOMAS.includes(g.idioma) ? g.idioma : nav.map(x => x.split('-')[0]).find(x => IDIOMAS.includes(x)) || 'es';
+  let pais = PAISES.includes(qp) ? qp : PAISES.includes(g.pais) ? g.pais : nav.map(x => (x.split('-')[1] || '').toUpperCase()).find(x => PAISES.includes(x));
+  if (!pais) pais = PAISES.find(c => DATOS.paises[c].idiomas[0] === idioma) || PAISES[0] || 'ES';
+  return { pais, idioma };
+}
+const { pais: P, idioma: L } = mercadoInicial();
+const PAIS = { ...DATOS.paises[P], ...(ADM.paises?.[P]?.reinicio ? { reinicio: ADM.paises[P].reinicio } : {}) };
+const IDI = DATOS.idiomas[L];
+document.documentElement.lang = L;
+const nombrePais = c => { try { return new Intl.DisplayNames([L], { type: 'region' }).of(c); } catch(e) { return c; } };
+const bandera = c => String.fromCodePoint(...[...c].map(x => 0x1F1A5 + x.charCodeAt(0)));
+const tr = o => typeof o === 'string' ? o : (o?.[L] || o?.en || o?.['*'] || Object.values(o || {})[0] || '');
+const UNI = (PAIS.unidad[L] || PAIS.unidad.en);            // [singular, plural]
+const GRU = PAIS.grupo ? (PAIS.grupo[L] || PAIS.grupo.en) : null;   // [singular, plural, "Mi ..."]
+const TERR = Object.fromEntries(PAIS.territorios.map(t => [t.c, t]));
+const NOMBRE_GRUPO = g => tr(PAIS.grupos[g]);
+const LISTA_GRUPOS = Object.keys(PAIS.grupos || {}).sort((a, b) => NOMBRE_GRUPO(a).localeCompare(NOMBRE_GRUPO(b), L));
+
+// ---------- Textos ----------
+const T = {
+  es: {
+    marca: 'La escalera del día', num: n => 'Nº ' + n, cargando: 'Cargando la escalera de hoy…',
+    escaleras: n => `${n} escalera${n>1?'s':''}.<br>1 cronómetro.`,
+    lema: 'Pasa de una palabra a otra cambiando <b>una sola letra</b> en cada paso. Gana quien llega antes.',
+    regla1: 'Cada paso tiene que ser una palabra válida en español (valen plurales y conjugaciones).', ejemplo: ['gato','pato','palo','pelo'],
+    regla2: (p, q) => `Cada escalera tiene un <b>mínimo de pasos</b>. Cada paso de más suma <b>+${p} s</b>; cada pista, <b>+${q} s</b>.`,
+    regla3: 'Las tildes no cuentan; la Ñ, sí. Las palabras de hoy se descubren al pulsar <b>Empezar</b>, y el cronómetro arranca en ese momento.',
+    juegasComo: (u, t) => `Juegas como <b>@${u}</b> por <b>${t}</b>. Tu tiempo de hoy contará para la clasificación.`,
+    cuentaOtroPais: p => `Tu cuenta juega por <b>${p}</b>. Aquí puedes jugar, pero no puntúa.`,
+    yaOficial: p => `Hoy ya has jugado la escalera oficial en <b>${p}</b>. Esta partida no contará para la clasificación.`,
+    tuCp: 'Tu código postal', tuTerr: u => 'Tu ' + u, eligeTerr: u => 'Elige tu ' + u,
+    sinCuenta: u => `Puedes jugar sin cuenta. Al terminar te diremos cómo hacer que tu tiempo cuente para tu ${u}.`,
+    empezar: 'Empezar',
+    cpVacio: u => `Escribe tu código postal para jugar por tu ${u}.`,
+    cpNoEs: p => `Ese código postal no es de ${p}.`, cpFaltan: (t, n) => (t ? t + '. ' : '') + `Faltan ${n} caracteres.`,
+    cpJugaras: t => `Jugarás por ${t}.`, cpMal: 'Ese código postal no es válido.',
+    escaleraDe: (i, n, m) => `Escalera ${i} de ${n} · mínimo ${m} pasos`, entreno: 'Entrenamiento', noCuenta: 'no cuenta para el ranking',
+    minimo: m => `mínimo ${m} pasos`, noOficial: 'no oficial',
+    deshacer: '↩ Deshacer', pista: s => `💡 Pista +${s} s`, subir: 'Subir', borrar: 'Borrar',
+    pistaTxt: (w, s) => `Pista: prueba con ${w} (+${s} s)`, faltanLetras: 'Faltan letras', unaLetra: w => 'Tienes que cambiar exactamente una letra de ' + w,
+    noDic: w => w + ' no está en el diccionario', usada: 'Esa palabra ya la has usado', bien: '¡Bien! Sigue subiendo',
+    completada: i => `¡Escalera ${i} completada!`, pasos: (n, m) => `${n} pasos (mínimo ${m})`, pausa: 'Pausa publicitaria',
+    pausaTxt: 'Aquí irá un anuncio corto de Google. El cronómetro está parado.', siguiente: 'Siguiente escalera',
+    compartir: (n, t, filas, terr) => `La escalera del día nº ${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJuego por ' + terr : ''}\nlaescaleradeldia.com`,
+    pasosCorto: (n, m) => `${n}/${m} pasos`,
+    hechas: '¡Escaleras de hoy completadas!', totalPen: 'tiempo total con penalizaciones', pistaN: n => n + ' pista' + (n>1?'s':''),
+    diasJugados: 'días jugados', racha: 'racha', proxima: 'próxima escalera', copiar: 'Copiar resultado', copiado: '¡Copiado!', selecciona: 'Selecciona y copia el texto',
+    soluciones: 'Soluciones de hoy',
+    entrenoTit: 'Entrenamiento', entrenoNo: 'no cuenta', entrenoTxt: 'Escaleras extra para practicar.',
+    nuevasA: (n, h) => `${n > 1 ? n + ' nuevas' : 'Una nueva'} a las ${h}`, recargaCada: (n, h) => `Se recarga${n > 1 ? 'n ' + n : ' una'} cada ${h} h`,
+    maximo: m => `(máximo ${m}).`, disponibles: (c, m) => `<b>${c}</b> de ${m} disponibles`, entrenar: 'Entrenar', sinCargas: 'Sin escaleras: vuelve más tarde',
+    alMaximo: m => `Tienes el máximo acumulado (${m}).`, nuevaEn: (n, t) => (n > 1 ? n + ' escaleras nuevas en ' : 'Nueva escalera en ') + t,
+    entrenoAd: 'Una escalera extra. No cuenta para el ranking.', entrenoAdTxt: 'Aquí irá un anuncio corto de Google antes de la escalera.',
+    volver: 'Volver a la escalera del día', entrenoHecha: 'Escalera de entrenamiento completada',
+    record: (n, m) => `🏅 Tu mejor marca en escaleras de ${n} letras y ${m} pasos.`, entrenos: 'entrenamientos', disp: 'disponibles', otra: 'Otra escalera',
+    clasif: u => `Clasificación de ${u}`, ejemplo_: 'Ejemplo', datosInv: 'Datos inventados para ver cómo funcionará.',
+    ganaMediana: u => `Gana la ${u} con la mediana más baja.`, hoy: 'Hoy', semana: 'Semana', mes: 'Mes', jugadores: 'Jugadores',
+    todo: p => 'Todo ' + p, filtrar: g => 'Filtrar por ' + g, tJug: 'Jug.', tMed: 'Mediana', tVict: 'Victorias', tTiempo: 'Tiempo', tJugador: 'Jugador',
+    faltan: n => 'faltan ' + n, minimoJug: (u, n) => `Las ${u} con menos de ${n} jugadores no puntúan todavía.`,
+    actualizada: h => `Actualizada a las <b>${h}</b>`, seActualiza: 'Se actualiza en', nadaPeriodo: 'Aún no ha terminado ningún día de este periodo.',
+    ningunaGano: (u, g) => `Ninguna ${u} de esta ${g} ha ganado aún.`, victoriasTxt: (u, ambito, h) => `Victorias = días en los que la ${u} quedó primera ${ambito}. Los días se cierran a las ${h}.`,
+    deSuGrupo: g => 'de su ' + g, dePais: p => 'de ' + p, tu: 'tú', jugadoresTxt: 'Clasificación individual de hoy. Solo cuentan las cuentas confirmadas, una partida por día.',
+    internacional: 'Próximamente: competiciones entre países que juegan en el mismo idioma.',
+    terminaPrimero: 'Termina la escalera para ver la clasificación', volverBtn: 'Volver',
+    cuentaOk: (t, terr, u) => `✅ Tu ${t} cuenta para <b>${terr}</b> como <b>@${u}</b>.`, enlace: e => ` Te hemos enviado un enlace a ${e} para confirmar la cuenta (simulado).`,
+    noCuentaHoy: 'Tu tiempo de hoy no cuenta para la clasificación.', hacerQueCuente: 'Hacer que cuente',
+    quieres: (t, terr) => `¿Quieres que tu ${t} cuente${terr ? ' para ' + terr : ''}?`,
+    regTxt: 'Crea tu cuenta en 20 segundos. Sin contraseñas: te enviamos un enlace al email. Solo cuenta la primera partida del día de cada cuenta.',
+    usuario: 'Nombre de usuario', usuarioEj: 'ej. lucia_sevilla', email: 'Email', cp: 'Código postal',
+    edad: 'Tengo 14 años o más y acepto las condiciones y la política de privacidad.', crear: 'Crear cuenta y sumar', o: 'o', google: 'Continuar con Google', ahoraNo: 'Ahora no',
+    errUsuario: 'El usuario debe tener de 3 a 20 letras, números o guion bajo (sin espacios ni tildes).', errEmail: 'Revisa el email.',
+    errCp: p => 'Pon un código postal válido de ' + p + '.', errTerr: u => 'Elige tu ' + u + '.', errEdad: 'Marca la casilla de edad y privacidad para continuar.',
+    noPuntua: 'Esta partida no es la oficial de hoy, así que no puntúa.',
+    mercado: 'País e idioma', pais: 'País', idioma: 'Idioma', guardar: 'Guardar', beta: 'beta',
+    mercadoTxt: (h, z) => `El país decide tu clasificación y tu código postal. La escalera cambia cada día a las ${h} (${z}). El idioma decide las palabras y los textos.`,
+    avisoCuenta: p => `Tu cuenta es de ${p}: en otro país podrás jugar, pero sin puntuar.`,
+    proto: 'Prototipo · las cuentas son simuladas (se guardan solo en este navegador) y la clasificación es de ejemplo',
+    panel: 'panel de administración'
+  },
+  en: {
+    marca: 'Daily Word Ladder', num: n => '#' + n, cargando: 'Loading today’s ladder…',
+    escaleras: n => `${n} ladder${n>1?'s':''}.<br>1 clock.`,
+    lema: 'Get from one word to another by changing <b>one letter</b> at each step. Fastest wins.',
+    regla1: 'Every step must be a valid English word (plurals and verb forms count).', ejemplo: ['cold','cord','card','ward','warm'],
+    regla2: (p, q) => `Each ladder has a <b>minimum number of steps</b>. Each extra step adds <b>+${p} s</b>; each hint, <b>+${q} s</b>.`,
+    regla3: 'Today’s words are revealed when you press <b>Start</b>, and the clock starts right then.',
+    juegasComo: (u, t) => `You’re playing as <b>@${u}</b> for <b>${t}</b>. Today’s time will count in the rankings.`,
+    cuentaOtroPais: p => `Your account plays for <b>${p}</b>. You can play here, but it won’t count.`,
+    yaOficial: p => `You already played today’s official ladder in <b>${p}</b>. This game won’t count in the rankings.`,
+    tuCp: 'Your ZIP code', tuTerr: u => 'Your ' + u, eligeTerr: u => 'Choose your ' + u,
+    sinCuenta: u => `You can play without an account. When you finish, we’ll show you how to make your time count for your ${u}.`,
+    empezar: 'Start',
+    cpVacio: u => `Enter your ZIP code to play for your ${u}.`,
+    cpNoEs: p => `That code isn’t from ${p}.`, cpFaltan: (t, n) => (t ? t + '. ' : '') + `${n} more character${n>1?'s':''}.`,
+    cpJugaras: t => `You’ll play for ${t}.`, cpMal: 'That code isn’t valid.',
+    escaleraDe: (i, n, m) => `Ladder ${i} of ${n} · minimum ${m} steps`, entreno: 'Practice', noCuenta: 'doesn’t count for the rankings',
+    minimo: m => `minimum ${m} steps`, noOficial: 'unofficial',
+    deshacer: '↩ Undo', pista: s => `💡 Hint +${s} s`, subir: 'Enter', borrar: 'Delete',
+    pistaTxt: (w, s) => `Hint: try ${w} (+${s} s)`, faltanLetras: 'Not enough letters', unaLetra: w => 'Change exactly one letter of ' + w,
+    noDic: w => w + ' isn’t in the dictionary', usada: 'You already used that word', bien: 'Nice! Keep climbing',
+    completada: i => `Ladder ${i} done!`, pasos: (n, m) => `${n} steps (minimum ${m})`, pausa: 'Ad break',
+    pausaTxt: 'A short Google ad will go here. The clock is stopped.', siguiente: 'Next ladder',
+    compartir: (n, t, filas, terr) => `Daily Word Ladder #${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nPlaying for ' + terr : ''}\nlaescaleradeldia.com`,
+    pasosCorto: (n, m) => `${n}/${m} steps`,
+    hechas: 'Today’s ladders done!', totalPen: 'total time with penalties', pistaN: n => n + ' hint' + (n>1?'s':''),
+    diasJugados: 'days played', racha: 'streak', proxima: 'next ladder', copiar: 'Copy result', copiado: 'Copied!', selecciona: 'Select and copy the text',
+    soluciones: 'Today’s solutions',
+    entrenoTit: 'Practice', entrenoNo: 'doesn’t count', entrenoTxt: 'Extra ladders to practise.',
+    nuevasA: (n, h) => `${n > 1 ? n + ' new ones' : 'A new one'} at ${h}`, recargaCada: (n, h) => `${n > 1 ? n + ' refill' : 'One refills'} every ${h} h`,
+    maximo: m => `(up to ${m}).`, disponibles: (c, m) => `<b>${c}</b> of ${m} available`, entrenar: 'Practise', sinCargas: 'No ladders left: come back later',
+    alMaximo: m => `You have the maximum stored (${m}).`, nuevaEn: (n, t) => (n > 1 ? n + ' new ladders in ' : 'New ladder in ') + t,
+    entrenoAd: 'An extra ladder. It doesn’t count for the rankings.', entrenoAdTxt: 'A short Google ad will go here before the ladder.',
+    volver: 'Back to today’s ladder', entrenoHecha: 'Practice ladder done',
+    record: (n, m) => `🏅 Your best time for ${n}-letter, ${m}-step ladders.`, entrenos: 'practice games', disp: 'available', otra: 'Another ladder',
+    clasif: u => `${u[0].toUpperCase() + u.slice(1)} rankings`, ejemplo_: 'Sample', datosInv: 'Made-up data to show how it will work.',
+    ganaMediana: u => `The ${u} with the lowest median time wins.`, hoy: 'Today', semana: 'Week', mes: 'Month', jugadores: 'Players',
+    todo: p => 'All of ' + p, filtrar: g => 'Filter by ' + g, tJug: 'Players', tMed: 'Median', tVict: 'Wins', tTiempo: 'Time', tJugador: 'Player',
+    faltan: n => n + ' to go', minimoJug: (u, n) => `${u[0].toUpperCase() + u.slice(1)} with fewer than ${n} players don’t score yet.`,
+    actualizada: h => `Updated at <b>${h}</b>`, seActualiza: 'Next update in', nadaPeriodo: 'No day in this period has finished yet.',
+    ningunaGano: (u, g) => `No ${u} in this ${g} has won yet.`, victoriasTxt: (u, ambito, h) => `Wins = days the ${u} finished first ${ambito}. Days close at ${h}.`,
+    deSuGrupo: g => 'in its ' + g, dePais: p => 'in ' + p, tu: 'you', jugadoresTxt: 'Today’s individual rankings. Only confirmed accounts count, one game per day.',
+    internacional: 'Coming soon: competitions between countries that play in the same language.',
+    terminaPrimero: 'Finish the ladder to see the rankings', volverBtn: 'Back',
+    cuentaOk: (t, terr, u) => `✅ Your ${t} counts for <b>${terr}</b> as <b>@${u}</b>.`, enlace: e => ` We sent a link to ${e} to confirm your account (simulated).`,
+    noCuentaHoy: 'Today’s time doesn’t count for the rankings.', hacerQueCuente: 'Make it count',
+    quieres: (t, terr) => `Want your ${t} to count${terr ? ' for ' + terr : ''}?`,
+    regTxt: 'Create your account in 20 seconds. No passwords: we email you a link. Only each account’s first game of the day counts.',
+    usuario: 'Username', usuarioEj: 'e.g. jane_austin', email: 'Email', cp: 'ZIP code',
+    edad: 'I am 14 or older and accept the terms and privacy policy.', crear: 'Create account and count it', o: 'or', google: 'Continue with Google', ahoraNo: 'Not now',
+    errUsuario: 'Usernames have 3 to 20 letters, numbers or underscores (no spaces or accents).', errEmail: 'Check the email.',
+    errCp: p => 'Enter a valid code from ' + p + '.', errTerr: u => 'Choose your ' + u + '.', errEdad: 'Tick the age and privacy box to continue.',
+    noPuntua: 'This isn’t today’s official game, so it doesn’t score.',
+    mercado: 'Country and language', pais: 'Country', idioma: 'Language', guardar: 'Save', beta: 'beta',
+    mercadoTxt: (h, z) => `Your country sets your rankings and postal code. The ladder changes every day at ${h} (${z}). The language sets the words and the text.`,
+    avisoCuenta: p => `Your account is from ${p}: in another country you can play, but it won’t count.`,
+    proto: 'Prototype · accounts are simulated (stored only in this browser) and the rankings are sample data',
+    panel: 'admin panel'
+  }
+};
+const t = T[L] || T.en;
+// En países donde el código postal tiene otro nombre (postcode, Eircode...), basta con añadirlo a la ficha del país.
+const CP_NOMBRE = (PAIS.cp_nombre && tr(PAIS.cp_nombre)) || t.cp;
+
+// ---------- Configuración (la edita el panel de administración, sin tocar el código) ----------
+// Global → lo que el país sobrescribe → variantes de experimentos (de ese país o de todos).
+const CFG_BASE = {
+  escaleras: ['4-3', '4-4', '5-5'], penal_paso: 10, penal_pista: 30,
+  anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
+  entreno: { activo: true, requiere_diario: true, tipos: ['4-3', '4-4', '5-4', '5-5'], modo: 'intervalo', cada_horas: 3,
+             horarios: ['09:00', '14:00', '21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
+  ranking: { minimo_jugadores: 15, refresco_min: 5 },
+  antitrampas: { ms_min_paso: 1200, dias_cambio_territorio: 30 }
+};
+const ID = store.get('escalera-id', null) || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); store.set('escalera-id', v); return v; })();
+const unidad = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
 function cargarConfig(){
-  const adm = store0.get('escalera-admin', null) || {};
-  let c = fundir(CFG_BASE, adm.base), asign = {};
-  for (const ex of adm.experimentos || []) {
-    if (!ex.activo || !(ex.variantes || []).length) continue;
+  let c = fundir(fundir(CFG_BASE, ADM.base), ADM.paises?.[P]?.config), asign = {};
+  for (const ex of ADM.experimentos || []) {
+    if (!ex.activo || !(ex.variantes || []).length || (ex.paises?.length && !ex.paises.includes(P))) continue;
     const tot = ex.variantes.reduce((a, v) => a + (+v.peso || 0), 0) || 1;
     let u = unidad(ID + ':' + ex.id) * tot, v = ex.variantes[ex.variantes.length - 1];
     for (const x of ex.variantes) { u -= (+x.peso || 0); if (u < 0) { v = x; break; } }
-    c = fundir(c, v.cambios); asign[ex.id] = v.nombre;
+    const { escaleras, penal_paso, penal_pista, ranking, antitrampas, ...cambios } = v.cambios || {};
+    c = fundir(c, cambios); asign[ex.id] = v.nombre;
   }
   return { c, asign };
 }
@@ -170,42 +328,92 @@ const { c: CFG, asign: VARIANTES } = cargarConfig();
 const PEN_PASO = CFG.penal_paso, PEN_PISTA = CFG.penal_pista, AD_SEG = CFG.anuncios.segundos;
 const EC = CFG.entreno, CARGA_MAX = EC.maximo, CARGA_MS = EC.cada_horas * 3600e3;
 
-// Métricas: en producción, cada evento va a la tabla eventos (función registrar_evento).
+// Métricas: en producción, cada evento va a la tabla eventos con país, idioma y dispositivo.
 function registrar(tipo, datos){
-  const ev = store0.get('escalera-eventos', []);
-  ev.push({ t: Date.now(), id: ID, tipo, var: VARIANTES, ...datos });
-  store0.set('escalera-eventos', ev.slice(-3000));
+  const ev = store.get('escalera-eventos', []);
+  ev.push({ t: Date.now(), id: ID, pais: P, idioma: L, tipo, var: VARIANTES, ...datos });
+  store.set('escalera-eventos', ev.slice(-3000));
 }
-const PROV = {'01':'Álava','02':'Albacete','03':'Alicante','04':'Almería','05':'Ávila','06':'Badajoz','07':'Illes Balears','08':'Barcelona','09':'Burgos','10':'Cáceres','11':'Cádiz','12':'Castellón','13':'Ciudad Real','14':'Córdoba','15':'A Coruña','16':'Cuenca','17':'Girona','18':'Granada','19':'Guadalajara','20':'Gipuzkoa','21':'Huelva','22':'Huesca','23':'Jaén','24':'León','25':'Lleida','26':'La Rioja','27':'Lugo','28':'Madrid','29':'Málaga','30':'Murcia','31':'Navarra','32':'Ourense','33':'Asturias','34':'Palencia','35':'Las Palmas','36':'Pontevedra','37':'Salamanca','38':'Santa Cruz de Tenerife','39':'Cantabria','40':'Segovia','41':'Sevilla','42':'Soria','43':'Tarragona','44':'Teruel','45':'Toledo','46':'Valencia','47':'Valladolid','48':'Bizkaia','49':'Castilla y León','50':'Zaragoza','51':'Ceuta','52':'Melilla'};
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm = s => s.toLowerCase().replace(/ñ/g,'\0').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\0/g,'ñ');
-const pad = n => String(n).padStart(2,'0');
-const hoyISO = () => { const d = new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
-const fmt = ms => { const s = Math.max(0, Math.round(ms/1000)); return Math.floor(s/60)+':'+pad(s%60); };
-const store = { get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+
+// ---------- Hora del mercado ----------
+// El reto cambia a la hora de reinicio del país, en su zona horaria (p. ej. 00:00 en Madrid; 00:00 en Nueva York
+// para todo EE. UU., así todo el país compite en la misma ventana).
+const ZONA = PAIS.zona, [RH, RM] = PAIS.reinicio.split(':').map(Number), REINICIO_S = RH * 3600 + RM * 60;
+function enZona(ms){
+  const p = {}; for (const x of new Intl.DateTimeFormat('en-CA', { timeZone: ZONA, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(ms)) p[x.type] = x.value;
+  return p;
+}
+const diaMercado = (ms = Date.now()) => { const p = enZona(ms - REINICIO_S * 1000); return `${p.year}-${p.month}-${p.day}`; };
+const segHastaReinicio = () => { const p = enZona(Date.now()); const ahora = +p.hour * 3600 + +p.minute * 60 + +p.second; return ((REINICIO_S - ahora + 86400) % 86400) || 86400; };
+const ciudadZona = ZONA.split('/').pop().replace(/_/g, ' ');
+
+// ---------- Idioma: diccionario y reto ----------
+const SETS = {}, COM = {};
+for (const n of Object.keys(IDI.palabras)) { SETS[n] = new Set(IDI.palabras[n].split(' ')); COM[n] = new Set(IDI.comunes[n].split(' ')); }
+const ABC = IDI.alfabeto;
+const PROPIAS = [...ABC].filter(c => !/[a-z]/.test(c));   // letras propias con diacrítico (ñ)
+const norm = s => { s = s.toLowerCase(); PROPIAS.forEach((c, i) => s = s.split(c).join(String.fromCharCode(1 + i))); s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); PROPIAS.forEach((c, i) => s = s.split(String.fromCharCode(1 + i)).join(c)); return s; };
 
 // Reto del día (en el prototipo, si la fecha queda fuera de la lista, se recicla)
-const hoy = hoyISO();
-const ini = new Date(D.dias[0].fecha+'T00:00:00'), act = new Date(hoy+'T00:00:00');
+const hoy = diaMercado();
+const ini = new Date(IDI.dias[0].fecha + 'T00:00:00Z'), act = new Date(hoy + 'T00:00:00Z');
 const dif = Math.round((act - ini) / 864e5);
-const DIA0 = D.dias[((dif % D.dias.length) + D.dias.length) % D.dias.length];
-const DIA = { ...DIA0, retos: CFG.escaleras.map(t => DIA0.tipos[t] && { ...DIA0.tipos[t], tipo: t }).filter(Boolean) };
+const DIA0 = IDI.dias[((dif % IDI.dias.length) + IDI.dias.length) % IDI.dias.length];
+const DIA = { ...DIA0, retos: CFG.escaleras.map(x => DIA0.tipos[x] && { ...DIA0.tipos[x], tipo: x }).filter(Boolean) };
 const NUM = dif + 1;
-$('num').textContent = 'Nº ' + NUM;
+$('num').textContent = t.num(NUM);
+$('marca').textContent = t.marca; document.title = t.marca;
+$('mk').textContent = bandera(P) + ' ' + L.toUpperCase();
+$('mk').setAttribute('aria-label', t.mercado + ': ' + nombrePais(P) + ', ' + IDI.nombre);
+$('proto').innerHTML = esc(t.proto) + ' · <a href="admin.html" style="color:inherit">' + esc(t.panel) + '</a>';
 
-const KEY = 'escalera-' + hoy;
+// ---------- Jugador: perfil (por país), cuenta (una, con su país) y participación oficial ----------
+const KEY = 'escalera-' + P + '-' + hoy;
 let modo = 'diario';
-let stDia = store.get(KEY, null) || (window.claude?.hot?.data?.dia === hoy ? window.claude.hot.data.st : null) || { fase:'intro', i:0, retos: DIA.retos, esc: DIA.retos.map(()=>({pasos:[], ms:0, pistas:0, hecho:false})), desde:null, adFin:null };
-let tecleo = '', msg = '', msgErr = false, tick = null;
-let perfil = store.get('escalera-perfil', { cp:'', jugadas:0, racha:0, ultimo:'' });
-// Cuenta simulada: { usuario, email, cp, creada:'AAAA-MM-DD' }. En producción: Supabase Auth (usuario anónimo que se convierte en cuenta con email).
+let perfil = store.get('escalera-perfil-' + P, null) || (P === 'ES' && store.get('escalera-perfil', null)) || { cp: '', territorio: '', jugadas: 0, racha: 0, ultimo: '' };
+// Cuenta simulada: { usuario, email, pais, territorio, cp, creada }. En producción: Supabase Auth + guardar_perfil().
 let cuenta = store.get('escalera-cuenta', null);
+if (cuenta && !cuenta.pais) { cuenta.pais = 'ES'; cuenta.territorio = terrDeCp(cuenta.cp, DATOS.paises.ES) || ''; store.set('escalera-cuenta', cuenta); }
+const cuentaAqui = () => cuenta && cuenta.pais === P;
 let regOculto = false;
-
+let stDia = store.get(KEY, null) || { fase:'intro', i:0, idioma: L, retos: DIA.retos, esc: DIA.retos.map(()=>({pasos:[], ms:0, pistas:0, hecho:false})), desde:null, adFin:null };
+let tecleo = '', msg = '', msgErr = false, tick = null;
 let st = stDia;
-const guardar = () => { if (modo === 'diario') store.set(KEY, st); else { ent.partida = st; store.set('escalera-entreno', ent); } };
-window.claude?.hot?.snapshot?.(() => ({ dia: hoy, st: stDia }));
+const guardar = () => { if (modo === 'diario') store.set(KEY, st); else { ent.partida = st; store.set('escalera-entreno-' + L, ent); } };
+
+// Código postal → territorio: el patrón que encaja con el prefijo más largo (igual que territorio_de_cp en el servidor).
+function terrDeCp(cp, pais = PAIS){
+  let mejor = null, largo = -1;
+  for (const x of pais.territorios) { if (!x.cp) continue; const m = new RegExp('^(?:' + x.cp + ')').exec(cp); if (m && m[0].length > largo) { mejor = x.c; largo = m[0].length; } }
+  return mejor;
+}
+const CP_RX = PAIS.cp.regex ? new RegExp('^(?:' + PAIS.cp.regex + ')$') : null;
+const POR_PREFIJO = PAIS.cp.modo === 'prefijo';
+const limpiarCp = v => (PAIS.cp.numerico ? v.replace(/[^\d\- ]/g, '') : v.toUpperCase()).slice(0, PAIS.cp.max || 10);
+const cpValido = cp => !!cp && (!CP_RX || CP_RX.test(cp)) && (!POR_PREFIJO || !!terrDeCp(cp));
+// Territorio con el que juega ahora: el de la cuenta (si es de este país) o el del CP / la elección.
+const miTerr = () => cuentaAqui() ? cuenta.territorio : POR_PREFIJO ? (cpValido(perfil.cp) ? terrDeCp(perfil.cp) : '') : perfil.territorio;
+const nombreTerr = c => TERR[c]?.n || '';
+function cpTexto(cp){
+  if (!cp) return t.cpVacio(UNI[0]);
+  const x = terrDeCp(cp);
+  if (cpValido(cp)) return t.cpJugaras(nombreTerr(x));
+  if (PAIS.cp.ejemplo && cp.length < PAIS.cp.ejemplo.length) return t.cpFaltan(x ? nombreTerr(x) : '', PAIS.cp.ejemplo.length - cp.length);
+  return CP_RX && CP_RX.test(cp) ? t.cpNoEs(nombrePais(P)) : t.cpMal;
+}
+// Campo de territorio: código postal (si el CP da la división) o lista para elegir.
+function campoTerr(id, valor){
+  if (POR_PREFIJO) return `<label for="${id}">${esc(CP_NOMBRE)}</label>
+    <input id="${id}" type="text" ${PAIS.cp.numerico ? 'inputmode="numeric"' : ''} maxlength="${PAIS.cp.max || 10}" autocomplete="postal-code" placeholder="${esc(PAIS.cp.ejemplo)}" value="${esc(valor)}">
+    <div class="hint" id="${id}info">${esc(cpTexto(valor))}</div>`;
+  return `<label for="${id}">${esc(t.tuTerr(UNI[0]))}</label>
+    <select id="${id}" class="sel"><option value="">${esc(t.eligeTerr(UNI[0]))}</option>${[...PAIS.territorios].sort((a, b) => a.n.localeCompare(b.n, L)).map(x => `<option value="${esc(x.c)}" ${x.c === valor ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select>`;
+}
+function leerTerr(id){ const v = $(id).value; return POR_PREFIJO ? (cpValido(v) ? terrDeCp(v) : '') : v; }
+
+// Una participación oficial al día: si ya jugó hoy en otro país (o su cuenta es de otro país), esta no puntúa.
+const OFI = store.get('escalera-oficial', null);
+const oficialEnOtro = () => OFI && OFI.pais !== P && Date.now() - OFI.t < 20 * 3600e3 ? OFI.pais : null;
 
 const RS = () => st.retos || DIA.retos;
 const reto = () => RS()[st.i];
@@ -214,15 +422,18 @@ const actual = () => { const p = E().pasos; return p.length ? p[p.length-1] : re
 const transcurrido = i => st.esc[i].ms + (i === st.i && st.desde && st.fase === 'juego' ? Date.now() - st.desde : 0);
 const penal = i => { const e = st.esc[i], r = RS()[i]; return (Math.max(0, e.pasos.length - r.minimo) * PEN_PASO + e.pistas * PEN_PISTA) * 1000; };
 const total = () => st.esc.reduce((a, _, i) => a + transcurrido(i) + penal(i), 0);
+// La partida diaria se juega entera en el idioma con el que se empezó (aunque luego se cambie).
+const IDI_ST = () => DATOS.idiomas[st.idioma] ? st.idioma : L;
+const setsDe = n => { const d = DATOS.idiomas[IDI_ST()]; return modo === 'diario' && IDI_ST() !== L ? new Set(d.palabras[n].split(' ')) : SETS[n]; };
 
 function difiereUna(a, b){ if (a.length !== b.length) return false; let d = 0; for (let k=0;k<a.length;k++) if (a[k]!==b[k]) d++; return d === 1; }
-function vecinos(w, S){ const out = []; for (let k=0;k<w.length;k++) for (const c of ABC) if (c !== w[k]) { const x = w.slice(0,k)+c+w.slice(k+1); if (S.has(x)) out.push(x); } return out; }
+function vecinos(w, S, abc = ABC){ const out = []; for (let k=0;k<w.length;k++) for (const c of abc) if (c !== w[k]) { const x = w.slice(0,k)+c+w.slice(k+1); if (S.has(x)) out.push(x); } return out; }
 function siguientePista(){
-  const r = reto(), n = String(r.fin.length), S = SETS[n], C = COM[n];
+  const r = reto(), n = String(r.fin.length), S = setsDe(n), C = COM[n], abc = DATOS.idiomas[modo === 'diario' ? IDI_ST() : L].alfabeto;
   const dist = new Map([[r.fin, 0]]), q = [r.fin];
-  while (q.length) { const x = q.shift(); if (x === actual()) break; for (const y of vecinos(x, S)) if (!dist.has(y)) { dist.set(y, dist.get(x)+1); q.push(y); } }
+  while (q.length) { const x = q.shift(); if (x === actual()) break; for (const y of vecinos(x, S, abc)) if (!dist.has(y)) { dist.set(y, dist.get(x)+1); q.push(y); } }
   const d = dist.get(actual()); if (d == null) return null;
-  const op = vecinos(actual(), S).filter(y => dist.get(y) === d-1 && !E().pasos.includes(y));
+  const op = vecinos(actual(), S, abc).filter(y => dist.get(y) === d-1 && !E().pasos.includes(y));
   op.sort((a,b) => (C.has(b)?1:0) - (C.has(a)?1:0));
   return op[0] || null;
 }
@@ -237,47 +448,50 @@ function render(){
 }
 
 function pIntro(){
+  const otro = oficialEnOtro(), deOtro = cuenta && !cuentaAqui();
   $('main').innerHTML = `<div class="card">
-    <h1>${RS().length} escalera${RS().length>1?'s':''}.<br>1 cronómetro.</h1>
-    <p class="big">Pasa de una palabra a otra cambiando <b>una sola letra</b> en cada paso. Gana quien llega antes.</p>
+    <h1>${t.escaleras(RS().length)}</h1>
+    <p class="big">${t.lema}</p>
     <ul class="rules">
-      <li><span class="dot">1</span><div>Cada paso tiene que ser una palabra válida en español (valen plurales y conjugaciones).<div class="ex"><span>gato</span><i>→</i><span>pato</span><i>→</i><span>palo</span><i>→</i><span>pelo</span></div></div></li>
-      <li><span class="dot">2</span><div>Cada escalera tiene un <b>mínimo de pasos</b>. Cada paso de más suma <b>+${PEN_PASO} s</b>; cada pista, <b>+${PEN_PISTA} s</b>.</div></li>
-      <li><span class="dot">3</span><div>Las tildes no cuentan; la Ñ, sí. Las palabras de hoy se descubren al pulsar <b>Empezar</b>, y el cronómetro arranca en ese momento.</div></li>
+      <li><span class="dot">1</span><div>${esc(t.regla1)}<div class="ex">${t.ejemplo.map(w => `<span>${esc(w)}</span>`).join('<i>→</i>')}</div></div></li>
+      <li><span class="dot">2</span><div>${t.regla2(PEN_PASO, PEN_PISTA)}</div></li>
+      <li><span class="dot">3</span><div>${t.regla3}</div></li>
     </ul>
-    ${cuenta ? `<div class="ok-box">Juegas como <b>@${esc(cuenta.usuario)}</b> por <b>${esc(PROV[cuenta.cp.slice(0,2)])}</b>. Tu tiempo de hoy contará para la clasificación.</div>` : `
-    <label for="cp">Tu código postal <span class="hint">(España)</span></label>
-    <input id="cp" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="28001" value="${esc(perfil.cp)}">
-    <div class="hint" id="cpinfo">${provTexto(perfil.cp)}</div>`}
-    <button class="btn" id="go" ${cuenta || cpValido(perfil.cp)?'':'disabled'}>Empezar</button>
-    ${cuenta ? '' : '<p class="hint">Puedes jugar sin cuenta. Al terminar te diremos cómo hacer que tu tiempo cuente para tu provincia.</p>'}
+    ${deOtro ? `<div class="ok-box">${t.cuentaOtroPais(esc(nombrePais(cuenta.pais)))}</div>` : otro ? `<div class="ok-box">${t.yaOficial(esc(nombrePais(otro)))}</div>` : ''}
+    ${cuentaAqui() ? `<div class="ok-box">${t.juegasComo(esc(cuenta.usuario), esc(nombreTerr(cuenta.territorio)))}</div>` : campoTerr('cp', POR_PREFIJO ? perfil.cp : perfil.territorio)}
+    <button class="btn" id="go" ${cuentaAqui() || miTerr() ? '' : 'disabled'}>${esc(t.empezar)}</button>
+    ${cuenta ? '' : `<p class="hint">${esc(t.sinCuenta(UNI[0]))}</p>`}
   </div>`;
-  if (cuenta) { perfil.cp = cuenta.cp; }
-  else   $('cp').addEventListener('input', e => { const v = e.target.value.replace(/\D/g,'').slice(0,5); e.target.value = v; perfil.cp = v; store.set('escalera-perfil', perfil); $('cpinfo').textContent = provTexto(v); $('cpinfo').classList.toggle('bad', v.length===5 && !cpValido(v)); $('go').disabled = !cpValido(v); });
+  if (!cuentaAqui()) {
+    const campo = $('cp');
+    campo.addEventListener(POR_PREFIJO ? 'input' : 'change', e => {
+      if (POR_PREFIJO) { const v = limpiarCp(e.target.value); e.target.value = v; perfil.cp = v; $('cpinfo').textContent = cpTexto(v); $('cpinfo').classList.toggle('bad', v.length >= (PAIS.cp.ejemplo || '').length && !cpValido(v)); }
+      else perfil.territorio = e.target.value;
+      store.set('escalera-perfil-' + P, perfil); $('go').disabled = !miTerr();
+    });
+  }
   if (!EC.requiere_diario) { $('main').insertAdjacentHTML('beforeend', tarjetaEntreno()); enlazarEntreno(); }
-  $('go').addEventListener('click', () => { if (!cuenta && !cpValido(perfil.cp)) return; registrar('dia_inicio', { escaleras: RS().map(r => r.tipo) }); st.fase = 'juego'; st.desde = Date.now(); guardar(); render(); });
+  $('go').addEventListener('click', () => {
+    if (!cuentaAqui() && !miTerr()) return;
+    st.oficial = !deOtro && !otro; st.idioma = L;
+    if (st.oficial) store.set('escalera-oficial', { pais: P, fecha: hoy, t: Date.now() });
+    registrar('dia_inicio', { escaleras: RS().map(r => r.tipo), oficial: st.oficial }); st.fase = 'juego'; st.desde = Date.now(); guardar(); render();
+  });
 }
-// CP español: 5 cifras y las dos primeras de 01 a 52 (provincia). Los que acaban en 000 no se usan para repartos.
-function cpValido(cp){ return /^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/.test(cp||'') && !/000$/.test(cp); }
-function provTexto(cp){ if (!cp) return 'Escribe tu código postal para jugar por tu provincia.'; const p = PROV[cp.slice(0,2)];
-  if (cp.length >= 2 && !p) return 'Ese código postal no es de España: las dos primeras cifras van de 01 a 52.';
-  if (cp.length < 5) return p ? 'Provincia: ' + p + '. Faltan ' + (5-cp.length) + ' cifras.' : 'El código postal tiene 5 cifras.';
-  return cpValido(cp) ? 'Jugarás por ' + p + '.' : 'Ese código postal no es válido.'; }
 
 function pJuego(){
-  const r = reto(), e = E(), n = r.fin.length;
+  const r = reto(), e = E(), n = r.fin.length, idi = DATOS.idiomas[modo === 'diario' ? IDI_ST() : L];
   $('main').innerHTML = `
-    <div class="bar"><div>${modo==='diario'?`<div class="step3">${RS().map((_,k)=>`<i class="${st.esc[k].hecho?'ok':k===st.i?'on':''}"></i>`).join('')}</div><div class="par">Escalera ${st.i+1} de ${RS().length} · mínimo ${r.minimo} pasos</div>`:`<div class="par"><span class="tag">Entrenamiento</span> no cuenta para el ranking · mínimo ${r.minimo} pasos</div>`}</div><div class="clock" id="clock" aria-live="off">0:00</div></div>
+    <div class="bar"><div>${modo==='diario'?`<div class="step3">${RS().map((_,k)=>`<i class="${st.esc[k].hecho?'ok':k===st.i?'on':''}"></i>`).join('')}</div><div class="par">${esc(t.escaleraDe(st.i+1, RS().length, r.minimo))}${st.oficial===false?` · <span class="tag">${esc(t.noOficial)}</span>`:''}</div>`:`<div class="par"><span class="tag">${esc(t.entreno)}</span> ${esc(t.noCuenta)} · ${esc(t.minimo(r.minimo))}</div>`}</div><div class="clock" id="clock" aria-live="off">0:00</div></div>
     <div class="ladder" id="ladder" style="--t:min(58px,calc((100vw - 120px)/${n}));--half:calc((min(58px,calc((100vw - 120px)/${n})) * ${n} + ${6*(n-1)}px)/2)"></div>
     <div class="msg ${msgErr?'err':''}" id="msg" role="status">${esc(msg)}</div>
-    <div class="tools"><button id="undo" ${e.pasos.length?'':'disabled'}>↩ Deshacer</button><button id="pista">💡 Pista +${PEN_PISTA} s</button></div>
+    <div class="tools"><button id="undo" ${e.pasos.length?'':'disabled'}>${esc(t.deshacer)}</button><button id="pista">${esc(t.pista(PEN_PISTA))}</button></div>
     <div class="kb" id="kb"></div>`;
   dibujarEscalera();
-  const filas = ['qwertyuiop','asdfghjklñ','<zxcvbnm>'];
-  $('kb').innerHTML = filas.map(f => `<div class="kr">${[...f].map(c => c==='<' ? '<button class="k w go" data-k="enter">Subir</button>' : c==='>' ? '<button class="k w" data-k="del" aria-label="Borrar">⌫</button>' : `<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
+  $('kb').innerHTML = idi.teclado.map(f => `<div class="kr">${[...f].map(c => c==='<' ? `<button class="k w go" data-k="enter">${esc(t.subir)}</button>` : c==='>' ? `<button class="k w" data-k="del" aria-label="${esc(t.borrar)}">⌫</button>` : `<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
   $('kb').addEventListener('click', ev => { const b = ev.target.closest('[data-k]'); if (b) tecla(b.dataset.k); });
   $('undo').addEventListener('click', () => { if (E().pasos.length) { E().pasos.pop(); tecleo=''; aviso(''); guardar(); pJuego(); } });
-  $('pista').addEventListener('click', () => { const p = siguientePista(); if (!p) return; E().pistas++; tecleo = p; aviso('Pista: prueba con ' + p.toUpperCase() + ' (+' + PEN_PISTA + ' s)'); guardar(); dibujarEscalera(); });
+  $('pista').addEventListener('click', () => { const p = siguientePista(); if (!p) return; E().pistas++; tecleo = p; aviso(t.pistaTxt(p.toUpperCase(), PEN_PISTA)); guardar(); dibujarEscalera(); });
   const upd = () => { const c = $('clock'); if (c) c.textContent = fmt(transcurrido(st.i) + penal(st.i)); };
   upd(); tick = setInterval(upd, 250);
 }
@@ -293,24 +507,24 @@ function dibujarEscalera(){
   $('ladder').innerHTML = h;
   const m = $('msg'); if (m) { m.textContent = msg; m.className = 'msg' + (msgErr ? ' err' : ''); }
 }
-function aviso(t, err){ msg = t; msgErr = !!err; const m = $('msg'); if (m) { m.textContent = t; m.className = 'msg' + (err ? ' err' : ''); } }
+function aviso(x, err){ msg = x; msgErr = !!err; const m = $('msg'); if (m) { m.textContent = x; m.className = 'msg' + (err ? ' err' : ''); } }
 function sacudir(){ const c = $('cur')?.firstElementChild; if (c) { c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); } }
 function tecla(k){
   if (st.fase !== 'juego') return;
-  const r = reto(), n = r.fin.length;
+  const r = reto(), n = r.fin.length, abc = DATOS.idiomas[modo === 'diario' ? IDI_ST() : L].alfabeto;
   if (k === 'del') { tecleo = tecleo.slice(0,-1); aviso(''); return dibujarEscalera(); }
   if (k === 'enter') return subir();
-  if (ABC.includes(k) && tecleo.length < n) { tecleo += k; aviso(''); dibujarEscalera(); }
+  if (abc.includes(k) && tecleo.length < n) { tecleo += k; aviso(''); dibujarEscalera(); }
 }
 function subir(){
   const r = reto(), w = tecleo, prev = actual(), n = String(r.fin.length);
-  if (w.length < r.fin.length) { aviso('Faltan letras', true); return sacudir(); }
-  if (!difiereUna(prev, w)) { aviso('Tienes que cambiar exactamente una letra de ' + prev.toUpperCase(), true); return sacudir(); }
-  if (!SETS[n].has(w)) { aviso(w.toUpperCase() + ' no está en el diccionario', true); return sacudir(); }
-  if (w === r.inicio || E().pasos.includes(w)) { aviso('Esa palabra ya la has usado', true); return sacudir(); }
+  if (w.length < r.fin.length) { aviso(t.faltanLetras, true); return sacudir(); }
+  if (!difiereUna(prev, w)) { aviso(t.unaLetra(prev.toUpperCase()), true); return sacudir(); }
+  if (!setsDe(n).has(w)) { aviso(t.noDic(w.toUpperCase()), true); return sacudir(); }
+  if (w === r.inicio || E().pasos.includes(w)) { aviso(t.usada, true); return sacudir(); }
   E().pasos.push(w); tecleo = '';
   if (w === r.fin) return terminarEscalera();
-  aviso(w === prev ? '' : '¡Bien! Sigue subiendo'); guardar(); pJuego();
+  aviso(t.bien); guardar(); pJuego();
 }
 function terminarEscalera(){
   const e = E(); e.ms += Date.now() - st.desde; st.desde = null; e.hecho = true; msg = ''; msgErr = false;
@@ -319,17 +533,17 @@ function terminarEscalera(){
     if (CFG.anuncios.entre_escaleras) { st.fase = 'anuncio'; st.adFin = Date.now() + AD_SEG*1000; registrar('anuncio', { posicion: 'entre_escaleras' }); }
     else { st.i++; st.desde = Date.now(); tecleo = ''; }
   }
-  else { st.fase = 'fin'; if (modo === 'diario') { perfilFin(); registrar('dia_fin', { total: total() }); } else registrarEntreno(); }
+  else { st.fase = 'fin'; if (modo === 'diario') { perfilFin(); registrar('dia_fin', { total: total(), oficial: st.oficial !== false }); } else registrarEntreno(); }
   guardar(); render();
 }
 // Pausa publicitaria. En producción: adBreak({type:'next', name:'entre-escaleras', beforeAd, afterAd, adBreakDone}) de H5 Games Ads.
 function pAnuncio(){
   const r = RS()[st.i], e = st.esc[st.i];
   $('main').innerHTML = `<div class="ad card">
-    <h2>¡Escalera ${st.i+1} completada!</h2>
-    <p class="sub">${fmt(e.ms + penal(st.i))} · ${e.pasos.length} pasos (mínimo ${r.minimo})</p>
-    <div class="adbox"><b>Pausa publicitaria</b><p class="hint">Aquí irá un anuncio corto de Google. El cronómetro está parado.</p><div class="cd" id="cd">${AD_SEG}</div></div>
-    <button class="btn" id="seguir" disabled>Siguiente escalera</button></div>`;
+    <h2>${esc(t.completada(st.i+1))}</h2>
+    <p class="sub">${fmt(e.ms + penal(st.i))} · ${esc(t.pasos(e.pasos.length, r.minimo))}</p>
+    <div class="adbox"><b>${esc(t.pausa)}</b><p class="hint">${esc(t.pausaTxt)}</p><div class="cd" id="cd">${AD_SEG}</div></div>
+    <button class="btn" id="seguir" disabled>${esc(t.siguiente)}</button></div>`;
   const b = $('seguir');
   const upd = () => { const s = Math.ceil((st.adFin - Date.now())/1000); if (s <= 0) { $('cd').textContent = '✓'; b.disabled = false; clearInterval(tick); } else $('cd').textContent = s; };
   upd(); tick = setInterval(upd, 200);
@@ -337,50 +551,51 @@ function pAnuncio(){
 }
 function perfilFin(){
   if (perfil.ultimo === hoy) return;
-  const ayer = new Date(); ayer.setDate(ayer.getDate()-1);
-  const ay = ayer.getFullYear()+'-'+pad(ayer.getMonth()+1)+'-'+pad(ayer.getDate());
+  const ay = diaMercado(Date.now() - 864e5);
   perfil.racha = perfil.ultimo === ay ? perfil.racha + 1 : 1; perfil.jugadas++; perfil.ultimo = hoy;
-  store.set('escalera-perfil', perfil);
+  store.set('escalera-perfil-' + P, perfil);
 }
 function textoCompartir(){
   const em = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣'];
-  return `La escalera del día nº ${NUM} 🪜\n⏱️ ${fmt(total())}\n` + RS().map((r,i) => `${em[i]} ${st.esc[i].pasos.length}/${r.minimo} pasos · ${fmt(transcurrido(i)+penal(i))}${st.esc[i].pistas?' · 💡'+st.esc[i].pistas:''}`).join('\n') + (PROV[perfil.cp.slice(0,2)] ? `\nJuego por ${PROV[perfil.cp.slice(0,2)]}` : '') + '\nlaescaleradeldia.com';
+  const filas = RS().map((r,i) => `${em[i]} ${t.pasosCorto(st.esc[i].pasos.length, r.minimo)} · ${fmt(transcurrido(i)+penal(i))}${st.esc[i].pistas?' · 💡'+st.esc[i].pistas:''}`).join('\n');
+  return t.compartir(NUM, fmt(total()), filas, nombreTerr(miTerr()));
 }
 function pFin(){
-  const prov = PROV[(perfil.cp||'').slice(0,2)];
   $('main').innerHTML = `<div class="card">
-    <h2>¡Escaleras de hoy completadas!</h2>
+    <h2>${esc(t.hechas)}</h2>
     <div class="total">${fmt(total())}</div>
-    <p class="sub">tiempo total con penalizaciones</p>
-    <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${st.esc[i].pasos.length}/${r.minimo} pasos${st.esc[i].pistas?' · '+st.esc[i].pistas+' pista':''}</small></div>`).join('')}</div>
-    <div class="stats"><div><b>${perfil.jugadas}</b><span>días jugados</span></div><div><b>${perfil.racha}</b><span>racha</span></div><div><b id="next">--:--</b><span>próxima escalera</span></div></div>
+    <p class="sub">${esc(t.totalPen)}</p>
+    <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}${st.esc[i].pistas?' · '+esc(t.pistaN(st.esc[i].pistas)):''}</small></div>`).join('')}</div>
+    <div class="stats"><div><b>${perfil.jugadas}</b><span>${esc(t.diasJugados)}</span></div><div><b>${perfil.racha}</b><span>${esc(t.racha)}</span></div><div><b id="next">--:--</b><span>${esc(t.proxima)}</span></div></div>
     <pre class="share" id="share">${esc(textoCompartir())}</pre>
-    <button class="btn" id="copiar">Copiar resultado</button>
-    <details style="margin-top:12px"><summary><b>Soluciones de hoy</b></summary>${RS().map(r=>`<p class="ex">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
+    <button class="btn" id="copiar">${esc(t.copiar)}</button>
+    <details style="margin-top:12px"><summary><b>${esc(t.soluciones)}</b></summary>${RS().map(r=>`<p class="ex">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
   </div>
   ${tarjetaEntreno()}
-  ${tarjetaCuenta(prov)}
+  ${tarjetaCuenta()}
   <div class="card" style="margin-top:16px" id="rkCard">${tarjetaRanking()}</div>
   `;
   enlazarCuenta(); enlazarEntreno(); enlazarRanking();
-  $('copiar').addEventListener('click', async () => { const t = textoCompartir(); try { await navigator.clipboard.writeText(t); $('copiar').textContent = '¡Copiado!'; } catch(e) { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($('share')); sel.removeAllRanges(); sel.addRange(rg); $('copiar').textContent = 'Selecciona y copia el texto'; } });
-  const upd = () => { const m = new Date(); m.setHours(24,0,0,0); const s = Math.floor((m - Date.now())/1000); const el = $('next'); if (el) el.textContent = Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60)); };
+  $('copiar').addEventListener('click', async () => { const x = textoCompartir(); registrar('compartir', {}); try { await navigator.clipboard.writeText(x); $('copiar').textContent = t.copiado; } catch(e) { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($('share')); sel.removeAllRanges(); sel.addRange(rg); $('copiar').textContent = t.selecciona; } });
+  const upd = () => { const s = segHastaReinicio(); const el = $('next'); if (el) el.textContent = Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60)); };
   const updE = () => { const el = $('recarga'); if (el) el.textContent = textoRecarga(); };
   upd(); updE(); tick = setInterval(() => { upd(); updE(); refrescarRanking(); if ($('entrenar') && $('entrenar').disabled && ent.cargas > 0) { $('tent').outerHTML = tarjetaEntreno(); enlazarEntreno(); } }, 1000);
 }
 
-// ---------- Entrenamiento (no cuenta para la clasificación) ----------
-// En producción las escaleras y las recargas las daría el servidor (como el reto diario), para que no se puedan saltar.
-let ent = store.get('escalera-entreno', null);
+// ---------- Entrenamiento (no cuenta para la clasificación; un banco por idioma) ----------
+// En producción las escaleras y las recargas las da el servidor (como el reto diario), para que no se puedan saltar.
+let ent = store.get('escalera-entreno-' + L, null) || (L === 'es' && store.get('escalera-entreno', null));
 if (!ent || typeof ent.cargas !== 'number') ent = { cargas: Math.min(EC.inicial, CARGA_MAX), desde: Date.now(), hechas: 0, mejor: {}, partida: null, n: 0 };
 ent.cargas = Math.min(ent.cargas, CARGA_MAX);
-// Momentos de recarga entre dos instantes. Modo "intervalo": cada X horas desde la última recarga.
-// Modo "horarios": a las horas fijas del día (p. ej. 09:00, 14:00, 21:00), igual para todos.
+// Momentos de recarga entre dos instantes, en la zona horaria del país. Modo "intervalo": cada X horas desde la
+// última recarga. Modo "horarios": a horas fijas del día (p. ej. 09:00, 14:00, 21:00), iguales para todo el país.
 function horariosEntre(a, b){
-  const out = [], d = new Date(a); d.setHours(0,0,0,0);
-  for (; d.getTime() <= b; d.setDate(d.getDate() + 1))
-    for (const h of [...EC.horarios].sort()) { const [hh, mm] = h.split(':').map(Number); const x = new Date(d); x.setHours(hh, mm || 0, 0, 0); if (x.getTime() > a && x.getTime() <= b) out.push(x.getTime()); }
-  return out;
+  const out = [], horas = [...EC.horarios].sort();
+  for (let d = a - 864e5; d <= b + 864e5; d += 864e5) {
+    const p = enZona(d), medianoche = d - ((+p.hour * 3600 + +p.minute * 60 + +p.second) * 1000);
+    for (const h of horas) { const [hh, mm] = h.split(':').map(Number); const x = medianoche + (hh * 3600 + (mm || 0) * 60) * 1000; if (x > a && x <= b && !out.includes(x)) out.push(x); }
+  }
+  return out.sort((x, y) => x - y);
 }
 function proximaRecarga(){
   if (EC.modo === 'horarios') { const n = Date.now(); return horariosEntre(n, n + 2 * 864e5)[0]; }
@@ -392,35 +607,34 @@ function recargar(){
   if (EC.modo === 'horarios') { veces = horariosEntre(ent.desde, ahora).length; ent.desde = ahora; }
   else if (ent.cargas >= CARGA_MAX) { ent.desde = ahora; return false; }
   else { veces = Math.floor((ahora - ent.desde) / CARGA_MS); if (veces > 0) ent.desde += veces * CARGA_MS; }
-  if (veces <= 0) { store.set('escalera-entreno', ent); return false; }
+  if (veces <= 0) { store.set('escalera-entreno-' + L, ent); return false; }
   const antes = ent.cargas;
   ent.cargas = Math.min(CARGA_MAX, ent.cargas + veces * EC.por_recarga);
   if (ent.cargas >= CARGA_MAX && EC.modo !== 'horarios') ent.desde = ahora;
-  store.set('escalera-entreno', ent); return ent.cargas > antes;
+  store.set('escalera-entreno-' + L, ent); return ent.cargas > antes;
 }
 function textoRecarga(){
   recargar();
-  if (ent.cargas >= CARGA_MAX) return 'Tienes el máximo acumulado (' + CARGA_MAX + ').';
-  const s = Math.max(0, Math.ceil((proximaRecarga() - Date.now()) / 1000));
-  return (EC.por_recarga > 1 ? EC.por_recarga + ' escaleras nuevas en ' : 'Nueva escalera en ') + Math.floor(s/3600) + ':' + pad(Math.floor(s%3600/60)) + ':' + pad(s%60);
+  if (ent.cargas >= CARGA_MAX) return t.alMaximo(CARGA_MAX);
+  return t.nuevaEn(EC.por_recarga, hms(Math.max(0, Math.ceil((proximaRecarga() - Date.now()) / 1000))));
 }
 // Pares del calendario diario: nunca salen en el entrenamiento (así no se adelantan retos).
-const PARES_DIARIOS = new Set(D.dias.flatMap(d => Object.values(d.tipos).flatMap(r => [r.inicio+'>'+r.fin, r.fin+'>'+r.inicio])));
+const PARES_DIARIOS = new Set(IDI.dias.flatMap(d => Object.values(d.tipos).flatMap(r => [r.inicio+'>'+r.fin, r.fin+'>'+r.inicio])));
 function azar(semilla){ let h = 2166136261; for (const c of semilla) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1e9) / 1e9; }; }
 function bfs(desde, S){ const dist = new Map([[desde, 0]]), padre = new Map(), q = [desde]; while (q.length) { const x = q.shift(); for (const y of vecinos(x, S)) if (!dist.has(y)) { dist.set(y, dist.get(x)+1); padre.set(y, x); q.push(y); } } return { dist, padre }; }
 function escaleraEntreno(semilla){
   const rnd = azar(semilla);
-  const tipos = EC.tipos.map(t => t.split('-').map(Number)).filter(([n]) => SETS[n]);
+  const tipos = EC.tipos.map(x => x.split('-').map(Number)).filter(([n]) => SETS[n]);
   for (let intento = 0; intento < 200; intento++) {
     const [n, k] = tipos[Math.floor(rnd() * tipos.length)];
     const C = COM[n], S = SETS[n], lista = [...C];
-    const ini = lista[Math.floor(rnd() * lista.length)];
-    const total = bfs(ini, S).dist, com = bfs(ini, C);
-    const fines = lista.filter(w => total.get(w) === k && com.dist.get(w) === k && !PARES_DIARIOS.has(ini+'>'+w));
+    const a = lista[Math.floor(rnd() * lista.length)];
+    const tot = bfs(a, S).dist, com = bfs(a, C);
+    const fines = lista.filter(w => tot.get(w) === k && com.dist.get(w) === k && !PARES_DIARIOS.has(a+'>'+w));
     if (!fines.length) continue;
     const fin = fines[Math.floor(rnd() * fines.length)];
-    const sol = [fin]; while (sol[0] !== ini) sol.unshift(com.padre.get(sol[0]));
-    return { inicio: ini, fin, minimo: k, solucion: sol };
+    const sol = [fin]; while (sol[0] !== a) sol.unshift(com.padre.get(sol[0]));
+    return { inicio: a, fin, minimo: k, solucion: sol };
   }
   return null;
 }
@@ -429,40 +643,40 @@ function tarjetaEntreno(){
   recargar();
   const c = ent.cargas;
   return `<div class="card" id="tent" style="margin-top:16px">
-    <h2>Entrenamiento <span class="tag">no cuenta</span></h2>
-    <p class="hint" style="margin-top:0">Escaleras extra para practicar. ${EC.modo === 'horarios' ? (EC.por_recarga > 1 ? EC.por_recarga + ' nuevas' : 'Una nueva') + ' a las ' + EC.horarios.join(', ') : 'Se recarga' + (EC.por_recarga > 1 ? 'n ' + EC.por_recarga : ' una') + ' cada ' + EC.cada_horas + ' h'} (máximo ${CARGA_MAX}).</p>
-    <div class="cargas" aria-label="${c} de ${CARGA_MAX} disponibles">${[...Array(CARGA_MAX)].map((_,k)=>`<i class="${k<c?'on':''}"></i>`).join('')}<span><b>${c}</b> de ${CARGA_MAX} disponibles</span></div>
-    <p class="hint" id="recarga">${textoRecarga()}</p>
-    <button class="btn sec" id="entrenar" ${c>0?'':'disabled'}>${c>0?'Entrenar':'Sin escaleras: vuelve más tarde'}</button>
+    <h2>${esc(t.entrenoTit)} <span class="tag">${esc(t.entrenoNo)}</span></h2>
+    <p class="hint" style="margin-top:0">${esc(t.entrenoTxt)} ${esc(EC.modo === 'horarios' ? t.nuevasA(EC.por_recarga, EC.horarios.join(', ')) : t.recargaCada(EC.por_recarga, EC.cada_horas))} ${esc(t.maximo(CARGA_MAX))}</p>
+    <div class="cargas">${[...Array(CARGA_MAX)].map((_,k)=>`<i class="${k<c?'on':''}"></i>`).join('')}<span>${t.disponibles(c, CARGA_MAX)}</span></div>
+    <p class="hint" id="recarga">${esc(textoRecarga())}</p>
+    <button class="btn sec" id="entrenar" ${c>0?'':'disabled'}>${esc(c>0?t.entrenar:t.sinCargas)}</button>
   </div>`;
 }
 function enlazarEntreno(){ const b = $('entrenar'); if (b) b.addEventListener('click', empezarEntreno); }
 function empezarEntreno(){
   recargar(); if (ent.cargas <= 0) return;
-  const r = escaleraEntreno(hoy + '#' + (ent.n || 0)); if (!r) return;
+  const r = escaleraEntreno(L + ':' + hoy + '#' + (ent.n || 0)); if (!r) return;
   if (ent.cargas === CARGA_MAX && EC.modo !== 'horarios') ent.desde = Date.now();
   ent.cargas--;
   ent.n = (ent.n || 0) + 1;
   // Pausa publicitaria antes de la escalera de entrenamiento, cada N entrenamientos (configurable).
   const cada = CFG.anuncios.antes_entreno_cada, conAnuncio = cada > 0 && (ent.n - 1) % cada === 0;
-  ent.partida = { fase: conAnuncio ? 'anuncio' : 'juego', i: 0, retos: [{ ...r, tipo: r.fin.length + '-' + r.minimo }], esc: [{pasos:[], ms:0, pistas:0, hecho:false}], desde: conAnuncio ? null : Date.now(), adFin: Date.now() + AD_SEG*1000 };
+  ent.partida = { fase: conAnuncio ? 'anuncio' : 'juego', i: 0, idioma: L, retos: [{ ...r, tipo: r.fin.length + '-' + r.minimo }], esc: [{pasos:[], ms:0, pistas:0, hecho:false}], desde: conAnuncio ? null : Date.now(), adFin: Date.now() + AD_SEG*1000 };
   registrar('entreno_inicio', { tipo: r.fin.length + '-' + r.minimo }); if (conAnuncio) registrar('anuncio', { posicion: 'antes_entreno' });
-  modo = 'entreno'; st = ent.partida; tecleo = ''; msg = ''; store.set('escalera-entreno', ent); render(); scrollTo(0, 0);
+  modo = 'entreno'; st = ent.partida; tecleo = ''; msg = ''; store.set('escalera-entreno-' + L, ent); render(); scrollTo(0, 0);
 }
 function registrarEntreno(){
-  const r = st.retos[0], t = transcurrido(0) + penal(0), clave = r.fin.length + '-' + r.minimo;
-  st.record = !ent.mejor[clave] || t < ent.mejor[clave];
-  if (st.record) ent.mejor[clave] = t;
+  const r = st.retos[0], x = transcurrido(0) + penal(0), clave = r.fin.length + '-' + r.minimo;
+  st.record = !ent.mejor[clave] || x < ent.mejor[clave];
+  if (st.record) ent.mejor[clave] = x;
   ent.hechas = (ent.hechas || 0) + 1;
 }
-function volverAlDiario(){ modo = 'diario'; st = stDia; ent.partida = null; store.set('escalera-entreno', ent); render(); scrollTo(0, 0); }
+function volverAlDiario(){ modo = 'diario'; st = stDia; ent.partida = null; store.set('escalera-entreno-' + L, ent); render(); scrollTo(0, 0); }
 function pAnuncioEnt(){
   $('main').innerHTML = `<div class="ad card">
-    <h2>Entrenamiento</h2>
-    <p class="sub">Una escalera extra. No cuenta para el ranking.</p>
-    <div class="adbox"><b>Pausa publicitaria</b><p class="hint">Aquí irá un anuncio corto de Google antes de la escalera.</p><div class="cd" id="cd">${AD_SEG}</div></div>
-    <button class="btn" id="seguir" disabled>Empezar</button>
-    <button class="link" id="volver">Volver a la escalera del día</button></div>`;
+    <h2>${esc(t.entrenoTit)}</h2>
+    <p class="sub">${esc(t.entrenoAd)}</p>
+    <div class="adbox"><b>${esc(t.pausa)}</b><p class="hint">${esc(t.entrenoAdTxt)}</p><div class="cd" id="cd">${AD_SEG}</div></div>
+    <button class="btn" id="seguir" disabled>${esc(t.empezar)}</button>
+    <button class="link" id="volver">${esc(t.volver)}</button></div>`;
   const b = $('seguir');
   const upd = () => { const s = Math.ceil((st.adFin - Date.now())/1000); if (s <= 0) { $('cd').textContent = '✓'; b.disabled = false; clearInterval(tick); } else $('cd').textContent = s; };
   upd(); tick = setInterval(upd, 200);
@@ -470,47 +684,54 @@ function pAnuncioEnt(){
   $('volver').addEventListener('click', volverAlDiario);
 }
 function pFinEnt(){
-  const r = st.retos[0], e = st.esc[0], t = transcurrido(0) + penal(0);
+  const r = st.retos[0], e = st.esc[0], x = transcurrido(0) + penal(0);
   recargar();
   $('main').innerHTML = `<div class="card">
-    <h2>Escalera de entrenamiento completada</h2>
-    <div class="total">${fmt(t)}</div>
-    <p class="sub">${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())} · ${e.pasos.length}/${r.minimo} pasos${e.pistas?' · '+e.pistas+' pista':''}</p>
-    ${st.record?'<div class="ok-box">🏅 Tu mejor marca en escaleras de '+r.fin.length+' letras y '+r.minimo+' pasos.</div>':''}
+    <h2>${esc(t.entrenoHecha)}</h2>
+    <div class="total">${fmt(x)}</div>
+    <p class="sub">${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())} · ${esc(t.pasosCorto(e.pasos.length, r.minimo))}${e.pistas?' · '+esc(t.pistaN(e.pistas)):''}</p>
+    ${st.record?`<div class="ok-box">${esc(t.record(r.fin.length, r.minimo))}</div>`:''}
     <p class="ex" style="justify-content:center;margin-top:12px">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>
-    <div class="stats"><div><b>${ent.hechas}</b><span>entrenamientos</span></div><div><b>${ent.cargas}</b><span>disponibles</span></div></div>
-    <p class="hint" id="recarga" style="text-align:center">${textoRecarga()}</p>
-    <button class="btn" id="entrenar" ${ent.cargas>0?'':'disabled'}>${ent.cargas>0?'Otra escalera':'Sin escaleras: vuelve más tarde'}</button>
-    <button class="btn sec" id="volver">Volver a la escalera del día</button>
+    <div class="stats"><div><b>${ent.hechas}</b><span>${esc(t.entrenos)}</span></div><div><b>${ent.cargas}</b><span>${esc(t.disp)}</span></div></div>
+    <p class="hint" id="recarga" style="text-align:center">${esc(textoRecarga())}</p>
+    <button class="btn" id="entrenar" ${ent.cargas>0?'':'disabled'}>${esc(ent.cargas>0?t.otra:t.sinCargas)}</button>
+    <button class="btn sec" id="volver">${esc(t.volver)}</button>
   </div>`;
   enlazarEntreno(); $('volver').addEventListener('click', volverAlDiario);
   tick = setInterval(() => { const el = $('recarga'); if (el) el.textContent = textoRecarga(); if ($('entrenar').disabled && ent.cargas > 0) pFinEnt(); }, 1000);
 }
 
-// ---------- Clasificación de provincias (nacional y por comunidad autónoma) ----------
-// En producción: rpc('clasificacion_en_vivo', { p_ccaa }) y rpc('victorias', ...). El servidor guarda una copia y
-// la recalcula como mucho cada ranking.refresco_min minutos. En el prototipo los datos son INVENTADOS.
-const CCAA = {'01':'País Vasco','02':'Castilla-La Mancha','03':'Comunitat Valenciana','04':'Andalucía','05':'Castilla y León','06':'Extremadura','07':'Illes Balears','08':'Cataluña','09':'Castilla y León','10':'Extremadura','11':'Andalucía','12':'Comunitat Valenciana','13':'Castilla-La Mancha','14':'Andalucía','15':'Galicia','16':'Castilla-La Mancha','17':'Cataluña','18':'Andalucía','19':'Castilla-La Mancha','20':'País Vasco','21':'Andalucía','22':'Aragón','23':'Andalucía','24':'Castilla y León','25':'Cataluña','26':'La Rioja','27':'Galicia','28':'Comunidad de Madrid','29':'Andalucía','30':'Región de Murcia','31':'Navarra','32':'Galicia','33':'Asturias','34':'Castilla y León','35':'Canarias','36':'Galicia','37':'Castilla y León','38':'Canarias','39':'Cantabria','40':'Castilla y León','41':'Andalucía','42':'Castilla y León','43':'Cataluña','44':'Aragón','45':'Castilla-La Mancha','46':'Comunitat Valenciana','47':'Castilla y León','48':'País Vasco','49':'Castilla y León','50':'Aragón','51':'Ceuta','52':'Melilla'};
-const LISTA_CCAA = [...new Set(Object.values(CCAA))].sort((a,b) => a.localeCompare(b, 'es'));
+// ---------- Clasificaciones: territorial, nacional (todo el país) e individual ----------
+// En producción: rpc('clasificacion_en_vivo', { p_pais, p_idioma, p_grupo }), rpc('victorias', ...) y
+// rpc('clasificacion_jugadores', ...). El servidor guarda una copia por país e idioma y la recalcula como mucho cada
+// ranking.refresco_min minutos. En el prototipo los datos son INVENTADOS.
 const REFRESCO_MS = (CFG.ranking.refresco_min || 5) * 60e3;
-let rk = { vista: 'hoy', ccaa: '', datos: null, calculada: 0 };
+let rk = { vista: 'hoy', grupo: '', datos: null, calculada: 0 };
+const grupoDe = c => TERR[c]?.g || '';
 function datosEjemplo(){
   // Simula lo que devolvería el servidor: cambia en cada refresco y crece a lo largo del día.
-  const tramo = Math.floor(Date.now() / REFRESCO_MS), r = azar(hoy + ':' + tramo), base = azar(hoy);
-  const horas = new Date().getHours() + new Date().getMinutes() / 60;
-  const filas = Object.keys(PROV).map(c => {
-    const tam = 0.2 + base() * 3, jug = Math.round(tam * horas * (4 + r()) );
-    return { provincia: c, nombre: PROV[c], ccaa: CCAA[c], jugadores: jug, mediana_ms: Math.round((140 + base() * 60 + r() * 15) * 1000) };
+  const tramo = Math.floor(Date.now() / REFRESCO_MS), r = azar(P + hoy + ':' + tramo), base = azar(P + hoy);
+  const horas = (86400 - segHastaReinicio()) / 3600;   // horas desde el reinicio
+  const filas = PAIS.territorios.map(x => {
+    const tam = 0.2 + base() * 3, jug = Math.round(tam * horas * (4 + r()));
+    return { territorio: x.c, nombre: x.n, grupo: x.g || '', jugadores: jug, mediana_ms: Math.round((140 + base() * 60 + r() * 15) * 1000) };
   });
   const min = CFG.ranking.minimo_jugadores;
   filas.forEach(f => f.cuenta = f.jugadores >= min);
   filas.sort((a, b) => (b.cuenta - a.cuenta) || a.mediana_ms - b.mediana_ms);
-  return { calculada: tramo * REFRESCO_MS, provincias: filas };
+  return { calculada: tramo * REFRESCO_MS, territorios: filas };
 }
-function victoriasEjemplo(dias, ccaa){
+function victoriasEjemplo(dias, grupo){
   const cnt = {};
-  for (let k = 1; k <= dias; k++) { const r = azar('v' + k + hoy.slice(0, 7) + ccaa); const cods = Object.keys(PROV).filter(c => !ccaa || CCAA[c] === ccaa); const c = cods[Math.floor(Math.pow(r(), 1.8) * cods.length)]; cnt[c] = (cnt[c] || 0) + 1; }
-  return Object.entries(cnt).map(([c, v]) => ({ provincia: c, nombre: PROV[c], ccaa: CCAA[c], victorias: v })).sort((a, b) => b.victorias - a.victorias);
+  for (let k = 1; k <= dias; k++) { const r = azar('v' + P + k + hoy.slice(0, 7) + grupo); const cods = PAIS.territorios.filter(x => !grupo || x.g === grupo).map(x => x.c); const c = cods[Math.floor(Math.pow(r(), 1.8) * cods.length)]; cnt[c] = (cnt[c] || 0) + 1; }
+  return Object.entries(cnt).map(([c, v]) => ({ territorio: c, nombre: nombreTerr(c), grupo: grupoDe(c), victorias: v })).sort((a, b) => b.victorias - a.victorias);
+}
+function jugadoresEjemplo(grupo){
+  const r = azar('j' + P + hoy), nombres = L === 'es' ? ['lucia', 'mario', 'ana_g', 'pepe', 'carmen', 'javi', 'nuria', 'alex', 'sara', 'dani'] : ['sam', 'jo', 'mia', 'ben', 'ella', 'max', 'zoe', 'leo', 'ava', 'kai'];
+  const lista = PAIS.territorios.filter(x => !grupo || x.g === grupo);
+  const filas = [...Array(25)].map((_, i) => { const x = lista[Math.floor(r() * lista.length)]; return { usuario: nombres[i % 10] + '_' + x.c.toLowerCase() + (i > 9 ? i : ''), territorio: x.c, total_ms: Math.round((95 + i * 4 + r() * 6) * 1000) }; });
+  if (st.fase === 'fin' && modo === 'diario' && st.oficial !== false && (!grupo || grupoDe(miTerr()) === grupo)) filas.push({ usuario: cuentaAqui() ? cuenta.usuario : t.tu, territorio: miTerr(), total_ms: total(), yo: true });
+  return filas.sort((a, b) => a.total_ms - b.total_ms);
 }
 function refrescarRanking(forzar){
   if (!$('rkCard')) return;
@@ -519,98 +740,127 @@ function refrescarRanking(forzar){
   const el = $('rkProx'); if (el) { const s = Math.max(0, Math.ceil((rk.calculada + REFRESCO_MS - ahora) / 1000)); el.textContent = Math.floor(s / 60) + ':' + pad(s % 60); }
 }
 function tarjetaRanking(){
-  const mia = (perfil.cp || '').slice(0, 2);
-  return `<h2>Clasificación de provincias <span class="tag">Ejemplo</span></h2>
-    <p class="hint" style="margin-top:2px">Datos inventados para ver cómo funcionará. Gana la provincia con la mediana más baja.</p>
-    <div class="tabs" role="tablist">${[['hoy','Hoy'],['semana','Semana'],['mes','Mes']].map(([v,t])=>`<button data-v="${v}" class="${rk.vista===v?'on':''}" role="tab">${t}</button>`).join('')}</div>
-    <div class="rk-sel"><select id="rkCcaa" aria-label="Filtrar por comunidad autónoma"><option value="">🇪🇸 Toda España</option>${LISTA_CCAA.map(c=>`<option value="${esc(c)}" ${rk.ccaa===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
-    ${CCAA[mia] && rk.ccaa !== CCAA[mia] ? `<button class="btn sec" id="rkMia" style="width:auto;min-height:0;margin:0;padding:6px 10px;font-size:14px;box-shadow:none">Mi comunidad</button>` : ''}</div>
-    <div id="rkTabla"></div>`;
+  const mia = grupoDe(miTerr());
+  return `<h2>${esc(t.clasif(UNI[1]))} <span class="tag">${esc(t.ejemplo_)}</span></h2>
+    <p class="hint" style="margin-top:2px">${esc(t.datosInv)} ${esc(t.ganaMediana(UNI[0]))}</p>
+    <div class="tabs" role="tablist">${[['hoy',t.hoy],['semana',t.semana],['mes',t.mes],['jugadores',t.jugadores]].map(([v,x])=>`<button data-v="${v}" class="${rk.vista===v?'on':''}" role="tab">${esc(x)}</button>`).join('')}</div>
+    ${GRU ? `<div class="rk-sel"><select id="rkGrupo" aria-label="${esc(t.filtrar(GRU[0]))}"><option value="">${bandera(P)} ${esc(t.todo(nombrePais(P)))}</option>${LISTA_GRUPOS.map(g=>`<option value="${esc(g)}" ${rk.grupo===g?'selected':''}>${esc(NOMBRE_GRUPO(g))}</option>`).join('')}</select>
+    ${mia && rk.grupo !== mia ? `<button class="btn sec" id="rkMia" style="width:auto;min-height:0;margin:0;padding:6px 10px;font-size:14px;box-shadow:none">${esc(GRU[2])}</button>` : ''}</div>` : ''}
+    <div id="rkTabla"></div>
+    <p class="hint">${esc(t.internacional)}</p>`;
 }
 function pintarRanking(){
-  const t = $('rkTabla'); if (!t) return;
-  const mia = (perfil.cp || '').slice(0, 2);
-  const filtro = f => !rk.ccaa || f.ccaa === rk.ccaa;
+  const tb = $('rkTabla'); if (!tb) return;
+  const mia = miTerr(), sub = f => GRU && !rk.grupo && f.grupo ? `<br><small>${esc(NOMBRE_GRUPO(f.grupo))}</small>` : '';
+  const filtro = f => !rk.grupo || f.grupo === rk.grupo;
+  const hora = PAIS.reinicio + ' (' + ciudadZona + ')';
   if (rk.vista === 'hoy') {
     const d = rk.datos || datosEjemplo(); let pos = 0;
-    const filas = d.provincias.filter(filtro);
+    const filas = d.territorios.filter(filtro);
     const ok = filas.filter(f => f.cuenta), falta = filas.filter(f => !f.cuenta);
-    const fila = (f, p) => `<tr class="${f.provincia===mia?'me':''} ${f.cuenta?'':'falta'}"><td>${p ?? '–'}</td><td>${esc(f.nombre)}${rk.ccaa?'':`<br><small>${esc(f.ccaa)}</small>`}</td><td>${f.jugadores}</td><td>${f.cuenta?fmt(f.mediana_ms):'<small>faltan '+(CFG.ranking.minimo_jugadores-f.jugadores)+'</small>'}</td></tr>`;
-    t.innerHTML = `<table><tr><th>#</th><th>Provincia</th><th>Jug.</th><th>Mediana</th></tr>${ok.map(f=>fila(f, ++pos)).join('')}${falta.map(f=>fila(f)).join('')}</table>
-      ${falta.length?`<p class="hint">Las provincias con menos de ${CFG.ranking.minimo_jugadores} jugadores no puntúan todavía.</p>`:''}
-      <div class="vivo"><span><span class="dot-vivo"></span>Actualizada a las <b>${new Date(d.calculada).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</b></span><span>Se actualiza en <b id="rkProx">–</b></span></div>`;
+    const fila = (f, p) => `<tr class="${f.territorio===mia?'me':''} ${f.cuenta?'':'falta'}"><td>${p ?? '–'}</td><td>${esc(f.nombre)}${sub(f)}</td><td>${f.jugadores}</td><td>${f.cuenta?fmt(f.mediana_ms):'<small>'+esc(t.faltan(CFG.ranking.minimo_jugadores-f.jugadores))+'</small>'}</td></tr>`;
+    tb.innerHTML = `<table><tr><th>#</th><th>${esc(UNI[0][0].toUpperCase() + UNI[0].slice(1))}</th><th>${esc(t.tJug)}</th><th>${esc(t.tMed)}</th></tr>${ok.map(f=>fila(f, ++pos)).join('')}${falta.map(f=>fila(f)).join('')}</table>
+      ${falta.length?`<p class="hint">${esc(t.minimoJug(UNI[1], CFG.ranking.minimo_jugadores))}</p>`:''}
+      <div class="vivo"><span><span class="dot-vivo"></span>${t.actualizada(new Date(d.calculada).toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'}))}</span><span>${esc(t.seActualiza)} <b id="rkProx">–</b></span></div>`;
+  } else if (rk.vista === 'jugadores') {
+    const filas = jugadoresEjemplo(rk.grupo); let ultimo = 0;
+    const visibles = filas.filter((f, i) => i < 10 || f.yo);
+    tb.innerHTML = `<table><tr><th>#</th><th>${esc(t.tJugador)}</th><th>${esc(t.tTiempo)}</th></tr>${visibles.map(f => { const i = filas.indexOf(f); const salto = i > ultimo + 1 && f.yo ? '<tr><td colspan="3">…</td></tr>' : ''; ultimo = i; return salto + `<tr class="${f.yo?'me':''}"><td>${i+1}</td><td>@${esc(f.usuario)}<br><small>${esc(nombreTerr(f.territorio))}</small></td><td>${fmt(f.total_ms)}</td></tr>`; }).join('')}</table>
+      <p class="hint">${esc(t.jugadoresTxt)}</p>`;
   } else {
-    const dias = rk.vista === 'semana' ? ((new Date().getDay() + 6) % 7) : new Date().getDate() - 1;
-    const v = victoriasEjemplo(dias, rk.ccaa);
-    t.innerHTML = dias < 1 ? '<p class="hint">Aún no ha terminado ningún día de este periodo.</p>' : `<table><tr><th>#</th><th>Provincia</th><th>Victorias</th></tr>${v.map((f,i)=>`<tr class="${f.provincia===mia?'me':''}"><td>${i+1}</td><td>${esc(f.nombre)}${rk.ccaa?'':`<br><small>${esc(f.ccaa)}</small>`}</td><td>${f.victorias}</td></tr>`).join('') || '<tr><td colspan="3">Ninguna provincia de esta comunidad ha ganado aún.</td></tr>'}</table>
-      <p class="hint">Victorias = días en los que la provincia quedó primera${rk.ccaa?' de su comunidad':' de España'}. Los días se cierran a medianoche.</p>`;
+    const dias = rk.vista === 'semana' ? (new Date(hoy + 'T00:00:00Z').getUTCDay() + 6) % 7 : +hoy.slice(8) - 1;   // días ya cerrados del periodo
+    const v = victoriasEjemplo(dias, rk.grupo);
+    tb.innerHTML = dias < 1 ? `<p class="hint">${esc(t.nadaPeriodo)}</p>` : `<table><tr><th>#</th><th>${esc(UNI[0][0].toUpperCase() + UNI[0].slice(1))}</th><th>${esc(t.tVict)}</th></tr>${v.map((f,i)=>`<tr class="${f.territorio===mia?'me':''}"><td>${i+1}</td><td>${esc(f.nombre)}${sub(f)}</td><td>${f.victorias}</td></tr>`).join('') || `<tr><td colspan="3">${esc(t.ningunaGano(UNI[0], GRU ? GRU[0] : ''))}</td></tr>`}</table>
+      <p class="hint">${esc(t.victoriasTxt(UNI[0], rk.grupo ? t.deSuGrupo(GRU[0]) : t.dePais(nombrePais(P)), hora))}</p>`;
   }
   refrescarRanking();
 }
 function enlazarRanking(){
   const c = $('rkCard'); if (!c) return;
   c.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { rk.vista = b.dataset.v; c.innerHTML = tarjetaRanking(); enlazarRanking(); });
-  $('rkCcaa').onchange = e => { rk.ccaa = e.target.value; c.innerHTML = tarjetaRanking(); enlazarRanking(); };
-  const m = $('rkMia'); if (m) m.onclick = () => { rk.ccaa = CCAA[(perfil.cp||'').slice(0,2)]; c.innerHTML = tarjetaRanking(); enlazarRanking(); };
+  const g = $('rkGrupo'); if (g) g.onchange = e => { rk.grupo = e.target.value; c.innerHTML = tarjetaRanking(); enlazarRanking(); };
+  const m = $('rkMia'); if (m) m.onclick = () => { rk.grupo = grupoDe(miTerr()); c.innerHTML = tarjetaRanking(); enlazarRanking(); };
   pintarRanking();
 }
 // Pantalla de clasificación accesible siempre desde el trofeo de la cabecera (salvo en mitad de una escalera).
 function pRanking(){
   clearInterval(tick);
-  $('main').innerHTML = `<div class="card" id="rkCard">${tarjetaRanking()}</div><button class="btn sec" id="rkVolver">Volver</button>`;
+  $('main').innerHTML = `<div class="card" id="rkCard">${tarjetaRanking()}</div><button class="btn sec" id="rkVolver">${esc(t.volverBtn)}</button>`;
   enlazarRanking();
   $('rkVolver').onclick = () => render();
   tick = setInterval(() => refrescarRanking(), 1000);
 }
-$('verRanking').addEventListener('click', () => { if (st.fase === 'juego') return aviso('Termina la escalera para ver la clasificación', true); pRanking(); scrollTo(0, 0); });
+$('verRanking').addEventListener('click', () => { if (st.fase === 'juego') return aviso(t.terminaPrimero, true); pRanking(); scrollTo(0, 0); });
+
+// ---------- País e idioma ----------
+function pMercado(){
+  clearInterval(tick);
+  const fichaDe = c => DATOS.paises[c], horaDe = c => (ADM.paises?.[c]?.reinicio || fichaDe(c).reinicio);
+  const pintarTxt = () => { const c = $('mkPais').value; $('mkTxt').textContent = t.mercadoTxt(horaDe(c), fichaDe(c).zona.split('/').pop().replace(/_/g, ' ')) + (cuenta && cuenta.pais !== c ? ' ' + t.avisoCuenta(nombrePais(cuenta.pais)) : ''); };
+  $('main').innerHTML = `<div class="card"><h2>${esc(t.mercado)}</h2>
+    <label for="mkPais">${esc(t.pais)}</label>
+    <select id="mkPais" class="sel">${PAISES.map(c => `<option value="${c}" ${c===P?'selected':''}>${bandera(c)} ${esc(nombrePais(c))}${estadoPais(c)==='beta'?' ('+esc(t.beta)+')':''}</option>`).join('')}</select>
+    <label for="mkIdioma">${esc(t.idioma)}</label>
+    <select id="mkIdioma" class="sel">${IDIOMAS.map(i => `<option value="${i}" ${i===L?'selected':''}>${esc(DATOS.idiomas[i].nombre)}</option>`).join('')}</select>
+    <p class="hint" id="mkTxt"></p>
+    <button class="btn" id="mkOk">${esc(t.guardar)}</button><button class="btn sec" id="mkNo">${esc(t.volverBtn)}</button></div>`;
+  pintarTxt();
+  $('mkPais').onchange = () => { const c = $('mkPais').value; if (!$('mkIdioma').dataset.tocado) $('mkIdioma').value = fichaDe(c).idiomas.includes(L) ? L : fichaDe(c).idiomas[0]; pintarTxt(); };
+  $('mkIdioma').onchange = () => { $('mkIdioma').dataset.tocado = 1; };
+  $('mkOk').onclick = () => { store.set('escalera-mercado', { pais: $('mkPais').value, idioma: $('mkIdioma').value }); location.href = location.pathname; };
+  $('mkNo').onclick = () => render();
+}
+$('mk').addEventListener('click', () => { if (st.fase === 'juego') return aviso(t.terminaPrimero, true); pMercado(); scrollTo(0, 0); });
 
 // ---------- Registro tras la partida (simulado) ----------
 const usuarioValido = u => /^[a-z0-9_]{3,20}$/i.test(u);
 const emailValido = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
-function tarjetaCuenta(prov){
-  if (cuenta) return `<div class="card" style="margin-top:16px"><div class="ok-box" style="margin:0">✅ Tu ${fmt(total())} cuenta para <b>${esc(PROV[cuenta.cp.slice(0,2)])}</b> como <b>@${esc(cuenta.usuario)}</b>.${cuenta.creada===hoy?' Te hemos enviado un enlace a '+esc(cuenta.email)+' para confirmar la cuenta (simulado).':''}</div></div>`;
-  if (regOculto) return `<div class="card" style="margin-top:16px"><p class="hint" style="margin:0">Tu tiempo de hoy no cuenta para la clasificación.</p><button class="btn sec" id="reabrir">Hacer que cuente</button></div>`;
+function tarjetaCuenta(){
+  if (st.oficial === false) return `<div class="card" style="margin-top:16px"><p class="hint" style="margin:0">${esc(t.noPuntua)}</p></div>`;
+  if (cuentaAqui()) return `<div class="card" style="margin-top:16px"><div class="ok-box" style="margin:0">${t.cuentaOk(fmt(total()), esc(nombreTerr(cuenta.territorio)), esc(cuenta.usuario))}${cuenta.creada===hoy?esc(t.enlace(cuenta.email)):''}</div></div>`;
+  if (regOculto) return `<div class="card" style="margin-top:16px"><p class="hint" style="margin:0">${esc(t.noCuentaHoy)}</p><button class="btn sec" id="reabrir">${esc(t.hacerQueCuente)}</button></div>`;
+  const terr = nombreTerr(miTerr());
   return `<div class="card reg" style="margin-top:16px">
-    <h2>¿Quieres que tu ${fmt(total())} cuente${prov?' para '+esc(prov):''}?</h2>
-    <p class="hint" style="margin-top:0">Crea tu cuenta en 20 segundos. Sin contraseñas: te enviamos un enlace al email. Solo cuenta la primera partida del día de cada cuenta.</p>
-    <label for="ru">Nombre de usuario</label>
-    <input id="ru" class="u" type="text" maxlength="20" autocomplete="username" placeholder="ej. lucia_sevilla" autocapitalize="off" spellcheck="false">
-    <label for="re">Email</label>
-    <input id="re" type="email" autocomplete="email" placeholder="tu@email.com">
-    <label for="rc">Código postal</label>
-    <input id="rc" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" value="${esc(perfil.cp)}">
-    <div class="hint" id="rcinfo">${provTexto(perfil.cp)}</div>
-    <label class="chk"><input type="checkbox" id="rok"><span>Tengo 14 años o más y acepto las condiciones y la política de privacidad.</span></label>
+    <h2>${esc(t.quieres(fmt(total()), terr))}</h2>
+    <p class="hint" style="margin-top:0">${esc(t.regTxt)}</p>
+    <label for="ru">${esc(t.usuario)}</label>
+    <input id="ru" class="u" type="text" maxlength="20" autocomplete="username" placeholder="${esc(t.usuarioEj)}" autocapitalize="off" spellcheck="false">
+    <label for="re">${esc(t.email)}</label>
+    <input id="re" type="email" autocomplete="email" placeholder="you@email.com">
+    ${campoTerr('rc', POR_PREFIJO ? perfil.cp : perfil.territorio)}
+    <label class="chk"><input type="checkbox" id="rok"><span>${esc(t.edad)}</span></label>
     <div class="hint bad" id="rerr" role="alert"></div>
-    <button class="btn" id="rgo">Crear cuenta y sumar</button>
-    <div class="o">o</div>
-    <button class="btn g" id="rgoogle">Continuar con Google</button>
-    <button class="link" id="rno">Ahora no</button>
+    <button class="btn" id="rgo">${esc(t.crear)}</button>
+    <div class="o">${esc(t.o)}</div>
+    <button class="btn g" id="rgoogle">${esc(t.google)}</button>
+    <button class="link" id="rno">${esc(t.ahoraNo)}</button>
   </div>`;
 }
 function enlazarCuenta(){
   const re = $('reabrir'); if (re) re.addEventListener('click', () => { regOculto = false; pFin(); });
   if (!$('rgo')) return;
-  $('rc').addEventListener('input', e => { const v = e.target.value.replace(/\D/g,'').slice(0,5); e.target.value = v; $('rcinfo').textContent = provTexto(v); });
+  if (POR_PREFIJO) $('rc').addEventListener('input', e => { const v = limpiarCp(e.target.value); e.target.value = v; $('rcinfo').textContent = cpTexto(v); });
   $('rno').addEventListener('click', () => { regOculto = true; pFin(); });
   const crear = (usuario, email) => {
-    const cp = $('rc').value, err = $('rerr');
-    if (!usuarioValido(usuario)) return err.textContent = 'El usuario debe tener de 3 a 20 letras, números o guion bajo (sin espacios ni tildes).';
-    if (!emailValido(email)) return err.textContent = 'Revisa el email.';
-    if (!cpValido(cp)) return err.textContent = 'Pon un código postal válido de España.';
-    if (!$('rok').checked) return err.textContent = 'Marca la casilla de edad y privacidad para continuar.';
-    cuenta = { usuario, email, cp, creada: hoy }; registrar('registro', {}); perfil.cp = cp;
-    store.set('escalera-cuenta', cuenta); store.set('escalera-perfil', perfil); pFin();
+    const terr = leerTerr('rc'), err = $('rerr');
+    if (!usuarioValido(usuario)) return err.textContent = t.errUsuario;
+    if (!emailValido(email)) return err.textContent = t.errEmail;
+    if (!terr) return err.textContent = POR_PREFIJO ? t.errCp(nombrePais(P)) : t.errTerr(UNI[0]);
+    if (!$('rok').checked) return err.textContent = t.errEdad;
+    const cp = POR_PREFIJO ? $('rc').value : '';
+    cuenta = { usuario, email, pais: P, territorio: terr, cp, idioma: L, creada: hoy }; registrar('registro', {});
+    if (POR_PREFIJO) perfil.cp = cp; else perfil.territorio = terr;
+    store.set('escalera-cuenta', cuenta); store.set('escalera-perfil-' + P, perfil); pFin();
   };
   $('rgo').addEventListener('click', () => crear($('ru').value.trim(), $('re').value.trim()));
-  $('rgoogle').addEventListener('click', () => { const u = $('ru').value.trim() || 'jugador_' + Math.floor(Math.random()*9000+1000); crear(u, $('re').value.trim() || u + '@gmail.com'); });
+  $('rgoogle').addEventListener('click', () => { const u = $('ru').value.trim() || 'player_' + Math.floor(Math.random()*9000+1000); crear(u, $('re').value.trim() || u + '@gmail.com'); });
 }
 
 document.addEventListener('keydown', ev => {
-  if (st.fase !== 'juego' || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.tagName === 'INPUT') return;
+  if (st.fase !== 'juego' || ev.ctrlKey || ev.metaKey || ev.altKey || ['INPUT', 'SELECT'].includes(ev.target.tagName)) return;
   if (ev.key === 'Enter') { ev.preventDefault(); tecla('enter'); }
   else if (ev.key === 'Backspace') { ev.preventDefault(); tecla('del'); }
-  else { const k = norm(ev.key); if (k.length === 1 && ABC.includes(k)) tecla(k); }
+  else { const k = norm(ev.key); if (k.length === 1) tecla(k); }
 });
 registrar('sesion', { ref: document.referrer ? new URL(document.referrer).hostname : '' });
 if (ent.partida && (stDia.fase === 'fin' || !EC.requiere_diario)) { modo = 'entreno'; st = ent.partida; }

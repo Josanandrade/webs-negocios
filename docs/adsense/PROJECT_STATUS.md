@@ -23,6 +23,11 @@
 - S1: validación de keywords, prueba en vivo de las APIs de la BDNS y NOAA, licencia de NOAA, ficha de competidores.
 - S2: monorepo `adsense-sites` + CI + Cloudflare Pages.
 
+## La escalera del día (juego, `prototipos/laescaleradeldia/`)
+- 2026-12-17: arquitectura internacional (país e idioma independientes, fichas de país generadas de fuentes públicas, retos por idioma, clasificaciones individual/territorial/entre países, antitrampas, panel de mercados, métricas por país). Ver `ARQUITECTURA.md` y `PAISES.md` del prototipo.
+- Idiomas: es, en (validados). Países: ES activo, US beta.
+- Pendiente: aplicar la migración internacional en Supabase y cargar los datos en inglés; proveedores de Auth (anónimo, email, Google); conectar la web a Supabase; nombre y dominio en inglés; solicitud de H5 Games Ads; revisión legal de licencias de diccionarios.
+
 ## Gastos acumulados
 0 €
 

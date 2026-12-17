@@ -1,34 +1,58 @@
-"""Genera las palabras válidas y los retos diarios de La Escalera del Día.
-Uso: python3 generar.py <ruta/es_ES (sin extensión)> <es_full.txt> <salida.json>
-- Diccionario: RLA-ES / LibreOffice es_ES (formas base: singular, masculino, infinitivo).
-- Frecuencias: hermitdave/FrequencyWords es_full (MIT). Sirven para (a) aceptar formas flexionadas reales
-  (plurales, conjugaciones) que el diccionario valida con spylls, y (b) decidir qué palabras son "comunes".
-- Se aceptan todas las palabras válidas; las de inicio/fin y la solución salen solo de palabras base comunes.
+"""Genera las palabras válidas y los retos diarios de un idioma.
+Uso: python3 generar.py <idioma> <carpeta de fuentes> [salida.json]   (p. ej. generar.py en ~/fuentes)
+La configuración de cada idioma (alfabeto, diccionario, frecuencias, exclusiones, licencias) está en idiomas.json.
+- Diccionario Hunspell: formas base (singular, masculino, infinitivo...). Con spylls se aceptan además las formas
+  flexionadas (plurales, conjugaciones) que aparecen en la lista de frecuencias y el diccionario reconoce.
+- Frecuencias: deciden qué palabras son "comunes". Inicio, fin y solución salen solo de palabras base comunes.
+- Se quitan las palabras malsonantes (lista del idioma + LDNOOBW) de todo: no se pueden ni escribir.
+Necesita: pip install spylls
 """
-import sys, json, random, unicodedata, datetime
+import sys, json, random, unicodedata, datetime, pathlib
 from collections import deque
 
-DIC, FREQ, OUT = sys.argv[1:4]
-INICIO = datetime.date(2026, 12, 17)   # reto nº 1
+AQUI = pathlib.Path(__file__).parent
+IDIOMA, FUENTES = sys.argv[1], pathlib.Path(sys.argv[2])
+OUT = sys.argv[3] if len(sys.argv) > 3 else AQUI / "datos" / f"{IDIOMA}.json"
+CFG = json.loads((AQUI / "idiomas.json").read_text(encoding="utf-8"))[IDIOMA]
+DIC, FREQ = str(FUENTES / CFG["hunspell"]), FUENTES / CFG["frecuencias"]
+INICIO = datetime.date(2026, 12, 17)   # reto nº 1 (el mismo día en todos los idiomas)
 DIAS = 120
-# Tipos de escalera (longitud, pasos mínimos). Cada día se genera una escalera de cada tipo;
-# el panel de administración elige cuántas y cuáles se juegan (p. ej. ["4-3", "4-4", "5-5"]).
+# Tipos de escalera (longitud, pasos mínimos). Cada día se genera una de cada tipo;
+# el panel de administración elige cuántas y cuáles se juegan en cada país (p. ej. ["4-3", "4-4", "5-5"]).
 RETOS = [(4, 3), (4, 4), (4, 5), (5, 4), (5, 5)]
 VENTANA = {4: 100, 5: 160}   # cuántas palabras recientes no se repiten como inicio/fin, por longitud
-BLOQUEO = set("puta puto puta coño pene culo joder polla nazi nazis teta tetas caca pedo mear pis follar ojete ano anal sexo cagar zorra porno mamar verga cipote chocho".split())
+CONSERVAR = CFG["conservar"]  # letras con tilde/diacrítico que son letras propias (ñ en español)
+
 
 def norm(w):
-    w = w.replace("ñ", "\0")
+    for i, c in enumerate(CONSERVAR):
+        w = w.replace(c, chr(i + 1))
     w = "".join(c for c in unicodedata.normalize("NFD", w) if unicodedata.category(c) != "Mn")
-    return w.replace("\0", "ñ")
+    for i, c in enumerate(CONSERVAR):
+        w = w.replace(chr(i + 1), c)
+    return w
 
-ok = set("abcdefghijklmnopqrstuvwxyzñ")
+
+def malsonantes():
+    ruta = FUENTES / CFG["malsonantes"]
+    return {norm(l.strip().lower()) for l in ruta.read_text(encoding="utf-8").splitlines() if l.strip() and " " not in l.strip()} if ruta.exists() else set()
+
+
+BLOQUEO = set(CFG["bloqueo"].split())       # no se aceptan ni como paso intermedio
+# Lista LDNOOBW: en inglés se quita de todo (ni como paso). En español tiene falsos positivos (asno, trío, orina),
+# así que no se usa para generar; validar.py comprueba después que ninguna sale en inicio, fin ni solución.
+MALAS = BLOQUEO | malsonantes() if CFG.get("malsonantes_fuera_del_diccionario") else BLOQUEO
+BLOQUEO = MALAS
+ok = set(CFG["alfabeto"])
 acept = {4: set(), 5: set()}
 from spylls.hunspell import Dictionary
 hun = Dictionary.from_files(DIC)
+propios = set()   # palabras que también son nombres propios (Harry, Mick...): válidas, pero no de inicio/fin
 for line in open(DIC + ".dic", encoding="utf-8").read().splitlines()[1:]:
     st = line.split("/")[0].strip()
     if not st or st != st.lower():  # fuera nombres propios y siglas
+        if st[:1].isupper():
+            propios.add(norm(st.lower()))
         continue
     w = norm(st)
     if len(w) in acept and set(w) <= ok and w not in BLOQUEO:
@@ -44,19 +68,12 @@ for i, line in enumerate(open(FREQ, encoding="utf-8")):
     rango.setdefault(w, i)
     if len(w) in acept and set(w) <= ok and w not in BLOQUEO and w not in acept[len(w)] and hun.lookup(orig):
         acept[len(w)].add(w)
-EXCLUIR_EXTREMOS = set("""
-    alla alli aqui caca coño culo daba dale dame dara dare date dean debe deja dejo deme dije dile dilo dime dira
-    dire eran eras eres esta este esto ello grey hall haya hice hizo hubo iban ibas iran iras iria irme irse irte jane
-    juan juro lady lord luis mear miss nazi paul pene pude pudo puta puto rita sean seas sera sere sexo sexy show sida
-    sido sois srta troy vais vaya veis vete york yang boom rock tour test golf chef chip film jazz cuan unas unos coja
-    andan andas canta carla colin corea dados damos dando danos daran daras daria darle darme darse darte demos denme
-    diana diego diera diles dimos dinos diran diras diria diste entro estan estas esten estes estoy fuera fuese gatos
-    grant green habia habra habre hayan hayas hazlo hazme hazte henry irnos joder jorge juega lados llega lleva manda
-    maria marta meses niego pares patas pelos podia podra podre polis polla porno pueda puede puedo queda quedo quita
-    quito ratas romeo salga salio seran seras serlo simon solia suele tenia vamos vayan vayas vendi vendo venia verga
-    verme yendo zorra huele huelo cuida""".split())
-comun = {n: {w for w in s if rango.get(w, 10**9) < 25000 and w not in EXCLUIR_EXTREMOS} for n, s in base.items()}
-muy = {n: {w for w in s if rango.get(w, 10**9) < 8000 and w not in EXCLUIR_EXTREMOS} for n, s in base.items()}
+EXCLUIR_EXTREMOS = set(CFG["excluir_extremos"].split()) | MALAS
+if CFG.get("excluir_nombres_propios"):
+    EXCLUIR_EXTREMOS |= propios
+comun = {n: {w for w in s if rango.get(w, 10**9) < CFG["comun"] and w not in EXCLUIR_EXTREMOS} for n, s in base.items()}
+muy = {n: {w for w in s if rango.get(w, 10**9) < CFG["muy_comun"] and w not in EXCLUIR_EXTREMOS} for n, s in base.items()}
+
 
 def vecinos(s):
     idx = {}
@@ -69,7 +86,9 @@ def vecinos(s):
             g[a].update(x for x in grp if x != a)
     return g
 
+
 G = {n: vecinos(s) for n, s in acept.items()}
+
 
 def bfs(g, a):
     d = {a: 0}; q = deque([a])
@@ -80,7 +99,9 @@ def bfs(g, a):
                 d[y] = d[x] + 1; q.append(y)
     return d
 
+
 GC = {n: {w: G[n][w] & comun[n] for w in comun[n] if w in G[n]} for n in G}   # grafo solo de palabras comunes
+
 
 def camino_comun(n, a, b, k):
     """Camino de longitud k de a a b solo por palabras comunes (o None)."""
@@ -93,7 +114,8 @@ def camino_comun(n, a, b, k):
         p.append(min((y for y in gc[p[-1]] if db.get(y) == db[p[-1]] - 1), key=lambda y: rango.get(y, 10**9)))
     return p
 
-rnd = random.Random(20261217)
+
+rnd = random.Random(CFG["semilla"])
 usadas, dias = [], []
 for d in range(DIAS):
     fecha = INICIO + datetime.timedelta(days=d)
@@ -120,6 +142,6 @@ for d in range(DIAS):
 json.dump({"palabras": {str(n): " ".join(sorted(s)) for n, s in acept.items()},
            "comunes": {str(n): " ".join(sorted(s)) for n, s in comun.items()},  # preferidas para pistas
            "dias": dias}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-print({n: (len(acept[n]), len(base[n]), len(comun[n]), len(muy[n])) for n in acept})
+print(IDIOMA, {n: (len(acept[n]), len(base[n]), len(comun[n]), len(muy[n])) for n in acept})
 for x in dias[:3]:
     print(x["fecha"], {t: " > ".join(r["solucion"]) for t, r in x["tipos"].items()})

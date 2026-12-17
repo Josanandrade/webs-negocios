@@ -58,11 +58,15 @@ const BASE = {
   entreno: { activo: true, requiere_diario: true, tipos: ['4-3','4-4','5-4','5-5'], modo: 'intervalo', cada_horas: 3, horarios: ['09:00','14:00','21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
   ranking: { minimo_jugadores: 15, refresco_min: 5 }
 };
+const MERCADOS = /*MERCADOS*/{"ES": {"estado": "activo", "idiomas": ["es"], "zona": "Europe/Madrid", "reinicio": "00:00", "unidad": {"es": ["provincia", "provincias"], "en": ["province", "provinces"]}, "n": 52}, "US": {"estado": "beta", "idiomas": ["en", "es"], "zona": "America/New_York", "reinicio": "00:00", "unidad": {"es": ["estado", "estados"], "en": ["state", "states"]}, "n": 51}}/*FIN*/;
+const ESTADOS = { oculto: 'Oculto (nadie lo ve)', beta: 'Beta (visible, en pruebas)', activo: 'Activo' };
+const nombrePais = x => { try { return new Intl.DisplayNames(['es'], { type: 'region' }).of(x); } catch(e) { return x; } };
 const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const esObj = x => x && typeof x === 'object' && !Array.isArray(x);
 const fundir = (a, b) => { const o = { ...a }; for (const k in b || {}) o[k] = esObj(a[k]) && esObj(b[k]) ? fundir(a[k], b[k]) : b[k]; return o; };
 let adm = get('escalera-admin', null) || { base: {}, experimentos: [] };
+let mk = JSON.parse(JSON.stringify(adm.paises || {}));
 let c = fundir(BASE, adm.base);
 let exps = JSON.parse(JSON.stringify(adm.experimentos || []));
 const $ = id => document.getElementById(id);
@@ -72,6 +76,18 @@ const chk = (id, txt, v) => `<label><span>${txt}</span><input type="checkbox" id
 
 function pintar(){
   $('app').innerHTML = `
+  <section class="ancho">
+    <h2>Mercados</h2>
+    <p class="n">Cada país se activa sin tocar el código. <b>Oculto</b>: no aparece en el selector. <b>Beta</b>: se puede jugar y aparece marcado como beta. La hora de reinicio es la hora local del país en la que cambia el reto. Los campos vacíos usan la configuración general. Añadir un país nuevo: ver ARQUITECTURA.md.</p>
+    <table><tr><th>País</th><th>Estado</th><th>Idiomas</th><th>Zona horaria</th><th>Reinicio</th><th>Territorios</th><th>Jugadores mínimos por territorio</th><th>RPM estimado (€)</th></tr>
+    ${Object.entries(MERCADOS).map(([p, m]) => { const a = mk[p] || {}; return `<tr data-p="${p}"><td><b>${p}</b> ${esc(nombrePais(p))}</td>
+      <td><select class="m_est">${Object.entries(ESTADOS).map(([k,v]) => `<option value="${k}" ${(a.estado||m.estado)===k?'selected':''}>${v}</option>`).join('')}</select></td>
+      <td>${m.idiomas.join(', ')}</td><td>${esc(m.zona)}</td>
+      <td><input type="time" class="m_rei" value="${esc(a.reinicio||m.reinicio)}"></td>
+      <td>${m.n} ${esc(m.unidad.es[1])}</td>
+      <td><input type="number" class="m_min" min="1" max="1000" placeholder="${c.ranking.minimo_jugadores}" value="${a.config?.ranking?.minimo_jugadores ?? ''}"></td>
+      <td><input type="number" class="m_rpm" min="0" step="0.1" placeholder="—" value="${a.rpm ?? ''}"></td></tr>`; }).join('')}</table>
+  </section>
   <section>
     <h2>Partida diaria</h2>
     <p class="n">Escaleras que se juegan cada día, en orden. Los cambios se aplican a partir del día siguiente para no romper la clasificación del día en curso.</p>
@@ -79,7 +95,7 @@ function pintar(){
       <button id="mas" ${c.escaleras.length>=5?'disabled':''}>+</button><button id="menos" ${c.escaleras.length<=1?'disabled':''}>−</button></div>
     ${num('penal_paso','Penalización por paso de más (s)',c.penal_paso,0,120)}
     ${num('penal_pista','Penalización por pista (s)',c.penal_pista,0,300)}
-    ${num('minimo_jugadores','Jugadores mínimos para que puntúe una provincia',c.ranking.minimo_jugadores,1,1000)}
+    ${num('minimo_jugadores','Jugadores mínimos para que puntúe un territorio (general)',c.ranking.minimo_jugadores,1,1000)}
     ${num('refresco_min','La clasificación en vivo se actualiza cada (min)',c.ranking.refresco_min,1,60)}
   </section>
   <section>
@@ -105,9 +121,9 @@ function pintar(){
   </section>
   <section class="ancho">
     <h2>Experimentos A/B</h2>
-    <p class="n">Cada jugador cae siempre en la misma variante (reparto por pesos). En "cambios" se escribe solo lo que cambia respecto a la configuración de arriba, en JSON. Ejemplo: <code>{"entreno":{"cada_horas":2}}</code>.</p>
+    <p class="n">Cada jugador cae siempre en la misma variante (reparto por pesos). Se puede limitar a unos países (los cambios que afectan a la clasificación, como el número de escaleras, se ignoran en los experimentos para que todos compitan igual). En "cambios" se escribe solo lo que cambia respecto a la configuración de arriba, en JSON. Ejemplo: <code>{"entreno":{"cada_horas":2}}</code>.</p>
     <div id="exps">${exps.map((e,i)=>`<div class="exp" data-i="${i}">
-      <div class="cab"><input type="text" class="x_id" value="${esc(e.id)}" placeholder="id-del-experimento"><label style="border:0"><input type="checkbox" class="x_act" ${e.activo?'checked':''}>&nbsp;activo</label><button class="x_del">Borrar</button><button class="x_var">+ variante</button></div>
+      <div class="cab"><input type="text" class="x_id" value="${esc(e.id)}" placeholder="id-del-experimento"><label style="border:0"><input type="checkbox" class="x_act" ${e.activo?'checked':''}>&nbsp;activo</label><input type="text" class="x_pai" value="${esc((e.paises||[]).join(', '))}" placeholder="países (vacío = todos)" title="Códigos de país separados por comas, p. ej. ES, US"><button class="x_del">Borrar</button><button class="x_var">+ variante</button></div>
       ${e.variantes.map((v,j)=>`<div class="var" data-j="${j}"><input type="text" class="v_nom" value="${esc(v.nombre)}" placeholder="nombre"><input type="number" class="v_peso" value="${v.peso}" min="0" title="peso"><textarea class="v_cam" placeholder="{}">${esc(JSON.stringify(v.cambios||{}))}</textarea><button class="v_del" title="Borrar variante">×</button></div>`).join('')}
     </div>`).join('') || '<p class="n">No hay experimentos.</p>'}</div>
     <button id="nuevo">+ Nuevo experimento</button> <button id="ejemplo">+ Ejemplo: recarga cada 2 h vs 3 h</button>
@@ -124,6 +140,14 @@ function pintar(){
 function leer(){
   const n = id => +$(id).value;
   c.penal_paso = n('penal_paso'); c.penal_pista = n('penal_pista'); c.ranking = { minimo_jugadores: n('minimo_jugadores'), refresco_min: n('refresco_min') };
+  mk = Object.fromEntries([...document.querySelectorAll('tr[data-p]')].map(f => {
+    const p = f.dataset.p, m = MERCADOS[p], o = {}, min = f.querySelector('.m_min').value, rpm = f.querySelector('.m_rpm').value;
+    if (f.querySelector('.m_est').value !== m.estado) o.estado = f.querySelector('.m_est').value;
+    if (f.querySelector('.m_rei').value && f.querySelector('.m_rei').value !== m.reinicio) o.reinicio = f.querySelector('.m_rei').value;
+    if (min) o.config = { ranking: { minimo_jugadores: +min } };
+    if (rpm) o.rpm = +rpm;
+    return [p, o];
+  }).filter(([, o]) => Object.keys(o).length));
   c.escaleras = [...document.querySelectorAll('#orden select')].map(s => s.value);
   c.anuncios = { entre_escaleras: $('entre_escaleras').checked, antes_entreno_cada: n('antes_entreno_cada'), segundos: n('segundos') };
   c.entreno = { activo: $('e_activo').checked, requiere_diario: $('e_req').checked, modo: $('e_modo').value, cada_horas: n('e_horas'),
@@ -133,6 +157,7 @@ function leer(){
   let error = '';
   exps = [...document.querySelectorAll('.exp')].map(d => ({
     id: d.querySelector('.x_id').value.trim(), activo: d.querySelector('.x_act').checked,
+    paises: d.querySelector('.x_pai').value.toUpperCase().split(/[^A-Z]+/).filter(x => MERCADOS[x]),
     variantes: [...d.querySelectorAll('.var')].map(v => { let cam = {}; try { cam = JSON.parse(v.querySelector('.v_cam').value || '{}'); } catch(e) { error = 'JSON no válido en la variante "' + v.querySelector('.v_nom').value + '".'; } return { nombre: v.querySelector('.v_nom').value.trim(), peso: +v.querySelector('.v_peso').value, cambios: cam }; })
   }));
   if (!c.entreno.tipos.length) error = 'Elige al menos un tipo de escalera para el entrenamiento.';
@@ -156,16 +181,17 @@ $('guardar').onclick = () => {
   const e = leer(); $('xerr').textContent = e;
   if (e) { $('estado').textContent = 'No se ha guardado: ' + e; return; }
   // Se guarda solo lo que difiere de los valores por defecto.
-  adm = { base: c, experimentos: exps, guardado: new Date().toISOString() };
+  adm = { base: c, experimentos: exps, paises: mk, guardado: new Date().toISOString() };
   localStorage.setItem('escalera-admin', JSON.stringify(adm));
   $('estado').textContent = 'Guardado a las ' + new Date().toLocaleTimeString('es-ES') + '. El juego lo aplicará la próxima vez que se abra.';
 };
-$('reset').onclick = () => { if (!confirm('¿Volver a la configuración por defecto y borrar los experimentos?')) return; localStorage.removeItem('escalera-admin'); adm = { base: {}, experimentos: [] }; c = fundir(BASE, {}); exps = []; pintar(); $('estado').textContent = 'Configuración por defecto restablecida.'; };
+$('reset').onclick = () => { if (!confirm('¿Volver a la configuración por defecto, borrar los experimentos y los ajustes de países?')) return; localStorage.removeItem('escalera-admin'); adm = { base: {}, experimentos: [] }; c = fundir(BASE, {}); exps = []; mk = {}; pintar(); $('estado').textContent = 'Configuración por defecto restablecida.'; };
 
 function metricas(){
   const ev = get('escalera-eventos', []);
   if (!ev.length) { $('met').innerHTML = '<p class="n">Aún no hay eventos. Juega una partida en este navegador y vuelve.</p>'; return; }
-  const clave = e => Object.entries(e.var || {}).map(([k,v]) => k + ': ' + v).join(' · ') || 'sin experimento';
+  const varDe = e => Object.entries(e.var || {}).map(([k,v]) => k + ': ' + v).join(' · ') || 'sin experimento';
+  const clave = e => (e.pais || '—') + ' | ' + (e.idioma || '—') + ' | ' + varDe(e);
   const grupos = {};
   for (const e of ev) (grupos[clave(e)] ||= []).push(e);
   const media = a => a.length ? a.reduce((x,y)=>x+y,0) / a.length : 0;
@@ -174,10 +200,11 @@ function metricas(){
     const t = tipo => es.filter(e => e.tipo === tipo);
     const dias = new Set(es.map(e => new Date(e.t).toDateString())).size;
     const fins = t('escalera_fin');
-    return `<tr><td>${esc(g)}</td><td>${t('sesion').length}</td><td>${dias}</td><td>${(t('sesion').length / dias).toFixed(1)}</td><td>${t('dia_fin').length}</td><td>${fins.filter(e=>e.modo==='entreno').length}</td><td>${fmt(media(fins.filter(e=>e.modo==='diario').map(e=>e.ms)))}</td><td>${fmt(media(fins.filter(e=>e.modo==='entreno').map(e=>e.ms)))}</td><td>${t('anuncio').length}</td><td>${(t('anuncio').length / Math.max(1, t('sesion').length)).toFixed(1)}</td><td>${t('registro').length}</td></tr>`;
+    const [pa, id, va] = g.split(' | '), rpm = (mk[pa] || {}).rpm;
+    return `<tr><td>${esc(pa)}</td><td>${esc(id)}</td><td>${esc(va)}</td><td>${t('sesion').length}</td><td>${dias}</td><td>${(t('sesion').length / dias).toFixed(1)}</td><td>${t('dia_fin').length}</td><td>${fins.filter(e=>e.modo==='entreno').length}</td><td>${fmt(media(fins.filter(e=>e.modo==='diario').map(e=>e.ms)))}</td><td>${fmt(media(fins.filter(e=>e.modo==='entreno').map(e=>e.ms)))}</td><td>${t('anuncio').length}</td><td>${(t('anuncio').length / Math.max(1, t('sesion').length)).toFixed(1)}</td><td>${t('registro').length}</td><td>${rpm ? (t('anuncio').length * rpm / 1000).toFixed(3) + ' €' : '—'}</td></tr>`;
   }).join('');
-  $('met').innerHTML = `<table><tr><th>Grupo</th><th>Sesiones</th><th>Días activos</th><th>Sesiones/día</th><th>Días completados</th><th>Entrenamientos</th><th>Escalera diaria (media)</th><th>Entrenamiento (media)</th><th>Anuncios</th><th>Anuncios/sesión</th><th>Registros</th></tr>${filas}</table>
-  <p class="n" style="margin-top:8px">${ev.length} eventos. Ingresos: Google no da ingresos por jugador; en producción se estiman con anuncios mostrados × RPM real de AdSense, o asignando un canal de anuncios distinto a cada variante.</p>`;
+  $('met').innerHTML = `<div style="overflow-x:auto"><table><tr><th>País</th><th>Idioma</th><th>Variante</th><th>Sesiones</th><th>Días activos</th><th>Sesiones/día</th><th>Días completados</th><th>Entrenamientos</th><th>Escalera diaria (media)</th><th>Entrenamiento (media)</th><th>Anuncios</th><th>Anuncios/sesión</th><th>Registros</th><th>Ingresos est.</th></tr>${filas}</table></div>
+  <p class="n" style="margin-top:8px">${ev.length} eventos. Ingresos estimados = anuncios × RPM del país / 1000. En producción los ingresos reales se importan de AdSense por país (tabla ingresos) y la función metricas() da usuarios, sesiones, retención D1/D7, impresiones e ingresos por país, idioma y variante.</p>`;
 }
 pintar();
 }

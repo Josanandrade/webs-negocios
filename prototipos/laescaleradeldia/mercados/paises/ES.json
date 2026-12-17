@@ -1,0 +1,397 @@
+{
+ "codigo": "ES",
+ "estado": "activo",
+ "idiomas": [
+  "es"
+ ],
+ "zona": "Europe/Madrid",
+ "reinicio": "00:00",
+ "unidad": {
+  "es": [
+   "provincia",
+   "provincias"
+  ],
+  "en": [
+   "province",
+   "provinces"
+  ]
+ },
+ "grupo": {
+  "es": [
+   "comunidad autónoma",
+   "comunidades autónomas",
+   "Mi comunidad"
+  ],
+  "en": [
+   "region",
+   "regions",
+   "My region"
+  ]
+ },
+ "cp": {
+  "regex": "(?!\\d{2}000$)(?:\\d{5})",
+  "ejemplo": "28039",
+  "modo": "prefijo",
+  "max": 5,
+  "numerico": true
+ },
+ "grupos": {
+  "AN": "Andalucía",
+  "AR": "Aragón",
+  "AS": "Asturias",
+  "CN": "Canarias",
+  "CB": "Cantabria",
+  "CL": "Castilla y León",
+  "CM": "Castilla-La Mancha",
+  "CT": "Cataluña",
+  "CE": "Ceuta",
+  "EX": "Extremadura",
+  "GA": "Galicia",
+  "IB": "Illes Balears",
+  "RI": "La Rioja",
+  "MD": "Comunidad de Madrid",
+  "ML": "Melilla",
+  "MC": "Región de Murcia",
+  "NC": "Navarra",
+  "PV": "País Vasco",
+  "VC": "Comunitat Valenciana"
+ },
+ "territorios": [
+  {
+   "c": "C",
+   "n": "A Coruña",
+   "g": "GA",
+   "cp": "15"
+  },
+  {
+   "c": "AB",
+   "n": "Albacete",
+   "g": "CM",
+   "cp": "02"
+  },
+  {
+   "c": "A",
+   "n": "Alicante",
+   "g": "VC",
+   "cp": "03"
+  },
+  {
+   "c": "AL",
+   "n": "Almería",
+   "g": "AN",
+   "cp": "04"
+  },
+  {
+   "c": "O",
+   "n": "Asturias",
+   "g": "AS",
+   "cp": "33"
+  },
+  {
+   "c": "BA",
+   "n": "Badajoz",
+   "g": "EX",
+   "cp": "06"
+  },
+  {
+   "c": "B",
+   "n": "Barcelona",
+   "g": "CT",
+   "cp": "08"
+  },
+  {
+   "c": "BI",
+   "n": "Bizkaia",
+   "g": "PV",
+   "cp": "48"
+  },
+  {
+   "c": "BU",
+   "n": "Burgos",
+   "g": "CL",
+   "cp": "09"
+  },
+  {
+   "c": "S",
+   "n": "Cantabria",
+   "g": "CB",
+   "cp": "39"
+  },
+  {
+   "c": "CS",
+   "n": "Castellón",
+   "g": "VC",
+   "cp": "12"
+  },
+  {
+   "c": "CE",
+   "n": "Ceuta",
+   "g": "CE",
+   "cp": "51"
+  },
+  {
+   "c": "CR",
+   "n": "Ciudad Real",
+   "g": "CM",
+   "cp": "13"
+  },
+  {
+   "c": "CU",
+   "n": "Cuenca",
+   "g": "CM",
+   "cp": "16"
+  },
+  {
+   "c": "CC",
+   "n": "Cáceres",
+   "g": "EX",
+   "cp": "10"
+  },
+  {
+   "c": "CA",
+   "n": "Cádiz",
+   "g": "AN",
+   "cp": "11"
+  },
+  {
+   "c": "CO",
+   "n": "Córdoba",
+   "g": "AN",
+   "cp": "14"
+  },
+  {
+   "c": "SS",
+   "n": "Gipuzkoa",
+   "g": "PV",
+   "cp": "20"
+  },
+  {
+   "c": "GI",
+   "n": "Girona",
+   "g": "CT",
+   "cp": "17"
+  },
+  {
+   "c": "GR",
+   "n": "Granada",
+   "g": "AN",
+   "cp": "18"
+  },
+  {
+   "c": "GU",
+   "n": "Guadalajara",
+   "g": "CM",
+   "cp": "19"
+  },
+  {
+   "c": "H",
+   "n": "Huelva",
+   "g": "AN",
+   "cp": "21"
+  },
+  {
+   "c": "HU",
+   "n": "Huesca",
+   "g": "AR",
+   "cp": "22"
+  },
+  {
+   "c": "PM",
+   "n": "Illes Balears",
+   "g": "IB",
+   "cp": "07"
+  },
+  {
+   "c": "J",
+   "n": "Jaén",
+   "g": "AN",
+   "cp": "23"
+  },
+  {
+   "c": "LO",
+   "n": "La Rioja",
+   "g": "RI",
+   "cp": "26"
+  },
+  {
+   "c": "GC",
+   "n": "Las Palmas",
+   "g": "CN",
+   "cp": "35"
+  },
+  {
+   "c": "LE",
+   "n": "León",
+   "g": "CL",
+   "cp": "24"
+  },
+  {
+   "c": "L",
+   "n": "Lleida",
+   "g": "CT",
+   "cp": "25"
+  },
+  {
+   "c": "LU",
+   "n": "Lugo",
+   "g": "GA",
+   "cp": "27"
+  },
+  {
+   "c": "M",
+   "n": "Madrid",
+   "g": "MD",
+   "cp": "28"
+  },
+  {
+   "c": "ML",
+   "n": "Melilla",
+   "g": "ML",
+   "cp": "52"
+  },
+  {
+   "c": "MU",
+   "n": "Murcia",
+   "g": "MC",
+   "cp": "30"
+  },
+  {
+   "c": "MA",
+   "n": "Málaga",
+   "g": "AN",
+   "cp": "29"
+  },
+  {
+   "c": "NA",
+   "n": "Navarra",
+   "g": "NC",
+   "cp": "31"
+  },
+  {
+   "c": "OR",
+   "n": "Ourense",
+   "g": "GA",
+   "cp": "32"
+  },
+  {
+   "c": "P",
+   "n": "Palencia",
+   "g": "CL",
+   "cp": "34"
+  },
+  {
+   "c": "PO",
+   "n": "Pontevedra",
+   "g": "GA",
+   "cp": "36"
+  },
+  {
+   "c": "SA",
+   "n": "Salamanca",
+   "g": "CL",
+   "cp": "37"
+  },
+  {
+   "c": "TF",
+   "n": "Santa Cruz de Tenerife",
+   "g": "CN",
+   "cp": "38"
+  },
+  {
+   "c": "SG",
+   "n": "Segovia",
+   "g": "CL",
+   "cp": "40"
+  },
+  {
+   "c": "SE",
+   "n": "Sevilla",
+   "g": "AN",
+   "cp": "41"
+  },
+  {
+   "c": "SO",
+   "n": "Soria",
+   "g": "CL",
+   "cp": "42"
+  },
+  {
+   "c": "T",
+   "n": "Tarragona",
+   "g": "CT",
+   "cp": "43"
+  },
+  {
+   "c": "TE",
+   "n": "Teruel",
+   "g": "AR",
+   "cp": "44"
+  },
+  {
+   "c": "TO",
+   "n": "Toledo",
+   "g": "CM",
+   "cp": "45"
+  },
+  {
+   "c": "V",
+   "n": "Valencia",
+   "g": "VC",
+   "cp": "46"
+  },
+  {
+   "c": "VA",
+   "n": "Valladolid",
+   "g": "CL",
+   "cp": "47"
+  },
+  {
+   "c": "ZA",
+   "n": "Zamora",
+   "g": "CL",
+   "cp": "49"
+  },
+  {
+   "c": "Z",
+   "n": "Zaragoza",
+   "g": "AR",
+   "cp": "50"
+  },
+  {
+   "c": "VI",
+   "n": "Álava",
+   "g": "PV",
+   "cp": "01"
+  },
+  {
+   "c": "AV",
+   "n": "Ávila",
+   "g": "CL",
+   "cp": "05"
+  }
+ ],
+ "fuentes": [
+  {
+   "dato": "Formato del código postal, divisiones (ISO 3166-2) y prefijos postales",
+   "fuente": "Google libaddressinput (Apache 2.0)",
+   "url": "https://raw.githubusercontent.com/google/libaddressinput/master/testdata/countryinfo.txt",
+   "sha256": "51a5da9ac621f3457b96b99de798a47a02004f57e4289c1dd587a95730dad720",
+   "fecha": "2026-12-17"
+  },
+  {
+   "dato": "Divisiones cuando la fuente anterior no las tiene",
+   "fuente": "ISO 3166-2 vía pycountry (Debian iso-codes, LGPL-2.1)",
+   "url": "https://salsa.debian.org/iso-codes-team/iso-codes"
+  },
+  {
+   "dato": "Zona horaria",
+   "fuente": "IANA tz database (zone.tab)",
+   "url": "https://www.iana.org/time-zones"
+  },
+  {
+   "dato": "Comunidades autónomas (códigos ISO 3166-2:ES)",
+   "fuente": "ISO 3166-2:ES; INE, relación de provincias y comunidades autónomas",
+   "url": "https://www.ine.es/daco/daco42/codmun/cod_ccaa_provincia.htm"
+  }
+ ]
+}

@@ -1,19 +1,25 @@
-"""Convierte generador/datos.json en supabase/seed.sql: palabras válidas, retos diarios por tipo
-y un banco de escaleras de entrenamiento (que nunca coinciden con las del calendario diario)."""
-import json, pathlib, random
+"""Convierte generador/datos/<idioma>.json en supabase/semilla_<idioma>.sql: el idioma, sus palabras válidas,
+sus retos diarios por tipo y un banco de escaleras de entrenamiento (que nunca coinciden con las del calendario).
+Uso: python3 semilla_sql.py <idioma>"""
+import json, pathlib, random, sys
 from collections import deque
+IDIOMA = sys.argv[1]
 raiz = pathlib.Path(__file__).resolve().parent.parent
-d = json.loads((raiz / 'generador' / 'datos.json').read_text(encoding='utf-8'))
+CFG = json.loads((raiz / 'generador' / 'idiomas.json').read_text(encoding='utf-8'))[IDIOMA]
+d = json.loads((raiz / 'generador' / 'datos' / f'{IDIOMA}.json').read_text(encoding='utf-8'))
 q = lambda s: "'" + s.replace("'", "''") + "'"
-lin = ['-- Generado por generador/semilla_sql.py a partir de datos.json', 'begin;']
+I = q(IDIOMA)
+lin = [f'-- Generado por generador/semilla_sql.py {IDIOMA} a partir de datos/{IDIOMA}.json', 'begin;',
+       f"insert into public.idiomas (codigo, nombre, alfabeto, licencias) values ({I}, {q(CFG['nombre'])}, {q(CFG['alfabeto'])}, {q(json.dumps(CFG['licencias'], ensure_ascii=False))}) "
+       "on conflict (codigo) do update set nombre = excluded.nombre, alfabeto = excluded.alfabeto, licencias = excluded.licencias;"]
 pal = sorted({w for n in d['palabras'] for w in d['palabras'][n].split()})
 for i in range(0, len(pal), 500):
-    lin.append('insert into public.palabras (palabra) values ' + ','.join(f'({q(w)})' for w in pal[i:i+500]) + ' on conflict do nothing;')
-filas = [f"({q(dia['fecha'])},{q(t)},{q(r['inicio'])},{q(r['fin'])},{r['minimo']})" for dia in d['dias'] for t, r in dia['tipos'].items()]
-lin.append('insert into public.retos (fecha, tipo, inicio, fin, minimo) values ' + ','.join(filas) + ' on conflict do nothing;')
+    lin.append('insert into public.palabras (idioma, palabra) values ' + ','.join(f'({I},{q(w)})' for w in pal[i:i+500]) + ' on conflict do nothing;')
+filas = [f"({I},{q(dia['fecha'])},{q(t)},{q(r['inicio'])},{q(r['fin'])},{r['minimo']})" for dia in d['dias'] for t, r in dia['tipos'].items()]
+lin.append('insert into public.retos (idioma, fecha, tipo, inicio, fin, minimo) values ' + ','.join(filas) + ' on conflict do nothing;')
 
 # Banco de entrenamiento: inicio y fin comunes, camino mínimo de k pasos solo por palabras comunes.
-ABC = 'abcdefghijklmnñopqrstuvwxyz'
+ABC = CFG['alfabeto']
 diarios = {(r['inicio'], r['fin']) for dia in d['dias'] for r in dia['tipos'].values()}
 diarios |= {(b, a) for a, b in diarios}
 def vecinos(w, S):
@@ -39,8 +45,8 @@ for t in ['4-3', '4-4', '4-5', '5-4', '5-5']:
         fines = [b for b in C if total.get(b) == k and com.get(b) == k and (a, b) not in diarios and (a, b) not in vistos]
         if not fines: continue
         b = rnd.choice(fines); vistos.add((a, b)); hechos += 1
-        banco.append(f"({len(banco)+1},{q(t)},{q(a)},{q(b)},{k})")
-lin.append('insert into public.entreno_retos (id, tipo, inicio, fin, minimo) values ' + ','.join(banco) + ' on conflict do nothing;')
+        banco.append(f"({CFG['id_base'] + len(banco) + 1},{I},{q(t)},{q(a)},{q(b)},{k})")
+lin.append('insert into public.entreno_retos (id, idioma, tipo, inicio, fin, minimo) values ' + ','.join(banco) + ' on conflict do nothing;')
 lin.append('commit;')
-(raiz / 'supabase' / 'seed.sql').write_text('\n'.join(lin) + '\n', encoding='utf-8')
-print(len(pal), 'palabras,', len(filas), 'retos diarios,', len(banco), 'de entrenamiento')
+(raiz / 'supabase' / f'semilla_{IDIOMA}.sql').write_text('\n'.join(lin) + '\n', encoding='utf-8')
+print(IDIOMA, len(pal), 'palabras,', len(filas), 'retos diarios,', len(banco), 'de entrenamiento')

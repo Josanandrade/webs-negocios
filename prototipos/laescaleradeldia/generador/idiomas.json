@@ -1,0 +1,83 @@
+{
+  "_leeme": "Un bloque por idioma. Para añadir uno: diccionario Hunspell con licencia libre + lista de frecuencias + lista de palabras malsonantes, y ejecutar generar.py <idioma> y validar.py <idioma>. Las rutas son relativas a la carpeta 'fuentes' indicada al ejecutar.",
+  "es": {
+    "nombre": "Español",
+    "alfabeto": "abcdefghijklmnñopqrstuvwxyz",
+    "conservar": "ñ",
+    "teclado": [
+      "qwertyuiop",
+      "asdfghjklñ",
+      "<zxcvbnm>"
+    ],
+    "hunspell": "es/es_ES",
+    "frecuencias": "es/es_full.txt",
+    "malsonantes": "ldnoobw/es",
+    "semilla": 20261217,
+    "id_base": 0,
+    "comun": 25000,
+    "muy_comun": 8000,
+    "bloqueo": "puta puto coño pene culo joder polla nazi nazis teta tetas caca pedo mear pis follar ojete ano anal sexo cagar zorra porno mamar verga cipote chocho",
+    "excluir_extremos": "alla alli aqui caca coño culo daba dale dame dara dare date dean debe deja dejo deme dije dile dilo dime dira dire eran eras eres esta este esto ello grey hall haya hice hizo hubo iban ibas iran iras iria irme irse irte jane juan juro lady lord luis mear miss nazi paul pene pude pudo puta puto rita sean seas sera sere sexo sexy show sida sido sois srta troy vais vaya veis vete york yang boom rock tour test golf chef chip film jazz cuan unas unos coja andan andas canta carla colin corea dados damos dando danos daran daras daria darle darme darse darte demos denme diana diego diera diles dimos dinos diran diras diria diste entro estan estas esten estes estoy fuera fuese gatos grant green habia habra habre hayan hayas hazlo hazme hazte henry irnos joder jorge juega lados llega lleva manda maria marta meses niego pares patas pelos podia podra podre polis polla porno pueda puede puedo queda quedo quita quito ratas romeo salga salio seran seras serlo simon solia suele tenia vamos vayan vayas vendi vendo venia verga verme yendo zorra huele huelo cuida",
+    "licencias": [
+      {
+        "dato": "Diccionario (validez de las palabras)",
+        "fuente": "RLA-ES / LibreOffice es_ES (Hunspell)",
+        "licencia": "GPL-3.0 o LGPL-3.0 o MPL-1.1 (se usa MPL-1.1)",
+        "url": "https://github.com/sbosio/rla-es"
+      },
+      {
+        "dato": "Frecuencias (qué palabras son comunes)",
+        "fuente": "hermitdave/FrequencyWords, 2018 (OpenSubtitles)",
+        "licencia": "CC BY-SA 4.0 (datos), MIT (código)",
+        "url": "https://github.com/hermitdave/FrequencyWords"
+      },
+      {
+        "dato": "Palabras malsonantes (control)",
+        "fuente": "LDNOOBW",
+        "licencia": "CC BY 4.0",
+        "url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words"
+      }
+    ]
+  },
+  "en": {
+    "nombre": "English",
+    "alfabeto": "abcdefghijklmnopqrstuvwxyz",
+    "conservar": "",
+    "teclado": [
+      "qwertyuiop",
+      "asdfghjkl",
+      "<zxcvbnm>"
+    ],
+    "hunspell": "en/en_US",
+    "frecuencias": "en/en_50k.txt",
+    "malsonantes": "ldnoobw/en",
+    "semilla": 20261217,
+    "id_base": 1000000,
+    "comun": 20000,
+    "muy_comun": 7000,
+    "bloqueo": "anal anus arse ass butt cock crap cunt damn dick dildo dyke fag fags fuck homo jerk jizz kike nazi nazis nude penis piss poop porn prick pube puss pussy rape raped scum semen sexy shag shit slag slut smut spic tits titty turd twat vulva whore wank boob boobs balls bitch bitchy sperm gook gooks negro nigga",
+    "excluir_extremos": "dont cant wont isnt etc okay yeah gonna wanna gotta dude ain mrs sir yes nah hey wow boom ugh huh hmm ooh aah oops jeez lol omg tv dvd ok kill dead died dies drug drugs gun guns sex",
+    "licencias": [
+      {
+        "dato": "Diccionario (validez de las palabras)",
+        "fuente": "SCOWL / en_US Hunspell (Kevin Atkinson y otros)",
+        "licencia": "Licencia permisiva tipo MIT/BSD de SCOWL",
+        "url": "http://wordlist.aspell.net/"
+      },
+      {
+        "dato": "Frecuencias (qué palabras son comunes)",
+        "fuente": "hermitdave/FrequencyWords, 2018 (OpenSubtitles)",
+        "licencia": "CC BY-SA 4.0 (datos), MIT (código)",
+        "url": "https://github.com/hermitdave/FrequencyWords"
+      },
+      {
+        "dato": "Palabras malsonantes (control)",
+        "fuente": "LDNOOBW",
+        "licencia": "CC BY 4.0",
+        "url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words"
+      }
+    ],
+    "excluir_nombres_propios": true,
+    "malsonantes_fuera_del_diccionario": true
+  }
+}

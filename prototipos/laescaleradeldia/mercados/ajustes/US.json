@@ -1,0 +1,23 @@
+{
+  "_leeme": "Lo que no sale automático de las fuentes para Estados Unidos. Solo compiten los 50 estados y DC; los territorios y los códigos militares (AA, AE, AP) quedan fuera.",
+  "estado": "beta",
+  "idiomas": ["en", "es"],
+  "zona": "America/New_York",
+  "reinicio": "00:00",
+  "unidad": {"es": ["estado", "estados"], "en": ["state", "states"]},
+  "grupo": {"es": ["región", "regiones", "Mi región"], "en": ["region", "regions", "My region"]},
+  "solo": "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY",
+  "grupos": {
+    "NE": {"en": "Northeast", "es": "Noreste"}, "MW": {"en": "Midwest", "es": "Medio Oeste"},
+    "S": {"en": "South", "es": "Sur"}, "W": {"en": "West", "es": "Oeste"}
+  },
+  "grupo_de": {
+    "NE": "CT ME MA NH RI VT NJ NY PA",
+    "MW": "IL IN MI OH WI IA KS MN MO NE ND SD",
+    "S": "DE FL GA MD NC SC VA DC WV AL KY MS TN AR LA OK TX",
+    "W": "AZ CO ID MT NV NM UT WY AK CA HI OR WA"
+  },
+  "fuentes": [
+    {"dato": "Regiones censales", "fuente": "U.S. Census Bureau, Census Regions and Divisions of the United States", "url": "https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf"}
+  ]
+}
