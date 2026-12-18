@@ -136,6 +136,7 @@ for e in ediciones():
 
 rnd = random.Random(f"{SEMILLA}:{EDICION}")
 usadas, dias = [], []
+DIST = {}
 for d in range(DIAS):
     fecha = INICIO + datetime.timedelta(days=d)
     retos = {}
@@ -146,7 +147,7 @@ for d in range(DIAS):
         cand = sorted(muy[n] - recientes)
         for _ in range(20000 if ventana == VENTANA[n] else 5000):
             a = rnd.choice(cand)
-            da = bfs(G[n], a)
+            da = DIST.get((n, a)) or DIST.setdefault((n, a), bfs(G[n], a))   # distancias desde a (no cambian)
             fin = [b for b, v in da.items() if v == k and b in muy[n] and b not in recientes]
             if not fin:
                 continue
