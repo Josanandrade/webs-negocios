@@ -245,9 +245,12 @@ const T = {
     completada: i => `¡Escalera ${i} completada!`, pasos: (n, m) => `${n} pasos (mínimo ${m})`, pausa: 'Pausa publicitaria',
     pausaTxt: 'Aquí irá un anuncio corto de Google. El cronómetro está parado.', siguiente: 'Siguiente escalera',
     compartir: (n, t, filas, terr) => `Triwod nº ${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJuego por ' + terr : ''}`,
-    reto: '¿Me superas? Juega aquí:', compartirTit: 'Comparte tu tiempo', copiaTxt: 'Texto copiado: pégalo en tu publicación.',
+    compartirTit: 'Comparte tu tiempo', copiaTxt: 'Texto copiado: pégalo en tu publicación.',
     igTxt: 'Imagen descargada: súbela a tu historia de Instagram y añade el sticker de enlace con triwod.com.',
-    jugarPor: x => '🏆 Juega por ' + x, jugarPorTxt: u => `Suma tu tiempo a la clasificación de cada ${u} y ayuda a la tuya a ganar hoy.`,
+    jugarPor: x => '🏆 Juega por ' + x, jugarPorTxt: x => `Cada partida suma puntos para ${x}. Cuantos más jugáis, más opciones de ganar.`,
+    lidera: x => `🏆 ${x} lidera hoy la clasificación`, puesto: (x, p, n, d, l) => `🏆 ${x}: puesto ${p} de ${n}, a ${d} puntos de ${l}`,
+    sinPuntos: x => `🏆 ${x} aún no suma puntos hoy`,
+    traeGente: (x, primero) => `Cada partida suma. Trae a tu gente ${primero ? 'para que ' + x + ' siga arriba' : 'para subir ' + x + ' en la clasificación'} 👇`,
     tiempoImg: 'tiempo total', pasosImg: 'pasos',
     pasosCorto: (n, m) => `${n}/${m} pasos`,
     hechas: '¡Escaleras de hoy completadas!', totalPen: 'tiempo total con penalizaciones', pistaN: n => n + ' pista' + (n>1?'s':''),
@@ -261,9 +264,9 @@ const T = {
     volver: 'Volver al reto de hoy', entrenoHecha: 'Escalera de entrenamiento completada',
     record: (n, m) => `🏅 Tu mejor marca en escaleras de ${n} letras y ${m} pasos.`, entrenos: 'entrenamientos', disp: 'disponibles', otra: 'Otra escalera',
     clasif: u => `Clasificación de ${u}`, ejemplo_: 'Ejemplo', datosInv: 'Datos inventados para ver cómo funcionará.',
-    ganaMediana: u => `Gana la ${u} con la mediana más baja.`, hoy: 'Hoy', semana: 'Semana', mes: 'Mes', jugadores: 'Jugadores',
-    todo: p => 'Todo ' + p, filtrar: g => 'Filtrar por ' + g, tJug: 'Jug.', tMed: 'Mediana', tVict: 'Victorias', tTiempo: 'Tiempo', tJugador: 'Jugador',
-    faltan: n => 'faltan ' + n, minimoJug: (u, n) => `Las ${u} con menos de ${n} jugadores no puntúan todavía.`,
+    ganaPuntos: (b, r) => `Cada partida suma puntos: ${b} por terminar y hasta ${r} más según tu rapidez. Cuantos más jugáis, más puntos: al final del día gana quien más sume.`, hoy: 'Hoy', semana: 'Semana', mes: 'Mes', jugadores: 'Jugadores',
+    todo: p => 'Todo ' + p, filtrar: g => 'Filtrar por ' + g, tJug: 'Jug.', tPts: 'Puntos', tVict: 'Victorias', tTiempo: 'Tiempo', tJugador: 'Jugador',
+
     actualizada: h => `Actualizada a las <b>${h}</b>`, seActualiza: 'Se actualiza en', nadaPeriodo: 'Aún no ha terminado ningún día de este periodo.',
     ningunaGano: (u, g) => `Ninguna ${u} de esta ${g} ha ganado aún.`, victoriasTxt: (u, ambito, h) => `Victorias = días en los que la ${u} quedó primera ${ambito}. Los días se cierran a las ${h}.`,
     deSuGrupo: g => 'de su ' + g, dePais: p => 'de ' + p, tu: 'tú', jugadoresTxt: 'Clasificación individual de hoy. Solo cuentan las cuentas confirmadas, una partida por día.',
@@ -315,9 +318,12 @@ const T = {
     completada: i => `Ladder ${i} done!`, pasos: (n, m) => `${n} steps (minimum ${m})`, pausa: 'Ad break',
     pausaTxt: 'A short Google ad will go here. The clock is stopped.', siguiente: 'Next ladder',
     compartir: (n, t, filas, terr) => `Triwod #${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nPlaying for ' + terr : ''}`,
-    reto: 'Can you beat me? Play here:', compartirTit: 'Share your time', copiaTxt: 'Text copied: paste it into your post.',
+    compartirTit: 'Share your time', copiaTxt: 'Text copied: paste it into your post.',
     igTxt: 'Image downloaded: add it to your Instagram story and use the link sticker with triwod.com.',
-    jugarPor: x => '🏆 Play for ' + x, jugarPorTxt: u => `Add your time to the ${u} rankings and help yours win today.`,
+    jugarPor: x => '🏆 Play for ' + x, jugarPorTxt: x => `Every game adds points for ${x}. The more of you play, the better your chances.`,
+    lidera: x => `🏆 ${x} leads today’s rankings`, puesto: (x, p, n, d, l) => `🏆 ${x}: #${p} of ${n}, ${d} points behind ${l}`,
+    sinPuntos: x => `🏆 ${x} has no points yet today`,
+    traeGente: (x, primero) => `Every game counts. Bring your people ${primero ? 'to keep ' + x + ' on top' : 'to push ' + x + ' up the rankings'} 👇`,
     tiempoImg: 'total time', pasosImg: 'steps',
     pasosCorto: (n, m) => `${n}/${m} steps`,
     hechas: 'Today’s ladders done!', totalPen: 'total time with penalties', pistaN: n => n + ' hint' + (n>1?'s':''),
@@ -331,9 +337,9 @@ const T = {
     volver: 'Back to today’s ladder', entrenoHecha: 'Practice ladder done',
     record: (n, m) => `🏅 Your best time for ${n}-letter, ${m}-step ladders.`, entrenos: 'practice games', disp: 'available', otra: 'Another ladder',
     clasif: u => `${u[0].toUpperCase() + u.slice(1)} rankings`, ejemplo_: 'Sample', datosInv: 'Made-up data to show how it will work.',
-    ganaMediana: u => `The ${u} with the lowest median time wins.`, hoy: 'Today', semana: 'Week', mes: 'Month', jugadores: 'Players',
-    todo: p => 'All of ' + p, filtrar: g => 'Filter by ' + g, tJug: 'Players', tMed: 'Median', tVict: 'Wins', tTiempo: 'Time', tJugador: 'Player',
-    faltan: n => n + ' to go', minimoJug: (u, n) => `${u[0].toUpperCase() + u.slice(1)} with fewer than ${n} players don’t score yet.`,
+    ganaPuntos: (b, r) => `Every game adds points: ${b} for finishing and up to ${r} more for speed. The more of you play, the more points: whoever adds the most by the end of the day wins.`, hoy: 'Today', semana: 'Week', mes: 'Month', jugadores: 'Players',
+    todo: p => 'All of ' + p, filtrar: g => 'Filter by ' + g, tJug: 'Players', tPts: 'Points', tVict: 'Wins', tTiempo: 'Time', tJugador: 'Player',
+
     actualizada: h => `Updated at <b>${h}</b>`, seActualiza: 'Next update in', nadaPeriodo: 'No day in this period has finished yet.',
     ningunaGano: (u, g) => `No ${u} in this ${g} has won yet.`, victoriasTxt: (u, ambito, h) => `Wins = days the ${u} finished first ${ambito}. Days close at ${h}.`,
     deSuGrupo: g => 'in its ' + g, dePais: p => 'in ' + p, tu: 'you', jugadoresTxt: 'Today’s individual rankings. Only confirmed accounts count, one game per day.',
@@ -373,7 +379,7 @@ const CFG_BASE = {
   anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
   entreno: { activo: true, requiere_diario: true, tipos: ['4-3', '4-4', '5-4', '5-5'], modo: 'intervalo', cada_horas: 3,
              horarios: ['09:00', '14:00', '21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
-  ranking: { minimo_jugadores: 15, refresco_min: 5 },
+  ranking: { puntos_terminar: 50, puntos_rapidez: 50, refresco_min: 5 },
   antitrampas: { ms_min_paso: 1200, dias_cambio_territorio: 30 }
 };
 const ID = store.get('triwod-id', null) || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); store.set('triwod-id', v); return v; })();
@@ -666,16 +672,26 @@ function perfilFin(){
   perfil.racha = perfil.ultimo === ay ? perfil.racha + 1 : 1; perfil.jugadas++; perfil.ultimo = hoy;
   store.set('triwod-perfil-' + P, perfil);
 }
+// Puesto de mi territorio en la clasificación de hoy de todo el país (para animar a traer a más gente).
+function situacion(d = rk.datos){
+  const terr = miTerr(), x = nombreTerr(terr); if (!x || !d) return null;
+  const filas = d.territorios, i = filas.findIndex(f => f.territorio === terr);
+  if (i < 0) return { terr: x, pos: 0, texto: t.sinPuntos(x) };
+  if (i === 0) return { terr: x, pos: 1, texto: t.lidera(x) };
+  return { terr: x, pos: i + 1, texto: t.puesto(x, i + 1, filas.length, (filas[0].puntos - filas[i].puntos).toLocaleString(L), filas[0].nombre) };
+}
 function textoCompartir(){
   const em = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣'];
   const filas = RS().map((r,i) => `${em[i]} ${t.pasosCorto(st.esc[i].pasos.length, r.minimo)} · ${fmt(transcurrido(i)+penal(i))}${st.esc[i].pistas?' · 💡'+st.esc[i].pistas:''}`).join('\n');
-  return t.compartir(NUM, fmt(totalMostrado()), filas, nombreTerr(miTerr()));
+  // El puesto solo se comparte si es real (con servidor); en modo local la clasificación es de ejemplo.
+  const sit = sb ? situacion() : null, x = nombreTerr(miTerr());
+  return t.compartir(NUM, fmt(totalMostrado()), filas, x) + (sit ? '\n' + sit.texto : '') + (x ? '\n' + t.traeGente(x, sit?.pos === 1) : '');
 }
 function pFin(){
   // Lo primero: el tiempo en grande y, si aún no cuenta, la llamada a jugar por su territorio (lleva al registro).
   const ofi = st.oficial !== false, terr = nombreTerr(miTerr()) || t.tuTerr(UNI[0]);
   const llamada = ofi && !cuentaAqui()
-    ? `<button class="btn terr" id="porTerr">${esc(t.jugarPor(terr))}</button><p class="hint" style="text-align:center">${esc(t.jugarPorTxt(UNI[0]))}</p>`
+    ? `<button class="btn terr" id="porTerr">${esc(t.jugarPor(terr))}</button><p class="hint" style="text-align:center">${esc(t.jugarPorTxt(terr))}</p>`
     : tarjetaCuenta(true);
   $('main').innerHTML = `<div class="card">
     <h2 style="text-align:center">${esc(t.hechas)}</h2>
@@ -730,13 +746,15 @@ async function imagenResultado(){
     g.font = '700 44px Nunito'; g.fillText(e.pasos.length + '/' + r.minimo + ' ' + t.pasosImg + (e.pistas ? ' · 💡' + e.pistas : ''), 290, y);
     g.textAlign = 'right'; g.font = '800 64px Rubik'; g.fillText(fmt(transcurrido(i) + penal(i)), W - 200, y); g.textAlign = 'center'; });
   const terr = nombreTerr(miTerr());
-  if (terr) { g.fillStyle = VERDE; g.font = '800 50px Rubik'; g.fillText((L === 'es' ? 'Juego por ' : 'Playing for ') + terr, W / 2, 1540); }
+  if (terr) { g.fillStyle = VERDE; g.font = '800 50px Rubik'; g.fillText((L === 'es' ? 'Juego por ' : 'Playing for ') + terr, W / 2, 1500); }
+  const sit = sb ? situacion() : null;
+  if (sit) { g.fillStyle = INK; g.font = '700 34px Nunito'; g.fillText(sit.texto.replace('🏆 ', ''), W / 2, 1575); }
   g.fillStyle = INK; g.font = '800 64px Rubik'; g.fillText('triwod.com', W / 2, 1760);
   g.font = '700 40px Nunito'; g.fillText(t.eslogan, W / 2, 1840);
   return new Promise(ok => c.toBlob(ok, 'image/png'));
 }
 function enlazarCompartir(){
-  const texto = () => textoCompartir() + '\n' + t.reto;
+  const texto = () => textoCompartir();
   $('shX').onclick = () => { registrar('compartir', { red: 'x' }); abrir('https://x.com/intent/post?text=' + encodeURIComponent(texto()) + '&url=' + encodeURIComponent(WEB)); };
   $('shFb').onclick = async () => {   // Facebook no deja precargar texto: se copia para pegarlo
     registrar('compartir', { red: 'facebook' }); if (await copiarTexto(texto() + ' ' + WEB)) infoCompartir(t.copiaTxt);
@@ -889,11 +907,9 @@ function datosEjemplo(){
   const horas = (86400 - segHastaReinicio()) / 3600;   // horas desde el reinicio
   const filas = PAIS.territorios.map(x => {
     const tam = 0.2 + base() * 3, jug = Math.round(tam * horas * (4 + r()));
-    return { territorio: x.c, nombre: x.n, grupo: x.g || '', jugadores: jug, mediana_ms: Math.round((140 + base() * 60 + r() * 15) * 1000) };
+    return { territorio: x.c, nombre: x.n, grupo: x.g || '', jugadores: jug, puntos: Math.round(jug * (65 + base() * 20)) };
   });
-  const min = CFG.ranking.minimo_jugadores;
-  filas.forEach(f => f.cuenta = f.jugadores >= min);
-  filas.sort((a, b) => (b.cuenta - a.cuenta) || a.mediana_ms - b.mediana_ms);
+  filas.sort((a, b) => b.puntos - a.puntos);
   return { calculada: tramo * REFRESCO_MS, territorios: filas };
 }
 function victoriasEjemplo(dias, grupo){
@@ -930,6 +946,7 @@ function refrescarRanking(forzar){
         rk.datos = { calculada: Date.parse(r.data.calculada), territorios: (r.data.territorios || []).map(f => ({ ...f, nombre: nombreTerr(f.territorio) || f.nombre })) };
         rk.calculada = rk.datos.calculada; rk.proxima = Math.max(Date.parse(r.data.proxima), Date.now() + 30e3);
         for (const k in cacheSrv) delete cacheSrv[k];
+        if ($('share')) $('share').textContent = textoCompartir();
         pintarRanking();
       });
     }
@@ -940,7 +957,7 @@ function refrescarRanking(forzar){
 function tarjetaRanking(){
   const mia = grupoDe(miTerr());
   return `<h2>${esc(t.clasif(UNI[1]))}${sb ? '' : ` <span class="tag">${esc(t.ejemplo_)}</span>`}</h2>
-    <p class="hint" style="margin-top:2px">${sb ? '' : esc(t.datosInv) + ' '}${esc(t.ganaMediana(UNI[0]))}</p>
+    <p class="hint" style="margin-top:2px">${sb ? '' : esc(t.datosInv) + ' '}${esc(t.ganaPuntos(CFG.ranking.puntos_terminar ?? 50, CFG.ranking.puntos_rapidez ?? 50))}</p>
     <div class="tabs" role="tablist">${[['hoy',t.hoy],['semana',t.semana],['mes',t.mes],['jugadores',t.jugadores]].map(([v,x])=>`<button data-v="${v}" class="${rk.vista===v?'on':''}" role="tab">${esc(x)}</button>`).join('')}</div>
     ${GRU ? `<div class="rk-sel"><select id="rkGrupo" aria-label="${esc(t.filtrar(GRU[0]))}"><option value="">${bandera(P)} ${esc(t.todo(nombrePais(P)))}</option>${LISTA_GRUPOS.map(g=>`<option value="${esc(g)}" ${rk.grupo===g?'selected':''}>${esc(NOMBRE_GRUPO(g))}</option>`).join('')}</select>
     ${mia && rk.grupo !== mia ? `<button class="btn sec" id="rkMia" style="width:auto;min-height:0;margin:0;padding:6px 10px;font-size:14px;box-shadow:none">${esc(GRU[2])}</button>` : ''}</div>` : ''}
@@ -957,10 +974,10 @@ function pintarRanking(){
     if (sb && !rk.datos) { tb.innerHTML = cargando; return refrescarRanking(); }
     const d = rk.datos || datosEjemplo(); let pos = 0;
     const filas = d.territorios.filter(filtro);
-    const ok = filas.filter(f => f.cuenta), falta = filas.filter(f => !f.cuenta);
-    const fila = (f, p) => `<tr class="${f.territorio===mia?'me':''} ${f.cuenta?'':'falta'}"><td>${p ?? '–'}</td><td>${esc(f.nombre)}${sub(f)}</td><td>${f.jugadores}</td><td>${f.cuenta?fmt(f.mediana_ms):'<small>'+esc(t.faltan(CFG.ranking.minimo_jugadores-f.jugadores))+'</small>'}</td></tr>`;
-    tb.innerHTML = (filas.length ? '' : `<p class="hint">${esc(t.sinTiempos)}</p>`) + `<table><tr><th>#</th><th>${esc(UNI[0][0].toUpperCase() + UNI[0].slice(1))}</th><th>${esc(t.tJug)}</th><th>${esc(t.tMed)}</th></tr>${ok.map(f=>fila(f, ++pos)).join('')}${falta.map(f=>fila(f)).join('')}</table>
-      ${falta.length?`<p class="hint">${esc(t.minimoJug(UNI[1], CFG.ranking.minimo_jugadores))}</p>`:''}
+    const fila = (f, p) => `<tr class="${f.territorio===mia?'me':''}"><td>${p}</td><td>${esc(f.nombre)}${sub(f)}</td><td>${f.jugadores}</td><td><b>${f.puntos.toLocaleString(L)}</b></td></tr>`;
+    const sit = situacion(d);
+    tb.innerHTML = (sit ? `<div class="ok-box">${esc(sit.texto)}<br><b>${esc(t.traeGente(sit.terr, sit.pos === 1))}</b></div>` : '')
+      + (filas.length ? '' : `<p class="hint">${esc(t.sinTiempos)}</p>`) + `<table><tr><th>#</th><th>${esc(UNI[0][0].toUpperCase() + UNI[0].slice(1))}</th><th>${esc(t.tJug)}</th><th>${esc(t.tPts)}</th></tr>${filas.map(f=>fila(f, ++pos)).join('')}</table>
       <div class="vivo"><span><span class="dot-vivo"></span>${t.actualizada(new Date(d.calculada).toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'}))}</span><span>${esc(t.seActualiza)} <b id="rkProx">–</b></span></div>`;
   } else if (rk.vista === 'jugadores') {
     let filas;

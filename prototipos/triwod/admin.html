@@ -57,7 +57,7 @@ const BASE = {
   escaleras: ['4-3','4-4','5-5'], penal_paso: 10, penal_pista: 30,
   anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
   entreno: { activo: true, requiere_diario: true, tipos: ['4-3','4-4','5-4','5-5'], modo: 'intervalo', cada_horas: 3, horarios: ['09:00','14:00','21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
-  ranking: { minimo_jugadores: 15, refresco_min: 5 }
+  ranking: { puntos_terminar: 50, puntos_rapidez: 50, refresco_min: 5 }
 };
 const MERCADOS = /*MERCADOS*/{"ES": {"estado": "activo", "idiomas": ["es"], "zona": "Europe/Madrid", "reinicio": "00:00", "unidad": {"es": ["provincia", "provincias"], "en": ["province", "provinces"]}, "n": 52}, "US": {"estado": "beta", "idiomas": ["en"], "zona": "America/New_York", "reinicio": "00:00", "unidad": {"es": ["estado", "estados"], "en": ["state", "states"]}, "n": 51}}/*FIN*/;
 const ESTADOS = { oculto: 'Oculto (nadie lo ve)', beta: 'Beta (visible, en pruebas)', activo: 'Activo' };
@@ -80,13 +80,12 @@ function pintar(){
   <section class="ancho">
     <h2>Mercados</h2>
     <p class="n">Cada país se activa sin tocar el código. <b>Oculto</b>: no aparece en el selector. <b>Beta</b>: se puede jugar y aparece marcado como beta. La hora de reinicio es la hora local del país en la que cambia el reto. Los campos vacíos usan la configuración general. Añadir un país nuevo: ver ARQUITECTURA.md.</p>
-    <table><tr><th>País</th><th>Estado</th><th>Idioma</th><th>Zona horaria</th><th>Reinicio</th><th>Territorios</th><th>Jugadores mínimos por territorio</th><th>RPM estimado (€)</th></tr>
+    <table><tr><th>País</th><th>Estado</th><th>Idioma</th><th>Zona horaria</th><th>Reinicio</th><th>Territorios</th><th>RPM estimado (€)</th></tr>
     ${Object.entries(MERCADOS).map(([p, m]) => { const a = mk[p] || {}; return `<tr data-p="${p}"><td><b>${p}</b> ${esc(nombrePais(p))}</td>
       <td><select class="m_est">${Object.entries(ESTADOS).map(([k,v]) => `<option value="${k}" ${(a.estado||m.estado)===k?'selected':''}>${v}</option>`).join('')}</select></td>
       <td>${m.idiomas.join(', ')}</td><td>${esc(m.zona)}</td>
       <td><input type="time" class="m_rei" value="${esc(a.reinicio||m.reinicio)}"></td>
       <td>${m.n} ${esc(m.unidad.es[1])}</td>
-      <td><input type="number" class="m_min" min="1" max="1000" placeholder="${c.ranking.minimo_jugadores}" value="${a.config?.ranking?.minimo_jugadores ?? ''}"></td>
       <td><input type="number" class="m_rpm" min="0" step="0.1" placeholder="—" value="${a.rpm ?? ''}"></td></tr>`; }).join('')}</table>
   </section>
   <section>
@@ -96,7 +95,8 @@ function pintar(){
       <button id="mas" ${c.escaleras.length>=5?'disabled':''}>+</button><button id="menos" ${c.escaleras.length<=1?'disabled':''}>−</button></div>
     ${num('penal_paso','Penalización por paso de más (s)',c.penal_paso,0,120)}
     ${num('penal_pista','Penalización por pista (s)',c.penal_pista,0,300)}
-    ${num('minimo_jugadores','Jugadores mínimos para que puntúe un territorio (general)',c.ranking.minimo_jugadores,1,1000)}
+    ${num('puntos_terminar','Clasificación por puntos: puntos por terminar el día',c.ranking.puntos_terminar,0,1000)}
+    ${num('puntos_rapidez','Puntos extra máximos por rapidez (el más rápido del país los suma todos)',c.ranking.puntos_rapidez,0,1000)}
     ${num('refresco_min','La clasificación en vivo se actualiza cada (min)',c.ranking.refresco_min,1,60)}
   </section>
   <section>
@@ -140,12 +140,11 @@ function pintar(){
 
 function leer(){
   const n = id => +$(id).value;
-  c.penal_paso = n('penal_paso'); c.penal_pista = n('penal_pista'); c.ranking = { minimo_jugadores: n('minimo_jugadores'), refresco_min: n('refresco_min') };
+  c.penal_paso = n('penal_paso'); c.penal_pista = n('penal_pista'); c.ranking = { puntos_terminar: n('puntos_terminar'), puntos_rapidez: n('puntos_rapidez'), refresco_min: n('refresco_min') };
   mk = Object.fromEntries([...document.querySelectorAll('tr[data-p]')].map(f => {
-    const p = f.dataset.p, m = MERCADOS[p], o = {}, min = f.querySelector('.m_min').value, rpm = f.querySelector('.m_rpm').value;
+    const p = f.dataset.p, m = MERCADOS[p], o = {}, rpm = f.querySelector('.m_rpm').value;
     if (f.querySelector('.m_est').value !== m.estado) o.estado = f.querySelector('.m_est').value;
     if (f.querySelector('.m_rei').value && f.querySelector('.m_rei').value !== m.reinicio) o.reinicio = f.querySelector('.m_rei').value;
-    if (min) o.config = { ranking: { minimo_jugadores: +min } };
     if (rpm) o.rpm = +rpm;
     return [p, o];
   }).filter(([, o]) => Object.keys(o).length));

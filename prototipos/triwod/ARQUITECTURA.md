@@ -38,14 +38,14 @@ Consecuencia en países con varios idiomas oficiales: Canadá juega en inglés (
 ## Clasificaciones
 
 - **Individual**: `clasificacion_jugadores(pais, idioma, fecha, territorio)`.
-- **Territorial**: `clasificacion_territorios(...)` (mediana del tiempo total; con un mínimo de jugadores, configurable por país) y `clasificacion_en_vivo(pais, idioma, grupo)`, que es la que consulta la web y se recalcula como mucho cada `ranking.refresco_min` minutos. `victorias()` para la semana y el mes.
+- **Territorial**: `clasificacion_territorios(...)` (**por puntos**, sin mínimo de jugadores: cada jugador que termina suma `ranking.puntos_terminar` (50) + hasta `ranking.puntos_rapidez` (50) según su rapidez frente a todo el país; gana el territorio que más suma, así que más jugadores = más opciones; migración `20261218120000_puntos.sql`) y `clasificacion_en_vivo(pais, idioma, grupo)`, que es la que consulta la web y se recalcula como mucho cada `ranking.refresco_min` minutos. `victorias()` para la semana y el mes.
 - **Nacional**: `clasificacion_jugadores` sin territorio (todo el país).
 - **Internacional (preparado, sin uso todavía)**: como cada país juega retos distintos, sus tiempos no se comparan. Una competición entre países (tabla `competiciones`) jugará una **edición común** (`es-INT`, `en-INT`; tabla `ediciones` con país vacío), generada solo con palabras válidas en todas las ediciones participantes.
 
 ## Configuración y panel
 
 - Configuración global (`config`) + lo que cada país sobrescribe (`paises.config`) + experimentos A/B (que pueden limitarse a unos países y no pueden tocar lo que afecta a la clasificación).
-- El panel (`admin.html`) permite: activar, ocultar o poner en beta cada país; cambiar su hora de reinicio y su mínimo de jugadores; experimentos por país; métricas por país, idioma y variante.
+- El panel (`admin.html`) permite: activar, ocultar o poner en beta cada país; cambiar su hora de reinicio; los puntos de la clasificación; experimentos por país; métricas por país, idioma y variante.
 - Métricas en producción: `metricas(desde, hasta, pais, experimento)` y `retencion(...)` dan usuarios, sesiones, días completados, entrenamientos, duración, impresiones de anuncios, ingresos (importados del informe de AdSense por país y día, tabla `ingresos`) y RPM, y retención D1/D7, todo por país.
 
 ## Añadir un país con un idioma que ya existe (≈ 1–2 h de una persona, la mayor parte revisando palabras)
@@ -117,4 +117,5 @@ La lista de frecuencias exige atribución (y, si se publica la lista derivada, c
 | E6 | 2026-12-17 | En inglés se quitan del diccionario las palabras de la lista LDNOOBW; en español no (falsos positivos: asno, trío, orina) y solo se vigilan en la validación | Evitar palabras ofensivas sin vaciar el español |
 | E7 | 2026-12-18 | Marca única en todos los países: Triwod (triwod.com), lema «Three Words of the Day» / «Tres palabras del día». Sustituye a «La escalera del día» y «Daily Word Ladder» | Decisión del usuario: nombre en inglés y .com para crecer fuera de España |
 | E10 | 2026-12-18 | La web usa Supabase si puede y, si no, sigue en modo local | Que el juego no deje de funcionar por un fallo de red o del CDN |
+| E11 | 2026-12-18 | Clasificación de territorios por suma de puntos (50 por terminar + hasta 50 por rapidez), sin mínimo de jugadores; el texto para compartir dice el puesto real y anima a traer gente de la misma provincia | Decisión del usuario: que gane la provincia que más aporte y que los de abajo compartan para remontar. Riesgo: cuentas falsas para sumar puntos (ver pendientes) |
 | E8 | 2026-12-17 | Sin comparación de tiempos entre países en el día a día; competiciones internacionales con una edición común | Con retos distintos por país, comparar tiempos no sería justo |

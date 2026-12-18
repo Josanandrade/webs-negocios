@@ -8,7 +8,7 @@ Entre escalera y escalera hay una pausa reservada para un anuncio corto (H5 Game
 Plataforma multipaís y multiidioma: hoy España (activo, en español) y Estados Unidos (beta, en inglés). Cada país juega solo en su idioma oficial y con sus propias palabras y retos (ediciones es-ES y en-US): el español de México, por ejemplo, no jugará con el diccionario de España. La arquitectura, cómo añadir países e idiomas y las licencias están en `ARQUITECTURA.md`; la investigación territorial por país, en `PAISES.md`.
 
 - `index.html`: el juego completo en un solo archivo (se abre en cualquier navegador). Botón de la bandera: país (el idioma va con el país).
-- `admin.html`: panel de administración (prototipo): mercados (activar/ocultar/beta por país, hora de reinicio, mínimo de jugadores, RPM estimado), escaleras del día, penalizaciones, anuncios, entrenamiento, experimentos A/B por país y métricas por país. En el prototipo guarda la configuración en el navegador; en producción, en Supabase.
+- `admin.html`: panel de administración (prototipo): mercados (activar/ocultar/beta por país, hora de reinicio, puntos de la clasificación, RPM estimado), escaleras del día, penalizaciones, anuncios, entrenamiento, experimentos A/B por país y métricas por país. En el prototipo guarda la configuración en el navegador; en producción, en Supabase.
 - `plantilla.html`: el código fuente del juego; `index.html` se genera a partir de ella.
 - `generador/`: `idiomas.json` (configuración de cada idioma), `edicion.py` (configuración de cada edición), `generar.py` (escaleras de 120 días por edición a partir de un diccionario Hunspell y una lista de frecuencias; necesita `pip install spylls`), `validar.py` (validación automática), `semilla_sql.py` (escribe `supabase/semilla_<edición>.sql`) y `construir.py` (mete idiomas y países en `plantilla.html` → `index.html`, y la lista de países en `admin.html`).
 - `mercados/`: `catalogo.json` (investigación de ~50 países), `ajustes/XX.json` (lo que revisa una persona), `paises/XX.json` (ficha generada y validada) y `mercados.py`.
@@ -46,7 +46,7 @@ Decisión: se juega sin cuenta; al terminar la primera partida se ofrece registr
   - `pedir_pista(idx)`: suma la pista (+30 s) en el servidor.
   - `terminar(idx, pasos)`: comprueba cada paso (una letra, palabra del diccionario, sin repetir, llega al final) y calcula el tiempo con el reloj del servidor. Una sola partida por cuenta y día.
   - `guardar_perfil(usuario, cp)`: usuario único; el código postal solo cambia una vez cada 30 días.
-  - `clasificacion_provincias(fecha)`: mediana del tiempo total por provincia, con un mínimo de jugadores (15 por defecto). Solo cuentan cuentas con email confirmado que terminan las 3 escaleras.
+  - `clasificacion_provincias(fecha)`: (sustituida: ahora la clasificación de territorios es por puntos, ver `ARQUITECTURA.md`, E11). Solo cuentan cuentas con email confirmado que terminan las 3 escaleras.
   - `clasificacion_en_vivo(ccaa)`: la que ve la web. Clasificación de hoy de toda España o de una comunidad autónoma (tabla `provincias` con su CCAA). Se guarda una copia y se recalcula como mucho cada `ranking.refresco_min` minutos (configurable), para aguantar miles de consultas.
   - `clasificacion_jugadores(fecha, provincia)` y `victorias(desde, hasta, minimo, ccaa)` (máx. 2 meses por consulta) para el ranking individual y las victorias semanales y mensuales.
 - `supabase/migrations/20261218000000_internacional.sql`: convierte el esquema en multipaís (países, territorios, idiomas, partidas por país e idioma, antitrampas, métricas por país). Solo se puede aplicar con las tablas de partidas vacías (lo comprueba). Las funciones de arriba pasan a recibir país e idioma; ver `ARQUITECTURA.md`.
@@ -64,7 +64,7 @@ Decisión: se juega sin cuenta; al terminar la primera partida se ofrece registr
 
 Probado de extremo a extremo con supabase-js real contra un PostgreSQL local con las mismas migraciones (partida anónima, pista, registro, usuario repetido, confirmación, clasificaciones, eventos, salir, enlace mágico, EE. UU.).
 
-Pendiente antes de lanzar: revisar la lista de palabras a mano, confirmar las licencias de los datos, generar el calendario con una semilla fuera del repositorio (el repositorio es público y hoy cualquiera puede ver las soluciones), correo propio (SMTP) y la solicitud de H5 Games Ads.
+Pendiente antes de lanzar: protección contra cuentas falsas que suman puntos (tope de cuentas nuevas por dispositivo/día, avisos por picos de registros en un territorio); revisar la lista de palabras a mano, confirmar las licencias de los datos, generar el calendario con una semilla fuera del repositorio (el repositorio es público y hoy cualquiera puede ver las soluciones), correo propio (SMTP) y la solicitud de H5 Games Ads.
 
 ## Supabase
 
