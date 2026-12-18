@@ -57,7 +57,7 @@ const BASE = {
   escaleras: ['4-3','4-4','5-5'], penal_paso: 10, penal_pista: 30,
   anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
   entreno: { activo: true, requiere_diario: true, tipos: ['4-3','4-4','5-4','5-5'], modo: 'intervalo', cada_horas: 3, horarios: ['09:00','14:00','21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
-  ranking: { puntos_terminar: 50, puntos_rapidez: 50, refresco_min: 5 }
+  ranking: { puntos_completar: 40, puntos_tramos: [{ hasta_s: 60, puntos: 20 }, { hasta_s: 120, puntos: 10 }], puntos_resto: 5, refresco_min: 5 }
 };
 const MERCADOS = /*MERCADOS*/{"ES": {"estado": "activo", "idiomas": ["es"], "zona": "Europe/Madrid", "reinicio": "00:00", "unidad": {"es": ["provincia", "provincias"], "en": ["province", "provinces"]}, "n": 52}, "US": {"estado": "beta", "idiomas": ["en"], "zona": "America/New_York", "reinicio": "00:00", "unidad": {"es": ["estado", "estados"], "en": ["state", "states"]}, "n": 51}}/*FIN*/;
 const ESTADOS = { oculto: 'Oculto (nadie lo ve)', beta: 'Beta (visible, en pruebas)', activo: 'Activo' };
@@ -95,8 +95,12 @@ function pintar(){
       <button id="mas" ${c.escaleras.length>=5?'disabled':''}>+</button><button id="menos" ${c.escaleras.length<=1?'disabled':''}>−</button></div>
     ${num('penal_paso','Penalización por paso de más (s)',c.penal_paso,0,120)}
     ${num('penal_pista','Penalización por pista (s)',c.penal_pista,0,300)}
-    ${num('puntos_terminar','Clasificación por puntos: puntos por terminar el día',c.ranking.puntos_terminar,0,1000)}
-    ${num('puntos_rapidez','Puntos extra máximos por rapidez (el más rápido del país los suma todos)',c.ranking.puntos_rapidez,0,1000)}
+    ${num('puntos_completar','Puntos por completar las escaleras del día',c.ranking.puntos_completar,0,1000)}
+    ${num('t1_s','Tramo 1: escalera hecha en menos de (s)',c.ranking.puntos_tramos[0].hasta_s,1,3600)}
+    ${num('t1_p','Tramo 1: puntos',c.ranking.puntos_tramos[0].puntos,0,1000)}
+    ${num('t2_s','Tramo 2: escalera hecha en menos de (s)',c.ranking.puntos_tramos[1].hasta_s,1,3600)}
+    ${num('t2_p','Tramo 2: puntos',c.ranking.puntos_tramos[1].puntos,0,1000)}
+    ${num('puntos_resto','Puntos si la escalera se hace en más tiempo',c.ranking.puntos_resto,0,1000)}
     ${num('refresco_min','La clasificación en vivo se actualiza cada (min)',c.ranking.refresco_min,1,60)}
   </section>
   <section>
@@ -140,7 +144,7 @@ function pintar(){
 
 function leer(){
   const n = id => +$(id).value;
-  c.penal_paso = n('penal_paso'); c.penal_pista = n('penal_pista'); c.ranking = { puntos_terminar: n('puntos_terminar'), puntos_rapidez: n('puntos_rapidez'), refresco_min: n('refresco_min') };
+  c.penal_paso = n('penal_paso'); c.penal_pista = n('penal_pista'); c.ranking = { puntos_completar: n('puntos_completar'), puntos_tramos: [{ hasta_s: n('t1_s'), puntos: n('t1_p') }, { hasta_s: n('t2_s'), puntos: n('t2_p') }], puntos_resto: n('puntos_resto'), refresco_min: n('refresco_min') };
   mk = Object.fromEntries([...document.querySelectorAll('tr[data-p]')].map(f => {
     const p = f.dataset.p, m = MERCADOS[p], o = {}, rpm = f.querySelector('.m_rpm').value;
     if (f.querySelector('.m_est').value !== m.estado) o.estado = f.querySelector('.m_est').value;

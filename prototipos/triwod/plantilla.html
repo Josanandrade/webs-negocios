@@ -93,6 +93,8 @@ input[type=text]{width:100%;font:700 20px Rubik,sans-serif;padding:10px 12px;bor
 html,body,button,a,input,select,label,summary{touch-action:manipulation}
 button,.k{-webkit-user-select:none;user-select:none}
 .btn.terr{background:var(--ok);font-size:20px}
+.pts{text-align:center;font:800 22px Rubik,sans-serif;color:var(--ok);margin:10px 0 2px}.pos{text-align:center;font-weight:700;margin:4px 0 0}.pos:empty{display:none}
+.ambito{display:flex;gap:6px;margin:8px 0}.ambito button{flex:1;border:2px solid var(--ink);border-radius:99px;background:var(--card);color:var(--ink);font:700 14px Nunito,sans-serif;padding:6px}.ambito button.on{background:var(--ink);color:var(--bg)}
 .redes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .redes .btn{margin:0;min-height:48px;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
 .redes .ig{background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)}.redes .x{background:#000}.redes .fb{background:#1877f2}.redes .cp{background:var(--card);color:var(--ink)}
@@ -182,7 +184,7 @@ if (!URLP.has('local')) {
     const filas = ok(await aTiempo(cli.from('paises').select('codigo,estado,hora_reinicio')));
     SRV = { paises: Object.fromEntries(filas.map(x => [x.codigo, { estado: x.estado, reinicio: String(x.hora_reinicio).slice(0, 5) }])) };
     sb = cli;
-  } catch (e) { console.warn('La escalera: modo local (' + (e?.message || e) + ')'); }
+  } catch (e) { console.warn('Triwod: modo local (' + (e?.message || e) + ')'); }
 }
 
 // ---------- Mercado: país ----------
@@ -264,12 +266,16 @@ const T = {
     volver: 'Volver al reto de hoy', entrenoHecha: 'Escalera de entrenamiento completada',
     record: (n, m) => `🏅 Tu mejor marca en escaleras de ${n} letras y ${m} pasos.`, entrenos: 'entrenamientos', disp: 'disponibles', otra: 'Otra escalera',
     clasif: u => `Clasificación de ${u}`, ejemplo_: 'Ejemplo', datosInv: 'Datos inventados para ver cómo funcionará.',
-    ganaPuntos: (b, r) => `Cada partida suma puntos: ${b} por terminar y hasta ${r} más según tu rapidez. Cuantos más jugáis, más puntos: al final del día gana quien más sume.`, hoy: 'Hoy', semana: 'Semana', mes: 'Mes', jugadores: 'Jugadores',
-    todo: p => 'Todo ' + p, filtrar: g => 'Filtrar por ' + g, tJug: 'Jug.', tPts: 'Puntos', tVict: 'Victorias', tTiempo: 'Tiempo', tJugador: 'Jugador',
+    comoPuntua: (c, n, tramos, r) => `Cómo se puntúa: ${c} puntos por completar las ${n} escaleras y, por cada escalera, ${tramos.map(([s, p]) => `${p} si la haces en menos de ${s}`).join(', ')} y ${r} si tardas más. Tu provincia suma los puntos de todos sus jugadores: cuantos más jugáis, más opciones de ganar.`,
+    puntosPara: (p, x) => `+${p} puntos para ${x}`, sumarias: (p, x) => `Con tu cuenta sumarías ${p} puntos para ${x}`,
+    desglose: (c, l) => `${c} por completar · ${l.map(x => '+' + x).join(' · ')}`, ptsCorto: 'puntos',
+    posicion: (a, b, x, c, d, pa) => `Puesto ${a} de ${b} en ${x} · ${c} de ${d} en ${pa}`, serias: 'Con tu tiempo quedarías: ',
+    regla4: (c, m) => `Cada día sumas puntos para tu provincia: <b>${c} por completar</b> y hasta <b>${m} más</b> según lo rápido que hagas cada escalera.`, hoy: 'Hoy', semana: 'Semana', mes: 'Mes', jugadores: 'Jugadores',
+    todo: p => 'Todo ' + p, filtrar: g => 'Filtrar por ' + g, tJug: 'Jug.', tPts: 'Puntos', tPtsC: 'Pts', tVict: 'Victorias', tTiempo: 'Tiempo', tJugador: 'Jugador',
 
     actualizada: h => `Actualizada a las <b>${h}</b>`, seActualiza: 'Se actualiza en', nadaPeriodo: 'Aún no ha terminado ningún día de este periodo.',
     ningunaGano: (u, g) => `Ninguna ${u} de esta ${g} ha ganado aún.`, victoriasTxt: (u, ambito, h) => `Victorias = días en los que la ${u} quedó primera ${ambito}. Los días se cierran a las ${h}.`,
-    deSuGrupo: g => 'de su ' + g, dePais: p => 'de ' + p, tu: 'tú', jugadoresTxt: 'Clasificación individual de hoy. Solo cuentan las cuentas confirmadas, una partida por día.',
+    deSuGrupo: g => 'de su ' + g, dePais: p => 'de ' + p, tu: 'tú', jugadoresTxt: 'Clasificación individual de hoy por la suma de los tiempos de las escaleras. Solo cuentan las cuentas confirmadas, una partida por día.',
     internacional: 'Próximamente: competiciones entre países, con un reto común para todos.',
     terminaPrimero: 'Termina la escalera para ver la clasificación', volverBtn: 'Volver',
     cuentaOk: (t, terr, u) => `✅ Tu ${t} cuenta para <b>${terr}</b> como <b>@${u}</b>.`, enlace: e => ` Te hemos enviado un enlace a ${e} para confirmar la cuenta (simulado).`,
@@ -337,12 +343,16 @@ const T = {
     volver: 'Back to today’s ladder', entrenoHecha: 'Practice ladder done',
     record: (n, m) => `🏅 Your best time for ${n}-letter, ${m}-step ladders.`, entrenos: 'practice games', disp: 'available', otra: 'Another ladder',
     clasif: u => `${u[0].toUpperCase() + u.slice(1)} rankings`, ejemplo_: 'Sample', datosInv: 'Made-up data to show how it will work.',
-    ganaPuntos: (b, r) => `Every game adds points: ${b} for finishing and up to ${r} more for speed. The more of you play, the more points: whoever adds the most by the end of the day wins.`, hoy: 'Today', semana: 'Week', mes: 'Month', jugadores: 'Players',
-    todo: p => 'All of ' + p, filtrar: g => 'Filter by ' + g, tJug: 'Players', tPts: 'Points', tVict: 'Wins', tTiempo: 'Time', tJugador: 'Player',
+    comoPuntua: (c, n, tramos, r) => `Scoring: ${c} points for completing the ${n} ladders and, for each ladder, ${tramos.map(([s, p]) => `${p} if you do it in under ${s}`).join(', ')} and ${r} if it takes longer. Your state adds up the points of all its players: the more of you play, the better your chances.`,
+    puntosPara: (p, x) => `+${p} points for ${x}`, sumarias: (p, x) => `With an account you’d add ${p} points for ${x}`,
+    desglose: (c, l) => `${c} for completing · ${l.map(x => '+' + x).join(' · ')}`, ptsCorto: 'points',
+    posicion: (a, b, x, c, d, pa) => `#${a} of ${b} in ${x} · #${c} of ${d} in ${pa}`, serias: 'Your time would place you: ',
+    regla4: (c, m) => `Every day you score points for your state: <b>${c} for completing</b> and up to <b>${m} more</b> depending on how fast you do each ladder.`, hoy: 'Today', semana: 'Week', mes: 'Month', jugadores: 'Players',
+    todo: p => 'All of ' + p, filtrar: g => 'Filter by ' + g, tJug: 'Players', tPts: 'Points', tPtsC: 'Pts', tVict: 'Wins', tTiempo: 'Time', tJugador: 'Player',
 
     actualizada: h => `Updated at <b>${h}</b>`, seActualiza: 'Next update in', nadaPeriodo: 'No day in this period has finished yet.',
     ningunaGano: (u, g) => `No ${u} in this ${g} has won yet.`, victoriasTxt: (u, ambito, h) => `Wins = days the ${u} finished first ${ambito}. Days close at ${h}.`,
-    deSuGrupo: g => 'in its ' + g, dePais: p => 'in ' + p, tu: 'you', jugadoresTxt: 'Today’s individual rankings. Only confirmed accounts count, one game per day.',
+    deSuGrupo: g => 'in its ' + g, dePais: p => 'in ' + p, tu: 'you', jugadoresTxt: 'Today’s individual rankings by the sum of your ladder times. Only confirmed accounts count, one game per day.',
     internacional: 'Coming soon: competitions between countries, with one shared puzzle for everyone.',
     terminaPrimero: 'Finish the ladder to see the rankings', volverBtn: 'Back',
     cuentaOk: (t, terr, u) => `✅ Your ${t} counts for <b>${terr}</b> as <b>@${u}</b>.`, enlace: e => ` We sent a link to ${e} to confirm your account (simulated).`,
@@ -379,7 +389,7 @@ const CFG_BASE = {
   anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
   entreno: { activo: true, requiere_diario: true, tipos: ['4-3', '4-4', '5-4', '5-5'], modo: 'intervalo', cada_horas: 3,
              horarios: ['09:00', '14:00', '21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
-  ranking: { puntos_terminar: 50, puntos_rapidez: 50, refresco_min: 5 },
+  ranking: { puntos_completar: 40, puntos_tramos: [{ hasta_s: 60, puntos: 20 }, { hasta_s: 120, puntos: 10 }], puntos_resto: 5, refresco_min: 5 },
   antitrampas: { ms_min_paso: 1200, dias_cambio_territorio: 30 }
 };
 const ID = store.get('triwod-id', null) || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); store.set('triwod-id', v); return v; })();
@@ -390,7 +400,7 @@ if (sb) {
     const [c, u, pf] = await aTiempo(Promise.all([sb.rpc('config_para', { p_pais: P }), sb.auth.getUser(),
       sb.from('perfiles').select('usuario,pais,territorio,cp,idioma,creado').maybeSingle()]));
     SRV.config = ok(c); SRV.usuario = ok(u).user; SRV.perfil = ok(pf);
-  } catch (e) { console.warn('La escalera: modo local (' + (e?.message || e) + ')'); sb = null; }
+  } catch (e) { console.warn('Triwod: modo local (' + (e?.message || e) + ')'); sb = null; }
 }
 function cargarConfig(){
   if (sb) { const { variantes, dia, proximo_reinicio, ...c } = SRV.config; return { c: fundir(CFG_BASE, c), asign: variantes || {} }; }
@@ -571,6 +581,7 @@ function pIntro(){
       <li><span class="dot">1</span><div>${esc(t.regla1)}<div class="ex">${t.ejemplo.map(w => `<span>${esc(w)}</span>`).join('<i>→</i>')}</div></div></li>
       <li><span class="dot">2</span><div>${t.regla2(PEN_PASO, PEN_PISTA)}</div></li>
       <li><span class="dot">3</span><div>${t.regla3}</div></li>
+      <li><span class="dot">4</span><div>${t.regla4(CFG.ranking.puntos_completar, RS().length * Math.max(...CFG.ranking.puntos_tramos.map(x => x.puntos), CFG.ranking.puntos_resto))}</div></li>
     </ul>
     ${deOtro ? `<div class="ok-box">${t.cuentaOtroPais(esc(nombrePais(cuenta.pais)))}</div>` : otro ? `<div class="ok-box">${t.yaOficial(esc(nombrePais(otro)))}</div>` : ''}
     ${cuentaAqui() ? `<div class="ok-box">${t.juegasComo(esc(cuenta.usuario), esc(nombreTerr(cuenta.territorio)))}</div>` : campoTerr('cp', POR_PREFIJO ? perfil.cp : perfil.territorio)}
@@ -672,6 +683,12 @@ function perfilFin(){
   perfil.racha = perfil.ultimo === ay ? perfil.racha + 1 : 1; perfil.jugadas++; perfil.ultimo = hoy;
   store.set('triwod-perfil-' + P, perfil);
 }
+// Puntos del día (igual que puntos_escalera en el servidor): por completar + por cada escalera según su tiempo.
+const puntosEscalera = ms => { const tr = [...CFG.ranking.puntos_tramos].sort((a, b) => a.hasta_s - b.hasta_s).find(x => ms < x.hasta_s * 1000); return tr ? tr.puntos : CFG.ranking.puntos_resto; };
+const tiempoEsc = i => stDia.esc[i].srv ? stDia.esc[i].srv.ms + stDia.esc[i].srv.penal_ms : transcurrido(i) + penal(i);
+function misPuntos(){ const l = RS().map((_, i) => puntosEscalera(tiempoEsc(i))); return { total: CFG.ranking.puntos_completar + l.reduce((a, b) => a + b, 0), lista: l }; }
+const minutos = s => s % 60 ? fmt(s * 1000) : (s / 60) + '′';
+const textoPuntua = () => t.comoPuntua(CFG.ranking.puntos_completar, RS().length, [...CFG.ranking.puntos_tramos].sort((a, b) => a.hasta_s - b.hasta_s).map(x => [minutos(x.hasta_s), x.puntos]), CFG.ranking.puntos_resto);
 // Puesto de mi territorio en la clasificación de hoy de todo el país (para animar a traer a más gente).
 function situacion(d = rk.datos){
   const terr = miTerr(), x = nombreTerr(terr); if (!x || !d) return null;
@@ -685,7 +702,7 @@ function textoCompartir(){
   const filas = RS().map((r,i) => `${em[i]} ${t.pasosCorto(st.esc[i].pasos.length, r.minimo)} · ${fmt(transcurrido(i)+penal(i))}${st.esc[i].pistas?' · 💡'+st.esc[i].pistas:''}`).join('\n');
   // El puesto solo se comparte si es real (con servidor); en modo local la clasificación es de ejemplo.
   const sit = sb ? situacion() : null, x = nombreTerr(miTerr());
-  return t.compartir(NUM, fmt(totalMostrado()), filas, x) + (sit ? '\n' + sit.texto : '') + (x ? '\n' + t.traeGente(x, sit?.pos === 1) : '');
+  return t.compartir(NUM, fmt(totalMostrado()), filas, x) + '\n⭐ ' + misPuntos().total + ' ' + t.ptsCorto + (sit ? '\n' + sit.texto : '') + (x ? '\n' + t.traeGente(x, sit?.pos === 1) : '');
 }
 function pFin(){
   // Lo primero: el tiempo en grande y, si aún no cuenta, la llamada a jugar por su territorio (lleva al registro).
@@ -697,6 +714,9 @@ function pFin(){
     <h2 style="text-align:center">${esc(t.hechas)}</h2>
     <div class="total xl" id="total">${fmt(totalMostrado())}</div>
     <p class="sub">${esc(t.totalPen)}</p>
+    ${ofi ? `<p class="pts">${esc(cuentaAqui() ? t.puntosPara(misPuntos().total, terr) : t.sumarias(misPuntos().total, terr))}</p>
+    <p class="hint" style="text-align:center;margin-top:0">${esc(t.desglose(CFG.ranking.puntos_completar, misPuntos().lista))}</p>
+    <p class="pos" id="pos"></p>` : ''}
     ${llamada}
     <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}${st.esc[i].pistas?' · '+esc(t.pistaN(st.esc[i].pistas)):''}</small></div>`).join('')}</div>
     <div class="stats"><div><b>${perfil.jugadas}</b><span>${esc(t.diasJugados)}</span></div><div><b>${perfil.racha}</b><span>${esc(t.racha)}</span></div><div><b id="next">--:--</b><span>${esc(t.proxima)}</span></div></div>
@@ -710,10 +730,19 @@ function pFin(){
   <div class="card" style="margin-top:16px" id="rkCard">${tarjetaRanking()}</div>
   `;
   if ($('porTerr')) $('porTerr').onclick = () => { pRegistro(); scrollTo(0, 0); };
+  pintarPosicion();
   enlazarCuenta(); enlazarEntreno(); enlazarRanking(); enlazarCompartir();
   const upd = () => { const s = segHastaReinicio(); const el = $('next'); if (el) el.textContent = Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60)); };
   const updE = () => { const el = $('recarga'); if (el) el.textContent = textoRecarga(); };
   upd(); updE(); tick = setInterval(() => { upd(); updE(); refrescarRanking(); if ($('entrenar') && $('entrenar').disabled && ent.cargas > 0) { $('tent').outerHTML = tarjetaEntreno(); enlazarEntreno(); } }, 1000);
+}
+// Puesto de hoy en mi territorio y en mi país (solo con servidor: es real). Sin cuenta, dice dónde quedaría.
+function pintarPosicion(){
+  if (!sb || st.oficial === false) return;
+  cola.then(() => sb.rpc('mi_posicion', { p_pais: P, p_idioma: L, p_territorio: miTerr() || null })).then(r => {
+    const x = r.data, el = $('pos'); if (!x || !el) return;
+    el.textContent = (x.cuenta ? '' : t.serias) + t.posicion(x.terr_puesto, x.terr_de, nombreTerr(x.territorio), x.pais_puesto, x.pais_de, nombrePais(P));
+  });
 }
 // Registro en su propia pantalla (se llega desde «Juega por ...»).
 function pRegistro(){
@@ -739,7 +768,7 @@ async function imagenResultado(){
   caja(80, 470, W - 160, 1170, 48, '#fffdf5', INK);
   g.fillStyle = INK; g.font = '800 56px Rubik'; g.fillText(t.num(NUM), W / 2, 570);
   g.font = '800 230px Rubik'; g.fillText(fmt(totalMostrado()), W / 2, 760);
-  g.fillStyle = '#4a4670'; g.font = '700 42px Nunito'; g.fillText(t.tiempoImg, W / 2, 900);
+  g.fillStyle = '#4a4670'; g.font = '700 42px Nunito'; g.fillText(t.tiempoImg + ' · ⭐ ' + misPuntos().total + ' ' + t.ptsCorto, W / 2, 900);
   RS().forEach((r, i) => { const y = 1030 + i * 150, e = st.esc[i];
     caja(150, y - 60, W - 300, 120, 28, i % 2 ? '#fff6d6' : '#ffe98f');
     g.fillStyle = INK; g.textAlign = 'left'; g.font = '800 64px Rubik'; g.fillText(String(i + 1), 200, y);
@@ -899,7 +928,7 @@ function pFinEnt(){
 // rpc('clasificacion_jugadores', ...). El servidor guarda una copia por país e idioma y la recalcula como mucho cada
 // ranking.refresco_min minutos. En el prototipo los datos son INVENTADOS.
 const REFRESCO_MS = (CFG.ranking.refresco_min || 5) * 60e3;
-let rk = { vista: 'hoy', grupo: '', datos: null, calculada: 0 };
+let rk = { vista: 'hoy', grupo: '', ambito: '', datos: null, calculada: 0 };
 const grupoDe = c => TERR[c]?.g || '';
 function datosEjemplo(){
   // Simula lo que devolvería el servidor: cambia en cada refresco y crece a lo largo del día.
@@ -917,11 +946,11 @@ function victoriasEjemplo(dias, grupo){
   for (let k = 1; k <= dias; k++) { const r = azar('v' + P + k + hoy.slice(0, 7) + grupo); const cods = PAIS.territorios.filter(x => !grupo || x.g === grupo).map(x => x.c); const c = cods[Math.floor(Math.pow(r(), 1.8) * cods.length)]; cnt[c] = (cnt[c] || 0) + 1; }
   return Object.entries(cnt).map(([c, v]) => ({ territorio: c, nombre: nombreTerr(c), grupo: grupoDe(c), victorias: v })).sort((a, b) => b.victorias - a.victorias);
 }
-function jugadoresEjemplo(grupo){
+function jugadoresEjemplo(terr){
   const r = azar('j' + P + hoy), nombres = L === 'es' ? ['lucia', 'mario', 'ana_g', 'pepe', 'carmen', 'javi', 'nuria', 'alex', 'sara', 'dani'] : ['sam', 'jo', 'mia', 'ben', 'ella', 'max', 'zoe', 'leo', 'ava', 'kai'];
-  const lista = PAIS.territorios.filter(x => !grupo || x.g === grupo);
-  const filas = [...Array(25)].map((_, i) => { const x = lista[Math.floor(r() * lista.length)]; return { usuario: nombres[i % 10] + '_' + x.c.toLowerCase() + (i > 9 ? i : ''), territorio: x.c, total_ms: Math.round((95 + i * 4 + r() * 6) * 1000) }; });
-  if (st.fase === 'fin' && modo === 'diario' && st.oficial !== false && (!grupo || grupoDe(miTerr()) === grupo)) filas.push({ usuario: cuentaAqui() ? cuenta.usuario : t.tu, territorio: miTerr(), total_ms: total(), yo: true });
+  const lista = PAIS.territorios.filter(x => !terr || x.c === terr);
+  const filas = [...Array(25)].map((_, i) => { const x = lista[Math.floor(r() * lista.length)]; const ms = Math.round((95 + i * 4 + r() * 6) * 1000); return { usuario: nombres[i % 10] + '_' + x.c.toLowerCase() + (i > 9 ? i : ''), territorio: x.c, total_ms: ms, puntos: CFG.ranking.puntos_completar + 3 * puntosEscalera(ms / 3) }; });
+  if (st.fase === 'fin' && modo === 'diario' && st.oficial !== false && (!terr || miTerr() === terr)) filas.push({ usuario: cuentaAqui() ? cuenta.usuario : t.tu, territorio: miTerr(), total_ms: total(), puntos: misPuntos().total, yo: true });
   return filas.sort((a, b) => a.total_ms - b.total_ms);
 }
 // Con servidor: la clasificación de territorios llega de clasificacion_en_vivo (copia que el servidor recalcula cada
@@ -957,9 +986,9 @@ function refrescarRanking(forzar){
 function tarjetaRanking(){
   const mia = grupoDe(miTerr());
   return `<h2>${esc(t.clasif(UNI[1]))}${sb ? '' : ` <span class="tag">${esc(t.ejemplo_)}</span>`}</h2>
-    <p class="hint" style="margin-top:2px">${sb ? '' : esc(t.datosInv) + ' '}${esc(t.ganaPuntos(CFG.ranking.puntos_terminar ?? 50, CFG.ranking.puntos_rapidez ?? 50))}</p>
+    <p class="hint" style="margin-top:2px">${sb ? '' : esc(t.datosInv) + ' '}${esc(textoPuntua())}</p>
     <div class="tabs" role="tablist">${[['hoy',t.hoy],['semana',t.semana],['mes',t.mes],['jugadores',t.jugadores]].map(([v,x])=>`<button data-v="${v}" class="${rk.vista===v?'on':''}" role="tab">${esc(x)}</button>`).join('')}</div>
-    ${GRU ? `<div class="rk-sel"><select id="rkGrupo" aria-label="${esc(t.filtrar(GRU[0]))}"><option value="">${bandera(P)} ${esc(t.todo(nombrePais(P)))}</option>${LISTA_GRUPOS.map(g=>`<option value="${esc(g)}" ${rk.grupo===g?'selected':''}>${esc(NOMBRE_GRUPO(g))}</option>`).join('')}</select>
+    ${GRU && rk.vista !== 'jugadores' ? `<div class="rk-sel"><select id="rkGrupo" aria-label="${esc(t.filtrar(GRU[0]))}"><option value="">${bandera(P)} ${esc(t.todo(nombrePais(P)))}</option>${LISTA_GRUPOS.map(g=>`<option value="${esc(g)}" ${rk.grupo===g?'selected':''}>${esc(NOMBRE_GRUPO(g))}</option>`).join('')}</select>
     ${mia && rk.grupo !== mia ? `<button class="btn sec" id="rkMia" style="width:auto;min-height:0;margin:0;padding:6px 10px;font-size:14px;box-shadow:none">${esc(GRU[2])}</button>` : ''}</div>` : ''}
     <div id="rkTabla"></div>
     <p class="hint">${esc(t.internacional)}</p>`;
@@ -980,17 +1009,22 @@ function pintarRanking(){
       + (filas.length ? '' : `<p class="hint">${esc(t.sinTiempos)}</p>`) + `<table><tr><th>#</th><th>${esc(UNI[0][0].toUpperCase() + UNI[0].slice(1))}</th><th>${esc(t.tJug)}</th><th>${esc(t.tPts)}</th></tr>${filas.map(f=>fila(f, ++pos)).join('')}</table>
       <div class="vivo"><span><span class="dot-vivo"></span>${t.actualizada(new Date(d.calculada).toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'}))}</span><span>${esc(t.seActualiza)} <b id="rkProx">–</b></span></div>`;
   } else if (rk.vista === 'jugadores') {
+    // Mi provincia / todo el país (por la suma de los tiempos).
+    const mt = miTerr(); if (rk.ambito === '' ) rk.ambito = mt || 'pais';
+    const amb = rk.ambito === 'pais' ? '' : rk.ambito;
+    const botones = `<div class="ambito">${mt ? `<button data-a="${esc(mt)}" class="${amb ? 'on' : ''}">${esc(nombreTerr(mt))}</button>` : ''}<button data-a="pais" class="${amb ? '' : 'on'}">${bandera(P)} ${esc(nombrePais(P))}</button></div>`;
     let filas;
     if (sb) {
-      const x = deServidor('jugadores', 'clasificacion_jugadores', { p_pais: P, p_idioma: L, p_fecha: hoy, p_territorio: null, p_limite: 100 });
-      if (!x) { tb.innerHTML = cargando; return; }
-      filas = x.filter(f => !rk.grupo || grupoDe(f.territorio) === rk.grupo).map(f => ({ ...f, yo: !!cuenta && f.usuario === cuenta.usuario }));
-      if (!filas.length) { tb.innerHTML = `<p class="hint">${esc(t.sinTiempos)}</p>`; return; }
-    } else filas = jugadoresEjemplo(rk.grupo);
+      const x = deServidor('jugadores:' + amb, 'clasificacion_jugadores', { p_pais: P, p_idioma: L, p_fecha: hoy, p_territorio: amb || null, p_limite: 100 });
+      if (!x) { tb.innerHTML = botones + cargando; return; }
+      filas = x.map(f => ({ ...f, yo: !!cuenta && f.usuario === cuenta.usuario }));
+      if (!filas.length) { tb.innerHTML = botones + `<p class="hint">${esc(t.sinTiempos)}</p>`; enlazarAmbito(); return; }
+    } else filas = jugadoresEjemplo(amb);
     let ultimo = 0;
     const visibles = filas.filter((f, i) => i < 10 || f.yo);
-    tb.innerHTML = `<table><tr><th>#</th><th>${esc(t.tJugador)}</th><th>${esc(t.tTiempo)}</th></tr>${visibles.map(f => { const i = filas.indexOf(f); const salto = i > ultimo + 1 && f.yo ? '<tr><td colspan="3">…</td></tr>' : ''; ultimo = i; return salto + `<tr class="${f.yo?'me':''}"><td>${i+1}</td><td>@${esc(f.usuario)}<br><small>${esc(nombreTerr(f.territorio))}</small></td><td>${fmt(f.total_ms)}</td></tr>`; }).join('')}</table>
+    tb.innerHTML = botones + `<table><tr><th>#</th><th>${esc(t.tJugador)}</th><th>${esc(t.tTiempo)}</th><th>${esc(t.tPtsC)}</th></tr>${visibles.map(f => { const i = filas.indexOf(f); const salto = i > ultimo + 1 && f.yo ? '<tr><td colspan="4">…</td></tr>' : ''; ultimo = i; return salto + `<tr class="${f.yo?'me':''}"><td>${i+1}</td><td>@${esc(f.usuario)}<br><small>${esc(nombreTerr(f.territorio))}</small></td><td>${fmt(f.total_ms)}</td><td>${f.puntos ?? ''}</td></tr>`; }).join('')}</table>
       <p class="hint">${esc(t.jugadoresTxt)}</p>`;
+    enlazarAmbito();
   } else {
     const dias = rk.vista === 'semana' ? (new Date(hoy + 'T00:00:00Z').getUTCDay() + 6) % 7 : +hoy.slice(8) - 1;   // días ya cerrados del periodo
     let v;
@@ -1005,6 +1039,7 @@ function pintarRanking(){
   }
   refrescarRanking();
 }
+function enlazarAmbito(){ document.querySelectorAll('.ambito button').forEach(b => b.onclick = () => { rk.ambito = b.dataset.a; pintarRanking(); }); }
 function enlazarRanking(){
   const c = $('rkCard'); if (!c) return;
   c.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { rk.vista = b.dataset.v; c.innerHTML = tarjetaRanking(); enlazarRanking(); });
