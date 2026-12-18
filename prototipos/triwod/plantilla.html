@@ -6,6 +6,14 @@
 <title>Triwod</title>
 <meta name="claude:search" content="Prototipo de juego diario de palabras multipaís y multiidioma (español e inglés; España y Estados Unidos): escaleras en las que se cambia una letra en cada paso para pasar de una palabra a otra, contrarreloj, con clasificaciones por provincia o estado. Selector de país e idioma, teclado en pantalla, pistas, pausa publicitaria simulada y resultado para compartir. Parecido a un juego de palabras diario tipo escalera de Lewis Carroll.">
 <meta name="description" content="Tres escaleras de palabras cada día. Cambia una letra en cada paso y llega a la palabra final en el menor tiempo. Juega por tu provincia o tu estado.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Triwod">
+<meta property="og:url" content="https://www.triwod.com/">
+<meta property="og:title" content="Triwod · Tres palabras del día">
+<meta property="og:description" content="Tres palabras. Un día. Un campeón. Cambia una letra en cada paso y juega por tu provincia.">
+<meta property="og:image" content="https://www.triwod.com/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -81,6 +89,14 @@ input[type=text]{width:100%;font:700 20px Rubik,sans-serif;padding:10px 12px;bor
 .res b{display:block;font:800 20px Rubik,sans-serif}
 .res small{font-size:12px;color:var(--mute);display:block}
 .total{font:800 52px/1 Rubik,sans-serif;text-align:center;margin:6px 0}
+.total.xl{font-size:clamp(64px,22vw,96px);margin:10px 0 2px;letter-spacing:-2px}
+html,body,button,a,input,select,label,summary{touch-action:manipulation}
+button,.k{-webkit-user-select:none;user-select:none}
+.btn.terr{background:var(--ok);font-size:20px}
+.redes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.redes .btn{margin:0;min-height:48px;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
+.redes .ig{background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)}.redes .x{background:#000}.redes .fb{background:#1877f2}.redes .cp{background:var(--card);color:var(--ink)}
+h3{font:800 18px Rubik,sans-serif;margin:16px 0 0}
 .sub{text-align:center;color:var(--mute);font-weight:700}
 pre.share{white-space:pre-wrap;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:10px;font:600 14px/1.4 ui-monospace,monospace;margin:10px 0 0}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
@@ -228,7 +244,11 @@ const T = {
     noDic: w => w + ' no está en el diccionario', usada: 'Esa palabra ya la has usado', bien: '¡Bien! Sigue subiendo',
     completada: i => `¡Escalera ${i} completada!`, pasos: (n, m) => `${n} pasos (mínimo ${m})`, pausa: 'Pausa publicitaria',
     pausaTxt: 'Aquí irá un anuncio corto de Google. El cronómetro está parado.', siguiente: 'Siguiente escalera',
-    compartir: (n, t, filas, terr) => `Triwod nº ${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJuego por ' + terr : ''}\ntriwod.com`,
+    compartir: (n, t, filas, terr) => `Triwod nº ${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJuego por ' + terr : ''}`,
+    reto: '¿Me superas? Juega aquí:', compartirTit: 'Comparte tu tiempo', copiaTxt: 'Texto copiado: pégalo en tu publicación.',
+    igTxt: 'Imagen descargada: súbela a tu historia de Instagram y añade el sticker de enlace con triwod.com.',
+    jugarPor: x => '🏆 Juega por ' + x, jugarPorTxt: u => `Suma tu tiempo a la clasificación de cada ${u} y ayuda a la tuya a ganar hoy.`,
+    tiempoImg: 'tiempo total', pasosImg: 'pasos',
     pasosCorto: (n, m) => `${n}/${m} pasos`,
     hechas: '¡Escaleras de hoy completadas!', totalPen: 'tiempo total con penalizaciones', pistaN: n => n + ' pista' + (n>1?'s':''),
     diasJugados: 'días jugados', racha: 'racha', proxima: 'próxima escalera', copiar: 'Copiar resultado', copiado: '¡Copiado!', selecciona: 'Selecciona y copia el texto',
@@ -294,7 +314,11 @@ const T = {
     noDic: w => w + ' isn’t in the dictionary', usada: 'You already used that word', bien: 'Nice! Keep climbing',
     completada: i => `Ladder ${i} done!`, pasos: (n, m) => `${n} steps (minimum ${m})`, pausa: 'Ad break',
     pausaTxt: 'A short Google ad will go here. The clock is stopped.', siguiente: 'Next ladder',
-    compartir: (n, t, filas, terr) => `Triwod #${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nPlaying for ' + terr : ''}\ntriwod.com`,
+    compartir: (n, t, filas, terr) => `Triwod #${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nPlaying for ' + terr : ''}`,
+    reto: 'Can you beat me? Play here:', compartirTit: 'Share your time', copiaTxt: 'Text copied: paste it into your post.',
+    igTxt: 'Image downloaded: add it to your Instagram story and use the link sticker with triwod.com.',
+    jugarPor: x => '🏆 Play for ' + x, jugarPorTxt: u => `Add your time to the ${u} rankings and help yours win today.`,
+    tiempoImg: 'total time', pasosImg: 'steps',
     pasosCorto: (n, m) => `${n}/${m} steps`,
     hechas: 'Today’s ladders done!', totalPen: 'total time with penalties', pistaN: n => n + ' hint' + (n>1?'s':''),
     diasJugados: 'days played', racha: 'streak', proxima: 'next ladder', copiar: 'Copy result', copiado: 'Copied!', selecciona: 'Select and copy the text',
@@ -433,7 +457,6 @@ if (sb) {   // con servidor, la cuenta es la del perfil (y el email el de la ses
 }
 else if (cuenta && !cuenta.pais) { cuenta.pais = 'ES'; cuenta.territorio = terrDeCp(cuenta.cp, DATOS.paises.ES) || ''; store.set('triwod-cuenta', cuenta); }
 const cuentaAqui = () => cuenta && cuenta.pais === P;
-let regOculto = false;
 let stDia = store.get(KEY, null) || { fase:'intro', i:0, idioma: L, retos: DIA.retos, esc: DIA.retos.map(()=>({pasos:[], ms:0, pistas:0, hecho:false})), desde:null, adFin:null };
 let tecleo = '', msg = '', msgErr = false, tick = null;
 let st = stDia;
@@ -649,25 +672,89 @@ function textoCompartir(){
   return t.compartir(NUM, fmt(totalMostrado()), filas, nombreTerr(miTerr()));
 }
 function pFin(){
+  // Lo primero: el tiempo en grande y, si aún no cuenta, la llamada a jugar por su territorio (lleva al registro).
+  const ofi = st.oficial !== false, terr = nombreTerr(miTerr()) || t.tuTerr(UNI[0]);
+  const llamada = ofi && !cuentaAqui()
+    ? `<button class="btn terr" id="porTerr">${esc(t.jugarPor(terr))}</button><p class="hint" style="text-align:center">${esc(t.jugarPorTxt(UNI[0]))}</p>`
+    : tarjetaCuenta(true);
   $('main').innerHTML = `<div class="card">
-    <h2>${esc(t.hechas)}</h2>
-    <div class="total" id="total">${fmt(totalMostrado())}</div>
+    <h2 style="text-align:center">${esc(t.hechas)}</h2>
+    <div class="total xl" id="total">${fmt(totalMostrado())}</div>
     <p class="sub">${esc(t.totalPen)}</p>
+    ${llamada}
     <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}${st.esc[i].pistas?' · '+esc(t.pistaN(st.esc[i].pistas)):''}</small></div>`).join('')}</div>
     <div class="stats"><div><b>${perfil.jugadas}</b><span>${esc(t.diasJugados)}</span></div><div><b>${perfil.racha}</b><span>${esc(t.racha)}</span></div><div><b id="next">--:--</b><span>${esc(t.proxima)}</span></div></div>
+    <h3>${esc(t.compartirTit)}</h3>
     <pre class="share" id="share">${esc(textoCompartir())}</pre>
-    <button class="btn" id="copiar">${esc(t.copiar)}</button>
+    <div class="redes"><button class="btn ig" id="shIg">Instagram</button><button class="btn x" id="shX">X</button><button class="btn fb" id="shFb">Facebook</button><button class="btn cp" id="copiar">${esc(t.copiar)}</button></div>
+    <p class="hint" id="shInfo" role="status"></p>
     <details style="margin-top:12px"><summary><b>${esc(t.soluciones)}</b></summary>${RS().map(r=>`<p class="ex">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
   </div>
   ${tarjetaEntreno()}
-  ${tarjetaCuenta()}
   <div class="card" style="margin-top:16px" id="rkCard">${tarjetaRanking()}</div>
   `;
-  enlazarCuenta(); enlazarEntreno(); enlazarRanking();
-  $('copiar').addEventListener('click', async () => { const x = textoCompartir(); registrar('compartir', {}); try { await navigator.clipboard.writeText(x); $('copiar').textContent = t.copiado; } catch(e) { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($('share')); sel.removeAllRanges(); sel.addRange(rg); $('copiar').textContent = t.selecciona; } });
+  if ($('porTerr')) $('porTerr').onclick = () => { pRegistro(); scrollTo(0, 0); };
+  enlazarCuenta(); enlazarEntreno(); enlazarRanking(); enlazarCompartir();
   const upd = () => { const s = segHastaReinicio(); const el = $('next'); if (el) el.textContent = Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60)); };
   const updE = () => { const el = $('recarga'); if (el) el.textContent = textoRecarga(); };
   upd(); updE(); tick = setInterval(() => { upd(); updE(); refrescarRanking(); if ($('entrenar') && $('entrenar').disabled && ent.cargas > 0) { $('tent').outerHTML = tarjetaEntreno(); enlazarEntreno(); } }, 1000);
+}
+// Registro en su propia pantalla (se llega desde «Juega por ...»).
+function pRegistro(){
+  clearInterval(tick);
+  $('main').innerHTML = tarjetaCuenta();
+  enlazarCuenta();
+}
+
+// ---------- Compartir: solo tiempos y pasos de cada escalera, nunca las palabras ----------
+const WEB = 'https://www.triwod.com/';
+function infoCompartir(x){ const el = $('shInfo'); if (el) el.textContent = x; }
+async function copiarTexto(x){ try { await navigator.clipboard.writeText(x); return true; } catch(e) { return false; } }
+const abrir = u => window.open(u, '_blank', 'noopener,width=600,height=560');
+// Imagen 1080×1920 (historia de Instagram) con el resultado.
+async function imagenResultado(){
+  try { await Promise.all(['800 200px Rubik', '700 40px Nunito'].map(f => document.fonts.load(f))); } catch(e) {}
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), INK = '#17153b', VERDE = '#1e9e6a';
+  g.fillStyle = '#ffd23f'; g.fillRect(0, 0, W, H);
+  const caja = (x, y, w, h, r, fondo, borde) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fondo; g.fill(); if (borde) { g.lineWidth = 8; g.strokeStyle = borde; g.stroke(); } };
+  [...'TRIWOD'].forEach((l, k) => { const x = 120 + k * 145; caja(x, 170, 125, 140, 24, k < 3 ? VERDE : INK); g.fillStyle = k < 3 ? '#fff' : '#ffd23f'; g.font = '800 84px Rubik'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(l, x + 62, 244); });
+  g.fillStyle = INK; g.font = '700 46px Nunito'; g.fillText(t.marca.split(' · ')[1] || '', W / 2, 380);
+  caja(80, 470, W - 160, 1170, 48, '#fffdf5', INK);
+  g.fillStyle = INK; g.font = '800 56px Rubik'; g.fillText(t.num(NUM), W / 2, 570);
+  g.font = '800 230px Rubik'; g.fillText(fmt(totalMostrado()), W / 2, 760);
+  g.fillStyle = '#4a4670'; g.font = '700 42px Nunito'; g.fillText(t.tiempoImg, W / 2, 900);
+  RS().forEach((r, i) => { const y = 1030 + i * 150, e = st.esc[i];
+    caja(150, y - 60, W - 300, 120, 28, i % 2 ? '#fff6d6' : '#ffe98f');
+    g.fillStyle = INK; g.textAlign = 'left'; g.font = '800 64px Rubik'; g.fillText(String(i + 1), 200, y);
+    g.font = '700 44px Nunito'; g.fillText(e.pasos.length + '/' + r.minimo + ' ' + t.pasosImg + (e.pistas ? ' · 💡' + e.pistas : ''), 290, y);
+    g.textAlign = 'right'; g.font = '800 64px Rubik'; g.fillText(fmt(transcurrido(i) + penal(i)), W - 200, y); g.textAlign = 'center'; });
+  const terr = nombreTerr(miTerr());
+  if (terr) { g.fillStyle = VERDE; g.font = '800 50px Rubik'; g.fillText((L === 'es' ? 'Juego por ' : 'Playing for ') + terr, W / 2, 1540); }
+  g.fillStyle = INK; g.font = '800 64px Rubik'; g.fillText('triwod.com', W / 2, 1760);
+  g.font = '700 40px Nunito'; g.fillText(t.eslogan, W / 2, 1840);
+  return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
+function enlazarCompartir(){
+  const texto = () => textoCompartir() + '\n' + t.reto;
+  $('shX').onclick = () => { registrar('compartir', { red: 'x' }); abrir('https://x.com/intent/post?text=' + encodeURIComponent(texto()) + '&url=' + encodeURIComponent(WEB)); };
+  $('shFb').onclick = async () => {   // Facebook no deja precargar texto: se copia para pegarlo
+    registrar('compartir', { red: 'facebook' }); if (await copiarTexto(texto() + ' ' + WEB)) infoCompartir(t.copiaTxt);
+    abrir('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(WEB));
+  };
+  $('shIg').onclick = async () => {   // Instagram no tiene enlace para compartir desde la web: imagen + menú del móvil
+    registrar('compartir', { red: 'instagram' });
+    const blob = await imagenResultado(), f = new File([blob], 'triwod-' + NUM + '.png', { type: 'image/png' });
+    await copiarTexto(texto() + ' ' + WEB);
+    if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], text: texto() + ' ' + WEB }); return; } catch(e) { if (e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    infoCompartir(t.igTxt);
+  };
+  $('copiar').onclick = async () => {
+    registrar('compartir', { red: 'copiar' });
+    if (await copiarTexto(texto() + ' ' + WEB)) $('copiar').textContent = t.copiado;
+    else { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($('share')); sel.removeAllRanges(); sel.addRange(rg); $('copiar').textContent = t.selecciona; }
+  };
 }
 
 // ---------- Entrenamiento (no cuenta para la clasificación; un banco por idioma) ----------
@@ -938,10 +1025,10 @@ $('mk').addEventListener('click', () => { if (st.fase === 'juego') return aviso(
 // ---------- Registro tras la partida (simulado) ----------
 const usuarioValido = u => /^[a-z0-9_]{3,20}$/i.test(u);
 const emailValido = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
-function tarjetaCuenta(){
-  if (st.oficial === false) return `<div class="card" style="margin-top:16px"><p class="hint" style="margin:0">${esc(st.motivo ? t.noServidor(st.motivo) : t.noPuntua)}</p></div>`;
-  if (cuentaAqui()) return `<div class="card" style="margin-top:16px"><div class="ok-box" style="margin:0">${t.cuentaOk(fmt(totalMostrado()), esc(nombreTerr(cuenta.territorio)), esc(cuenta.usuario))}${sb ? (cuenta.confirmada ? '' : esc(t.confirma(cuenta.email))) : cuenta.creada===hoy?esc(t.enlace(cuenta.email)):''}</div>${sb ? `<button class="link" id="salir">${esc(t.salir)}</button>` : ''}</div>`;
-  if (regOculto) return `<div class="card" style="margin-top:16px"><p class="hint" style="margin:0">${esc(t.noCuentaHoy)}</p><button class="btn sec" id="reabrir">${esc(t.hacerQueCuente)}</button></div>`;
+function tarjetaCuenta(dentro){
+  const caja = x => dentro ? x : `<div class="card" style="margin-top:16px">${x}</div>`;
+  if (st.oficial === false) return caja(`<p class="hint" style="margin:0;text-align:center">${esc(st.motivo ? t.noServidor(st.motivo) : t.noPuntua)}</p>`);
+  if (cuentaAqui()) return caja(`<div class="ok-box" style="margin:0">${t.cuentaOk(fmt(totalMostrado()), esc(nombreTerr(cuenta.territorio)), esc(cuenta.usuario))}${sb ? (cuenta.confirmada ? '' : esc(t.confirma(cuenta.email))) : cuenta.creada===hoy?esc(t.enlace(cuenta.email)):''}</div>${sb ? `<button class="link" id="salir">${esc(t.salir)}</button>` : ''}`);
   const terr = nombreTerr(miTerr());
   return `<div class="card reg" style="margin-top:16px">
     <h2>${esc(t.quieres(fmt(totalMostrado()), terr))}</h2>
@@ -972,12 +1059,11 @@ function formEntrar(caja){
   };
 }
 function enlazarCuenta(){
-  const re = $('reabrir'); if (re) re.addEventListener('click', () => { regOculto = false; pFin(); });
   const sa = $('salir'); if (sa) sa.onclick = async () => { await sb.auth.signOut(); location.reload(); };
   const ya = $('rya'); if (ya) ya.onclick = () => { const c = document.createElement('div'); ya.replaceWith(c); formEntrar(c); };
   if (!$('rgo')) return;
   if (POR_PREFIJO) $('rc').addEventListener('input', e => { const v = limpiarCp(e.target.value); e.target.value = v; $('rcinfo').textContent = cpTexto(v); });
-  $('rno').addEventListener('click', () => { regOculto = true; pFin(); });
+  $('rno').addEventListener('click', () => { pFin(); scrollTo(0, 0); });
   const crear = async (usuario, email) => {
     const terr = leerTerr('rc'), err = $('rerr');
     if (!usuarioValido(usuario)) return err.textContent = t.errUsuario;
@@ -998,7 +1084,7 @@ function enlazarCuenta(){
     cuenta = { usuario, email, pais: P, territorio: terr, cp, idioma: L, creada: hoy, confirmada: false }; registrar('registro', {});
     if (POR_PREFIJO) perfil.cp = cp; else perfil.territorio = terr;
     if (!sb) store.set('triwod-cuenta', cuenta);
-    store.set('triwod-perfil-' + P, perfil); pFin();
+    store.set('triwod-perfil-' + P, perfil); pFin(); scrollTo(0, 0);
   };
   $('rgo').addEventListener('click', () => crear($('ru').value.trim(), $('re').value.trim()));
   if ($('rgoogle')) $('rgoogle').addEventListener('click', () => { const u = $('ru').value.trim() || 'player_' + Math.floor(Math.random()*9000+1000); crear(u, $('re').value.trim() || u + '@gmail.com'); });

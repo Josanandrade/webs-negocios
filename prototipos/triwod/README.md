@@ -21,6 +21,14 @@ python3 mercados/mercados.py ficha ES US && python3 mercados/mercados.py sql ES 
 python3 generador/construir.py
 ```
 
+## Final de la partida y compartir
+
+- Al terminar: el tiempo en grande y, debajo, «🏆 Juega por <provincia>», que lleva a la pantalla de registro.
+- Compartir solo tiempos y pasos de cada escalera (nunca las palabras), con enlace a https://www.triwod.com/:
+  X (texto + enlace), Facebook (enlace con vista previa `og.png`; Facebook no deja precargar texto, así que se copia),
+  Instagram (imagen 1080×1920 para historias: menú de compartir del móvil o descarga; el enlace va con el sticker de enlace) y copiar.
+- Sin zoom por doble toque en el teclado (`touch-action: manipulation`), sin quitar el zoom con dos dedos (accesibilidad).
+
 ## Entrenamiento y configuración
 
 - Modo entrenamiento: escaleras extra que no cuentan para el ranking, con un límite que se recarga (cada X horas o a horas fijas). Nunca usa escaleras del calendario diario. Antes de cada una puede ir una pausa publicitaria.
