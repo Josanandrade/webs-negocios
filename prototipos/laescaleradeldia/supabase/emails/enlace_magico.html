@@ -1,0 +1,14 @@
+<!-- La escalera del día · plantilla de Supabase Auth: Magic link. Se pega en Authentication → Emails → Magic link. -->
+<!-- Idioma: user_metadata.idioma, que la web guarda al registrarse ("es" o "en"). -->
+<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#222">
+  <p style="font-size:22px;font-weight:700;margin:0 0 16px">🪜 {{ if eq .Data.idioma "en" }}Daily Word Ladder{{ else }}La escalera del día{{ end }}</p>
+{{ if eq .Data.idioma "en" }}
+  <p>Tap the button to sign in on this device. The link expires in one hour.</p>
+  <p><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1f6f5c;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700">Sign in</a></p>
+  <p style="font-size:13px;color:#666">If you didn’t ask for this, just ignore this email.</p>
+{{ else }}
+  <p>Pulsa el botón para entrar en tu cuenta en este dispositivo. El enlace caduca en una hora.</p>
+  <p><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1f6f5c;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700">Entrar</a></p>
+  <p style="font-size:13px;color:#666">Si no lo has pedido tú, ignora este email.</p>
+{{ end }}
+</div>

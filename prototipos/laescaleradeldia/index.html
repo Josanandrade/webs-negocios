@@ -987,7 +987,7 @@ function enlazarCuenta(){
       $('rgo').disabled = true; err.textContent = '';
       try {
         ok(await sb.rpc('guardar_perfil', { p_usuario: usuario, p_pais: P, p_cp: cp, p_territorio: terr, p_idioma: L }));
-        ok(await sb.auth.updateUser({ email }, { emailRedirectTo: location.origin + location.pathname }));
+        ok(await sb.auth.updateUser({ email, data: { idioma: L, pais: P } }, { emailRedirectTo: location.origin + location.pathname }));   // idioma: para el email en su idioma
       } catch (e) {
         $('rgo').disabled = false; const m = e?.message || String(e);
         return err.textContent = /nombre de usuario/.test(m) ? t.errUsado : /already|registered|exists/i.test(m) ? t.errEmailUsado : m;
