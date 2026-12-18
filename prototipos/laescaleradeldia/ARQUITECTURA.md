@@ -116,4 +116,5 @@ La lista de frecuencias exige atribución (y, si se publica la lista derivada, c
 | E5 | 2026-12-17 | Una participación oficial al día por cuenta, solo en su país | Evitar jugar el reto dos veces cambiando de país |
 | E6 | 2026-12-17 | En inglés se quitan del diccionario las palabras de la lista LDNOOBW; en español no (falsos positivos: asno, trío, orina) y solo se vigilan en la validación | Evitar palabras ofensivas sin vaciar el español |
 | E7 | 2026-12-17 | Marca en inglés provisional ("Daily Word Ladder") | Pendiente de decidir nombre y dominio |
+| E10 | 2026-12-18 | La web usa Supabase si puede y, si no, sigue en modo local | Que el juego no deje de funcionar por un fallo de red o del CDN |
 | E8 | 2026-12-17 | Sin comparación de tiempos entre países en el día a día; competiciones internacionales con una edición común | Con retos distintos por país, comparar tiempos no sería justo |

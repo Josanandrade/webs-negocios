@@ -133,7 +133,7 @@ select.sel{width:100%;font:700 17px Nunito,sans-serif;padding:10px 12px;border:3
 <p class="proto" id="proto"></p>
 </div>
 <script id="datos" type="application/json">__DATOS__</script>
-<script>
+<script type="module">
 {
 const $ = id => document.getElementById(id);
 const DATOS = JSON.parse($('datos').textContent);
@@ -145,6 +145,29 @@ const pad = n => String(n).padStart(2,'0');
 const fmt = ms => { const s = Math.max(0, Math.round(ms/1000)); return Math.floor(s/60)+':'+pad(s%60); };
 const hms = s => Math.floor(s/3600) + ':' + pad(Math.floor(s%3600/60)) + ':' + pad(s%60);
 
+// ---------- Servidor (Supabase) ----------
+// Con conexión: sesión anónima al entrar (se convierte en cuenta al registrarse con el email), países y configuración
+// del servidor, tiempos con el reloj del servidor, clasificaciones reales y métricas. Si no hay conexión (o con ?local
+// en la URL) el juego funciona igual que el prototipo, en modo local. La clave publicable es pública por diseño:
+// lo que protege los datos son las políticas RLS y las funciones del servidor.
+const URLP = new URLSearchParams(location.search);
+const SB_URL = 'https://mncfpdlkkrgnitrrhyoq.supabase.co', SB_KEY = 'sb_publishable_siUqRmPbe5Z5M0ajD0wNKg_1rffrIsO';
+const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm';
+const aTiempo = (p, ms = 7000) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
+const ok = r => { if (r.error) throw r.error; return r.data; };
+let sb = null, SRV = null;   // SRV: { paises: {ES: {estado, reinicio}}, usuario, config, perfil }
+if (!URLP.has('local')) {
+  try {
+    const { createClient } = await aTiempo(import(SB_LIB));
+    const cli = createClient(SB_URL, SB_KEY);
+    let { data: { session } } = await aTiempo(cli.auth.getSession());
+    if (!session) session = ok(await aTiempo(cli.auth.signInAnonymously())).session;
+    const filas = ok(await aTiempo(cli.from('paises').select('codigo,estado,hora_reinicio')));
+    SRV = { paises: Object.fromEntries(filas.map(x => [x.codigo, { estado: x.estado, reinicio: String(x.hora_reinicio).slice(0, 5) }])) };
+    sb = cli;
+  } catch (e) { console.warn('La escalera: modo local (' + (e?.message || e) + ')'); }
+}
+
 // ---------- Mercado: país ----------
 // Cada país juega solo en su idioma oficial (el primero de su ficha): EE. UU. en inglés, España y México en español.
 // El país decide el idioma (textos y teclado), la clasificación, el código postal y la hora a la que cambia el reto.
@@ -152,10 +175,10 @@ const hms = s => Math.floor(s/3600) + ':' + pad(Math.floor(s%3600/60)) + ':' + p
 // idioma con otro (el español de México acepta palabras que el de España no, y al revés).
 // Los países se activan o desactivan en el panel (oculto / beta / activo). En producción la lista sale de la tabla paises.
 const ADM = store.get('escalera-admin', null) || {};
-const estadoPais = c => ADM.paises?.[c]?.estado || DATOS.paises[c].estado;
+const estadoPais = c => SRV ? (SRV.paises[c]?.estado || 'oculto') : (ADM.paises?.[c]?.estado || DATOS.paises[c].estado);
+const reinicioDe = c => SRV?.paises[c]?.reinicio || ADM.paises?.[c]?.reinicio || DATOS.paises[c].reinicio;
 const idiomaDe = c => DATOS.paises[c].idiomas[0];
 const PAISES = Object.keys(DATOS.paises).filter(c => estadoPais(c) !== 'oculto' && DATOS.ediciones[idiomaDe(c) + '-' + c]);
-const URLP = new URLSearchParams(location.search);
 function paisInicial(){
   // ?pais= en la URL → país elegido antes → región del navegador (es-ES, en-US) → país cuyo idioma habla el navegador.
   const g = store.get('escalera-mercado', null) || {};
@@ -165,7 +188,7 @@ function paisInicial(){
     || PAISES.find(c => nav.some(x => x.split('-')[0] === idiomaDe(c))) || PAISES[0] || 'ES';
 }
 const P = paisInicial(), L = idiomaDe(P);
-const PAIS = { ...DATOS.paises[P], ...(ADM.paises?.[P]?.reinicio ? { reinicio: ADM.paises[P].reinicio } : {}) };
+const PAIS = { ...DATOS.paises[P], reinicio: reinicioDe(P) };
 const ED = L + '-' + P;                                     // edición del país: es-ES, en-US...
 const IDI = { ...DATOS.idiomas[L], ...DATOS.ediciones[ED] };
 document.documentElement.lang = L;
@@ -238,6 +261,13 @@ const T = {
     mercadoTxt: (h, z, i) => `Se juega en ${i}, con palabras y retos propios del país. Tu clasificación y tu código postal son de este país. La escalera cambia cada día a las ${h} (${z}).`,
     avisoCuenta: p => `Tu cuenta es de ${p}: en otro país podrás jugar, pero sin puntuar.`,
     proto: 'Prototipo · las cuentas son simuladas (se guardan solo en este navegador) y la clasificación es de ejemplo',
+    protoOnline: 'Beta · conectado al servidor: cuentas, tiempos y clasificaciones reales',
+    confirma: e => ` Te hemos enviado un enlace a ${e}: ábrelo para confirmar la cuenta y salir en la clasificación.`,
+    errUsado: 'Ese nombre de usuario ya existe. Prueba con otro.', errEmailUsado: 'Ese email ya tiene cuenta. Usa «Ya tengo cuenta».',
+    yaTengo: '¿Ya tienes cuenta? Entra', entrar: 'Enviarme el enlace', entrarTxt: 'Te enviaremos un enlace para entrar (sin contraseña).',
+    entrarOk: e => `Listo: abre el enlace que te hemos enviado a ${e} en este dispositivo.`, salir: 'Salir',
+    noServidor: m => 'Esta partida no puntúa: ' + m, cargandoRk: 'Cargando…', sinTiempos: 'Todavía no hay tiempos confirmados hoy.',
+    retoDistinto: 'el reto no coincide con el del servidor',
     panel: 'panel de administración'
   },
   en: {
@@ -297,6 +327,13 @@ const T = {
     mercadoTxt: (h, z, i) => `Played in ${i}, with the country’s own words and puzzles. Your rankings and postal code belong to this country. The ladder changes every day at ${h} (${z}).`,
     avisoCuenta: p => `Your account is from ${p}: in another country you can play, but it won’t count.`,
     proto: 'Prototype · accounts are simulated (stored only in this browser) and the rankings are sample data',
+    protoOnline: 'Beta · connected to the server: real accounts, times and rankings',
+    confirma: e => ` We sent a link to ${e}: open it to confirm your account and appear in the rankings.`,
+    errUsado: 'That username is taken. Try another one.', errEmailUsado: 'That email already has an account. Use “I have an account”.',
+    yaTengo: 'Have an account? Sign in', entrar: 'Email me a link', entrarTxt: 'We’ll email you a sign-in link (no password).',
+    entrarOk: e => `Done: open the link we sent to ${e} on this device.`, salir: 'Sign out',
+    noServidor: m => 'This game doesn’t score: ' + m, cargandoRk: 'Loading…', sinTiempos: 'No confirmed times yet today.',
+    retoDistinto: 'the puzzle doesn’t match the server’s',
     panel: 'admin panel'
   }
 };
@@ -316,7 +353,16 @@ const CFG_BASE = {
 };
 const ID = store.get('escalera-id', null) || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); store.set('escalera-id', v); return v; })();
 const unidad = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+// Con servidor: su configuración (global + país + variantes de experimentos ya asignadas) y el perfil del jugador.
+if (sb) {
+  try {
+    const [c, u, pf] = await aTiempo(Promise.all([sb.rpc('config_para', { p_pais: P }), sb.auth.getUser(),
+      sb.from('perfiles').select('usuario,pais,territorio,cp,idioma,creado').maybeSingle()]));
+    SRV.config = ok(c); SRV.usuario = ok(u).user; SRV.perfil = ok(pf);
+  } catch (e) { console.warn('La escalera: modo local (' + (e?.message || e) + ')'); sb = null; }
+}
 function cargarConfig(){
+  if (sb) { const { variantes, dia, proximo_reinicio, ...c } = SRV.config; return { c: fundir(CFG_BASE, c), asign: variantes || {} }; }
   let c = fundir(fundir(CFG_BASE, ADM.base), ADM.paises?.[P]?.config), asign = {};
   for (const ex of ADM.experimentos || []) {
     if (!ex.activo || !(ex.variantes || []).length || (ex.paises?.length && !ex.paises.includes(P))) continue;
@@ -337,6 +383,8 @@ function registrar(tipo, datos){
   const ev = store.get('escalera-eventos', []);
   ev.push({ t: Date.now(), id: ID, pais: P, idioma: L, tipo, var: VARIANTES, ...datos });
   store.set('escalera-eventos', ev.slice(-3000));
+  if (sb) sb.rpc('registrar_evento', { p_tipo: tipo, p_datos: { ...datos, var: VARIANTES }, p_pais: P, p_idioma: L, p_dispositivo: ID })
+    .then(r => r.error && console.warn('evento', r.error.message));
 }
 
 // ---------- Hora del mercado ----------
@@ -359,7 +407,7 @@ const PROPIAS = [...ABC].filter(c => !/[a-z]/.test(c));   // letras propias con 
 const norm = s => { s = s.toLowerCase(); PROPIAS.forEach((c, i) => s = s.split(c).join(String.fromCharCode(1 + i))); s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); PROPIAS.forEach((c, i) => s = s.split(String.fromCharCode(1 + i)).join(c)); return s; };
 
 // Reto del día (en el prototipo, si la fecha queda fuera de la lista, se recicla)
-const hoy = diaMercado();
+const hoy = (sb && SRV.config.dia) || diaMercado();
 const ini = new Date(IDI.dias[0].fecha + 'T00:00:00Z'), act = new Date(hoy + 'T00:00:00Z');
 const dif = Math.round((act - ini) / 864e5);
 const DIA0 = IDI.dias[((dif % IDI.dias.length) + IDI.dias.length) % IDI.dias.length];
@@ -369,7 +417,7 @@ $('num').textContent = t.num(NUM);
 $('marca').textContent = t.marca; document.title = t.marca;
 $('mk').textContent = bandera(P) + ' ' + P;
 $('mk').setAttribute('aria-label', t.mercado + ': ' + nombrePais(P) + ', ' + IDI.nombre);
-$('proto').innerHTML = esc(t.proto) + ' · <a href="admin.html" style="color:inherit">' + esc(t.panel) + '</a>';
+$('proto').innerHTML = esc(sb ? t.protoOnline : t.proto) + ' · <a href="admin.html" style="color:inherit">' + esc(t.panel) + '</a>';
 
 // ---------- Jugador: perfil (por país), cuenta (una, con su país) y participación oficial ----------
 const KEY = 'escalera-' + P + '-' + hoy;
@@ -377,7 +425,12 @@ let modo = 'diario';
 let perfil = store.get('escalera-perfil-' + P, null) || (P === 'ES' && store.get('escalera-perfil', null)) || { cp: '', territorio: '', jugadas: 0, racha: 0, ultimo: '' };
 // Cuenta simulada: { usuario, email, pais, territorio, cp, creada }. En producción: Supabase Auth + guardar_perfil().
 let cuenta = store.get('escalera-cuenta', null);
-if (cuenta && !cuenta.pais) { cuenta.pais = 'ES'; cuenta.territorio = terrDeCp(cuenta.cp, DATOS.paises.ES) || ''; store.set('escalera-cuenta', cuenta); }
+if (sb) {   // con servidor, la cuenta es la del perfil (y el email el de la sesión; sin confirmar no sale en la clasificación)
+  const u = SRV.usuario || {}, f = SRV.perfil;
+  cuenta = f ? { usuario: f.usuario, email: u.email || u.new_email || '', pais: f.pais, territorio: f.territorio, cp: f.cp || '', idioma: f.idioma,
+                 creada: String(f.creado).slice(0, 10), confirmada: !!u.email_confirmed_at && !u.is_anonymous } : null;
+}
+else if (cuenta && !cuenta.pais) { cuenta.pais = 'ES'; cuenta.territorio = terrDeCp(cuenta.cp, DATOS.paises.ES) || ''; store.set('escalera-cuenta', cuenta); }
 const cuentaAqui = () => cuenta && cuenta.pais === P;
 let regOculto = false;
 let stDia = store.get(KEY, null) || { fase:'intro', i:0, idioma: L, retos: DIA.retos, esc: DIA.retos.map(()=>({pasos:[], ms:0, pistas:0, hecho:false})), desde:null, adFin:null };
@@ -418,6 +471,33 @@ function leerTerr(id){ const v = $(id).value; return POR_PREFIJO ? (cpValido(v) 
 // Una participación oficial al día: si ya jugó hoy en otro país (o su cuenta es de otro país), esta no puntúa.
 const OFI = store.get('escalera-oficial', null);
 const oficialEnOtro = () => OFI && OFI.pais !== P && Date.now() - OFI.t < 20 * 3600e3 ? OFI.pais : null;
+
+// Partida oficial en el servidor: las llamadas van en cola (en orden) y no frenan el juego. El servidor cronometra
+// cada escalera con su reloj y valida los pasos; si algo falla, la partida sigue pero no puntúa.
+let cola = Promise.resolve();
+const llamar = (fn, args) => { const p = cola.then(() => sb.rpc(fn, args)).then(ok); cola = p.catch(() => {}); return p; };
+const enServidor = () => sb && modo === 'diario' && st.oficial;
+function sinPuntuar(e){
+  if (stDia.oficial === false) return;
+  stDia.oficial = false; stDia.motivo = e?.message || String(e); store.set(KEY, stDia);
+  if (st === stDia) { if (st.fase === 'juego') { aviso(t.noServidor(stDia.motivo), true); const b = document.querySelector('.par'); if (b && !b.querySelector('.tag')) b.insertAdjacentHTML('beforeend', ` · <span class="tag">${esc(t.noOficial)}</span>`); } else if (st.fase === 'fin') pFin(); }
+}
+function empezarSrv(i){
+  if (!enServidor()) return;
+  const r = RS()[i];
+  llamar('empezar', { p_pais: P, p_idioma: L, p_idx: i })
+    .then(x => { const s = x?.[0]; if (!s || s.inicio !== r.inicio || s.fin !== r.fin) throw new Error(t.retoDistinto); }).catch(sinPuntuar);
+}
+function terminarSrv(i){
+  if (!enServidor()) return;
+  llamar('terminar', { p_pais: P, p_idx: i, p_pasos: [...st.esc[i].pasos] }).then(x => {
+    const s = x?.[0]; if (!s) return;
+    stDia.esc[i].srv = { ms: s.ms, penal_ms: s.penal_ms, sospecha: s.sospecha }; store.set(KEY, stDia);
+    const el = $('total'); if (el && st === stDia) el.textContent = fmt(totalMostrado());
+  }).catch(sinPuntuar);
+}
+// Tiempo que se enseña al final: el del servidor cuando ya ha cronometrado todas las escaleras.
+const totalMostrado = () => stDia.esc.every(e => e.srv) ? stDia.esc.reduce((a, e) => a + e.srv.ms + e.srv.penal_ms, 0) : total();
 
 const RS = () => st.retos || DIA.retos;
 const reto = () => RS()[st.i];
@@ -464,8 +544,9 @@ function pIntro(){
     ${deOtro ? `<div class="ok-box">${t.cuentaOtroPais(esc(nombrePais(cuenta.pais)))}</div>` : otro ? `<div class="ok-box">${t.yaOficial(esc(nombrePais(otro)))}</div>` : ''}
     ${cuentaAqui() ? `<div class="ok-box">${t.juegasComo(esc(cuenta.usuario), esc(nombreTerr(cuenta.territorio)))}</div>` : campoTerr('cp', POR_PREFIJO ? perfil.cp : perfil.territorio)}
     <button class="btn" id="go" ${cuentaAqui() || miTerr() ? '' : 'disabled'}>${esc(t.empezar)}</button>
-    ${cuenta ? '' : `<p class="hint">${esc(t.sinCuenta(UNI[0]))}</p>`}
+    ${cuenta ? '' : `<p class="hint">${esc(t.sinCuenta(UNI[0]))}</p>${sb ? `<div id="entrarBox"><button class="link" id="entrar">${esc(t.yaTengo)}</button></div>` : ''}`}
   </div>`;
+  if ($('entrar')) $('entrar').onclick = () => formEntrar($('entrarBox'));
   if (!cuentaAqui()) {
     const campo = $('cp');
     campo.addEventListener(POR_PREFIJO ? 'input' : 'change', e => {
@@ -479,7 +560,7 @@ function pIntro(){
     if (!cuentaAqui() && !miTerr()) return;
     st.oficial = !deOtro && !otro; st.idioma = L;
     if (st.oficial) store.set('escalera-oficial', { pais: P, fecha: hoy, t: Date.now() });
-    registrar('dia_inicio', { escaleras: RS().map(r => r.tipo), oficial: st.oficial }); st.fase = 'juego'; st.desde = Date.now(); guardar(); render();
+    registrar('dia_inicio', { escaleras: RS().map(r => r.tipo), oficial: st.oficial }); st.fase = 'juego'; st.desde = Date.now(); guardar(); empezarSrv(0); render();
   });
 }
 
@@ -495,7 +576,7 @@ function pJuego(){
   $('kb').innerHTML = idi.teclado.map(f => `<div class="kr">${[...f].map(c => c==='<' ? `<button class="k w go" data-k="enter">${esc(t.subir)}</button>` : c==='>' ? `<button class="k w" data-k="del" aria-label="${esc(t.borrar)}">⌫</button>` : `<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
   $('kb').addEventListener('click', ev => { const b = ev.target.closest('[data-k]'); if (b) tecla(b.dataset.k); });
   $('undo').addEventListener('click', () => { if (E().pasos.length) { E().pasos.pop(); tecleo=''; aviso(''); guardar(); pJuego(); } });
-  $('pista').addEventListener('click', () => { const p = siguientePista(); if (!p) return; E().pistas++; tecleo = p; aviso(t.pistaTxt(p.toUpperCase(), PEN_PISTA)); guardar(); dibujarEscalera(); });
+  $('pista').addEventListener('click', () => { const p = siguientePista(); if (!p) return; E().pistas++; if (enServidor()) llamar('pedir_pista', { p_pais: P, p_idx: st.i }).catch(sinPuntuar); tecleo = p; aviso(t.pistaTxt(p.toUpperCase(), PEN_PISTA)); guardar(); dibujarEscalera(); });
   const upd = () => { const c = $('clock'); if (c) c.textContent = fmt(transcurrido(st.i) + penal(st.i)); };
   upd(); tick = setInterval(upd, 250);
 }
@@ -532,10 +613,11 @@ function subir(){
 }
 function terminarEscalera(){
   const e = E(); e.ms += Date.now() - st.desde; st.desde = null; e.hecho = true; msg = ''; msgErr = false;
+  if (modo === 'diario') terminarSrv(st.i);
   registrar('escalera_fin', { modo, tipo: reto().tipo || (reto().fin.length + '-' + reto().minimo), ms: e.ms, pasos: e.pasos.length, minimo: reto().minimo, pistas: e.pistas });
   if (st.i < RS().length - 1) {
     if (CFG.anuncios.entre_escaleras) { st.fase = 'anuncio'; st.adFin = Date.now() + AD_SEG*1000; registrar('anuncio', { posicion: 'entre_escaleras' }); }
-    else { st.i++; st.desde = Date.now(); tecleo = ''; }
+    else { st.i++; st.desde = Date.now(); tecleo = ''; if (modo === 'diario') empezarSrv(st.i); }
   }
   else { st.fase = 'fin'; if (modo === 'diario') { perfilFin(); registrar('dia_fin', { total: total(), oficial: st.oficial !== false }); } else registrarEntreno(); }
   guardar(); render();
@@ -551,7 +633,7 @@ function pAnuncio(){
   const b = $('seguir');
   const upd = () => { const s = Math.ceil((st.adFin - Date.now())/1000); if (s <= 0) { $('cd').textContent = '✓'; b.disabled = false; clearInterval(tick); } else $('cd').textContent = s; };
   upd(); tick = setInterval(upd, 200);
-  b.addEventListener('click', () => { st.i++; st.fase = 'juego'; st.desde = Date.now(); st.adFin = null; tecleo = ''; guardar(); render(); });
+  b.addEventListener('click', () => { st.i++; st.fase = 'juego'; st.desde = Date.now(); st.adFin = null; tecleo = ''; guardar(); empezarSrv(st.i); render(); });
 }
 function perfilFin(){
   if (perfil.ultimo === hoy) return;
@@ -562,12 +644,12 @@ function perfilFin(){
 function textoCompartir(){
   const em = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣'];
   const filas = RS().map((r,i) => `${em[i]} ${t.pasosCorto(st.esc[i].pasos.length, r.minimo)} · ${fmt(transcurrido(i)+penal(i))}${st.esc[i].pistas?' · 💡'+st.esc[i].pistas:''}`).join('\n');
-  return t.compartir(NUM, fmt(total()), filas, nombreTerr(miTerr()));
+  return t.compartir(NUM, fmt(totalMostrado()), filas, nombreTerr(miTerr()));
 }
 function pFin(){
   $('main').innerHTML = `<div class="card">
     <h2>${esc(t.hechas)}</h2>
-    <div class="total">${fmt(total())}</div>
+    <div class="total" id="total">${fmt(totalMostrado())}</div>
     <p class="sub">${esc(t.totalPen)}</p>
     <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}${st.esc[i].pistas?' · '+esc(t.pistaN(st.esc[i].pistas)):''}</small></div>`).join('')}</div>
     <div class="stats"><div><b>${perfil.jugadas}</b><span>${esc(t.diasJugados)}</span></div><div><b>${perfil.racha}</b><span>${esc(t.racha)}</span></div><div><b id="next">--:--</b><span>${esc(t.proxima)}</span></div></div>
@@ -737,16 +819,39 @@ function jugadoresEjemplo(grupo){
   if (st.fase === 'fin' && modo === 'diario' && st.oficial !== false && (!grupo || grupoDe(miTerr()) === grupo)) filas.push({ usuario: cuentaAqui() ? cuenta.usuario : t.tu, territorio: miTerr(), total_ms: total(), yo: true });
   return filas.sort((a, b) => a.total_ms - b.total_ms);
 }
+// Con servidor: la clasificación de territorios llega de clasificacion_en_vivo (copia que el servidor recalcula cada
+// refresco_min); jugadores y victorias se piden al abrir la pestaña y se guardan hasta el siguiente recálculo.
+const cacheSrv = {};
+function deServidor(clave, fn, args){
+  const c = cacheSrv[clave];
+  if (c) return c.datos;
+  cacheSrv[clave] = { datos: null };
+  sb.rpc(fn, args).then(r => { if (r.error) console.warn(fn, r.error.message); cacheSrv[clave] = { datos: r.data || [] }; pintarRanking(); });
+  return null;
+}
 function refrescarRanking(forzar){
   if (!$('rkCard')) return;
   const ahora = Date.now();
-  if (forzar || !rk.datos || ahora >= rk.calculada + REFRESCO_MS) { rk.datos = datosEjemplo(); rk.calculada = rk.datos.calculada; pintarRanking(); }
-  const el = $('rkProx'); if (el) { const s = Math.max(0, Math.ceil((rk.calculada + REFRESCO_MS - ahora) / 1000)); el.textContent = Math.floor(s / 60) + ':' + pad(s % 60); }
+  if (sb) {
+    if (!rk.cargando && (forzar || !rk.datos || ahora >= rk.proxima)) {
+      rk.cargando = true;
+      sb.rpc('clasificacion_en_vivo', { p_pais: P, p_idioma: L, p_grupo: null }).then(r => {
+        rk.cargando = false;
+        if (r.error) { console.warn('clasificacion_en_vivo', r.error.message); rk.proxima = Date.now() + 60e3; return; }
+        rk.datos = { calculada: Date.parse(r.data.calculada), territorios: (r.data.territorios || []).map(f => ({ ...f, nombre: nombreTerr(f.territorio) || f.nombre })) };
+        rk.calculada = rk.datos.calculada; rk.proxima = Math.max(Date.parse(r.data.proxima), Date.now() + 30e3);
+        for (const k in cacheSrv) delete cacheSrv[k];
+        pintarRanking();
+      });
+    }
+  }
+  else if (forzar || !rk.datos || ahora >= rk.calculada + REFRESCO_MS) { rk.datos = datosEjemplo(); rk.calculada = rk.datos.calculada; pintarRanking(); }
+  const el = $('rkProx'); if (el) { const s = Math.max(0, Math.ceil(((sb ? rk.proxima : rk.calculada + REFRESCO_MS) - ahora) / 1000)); el.textContent = Math.floor(s / 60) + ':' + pad(s % 60); }
 }
 function tarjetaRanking(){
   const mia = grupoDe(miTerr());
-  return `<h2>${esc(t.clasif(UNI[1]))} <span class="tag">${esc(t.ejemplo_)}</span></h2>
-    <p class="hint" style="margin-top:2px">${esc(t.datosInv)} ${esc(t.ganaMediana(UNI[0]))}</p>
+  return `<h2>${esc(t.clasif(UNI[1]))}${sb ? '' : ` <span class="tag">${esc(t.ejemplo_)}</span>`}</h2>
+    <p class="hint" style="margin-top:2px">${sb ? '' : esc(t.datosInv) + ' '}${esc(t.ganaMediana(UNI[0]))}</p>
     <div class="tabs" role="tablist">${[['hoy',t.hoy],['semana',t.semana],['mes',t.mes],['jugadores',t.jugadores]].map(([v,x])=>`<button data-v="${v}" class="${rk.vista===v?'on':''}" role="tab">${esc(x)}</button>`).join('')}</div>
     ${GRU ? `<div class="rk-sel"><select id="rkGrupo" aria-label="${esc(t.filtrar(GRU[0]))}"><option value="">${bandera(P)} ${esc(t.todo(nombrePais(P)))}</option>${LISTA_GRUPOS.map(g=>`<option value="${esc(g)}" ${rk.grupo===g?'selected':''}>${esc(NOMBRE_GRUPO(g))}</option>`).join('')}</select>
     ${mia && rk.grupo !== mia ? `<button class="btn sec" id="rkMia" style="width:auto;min-height:0;margin:0;padding:6px 10px;font-size:14px;box-shadow:none">${esc(GRU[2])}</button>` : ''}</div>` : ''}
@@ -758,22 +863,37 @@ function pintarRanking(){
   const mia = miTerr(), sub = f => GRU && !rk.grupo && f.grupo ? `<br><small>${esc(NOMBRE_GRUPO(f.grupo))}</small>` : '';
   const filtro = f => !rk.grupo || f.grupo === rk.grupo;
   const hora = PAIS.reinicio + ' (' + ciudadZona + ')';
+  const cargando = `<p class="hint">${esc(t.cargandoRk)}</p>`;
   if (rk.vista === 'hoy') {
+    if (sb && !rk.datos) { tb.innerHTML = cargando; return refrescarRanking(); }
     const d = rk.datos || datosEjemplo(); let pos = 0;
     const filas = d.territorios.filter(filtro);
     const ok = filas.filter(f => f.cuenta), falta = filas.filter(f => !f.cuenta);
     const fila = (f, p) => `<tr class="${f.territorio===mia?'me':''} ${f.cuenta?'':'falta'}"><td>${p ?? '–'}</td><td>${esc(f.nombre)}${sub(f)}</td><td>${f.jugadores}</td><td>${f.cuenta?fmt(f.mediana_ms):'<small>'+esc(t.faltan(CFG.ranking.minimo_jugadores-f.jugadores))+'</small>'}</td></tr>`;
-    tb.innerHTML = `<table><tr><th>#</th><th>${esc(UNI[0][0].toUpperCase() + UNI[0].slice(1))}</th><th>${esc(t.tJug)}</th><th>${esc(t.tMed)}</th></tr>${ok.map(f=>fila(f, ++pos)).join('')}${falta.map(f=>fila(f)).join('')}</table>
+    tb.innerHTML = (filas.length ? '' : `<p class="hint">${esc(t.sinTiempos)}</p>`) + `<table><tr><th>#</th><th>${esc(UNI[0][0].toUpperCase() + UNI[0].slice(1))}</th><th>${esc(t.tJug)}</th><th>${esc(t.tMed)}</th></tr>${ok.map(f=>fila(f, ++pos)).join('')}${falta.map(f=>fila(f)).join('')}</table>
       ${falta.length?`<p class="hint">${esc(t.minimoJug(UNI[1], CFG.ranking.minimo_jugadores))}</p>`:''}
       <div class="vivo"><span><span class="dot-vivo"></span>${t.actualizada(new Date(d.calculada).toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'}))}</span><span>${esc(t.seActualiza)} <b id="rkProx">–</b></span></div>`;
   } else if (rk.vista === 'jugadores') {
-    const filas = jugadoresEjemplo(rk.grupo); let ultimo = 0;
+    let filas;
+    if (sb) {
+      const x = deServidor('jugadores', 'clasificacion_jugadores', { p_pais: P, p_idioma: L, p_fecha: hoy, p_territorio: null, p_limite: 100 });
+      if (!x) { tb.innerHTML = cargando; return; }
+      filas = x.filter(f => !rk.grupo || grupoDe(f.territorio) === rk.grupo).map(f => ({ ...f, yo: !!cuenta && f.usuario === cuenta.usuario }));
+      if (!filas.length) { tb.innerHTML = `<p class="hint">${esc(t.sinTiempos)}</p>`; return; }
+    } else filas = jugadoresEjemplo(rk.grupo);
+    let ultimo = 0;
     const visibles = filas.filter((f, i) => i < 10 || f.yo);
     tb.innerHTML = `<table><tr><th>#</th><th>${esc(t.tJugador)}</th><th>${esc(t.tTiempo)}</th></tr>${visibles.map(f => { const i = filas.indexOf(f); const salto = i > ultimo + 1 && f.yo ? '<tr><td colspan="3">…</td></tr>' : ''; ultimo = i; return salto + `<tr class="${f.yo?'me':''}"><td>${i+1}</td><td>@${esc(f.usuario)}<br><small>${esc(nombreTerr(f.territorio))}</small></td><td>${fmt(f.total_ms)}</td></tr>`; }).join('')}</table>
       <p class="hint">${esc(t.jugadoresTxt)}</p>`;
   } else {
     const dias = rk.vista === 'semana' ? (new Date(hoy + 'T00:00:00Z').getUTCDay() + 6) % 7 : +hoy.slice(8) - 1;   // días ya cerrados del periodo
-    const v = victoriasEjemplo(dias, rk.grupo);
+    let v;
+    if (sb && dias >= 1) {
+      const desde = new Date(Date.parse(hoy + 'T00:00:00Z') - dias * 864e5).toISOString().slice(0, 10);
+      const x = deServidor('vict:' + rk.vista + ':' + rk.grupo, 'victorias', { p_pais: P, p_idioma: L, p_desde: desde, p_hasta: hoy, p_minimo: null, p_grupo: rk.grupo || null });
+      if (!x) { tb.innerHTML = cargando; return; }
+      v = x.map(f => ({ territorio: f.territorio, nombre: nombreTerr(f.territorio), grupo: grupoDe(f.territorio), victorias: f.victorias }));
+    } else v = sb ? [] : victoriasEjemplo(dias, rk.grupo);
     tb.innerHTML = dias < 1 ? `<p class="hint">${esc(t.nadaPeriodo)}</p>` : `<table><tr><th>#</th><th>${esc(UNI[0][0].toUpperCase() + UNI[0].slice(1))}</th><th>${esc(t.tVict)}</th></tr>${v.map((f,i)=>`<tr class="${f.territorio===mia?'me':''}"><td>${i+1}</td><td>${esc(f.nombre)}${sub(f)}</td><td>${f.victorias}</td></tr>`).join('') || `<tr><td colspan="3">${esc(t.ningunaGano(UNI[0], GRU ? GRU[0] : ''))}</td></tr>`}</table>
       <p class="hint">${esc(t.victoriasTxt(UNI[0], rk.grupo ? t.deSuGrupo(GRU[0]) : t.dePais(nombrePais(P)), hora))}</p>`;
   }
@@ -799,7 +919,7 @@ $('verRanking').addEventListener('click', () => { if (st.fase === 'juego') retur
 // ---------- País e idioma ----------
 function pMercado(){
   clearInterval(tick);
-  const fichaDe = c => DATOS.paises[c], horaDe = c => (ADM.paises?.[c]?.reinicio || fichaDe(c).reinicio);
+  const fichaDe = c => DATOS.paises[c], horaDe = reinicioDe;
   const pintarTxt = () => { const c = $('mkPais').value; $('mkTxt').textContent = t.mercadoTxt(horaDe(c), fichaDe(c).zona.split('/').pop().replace(/_/g, ' '), nombreIdioma(idiomaDe(c))) + (cuenta && cuenta.pais !== c ? ' ' + t.avisoCuenta(nombrePais(cuenta.pais)) : ''); };
   $('main').innerHTML = `<div class="card"><h2>${esc(t.mercado)}</h2>
     <label for="mkPais">${esc(t.pais)}</label>
@@ -817,12 +937,12 @@ $('mk').addEventListener('click', () => { if (st.fase === 'juego') return aviso(
 const usuarioValido = u => /^[a-z0-9_]{3,20}$/i.test(u);
 const emailValido = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 function tarjetaCuenta(){
-  if (st.oficial === false) return `<div class="card" style="margin-top:16px"><p class="hint" style="margin:0">${esc(t.noPuntua)}</p></div>`;
-  if (cuentaAqui()) return `<div class="card" style="margin-top:16px"><div class="ok-box" style="margin:0">${t.cuentaOk(fmt(total()), esc(nombreTerr(cuenta.territorio)), esc(cuenta.usuario))}${cuenta.creada===hoy?esc(t.enlace(cuenta.email)):''}</div></div>`;
+  if (st.oficial === false) return `<div class="card" style="margin-top:16px"><p class="hint" style="margin:0">${esc(st.motivo ? t.noServidor(st.motivo) : t.noPuntua)}</p></div>`;
+  if (cuentaAqui()) return `<div class="card" style="margin-top:16px"><div class="ok-box" style="margin:0">${t.cuentaOk(fmt(totalMostrado()), esc(nombreTerr(cuenta.territorio)), esc(cuenta.usuario))}${sb ? (cuenta.confirmada ? '' : esc(t.confirma(cuenta.email))) : cuenta.creada===hoy?esc(t.enlace(cuenta.email)):''}</div>${sb ? `<button class="link" id="salir">${esc(t.salir)}</button>` : ''}</div>`;
   if (regOculto) return `<div class="card" style="margin-top:16px"><p class="hint" style="margin:0">${esc(t.noCuentaHoy)}</p><button class="btn sec" id="reabrir">${esc(t.hacerQueCuente)}</button></div>`;
   const terr = nombreTerr(miTerr());
   return `<div class="card reg" style="margin-top:16px">
-    <h2>${esc(t.quieres(fmt(total()), terr))}</h2>
+    <h2>${esc(t.quieres(fmt(totalMostrado()), terr))}</h2>
     <p class="hint" style="margin-top:0">${esc(t.regTxt)}</p>
     <label for="ru">${esc(t.usuario)}</label>
     <input id="ru" class="u" type="text" maxlength="20" autocomplete="username" placeholder="${esc(t.usuarioEj)}" autocapitalize="off" spellcheck="false">
@@ -832,29 +952,54 @@ function tarjetaCuenta(){
     <label class="chk"><input type="checkbox" id="rok"><span>${esc(t.edad)}</span></label>
     <div class="hint bad" id="rerr" role="alert"></div>
     <button class="btn" id="rgo">${esc(t.crear)}</button>
-    <div class="o">${esc(t.o)}</div>
-    <button class="btn g" id="rgoogle">${esc(t.google)}</button>
+    ${sb ? `<button class="link" id="rya">${esc(t.yaTengo)}</button>` : `<div class="o">${esc(t.o)}</div>
+    <button class="btn g" id="rgoogle">${esc(t.google)}</button>`}
     <button class="link" id="rno">${esc(t.ahoraNo)}</button>
   </div>`;
 }
+// Entrar con una cuenta que ya existe (otro dispositivo): enlace mágico al email, sin contraseña.
+function formEntrar(caja){
+  caja.innerHTML = `<p class="hint">${esc(t.entrarTxt)}</p><input id="le" type="email" autocomplete="email" placeholder="you@email.com">
+    <div class="hint bad" id="lerr" role="alert"></div><button class="btn sec" id="lgo">${esc(t.entrar)}</button>`;
+  $('lgo').onclick = async () => {
+    const email = $('le').value.trim(); if (!emailValido(email)) return $('lerr').textContent = t.errEmail;
+    $('lgo').disabled = true;
+    const r = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+    if (r.error) { $('lgo').disabled = false; return $('lerr').textContent = r.error.message; }
+    caja.innerHTML = `<div class="ok-box">${esc(t.entrarOk(email))}</div>`;
+  };
+}
 function enlazarCuenta(){
   const re = $('reabrir'); if (re) re.addEventListener('click', () => { regOculto = false; pFin(); });
+  const sa = $('salir'); if (sa) sa.onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  const ya = $('rya'); if (ya) ya.onclick = () => { const c = document.createElement('div'); ya.replaceWith(c); formEntrar(c); };
   if (!$('rgo')) return;
   if (POR_PREFIJO) $('rc').addEventListener('input', e => { const v = limpiarCp(e.target.value); e.target.value = v; $('rcinfo').textContent = cpTexto(v); });
   $('rno').addEventListener('click', () => { regOculto = true; pFin(); });
-  const crear = (usuario, email) => {
+  const crear = async (usuario, email) => {
     const terr = leerTerr('rc'), err = $('rerr');
     if (!usuarioValido(usuario)) return err.textContent = t.errUsuario;
     if (!emailValido(email)) return err.textContent = t.errEmail;
     if (!terr) return err.textContent = POR_PREFIJO ? t.errCp(nombrePais(P)) : t.errTerr(UNI[0]);
     if (!$('rok').checked) return err.textContent = t.errEdad;
     const cp = POR_PREFIJO ? $('rc').value : '';
-    cuenta = { usuario, email, pais: P, territorio: terr, cp, idioma: L, creada: hoy }; registrar('registro', {});
+    if (sb) {   // perfil en el servidor y email en la sesión anónima: al confirmarlo, la sesión pasa a ser una cuenta
+      $('rgo').disabled = true; err.textContent = '';
+      try {
+        ok(await sb.rpc('guardar_perfil', { p_usuario: usuario, p_pais: P, p_cp: cp, p_territorio: terr, p_idioma: L }));
+        ok(await sb.auth.updateUser({ email }, { emailRedirectTo: location.origin + location.pathname }));
+      } catch (e) {
+        $('rgo').disabled = false; const m = e?.message || String(e);
+        return err.textContent = /nombre de usuario/.test(m) ? t.errUsado : /already|registered|exists/i.test(m) ? t.errEmailUsado : m;
+      }
+    }
+    cuenta = { usuario, email, pais: P, territorio: terr, cp, idioma: L, creada: hoy, confirmada: false }; registrar('registro', {});
     if (POR_PREFIJO) perfil.cp = cp; else perfil.territorio = terr;
-    store.set('escalera-cuenta', cuenta); store.set('escalera-perfil-' + P, perfil); pFin();
+    if (!sb) store.set('escalera-cuenta', cuenta);
+    store.set('escalera-perfil-' + P, perfil); pFin();
   };
   $('rgo').addEventListener('click', () => crear($('ru').value.trim(), $('re').value.trim()));
-  $('rgoogle').addEventListener('click', () => { const u = $('ru').value.trim() || 'player_' + Math.floor(Math.random()*9000+1000); crear(u, $('re').value.trim() || u + '@gmail.com'); });
+  if ($('rgoogle')) $('rgoogle').addEventListener('click', () => { const u = $('ru').value.trim() || 'player_' + Math.floor(Math.random()*9000+1000); crear(u, $('re').value.trim() || u + '@gmail.com'); });
 }
 
 document.addEventListener('keydown', ev => {
@@ -866,6 +1011,7 @@ document.addEventListener('keydown', ev => {
 registrar('sesion', { ref: document.referrer ? new URL(document.referrer).hostname : '' });
 if (ent.partida && (stDia.fase === 'fin' || !EC.requiere_diario)) { modo = 'entreno'; st = ent.partida; }
 render();
+document.documentElement.dataset.listo = sb ? 'servidor' : 'local';   // para las pruebas automáticas
 }
 </script>
 </body>

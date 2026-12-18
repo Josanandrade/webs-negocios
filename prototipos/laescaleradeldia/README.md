@@ -42,13 +42,24 @@ Decisión: se juega sin cuenta; al terminar la primera partida se ofrece registr
 - `supabase/migrations/20261218000000_internacional.sql`: convierte el esquema en multipaís (países, territorios, idiomas, partidas por país e idioma, antitrampas, métricas por país). Solo se puede aplicar con las tablas de partidas vacías (lo comprueba). Las funciones de arriba pasan a recibir país e idioma; ver `ARQUITECTURA.md`.
 - Datos: `supabase/semilla_es-ES.sql`, `semilla_en-US.sql` y `mercados.sql`, cargados en ese orden (sustituyen a `seed.sql`).
 
-En el prototipo (`index.html`) el registro es simulado y se guarda solo en el navegador.
+## Juego conectado (desde el 2026-12-18)
 
-Pendiente antes de lanzar: revisar la lista de palabras a mano, confirmar las licencias de los datos, cuentas con código postal, cronómetro en servidor, clasificación real (Supabase) y la solicitud de H5 Games Ads.
+`index.html` se conecta a Supabase al abrirse (supabase-js 2.119.2 desde jsDelivr, clave publicable en el código: es pública por diseño y los datos los protegen RLS y las funciones):
+- Sesión anónima automática; países (estado y hora de reinicio) y configuración (`config_para`, con las variantes de experimentos) del servidor.
+- Partida oficial: `empezar` / `pedir_pista` / `terminar` en cola, sin frenar el juego; el tiempo final que se enseña es el del servidor. Si el servidor rechaza algo (otro país, cuenta de otro país...), la partida sigue pero no puntúa y se dice por qué.
+- Registro: `guardar_perfil` + email en la misma sesión anónima (`updateUser`); al abrir el enlace del email la cuenta queda confirmada y entra en la clasificación. «¿Ya tienes cuenta?» envía un enlace mágico (sin contraseña). Sin Google por ahora.
+- Clasificaciones reales (`clasificacion_en_vivo`, `clasificacion_jugadores`, `victorias`) y eventos en `eventos`.
+- Sin conexión, si falla la carga o con `?local` en la URL, funciona en modo local como el prototipo (el artefacto de Claude siempre va en local: no deja conectar con otros servidores).
+- Pendiente: panel de administración contra Supabase (hoy guarda en el navegador) y entrenamiento con el banco del servidor (hoy local).
+
+Probado de extremo a extremo con supabase-js real contra un PostgreSQL local con las mismas migraciones (partida anónima, pista, registro, usuario repetido, confirmación, clasificaciones, eventos, salir, enlace mágico, EE. UU.).
+
+Pendiente antes de lanzar: revisar la lista de palabras a mano, confirmar las licencias de los datos, generar el calendario con una semilla fuera del repositorio (el repositorio es público y hoy cualquiera puede ver las soluciones), correo propio (SMTP) y la solicitud de H5 Games Ads.
 
 ## Supabase
 
-Proyecto `laescaleradeldia` (región eu-west-3, París) creado con la migración aplicada. Pendiente:
-- Aplicar la migración internacional y cargar `semilla_es-ES.sql` (amplía el banco de entrenamiento), `semilla_en-US.sql` y `mercados.sql`. Los datos de España de la versión anterior ya están cargados y no cambian (pasan a ser la edición es-ES).
-- Activar el acceso anónimo (Authentication → Sign In / Providers → Anonymous) y el login con email (enlace mágico) y Google.
+Proyecto `laescaleradeldia` (región eu-west-3, París). El 2026-12-18 se aplicó la migración internacional y se cargaron `semilla_es-ES.sql`, `semilla_en-US.sql` y `mercados.sql` (comprobado: mismos retos que el repositorio). Pendiente en el panel de Supabase:
+- Activar el acceso anónimo (Authentication → Sign In / Providers → Allow anonymous sign-ins) y el email.
+- Authentication → URL Configuration: poner la dirección de la web en Site URL y en Redirect URLs (la de la vista previa de Vercel mientras se prueba).
+- El correo de Supabase por defecto solo envía a los miembros del equipo del proyecto y con límite por hora: para que otras personas confirmen su cuenta hace falta un SMTP propio.
 - Añadir tu usuario a la tabla `admins` para poder usar el panel.
