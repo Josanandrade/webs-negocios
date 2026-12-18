@@ -135,6 +135,7 @@ td small{color:var(--mute);font-size:12px}
 .vivo b{color:var(--ink)}
 .dot-vivo{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:4px;vertical-align:middle}
 .proto{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+.pie{font-size:12px;color:var(--mute);text-align:center;margin:6px 0 18px}.pie a,.pie button{color:inherit;background:none;border:0;font:inherit;text-decoration:underline;padding:4px;cursor:pointer}.chk a{color:inherit}
 .mk{width:auto;padding:0 9px;font:700 13px Rubik,sans-serif;white-space:nowrap}
 select.sel{width:100%;font:700 17px Nunito,sans-serif;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);margin-top:6px}
 .logo span{white-space:nowrap}
@@ -150,6 +151,7 @@ select.sel{width:100%;font:700 17px Nunito,sans-serif;padding:10px 12px;border:3
 </header>
 <main id="main"><p>Cargando la escalera de hoy…</p></main>
 <p class="proto" id="proto"></p>
+<footer class="pie" id="pie"></footer>
 </div>
 <script id="datos" type="application/json">__DATOS__</script>
 <script type="module">
@@ -283,7 +285,7 @@ const T = {
     quieres: (t, terr) => `¿Quieres que tu ${t} cuente${terr ? ' para ' + terr : ''}?`,
     regTxt: 'Crea tu cuenta en 20 segundos. Sin contraseñas: te enviamos un enlace al email. Solo cuenta la primera partida del día de cada cuenta.',
     usuario: 'Nombre de usuario', usuarioEj: 'ej. lucia_sevilla', email: 'Email', cp: 'Código postal',
-    edad: 'Tengo 14 años o más y acepto las condiciones y la política de privacidad.', crear: 'Crear cuenta y sumar', o: 'o', google: 'Continuar con Google', ahoraNo: 'Ahora no',
+    edad: (c, p) => `Tengo 14 años o más, acepto las ${c} y he leído la ${p}.`, condicionesLink: 'condiciones', privacidadLink: 'política de privacidad', crear: 'Crear cuenta y sumar', o: 'o', google: 'Continuar con Google', ahoraNo: 'Ahora no',
     errUsuario: 'El usuario debe tener de 3 a 20 letras, números o guion bajo (sin espacios ni tildes).', errEmail: 'Revisa el email.',
     errCp: p => 'Pon un código postal válido de ' + p + '.', errTerr: u => 'Elige tu ' + u + '.', errEdad: 'Marca la casilla de edad y privacidad para continuar.',
     noPuntua: 'Esta partida no es la oficial de hoy, así que no puntúa.',
@@ -295,7 +297,9 @@ const T = {
     confirma: e => ` Te hemos enviado un enlace a ${e}: ábrelo para confirmar la cuenta y salir en la clasificación.`,
     errUsado: 'Ese nombre de usuario ya existe. Prueba con otro.', errEmailUsado: 'Ese email ya tiene cuenta. Usa «Ya tengo cuenta».',
     yaTengo: '¿Ya tienes cuenta? Entra', entrar: 'Enviarme el enlace', entrarTxt: 'Te enviaremos un enlace para entrar (sin contraseña).',
-    entrarOk: e => `Listo: abre el enlace que te hemos enviado a ${e} en este dispositivo.`, salir: 'Salir',
+    entrarOk: e => `Listo: abre el enlace que te hemos enviado a ${e} en este dispositivo.`, salir: 'Salir', privacidad: 'Privacidad', condiciones: 'Condiciones', urlPriv: 'privacidad.html', urlCond: 'condiciones.html', borrarDatos: 'Borrar mis datos',
+    borrarConf: 'Se borrarán para siempre tu cuenta, tu nombre de usuario, tus partidas y tus estadísticas en este navegador y en nuestro servidor (también los puntos que hayas sumado hoy para tu equipo). ¿Seguro?',
+    borrado: 'Tus datos se han borrado.', borrarErr: 'No se han podido borrar tus datos. Inténtalo de nuevo o escríbenos.',
     noServidor: m => 'Esta partida no puntúa: ' + m, cargandoRk: 'Cargando…', sinTiempos: 'Todavía no hay tiempos confirmados hoy.',
     retoDistinto: 'el reto no coincide con el del servidor',
     panel: 'panel de administración'
@@ -360,7 +364,7 @@ const T = {
     quieres: (t, terr) => `Want your ${t} to count${terr ? ' for ' + terr : ''}?`,
     regTxt: 'Create your account in 20 seconds. No passwords: we email you a link. Only each account’s first game of the day counts.',
     usuario: 'Username', usuarioEj: 'e.g. jane_austin', email: 'Email', cp: 'ZIP code',
-    edad: 'I am 14 or older and accept the terms and privacy policy.', crear: 'Create account and count it', o: 'or', google: 'Continue with Google', ahoraNo: 'Not now',
+    edad: (c, p) => `I am 14 or older, I accept the ${c} and I have read the ${p}.`, condicionesLink: 'terms', privacidadLink: 'privacy policy', crear: 'Create account and count it', o: 'or', google: 'Continue with Google', ahoraNo: 'Not now',
     errUsuario: 'Usernames have 3 to 20 letters, numbers or underscores (no spaces or accents).', errEmail: 'Check the email.',
     errCp: p => 'Enter a valid code from ' + p + '.', errTerr: u => 'Choose your ' + u + '.', errEdad: 'Tick the age and privacy box to continue.',
     noPuntua: 'This isn’t today’s official game, so it doesn’t score.',
@@ -372,7 +376,9 @@ const T = {
     confirma: e => ` We sent a link to ${e}: open it to confirm your account and appear in the rankings.`,
     errUsado: 'That username is taken. Try another one.', errEmailUsado: 'That email already has an account. Use “I have an account”.',
     yaTengo: 'Have an account? Sign in', entrar: 'Email me a link', entrarTxt: 'We’ll email you a sign-in link (no password).',
-    entrarOk: e => `Done: open the link we sent to ${e} on this device.`, salir: 'Sign out',
+    entrarOk: e => `Done: open the link we sent to ${e} on this device.`, salir: 'Sign out', privacidad: 'Privacy', condiciones: 'Terms', urlPriv: 'privacy.html', urlCond: 'terms.html', borrarDatos: 'Delete my data',
+    borrarConf: 'Your account, username, games and stats will be deleted for good, in this browser and on our server (including any points you added for your team today). Are you sure?',
+    borrado: 'Your data has been deleted.', borrarErr: 'We could not delete your data. Please try again or contact us.',
     noServidor: m => 'This game doesn’t score: ' + m, cargandoRk: 'Loading…', sinTiempos: 'No confirmed times yet today.',
     retoDistinto: 'the puzzle doesn’t match the server’s',
     panel: 'admin panel'
@@ -459,6 +465,19 @@ document.title = t.marca;
 $('mk').textContent = bandera(P) + ' ' + P;
 $('mk').setAttribute('aria-label', t.mercado + ': ' + nombrePais(P) + ', ' + IDI.nombre);
 $('proto').innerHTML = esc(sb ? t.protoOnline : t.proto) + ' · <a href="admin.html" style="color:inherit">' + esc(t.panel) + '</a>';
+// Pie legal: privacidad, condiciones y «Borrar mis datos» (RGPD: supresión). Borra la cuenta en el servidor
+// (perfil, partidas, entrenos y eventos, en cascada) y todo lo que el juego guarda en este navegador.
+$('pie').innerHTML = `<a href="${t.urlPriv}">${esc(t.privacidad)}</a> · <a href="${t.urlCond}">${esc(t.condiciones)}</a> · <button id="borrarDatos">${esc(t.borrarDatos)}</button>`;
+$('borrarDatos').onclick = async () => {
+  if (!confirm(t.borrarConf)) return;
+  if (sb) {
+    const r = await sb.rpc('borrar_mi_cuenta');
+    if (r.error) { console.warn('borrar', r.error.message); return alert(t.borrarErr); }
+    await sb.auth.signOut({ scope: 'local' });
+  }
+  try { Object.keys(localStorage).filter(k => k.startsWith('triwod') || k.startsWith('sb-')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  alert(t.borrado); location.href = location.pathname;
+};
 
 // ---------- Jugador: perfil (por país), cuenta (una, con su país) y participación oficial ----------
 const KEY = 'triwod-' + P + '-' + hoy;
@@ -1090,7 +1109,7 @@ function tarjetaCuenta(dentro){
     <label for="re">${esc(t.email)}</label>
     <input id="re" type="email" autocomplete="email" placeholder="you@email.com">
     ${campoTerr('rc', POR_PREFIJO ? perfil.cp : perfil.territorio)}
-    <label class="chk"><input type="checkbox" id="rok"><span>${esc(t.edad)}</span></label>
+    <label class="chk"><input type="checkbox" id="rok"><span>${t.edad(`<a href="${t.urlCond}" target="_blank" rel="noopener">${esc(t.condicionesLink)}</a>`, `<a href="${t.urlPriv}" target="_blank" rel="noopener">${esc(t.privacidadLink)}</a>`)}</span></label>
     <div class="hint bad" id="rerr" role="alert"></div>
     <button class="btn" id="rgo">${esc(t.crear)}</button>
     ${sb ? `<button class="link" id="rya">${esc(t.yaTengo)}</button>` : `<div class="o">${esc(t.o)}</div>

@@ -25,10 +25,11 @@
 
 ## Triwod (juego, antes «La escalera del día»; `prototipos/triwod/`)
 - 2026-12-18: cambio de nombre a Triwod. Dominio triwod.com comprado por el usuario en Hostinger (DNS en Hostinger). Hecho: proyecto de Vercel «triwod» (Root Directory prototipos/triwod, rama de trabajo), www.triwod.com como principal, DNS en Hostinger hacia Vercel y dominio verificado en Resend. Pendiente: SMTP y plantillas en Supabase, URL en Supabase, prueba de registro real.
+- 2026-12-18: puesta a punto para la beta. El usuario confirma hechos SMTP de Resend, plantillas, URL de Supabase y prueba de registro real. Añadido: política de privacidad y aviso legal/condiciones (ES y EN; `privacidad.html`, `condiciones.html`, `privacy.html`, `terms.html`) enlazados desde el registro y el pie; botón «Borrar mis datos» (RPC `borrar_mi_cuenta`, migración aplicada y probada); usuario @Josanandrade dado de alta en `admins`. Pendiente del usuario: rellenar titular, NIF, dirección y email de contacto en las 4 páginas (marcados en amarillo); que un abogado revise los textos; un buzón que reciba correo (el dominio no tiene MX).
 - 2026-12-17: arquitectura internacional (país e idioma independientes, fichas de país generadas de fuentes públicas, retos por idioma, clasificaciones individual/territorial/entre países, antitrampas, panel de mercados, métricas por país). Ver `ARQUITECTURA.md` y `PAISES.md` del prototipo.
 - Cada país juega solo en su idioma oficial, con palabras y retos propios: es-ES y en-US, validadas. Países: ES activo, US beta (en inglés).
 - 2026-12-18: migración internacional aplicada en Supabase y datos es-ES, en-US y mercados cargados. La web se conecta a Supabase (sesión anónima, partida cronometrada en servidor, registro con email, clasificaciones reales, eventos) y vuelve al modo local si no hay conexión.
-- Pendiente: actualizar en Supabase las URL de redirección a la nueva carpeta prototipos/triwod; configurar Resend (SMTP); panel de administración y entrenamiento contra Supabase; calendario con semilla fuera del repositorio (el repo es público); comprar triwod.com (autorización del usuario); solicitud de H5 Games Ads; revisión legal de licencias de diccionarios.
+- Pendiente: panel de administración y entrenamiento contra Supabase; calendario con semilla fuera del repositorio (el repo es público); solicitud de H5 Games Ads; revisión legal de licencias de diccionarios.
 
 ## Gastos acumulados
 0 €
