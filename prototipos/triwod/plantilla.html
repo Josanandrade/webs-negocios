@@ -136,6 +136,7 @@ td small{color:var(--mute);font-size:12px}
 .dot-vivo{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:4px;vertical-align:middle}
 .proto{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
 .codigo .cod{font:800 40px/1.2 ui-monospace,Menlo,monospace;letter-spacing:3px;text-align:center;color:var(--acc);background:var(--bg);border:3px dashed var(--ink);border-radius:14px;padding:14px 6px;margin:12px 0;user-select:all}
+.aviso-otro{border-color:#e08a00!important;background:light-dark(#fff1d0,#3a3260)!important;color:var(--ink)!important}
 .pie{font-size:12px;color:var(--mute);text-align:center;margin:6px 0 18px}.pie a,.pie button{color:inherit;background:none;border:0;font:inherit;text-decoration:underline;padding:4px;cursor:pointer}.chk a{color:inherit}
 .mk{width:auto;padding:0 9px;font:700 13px Rubik,sans-serif;white-space:nowrap}
 select.sel{width:100%;font:700 17px Nunito,sans-serif;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);margin-top:6px}
@@ -265,6 +266,11 @@ const T = {
     hechas: '¡Escaleras de hoy completadas!', totalPen: 'tiempo total con penalizaciones', pistaN: n => n + ' pista' + (n>1?'s':''),
     diasJugados: 'días jugados', racha: 'racha', proxima: 'próxima escalera', copiar: 'Copiar resultado', copiado: '¡Copiado!', selecciona: 'Selecciona y copia el texto',
     soluciones: 'Soluciones de hoy',
+    otroTit: '🔁 Otro intento', otroTxt: 'Vuelve a jugar las escaleras de hoy a cambio de ver un anuncio.',
+    otroAviso: '⚠️ No cuenta para la clasificación ni suma puntos: solo vale tu primera partida del día.',
+    otroBtn: 'Ver un anuncio y jugar otra vez', otroTag: 'Otro intento · no puntúa', otroAdTxt: 'Gracias a este anuncio puedes jugar otra vez.',
+    otroEmpezar: 'Empezar (no puntúa)', otroFin: 'Intento extra terminado', otroMas: 'Otro intento más (con anuncio)',
+    otroRes: (x, o) => `Este intento: ${x}. Tu tiempo oficial de hoy sigue siendo ${o}.`,
     entrenoTit: 'Entrenamiento', entrenoNo: 'no cuenta', entrenoTxt: 'Escaleras extra para practicar.',
     nuevasA: (n, h) => `${n > 1 ? n + ' nuevas' : 'Una nueva'} a las ${h}`, recargaCada: (n, h) => `Se recarga${n > 1 ? 'n ' + n : ' una'} cada ${h} h`,
     maximo: m => `(máximo ${m}).`, disponibles: (c, m) => `<b>${c}</b> de ${m} disponibles`, entrenar: 'Entrenar', sinCargas: 'Sin escaleras: vuelve más tarde',
@@ -348,6 +354,11 @@ const T = {
     hechas: 'Today’s ladders done!', totalPen: 'total time with penalties', pistaN: n => n + ' hint' + (n>1?'s':''),
     diasJugados: 'days played', racha: 'streak', proxima: 'next ladder', copiar: 'Copy result', copiado: 'Copied!', selecciona: 'Select and copy the text',
     soluciones: 'Today’s solutions',
+    otroTit: '🔁 Another try', otroTxt: 'Play today’s ladders again by watching an ad.',
+    otroAviso: '⚠️ It doesn’t count for the rankings or add points: only your first game of the day counts.',
+    otroBtn: 'Watch an ad and play again', otroTag: 'Extra try · doesn’t count', otroAdTxt: 'Thanks to this ad you can play again.',
+    otroEmpezar: 'Start (doesn’t count)', otroFin: 'Extra try finished', otroMas: 'Another try (with an ad)',
+    otroRes: (x, o) => `This try: ${x}. Your official time today is still ${o}.`,
     entrenoTit: 'Practice', entrenoNo: 'doesn’t count', entrenoTxt: 'Extra ladders to practise.',
     nuevasA: (n, h) => `${n > 1 ? n + ' new ones' : 'A new one'} at ${h}`, recargaCada: (n, h) => `${n > 1 ? n + ' refill' : 'One refills'} every ${h} h`,
     maximo: m => `(up to ${m}).`, disponibles: (c, m) => `<b>${c}</b> of ${m} available`, entrenar: 'Practise', sinCargas: 'No ladders left: come back later',
@@ -507,7 +518,7 @@ const cuentaAqui = () => cuenta && cuenta.pais === P;
 let stDia = store.get(KEY, null) || { fase:'intro', i:0, idioma: L, retos: DIA.retos, esc: DIA.retos.map(()=>({pasos:[], ms:0, pistas:0, hecho:false})), desde:null, adFin:null };
 let tecleo = '', msg = '', msgErr = false, tick = null;
 let st = stDia;
-const guardar = () => { if (modo === 'diario') store.set(KEY, st); else { ent.partida = st; store.set('triwod-entreno-' + ED, ent); } };
+const guardar = () => { if (modo === 'repetir') return; if (modo === 'diario') store.set(KEY, st); else { ent.partida = st; store.set('triwod-entreno-' + ED, ent); } };
 
 // Código postal → territorio: el patrón que encaja con el prefijo más largo (igual que territorio_de_cp en el servidor).
 function terrDeCp(cp, pais = PAIS){
@@ -579,12 +590,12 @@ const penal = i => { const e = st.esc[i], r = RS()[i]; return (Math.max(0, e.pas
 const total = () => st.esc.reduce((a, _, i) => a + transcurrido(i) + penal(i), 0);
 // La partida diaria se juega entera en el idioma con el que se empezó (aunque luego se cambie).
 const IDI_ST = () => DATOS.ediciones[st.idioma + '-' + P] ? st.idioma : L;
-const setsDe = n => { const d = DATOS.ediciones[IDI_ST() + '-' + P]; return modo === 'diario' && IDI_ST() !== L ? new Set(d.palabras[n].split(' ')) : SETS[n]; };
+const setsDe = n => { const d = DATOS.ediciones[IDI_ST() + '-' + P]; return modo !== 'entreno' && IDI_ST() !== L ? new Set(d.palabras[n].split(' ')) : SETS[n]; };
 
 function difiereUna(a, b){ if (a.length !== b.length) return false; let d = 0; for (let k=0;k<a.length;k++) if (a[k]!==b[k]) d++; return d === 1; }
 function vecinos(w, S, abc = ABC){ const out = []; for (let k=0;k<w.length;k++) for (const c of abc) if (c !== w[k]) { const x = w.slice(0,k)+c+w.slice(k+1); if (S.has(x)) out.push(x); } return out; }
 function siguientePista(){
-  const r = reto(), n = String(r.fin.length), S = setsDe(n), C = COM[n], abc = DATOS.idiomas[modo === 'diario' ? IDI_ST() : L].alfabeto;
+  const r = reto(), n = String(r.fin.length), S = setsDe(n), C = COM[n], abc = DATOS.idiomas[modo !== 'entreno' ? IDI_ST() : L].alfabeto;
   const dist = new Map([[r.fin, 0]]), q = [r.fin];
   while (q.length) { const x = q.shift(); if (x === actual()) break; for (const y of vecinos(x, S, abc)) if (!dist.has(y)) { dist.set(y, dist.get(x)+1); q.push(y); } }
   const d = dist.get(actual()); if (d == null) return null;
@@ -598,8 +609,8 @@ function render(){
   clearInterval(tick); tick = null;
   if (st.fase === 'intro') return pIntro();
   if (st.fase === 'juego') return pJuego();
-  if (st.fase === 'anuncio') return modo === 'diario' ? pAnuncio() : pAnuncioEnt();
-  return modo === 'diario' ? pFin() : pFinEnt();
+  if (st.fase === 'anuncio') return modo === 'entreno' ? pAnuncioEnt() : modo === 'repetir' && st.recompensa ? pAnuncioRep() : pAnuncio();
+  return modo === 'diario' ? pFin() : modo === 'repetir' ? pFinRep() : pFinEnt();
 }
 
 function pIntro(){
@@ -638,9 +649,9 @@ function pIntro(){
 }
 
 function pJuego(){
-  const r = reto(), e = E(), n = r.fin.length, idi = DATOS.idiomas[modo === 'diario' ? IDI_ST() : L];
+  const r = reto(), e = E(), n = r.fin.length, idi = DATOS.idiomas[modo !== 'entreno' ? IDI_ST() : L];
   $('main').innerHTML = `
-    <div class="bar"><div>${modo==='diario'?`<div class="step3">${RS().map((_,k)=>`<i class="${st.esc[k].hecho?'ok':k===st.i?'on':''}"></i>`).join('')}</div><div class="par">${esc(t.escaleraDe(st.i+1, RS().length, r.minimo))}${st.oficial===false?` · <span class="tag">${esc(t.noOficial)}</span>`:''}</div>`:`<div class="par"><span class="tag">${esc(t.entreno)}</span> ${esc(t.noCuenta)} · ${esc(t.minimo(r.minimo))}</div>`}</div><div class="clock" id="clock" aria-live="off">0:00</div></div>
+    <div class="bar"><div>${modo!=='entreno'?`<div class="step3">${RS().map((_,k)=>`<i class="${st.esc[k].hecho?'ok':k===st.i?'on':''}"></i>`).join('')}</div><div class="par">${esc(t.escaleraDe(st.i+1, RS().length, r.minimo))}${modo==='repetir'?` · <span class="tag">${esc(t.otroTag)}</span>`:st.oficial===false?` · <span class="tag">${esc(t.noOficial)}</span>`:''}</div>`:`<div class="par"><span class="tag">${esc(t.entreno)}</span> ${esc(t.noCuenta)} · ${esc(t.minimo(r.minimo))}</div>`}</div><div class="clock" id="clock" aria-live="off">0:00</div></div>
     <div class="ladder" id="ladder" style="--t:min(58px,calc((100vw - 120px)/${n}));--half:calc((min(58px,calc((100vw - 120px)/${n})) * ${n} + ${6*(n-1)}px)/2)"></div>
     <div class="msg ${msgErr?'err':''}" id="msg" role="status">${esc(msg)}</div>
     <div class="tools"><button id="undo" ${e.pasos.length?'':'disabled'}>${esc(t.deshacer)}</button><button id="pista">${esc(t.pista(PEN_PISTA))}</button></div>
@@ -669,7 +680,7 @@ function aviso(x, err){ msg = x; msgErr = !!err; const m = $('msg'); if (m) { m.
 function sacudir(){ const c = $('cur')?.firstElementChild; if (c) { c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); } }
 function tecla(k){
   if (st.fase !== 'juego') return;
-  const r = reto(), n = r.fin.length, abc = DATOS.idiomas[modo === 'diario' ? IDI_ST() : L].alfabeto;
+  const r = reto(), n = r.fin.length, abc = DATOS.idiomas[modo !== 'entreno' ? IDI_ST() : L].alfabeto;
   if (k === 'del') { tecleo = tecleo.slice(0,-1); aviso(''); return dibujarEscalera(); }
   if (k === 'enter') return subir();
   if (abc.includes(k) && tecleo.length < n) { tecleo += k; aviso(''); dibujarEscalera(); }
@@ -692,7 +703,7 @@ function terminarEscalera(){
     if (CFG.anuncios.entre_escaleras) { st.fase = 'anuncio'; st.adFin = Date.now() + AD_SEG*1000; registrar('anuncio', { posicion: 'entre_escaleras' }); }
     else { st.i++; st.desde = Date.now(); tecleo = ''; if (modo === 'diario') empezarSrv(st.i); }
   }
-  else { st.fase = 'fin'; if (modo === 'diario') { perfilFin(); registrar('dia_fin', { total: total(), oficial: st.oficial !== false }); } else registrarEntreno(); }
+  else { st.fase = 'fin'; if (modo === 'diario') { perfilFin(); registrar('dia_fin', { total: total(), oficial: st.oficial !== false }); } else if (modo === 'entreno') registrarEntreno(); else registrar('otro_intento_fin', { total: total() }); }
   guardar(); render();
 }
 // Pausa publicitaria. En producción: adBreak({type:'next', name:'entre-escaleras', beforeAd, afterAd, adBreakDone}) de H5 Games Ads.
@@ -757,12 +768,13 @@ function pFin(){
     <p class="hint" id="shInfo" role="status"></p>
     <details style="margin-top:12px"><summary><b>${esc(t.soluciones)}</b></summary>${RS().map(r=>`<p class="ex">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
   </div>
+  ${tarjetaOtro()}
   ${tarjetaEntreno()}
   <div class="card" style="margin-top:16px" id="rkCard">${tarjetaRanking()}</div>
   `;
   if ($('porTerr')) $('porTerr').onclick = () => { pRegistro(); scrollTo(0, 0); };
   pintarPosicion();
-  enlazarCuenta(); enlazarEntreno(); enlazarRanking(); enlazarCompartir();
+  enlazarCuenta(); enlazarEntreno(); enlazarRanking(); enlazarCompartir(); enlazarOtro();
   const upd = () => { const s = segHastaReinicio(); const el = $('next'); if (el) el.textContent = Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60)); };
   const updE = () => { const el = $('recarga'); if (el) el.textContent = textoRecarga(); };
   upd(); updE(); tick = setInterval(() => { upd(); updE(); refrescarRanking(); if ($('entrenar') && $('entrenar').disabled && ent.cargas > 0) { $('tent').outerHTML = tarjetaEntreno(); enlazarEntreno(); } }, 1000);
@@ -915,6 +927,49 @@ function empezarEntreno(){
   ent.partida = { fase: conAnuncio ? 'anuncio' : 'juego', i: 0, idioma: L, retos: [{ ...r, tipo: r.fin.length + '-' + r.minimo }], esc: [{pasos:[], ms:0, pistas:0, hecho:false}], desde: conAnuncio ? null : Date.now(), adFin: Date.now() + AD_SEG*1000 };
   registrar('entreno_inicio', { tipo: r.fin.length + '-' + r.minimo }); if (conAnuncio) registrar('anuncio', { posicion: 'antes_entreno' });
   modo = 'entreno'; st = ent.partida; tecleo = ''; msg = ''; store.set('triwod-entreno-' + ED, ent); render(); scrollTo(0, 0);
+}
+// ---------- Otro intento: repetir las escaleras de hoy tras un anuncio que el jugador elige ver (no puntúa) ----------
+// En producción: anuncio bonificado de H5 Games Ads, adBreak({type:'reward', beforeReward, adViewed, adDismissed}):
+// el intento solo se abre si lo ha visto. Nunca llama al servidor ni se guarda: no cuenta para nada.
+function tarjetaOtro(){
+  return `<div class="card" style="margin-top:16px">
+    <h2>${esc(t.otroTit)} <span class="tag">${esc(t.entrenoNo)}</span></h2>
+    <p class="hint" style="margin-top:0">${esc(t.otroTxt)}</p>
+    <div class="ok-box aviso-otro">${esc(t.otroAviso)}</div>
+    <button class="btn sec otro" id="otro">${esc(t.otroBtn)}</button>
+  </div>`;
+}
+function enlazarOtro(){ document.querySelectorAll('#otro').forEach(b => b.addEventListener('click', empezarOtro)); }
+function empezarOtro(){
+  modo = 'repetir';
+  st = { fase: 'anuncio', i: 0, idioma: stDia.idioma, retos: stDia.retos, esc: (stDia.retos || DIA.retos).map(() => ({pasos:[], ms:0, pistas:0, hecho:false})), desde: null, adFin: Date.now() + AD_SEG*1000, oficial: false, recompensa: true };
+  registrar('anuncio', { posicion: 'otro_intento' }); tecleo = ''; msg = ''; render(); scrollTo(0, 0);
+}
+function volverAlDia(){ modo = 'diario'; st = stDia; tecleo = ''; msg = ''; render(); scrollTo(0, 0); }
+function pAnuncioRep(){
+  $('main').innerHTML = `<div class="ad card">
+    <h2>${esc(t.otroTit)}</h2>
+    <div class="ok-box aviso-otro">${esc(t.otroAviso)}</div>
+    <div class="adbox"><b>${esc(t.pausa)}</b><p class="hint">${esc(t.otroAdTxt)}</p><div class="cd" id="cd">${AD_SEG}</div></div>
+    <button class="btn" id="seguir" disabled>${esc(t.otroEmpezar)}</button>
+    <button class="link" id="volver">${esc(t.volver)}</button></div>`;
+  const b = $('seguir');
+  const upd = () => { const s = Math.ceil((st.adFin - Date.now())/1000); if (s <= 0) { $('cd').textContent = '✓'; b.disabled = false; clearInterval(tick); } else $('cd').textContent = s; };
+  upd(); tick = setInterval(upd, 200);
+  b.addEventListener('click', () => { st.recompensa = false; st.fase = 'juego'; st.desde = Date.now(); st.adFin = null; tecleo = ''; registrar('otro_intento_inicio', {}); render(); });
+  $('volver').addEventListener('click', volverAlDia);
+}
+function pFinRep(){
+  $('main').innerHTML = `<div class="card">
+    <h2 style="text-align:center">${esc(t.otroFin)} <span class="tag">${esc(t.entrenoNo)}</span></h2>
+    <div class="total xl" id="totalRep">${fmt(total())}</div>
+    <p class="sub">${esc(t.otroRes(fmt(total()), fmt(totalMostrado())))}</p>
+    <div class="ok-box aviso-otro">${esc(t.otroAviso)}</div>
+    <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}</small></div>`).join('')}</div>
+    <button class="btn" id="otro">${esc(t.otroMas)}</button>
+    <button class="btn sec" id="volver">${esc(t.volver)}</button>
+  </div>`;
+  enlazarOtro(); $('volver').addEventListener('click', volverAlDia);
 }
 function registrarEntreno(){
   const r = st.retos[0], x = transcurrido(0) + penal(0), clave = r.fin.length + '-' + r.minimo;
