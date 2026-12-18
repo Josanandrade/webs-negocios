@@ -42,9 +42,9 @@ on conflict do nothing;""")
 
 # Banco de entrenamiento: inicio y fin comunes, camino mínimo solo por palabras comunes, nunca una pareja del calendario.
 ABC = CFG['alfabeto']
-RANGO = {5: (3, 5), 6: (3, 5), 7: (2, 4)}   # el mismo que generar.py
-TIPOS = ['4-3', '4-4', '5', '6']
-POR_TIPO = 500
+# Igual que el reto diario: mínimos de 3, 4 y 5 pasos y longitud al azar (4 a 7 letras) en cada escalera.
+TIPOS = ['*-3', '*-4', '*-5']
+POR_TIPO = 600
 todos = json.loads((AQUI / 'privado' / f'{ED}.json').read_text(encoding='utf-8'))['dias']
 diarios = {frozenset((r['inicio'], r['fin'])) for x in todos for r in x['tipos'].values()}
 
@@ -64,17 +64,17 @@ def bfs(a, S):
 
 
 rnd = random.Random(42)
+conjuntos = {n: (set(d['palabras'][str(n)].split()), sorted(d['comunes'][str(n)].split())) for n in (4, 5, 6, 7)}
 banco, vistos = [], set()
 for t in TIPOS:
-    n, k = (list(map(int, t.split('-'))) + [None])[:2]
-    lo, hi = (k, k) if k else RANGO[n]
-    S, C = set(d['palabras'][str(n)].split()), sorted(d['comunes'][str(n)].split())
-    Cs = set(C); hechos = 0
-    for _ in range(20000):
+    lo = hi = int(t.split('-')[1]); hechos = 0
+    for _ in range(40000):
         if hechos >= POR_TIPO:
             break
+        n = rnd.choice([4, 5, 6, 7])
+        S, C = conjuntos[n]
         a = rnd.choice(C)
-        total, com = bfs(a, S), bfs(a, Cs)
+        total, com = bfs(a, S), bfs(a, set(C))
         fines = [b for b in C if lo <= total.get(b, 0) <= hi and com.get(b) == total[b]
                  and frozenset((a, b)) not in diarios and frozenset((a, b)) not in vistos]
         if not fines:

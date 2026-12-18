@@ -1,11 +1,11 @@
--- Escaleras de 4 a 7 letras y cuatro países más (Reino Unido, Francia, Italia y Portugal).
--- Tipo "4-3": 4 letras y 3 pasos mínimos. Tipo "6": 6 letras y un mínimo que cambia cada día (lo guarda retos.minimo).
+-- Palabras de 4 a 7 letras y cuatro países más (Reino Unido, Francia, Italia y Portugal).
+-- Siguen siendo tres escaleras al día con mínimos de 3, 4 y 5 pasos; lo nuevo es que la longitud de cada una (4 a 7
+-- letras) sale al azar cada día. Tipo "*-3": cualquier longitud y 3 pasos mínimos ("4-3" sigue siendo 4 letras).
 alter table public.retos drop constraint retos_tipo_check,
-  add constraint retos_tipo_check check (tipo ~ '^[0-9]{1,2}(-[0-9]{1,2})?$');
+  add constraint retos_tipo_check check (tipo ~ '^([0-9]{1,2}|\*)-[0-9]{1,2}$');
 
--- Cuatro escaleras al día, de 4, 5, 6 y 7 letras. El entrenamiento usa 4 y 5 letras con mínimo fijo y 5 y 6 variables.
-update public.config set datos = jsonb_set(jsonb_set(datos, '{escaleras}', '["4-3", "5", "6", "7"]'),
-       '{entreno,tipos}', '["4-3", "4-4", "5", "6"]')
+update public.config set datos = jsonb_set(jsonb_set(datos, '{escaleras}', '["*-3", "*-4", "*-5"]'),
+       '{entreno,tipos}', '["*-3", "*-4", "*-5"]')
  where id = (select max(id) from public.config);
 
 insert into public.idiomas (codigo, nombre, alfabeto) values ('es', 'Español', 'abcdefghijklmnñopqrstuvwxyz') on conflict (codigo) do update set nombre = excluded.nombre, alfabeto = excluded.alfabeto;

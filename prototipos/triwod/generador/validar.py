@@ -19,7 +19,7 @@ IDIOMA = sys.argv[1]   # código de la edición, p. ej. es-ES
 CFG = cargar(IDIOMA)
 D = json.loads((AQUI / "datos" / f"{IDIOMA}.json").read_text(encoding="utf-8"))
 D["dias"] = json.loads((AQUI / "privado" / f"{IDIOMA}.json").read_text(encoding="utf-8"))["dias"]
-TIPOS = sorted(D["dias"][0]["tipos"])   # "4-3" = mínimo fijo; "6" = mínimo variable dentro de RANGO
+TIPOS = sorted(D["dias"][0]["tipos"])   # "*-3" = cualquier longitud, 3 pasos mínimos; "4-3" = 4 letras
 RANGO = {5: (3, 5), 6: (3, 5), 7: (2, 4)}   # el mismo que generar.py
 malas = set(CFG.get("obscenas", "").split())
 if len(sys.argv) > 2:
@@ -64,6 +64,8 @@ for i, dia in enumerate(D["dias"]):
         if not r:
             err.append(f"{f} {t}: falta"); continue
         n, k = (t.split("-") + [None])[:2]
+        if n == "*":   # cualquier longitud: la de la escalera de ese día
+            n = str(len(r["inicio"]))
         a, b, sol, s = r["inicio"], r["fin"], r["solucion"], S[n]
         lo, hi = (int(k), int(k)) if k else RANGO[int(n)]
         if not lo <= r["minimo"] <= hi or len(a) != int(n):

@@ -55,12 +55,13 @@ th:first-child,td:first-child{text-align:left}
 // la tabla admins (las políticas de seguridad del servidor lo comprueban); el administrador entra con un enlace a su
 // email. El juego descarga la configuración al abrirse: los cambios se aplican sin tocar el código ni desplegar.
 // Sin conexión (o con ?local) el panel funciona como antes, guardando solo en este navegador.
-const TIPOS = ['4-3','4-4','4-5','5-4','5-5'];
-const NOMBRE_TIPO = t => { const [n,k] = t.split('-'); return `${n} letras · ${k} pasos`; };
+// Tipos con retos en el calendario: longitud al azar (4 a 7 letras) y ese mínimo de pasos.
+const TIPOS = ['*-3','*-4','*-5'];
+const NOMBRE_TIPO = t => { const [n,k] = t.split('-'); return `${n === '*' ? '4 a 7 letras al azar' : n + ' letras'} · ${k} pasos`; };
 const BASE = {
-  escaleras: ['4-3','4-4','5-5'], penal_paso: 10, penal_pista: 30,
+  escaleras: ['*-3','*-4','*-5'], penal_paso: 10, penal_pista: 30,
   anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
-  entreno: { activo: true, requiere_diario: true, tipos: ['4-3','4-4','5-4','5-5'], modo: 'intervalo', cada_horas: 3, horarios: ['09:00','14:00','21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
+  entreno: { activo: true, requiere_diario: true, tipos: ['*-3','*-4','*-5'], modo: 'intervalo', cada_horas: 3, horarios: ['09:00','14:00','21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
   ranking: { puntos_completar: 40, puntos_tramos: [{ hasta_s: 60, puntos: 20 }, { hasta_s: 120, puntos: 10 }], puntos_resto: 5, refresco_min: 5 }
 };
 const MERCADOS = /*MERCADOS*/{"ES": {"estado": "activo", "idiomas": ["es"], "zona": "Europe/Madrid", "reinicio": "00:00", "unidad": {"es": ["provincia", "provincias"], "en": ["province", "provinces"]}, "n": 52}, "FR": {"estado": "activo", "idiomas": ["fr"], "zona": "Europe/Paris", "reinicio": "00:00", "unidad": {"fr": ["région", "régions"], "es": ["región", "regiones"], "en": ["region", "regions"]}, "n": 18}, "GB": {"estado": "activo", "idiomas": ["en"], "zona": "Europe/London", "reinicio": "00:00", "unidad": {"en": ["region", "regions"], "es": ["región", "regiones"]}, "n": 12}, "IT": {"estado": "activo", "idiomas": ["it"], "zona": "Europe/Rome", "reinicio": "00:00", "unidad": {"it": ["regione", "regioni"], "es": ["región", "regiones"], "en": ["region", "regions"]}, "n": 20}, "PT": {"estado": "activo", "idiomas": ["pt"], "zona": "Europe/Lisbon", "reinicio": "00:00", "unidad": {"pt": ["distrito", "distritos"], "es": ["distrito", "distritos"], "en": ["district", "districts"]}, "n": 20}, "US": {"estado": "activo", "idiomas": ["en"], "zona": "America/New_York", "reinicio": "00:00", "unidad": {"es": ["estado", "estados"], "en": ["state", "states"]}, "n": 51}}/*FIN*/;

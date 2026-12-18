@@ -10,8 +10,10 @@ Reglas:
 - Inicio, fin y solución salen de palabras base comunes (lista de frecuencias). Ahí no entran: nombres propios,
   extranjerismos y formas raras (excluir_extremos) ni obscenidades (lista del idioma + LDNOOBW), por las normas de las
   redes de anuncios y porque el reto del día lo ve todo el mundo.
-- Una pareja inicio–fin no se repite nunca en el calendario (ni al revés, ni en otro tipo); una palabra sí puede volver
-  con otra pareja, pero no antes de VENTANA retos de su longitud.
+- Cada día hay tres escaleras con los mínimos de siempre (3, 4 y 5 pasos); la longitud de cada una (4 a 7 letras) sale
+  al azar. El tipo se guarda como "*-3", "*-4", "*-5" (cualquier longitud, ese mínimo).
+- Una pareja inicio–fin no se repite nunca en el calendario (ni al revés, ni en otra escalera); una palabra sí puede
+  volver con otra pareja, pero no antes de VENTANA retos de su longitud.
 Necesita: pip install spylls
 """
 import os, sys, json, random, unicodedata, datetime, pathlib
@@ -29,12 +31,10 @@ DIC, FREQ = str(FUENTES / CFG["hunspell"]), FUENTES / CFG["frecuencias"]
 INICIO = datetime.date.fromisoformat(os.environ.get("TRIWOD_DESDE", (datetime.date.today() + datetime.timedelta(days=1)).isoformat()))
 DIAS = int(os.environ.get("TRIWOD_DIAS", "365"))
 LONG = (4, 5, 6, 7)
-# Tipos de escalera. "4-3" = 4 letras y 3 pasos mínimos. "6" = 6 letras y un mínimo que cambia cada día dentro de
-# RANGO (las palabras largas tienen pocas escaleras posibles: con un mínimo fijo no llegarían para un año sin repetir).
-# Cada día se genera uno de cada tipo; el panel de administración elige cuáles se juegan (p. ej. ["4-3","5-4","6","7"]).
-RETOS = [tuple(map(int, t.split("-"))) if "-" in t else (int(t), None) for t in CFG.get("tipos", "4-3 4-4 5 6 7").split()]
-RANGO = {5: (3, 5), 6: (3, 5), 7: (2, 4)}
-nombre_tipo = lambda n, k: f"{n}-{k}" if k else str(n)
+# Escaleras del día: pasos mínimos de cada una (la longitud sale al azar entre LONG cada día).
+MINIMOS = [int(x) for x in CFG.get("minimos", "3 4 5").split()]
+RETOS = [(n, k) for n in LONG for k in MINIMOS]   # bolsas de parejas: longitud × mínimo
+nombre_tipo = lambda n, k: f"{n}-{k}"
 # Palabras "comunes" (pistas, inicio y fin): rango en la lista de frecuencias. Las largas son menos frecuentes, así que
 # para 6 y 7 letras el corte es más amplio (siguen siendo palabras del diccionario que aparecen en textos reales).
 CORTE_LARGAS = CFG.get("comun_largas", 100000)
@@ -136,8 +136,7 @@ for n, k in RETOS:
     for a in sorted(muy[n]):
         da = bfs(G[n], a)
         dca = bfs(GC[n], a) if a in GC[n] else {}
-        lo, hi = (k, k) if k else RANGO[n]
-        pares += [(a, b, v) for b, v in da.items() if lo <= v <= hi and b in muy[n] and dca.get(b) == v and a < b]
+        pares += [(a, b, v) for b, v in da.items() if v == k and b in muy[n] and dca.get(b) == v and a < b]
     PAREJAS[(n, k)] = pares
 print(EDICION, "palabras", {n: len(acept[n]) for n in LONG}, "comunes", {n: len(comun[n]) for n in LONG}, "muy comunes", {n: len(muy[n]) for n in LONG})
 print("parejas posibles por tipo:", {nombre_tipo(n, k): len(v) for (n, k), v in PAREJAS.items()})
@@ -165,10 +164,23 @@ for v in PAREJAS.values():
 usadas_par = {frozenset((r["inicio"], r["fin"])) for d in previos for r in d["tipos"].values()}
 ultima, dias = {}, list(previos)   # ultima[palabra] = nº de reto de su longitud en que salió por última vez
 cuenta = {n: 0 for n in LONG}
+
+
+
+def longitud(k, quedan_dias):
+    """Longitud al azar para una escalera de mínimo k. Si una bolsa (p. ej. 7 letras y 5 pasos) no da para que le
+    toque una de cada cuatro veces el resto del año, sale menos, para que no se agote a mitad de año."""
+    pesos = [min(1.0, len(PAREJAS[(n, k)]) / (0.25 * quedan_dias + 1)) for n in LONG]
+    if not any(pesos):
+        raise SystemExit(f"Sin parejas para escaleras de mínimo {k}: hacen falta más palabras comunes o menos días")
+    return rnd.choices(LONG, weights=pesos)[0]
+
+
 for d in range(DIAS):
     fecha = INICIO + datetime.timedelta(days=d)
     retos = {}
-    for n, k in RETOS:
+    for k in MINIMOS:
+        n = longitud(k, DIAS - d)
         cuenta[n] += 1
         elegido = None
         for ventana in (VENTANA[n], VENTANA[n] // 2, VENTANA[n] // 4, 0):   # si no queda nada, se acorta la espera
@@ -188,7 +200,7 @@ for d in range(DIAS):
         a, b = elegido
         usadas_par.add(frozenset(elegido))
         ultima[a] = ultima[b] = cuenta[n]
-        retos[nombre_tipo(n, k)] = {"inicio": a, "fin": b, "minimo": minimo, "solucion": camino_comun(n, a, b, minimo)}
+        retos[f"*-{k}"] = {"inicio": a, "fin": b, "minimo": minimo, "solucion": camino_comun(n, a, b, minimo)}
     dias.append({"n": len(dias) + 1, "fecha": fecha.isoformat(), "tipos": retos})
 
 json.dump({"palabras": {str(n): " ".join(sorted(s)) for n, s in acept.items()},

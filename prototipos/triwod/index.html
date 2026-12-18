@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Triwod</title>
-<meta name="claude:search" content="Juego diario de palabras multipaís (España, Estados Unidos, Reino Unido, Francia, Italia y Portugal), cada país en su idioma y con sus palabras: escaleras de 4 a 7 letras en las que se cambia una letra en cada paso, contrarreloj, con clasificaciones por provincia, estado o región. Selector de país, teclado en pantalla, pistas, pausa publicitaria simulada y resultado para compartir.">
-<meta name="description" content="Escaleras de palabras cada día. Cambia una letra en cada paso y llega a la palabra final en el menor tiempo. Juega por tu provincia o tu estado.">
+<meta name="claude:search" content="Juego diario de palabras multipaís (España, Estados Unidos, Reino Unido, Francia, Italia y Portugal), cada país en su idioma y con sus palabras: tres escaleras al día, de 4 a 7 letras al azar, en las que se cambia una letra en cada paso, contrarreloj, con clasificaciones por provincia, estado o región. Selector de país, teclado en pantalla, pistas, pausa publicitaria simulada y resultado para compartir.">
+<meta name="description" content="Tres escaleras de palabras cada día. Cambia una letra en cada paso y llega a la palabra final en el menor tiempo. Juega por tu provincia o tu estado.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Triwod">
 <meta property="og:url" content="https://www.triwod.com/">
 <meta property="og:title" content="Triwod · Tres palabras del día">
-<meta property="og:description" content="Palabras. Un día. Un campeón. Cambia una letra en cada paso y juega por tu provincia.">
+<meta property="og:description" content="Tres palabras. Un día. Un campeón. Cambia una letra en cada paso y juega por tu provincia.">
 <meta property="og:image" content="https://www.triwod.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -237,7 +237,7 @@ const LISTA_GRUPOS = Object.keys(PAIS.grupos || {}).sort((a, b) => NOMBRE_GRUPO(
 // ---------- Textos ----------
 const T = {
   es: {
-    marca: 'Triwod · Tres palabras del día', eslogan: 'Palabras. Un día. Un campeón.', cargando: 'Cargando la escalera de hoy…',
+    marca: 'Triwod · Tres palabras del día', eslogan: 'Tres palabras. Un día. Un campeón.', cargando: 'Cargando la escalera de hoy…',
     escaleras: n => `${n} escalera${n>1?'s':''}.<br>1 cronómetro.`,
     lema: 'Pasa de una palabra a otra cambiando <b>una sola letra</b> en cada paso. Gana quien llega antes.',
     regla1: 'Cada paso tiene que ser una palabra válida en español (valen plurales y conjugaciones).', ejemplo: ['gato','pato','palo','pelo'],
@@ -324,7 +324,7 @@ const T = {
     panel: 'panel de administración'
   },
   en: {
-    marca: 'Triwod · Three Words of the Day', eslogan: 'Words. One day. One champion.', cargando: 'Loading today’s ladder…',
+    marca: 'Triwod · Three Words of the Day', eslogan: 'Three words. One day. One champion.', cargando: 'Loading today’s ladder…',
     escaleras: n => `${n} ladder${n>1?'s':''}.<br>1 clock.`,
     lema: 'Get from one word to another by changing <b>one letter</b> at each step. Fastest wins.',
     regla1: 'Every step must be a valid English word (plurals and verb forms count).', ejemplo: ['cold','cord','card','ward','warm'],
@@ -411,7 +411,7 @@ const T = {
     panel: 'admin panel'
   },
   fr: {
-    marca: 'Triwod · Les mots du jour', eslogan: 'Des mots. Un jour. Un champion.', cargando: 'Chargement de l’échelle du jour…',
+    marca: 'Triwod · Les mots du jour', eslogan: 'Trois mots. Un jour. Un champion.', cargando: 'Chargement de l’échelle du jour…',
     escaleras: n => `${n} échelle${n>1?'s':''}.<br>1 chrono.`,
     lema: 'Passez d’un mot à un autre en changeant <b>une seule lettre</b> à chaque étape. Le plus rapide gagne.',
     regla1: 'Chaque étape doit être un mot français valide (pluriels et formes conjuguées acceptés). Les accents ne comptent pas.', ejemplo: ['mars','mers','mere','mare','rare'],
@@ -496,7 +496,7 @@ const T = {
     panel: 'panneau d’administration'
   },
   it: {
-    marca: 'Triwod · Le parole del giorno', eslogan: 'Parole. Un giorno. Un campione.', cargando: 'Caricamento della scala di oggi…',
+    marca: 'Triwod · Le parole del giorno', eslogan: 'Tre parole. Un giorno. Un campione.', cargando: 'Caricamento della scala di oggi…',
     escaleras: n => `${n} scal${n>1?'e':'a'}.<br>1 cronometro.`,
     lema: 'Passa da una parola all’altra cambiando <b>una sola lettera</b> a ogni passo. Vince chi è più veloce.',
     regla1: 'Ogni passo deve essere una parola italiana valida (valgono plurali e forme verbali). Gli accenti non contano.', ejemplo: ['cane','cave','nave','neve'],
@@ -581,7 +581,7 @@ const T = {
     panel: 'pannello di amministrazione'
   },
   pt: {
-    marca: 'Triwod · As palavras do dia', eslogan: 'Palavras. Um dia. Um campeão.', cargando: 'A carregar a escada de hoje…',
+    marca: 'Triwod · As palavras do dia', eslogan: 'Três palavras. Um dia. Um campeão.', cargando: 'A carregar a escada de hoje…',
     escaleras: n => `${n} escada${n>1?'s':''}.<br>1 cronómetro.`,
     lema: 'Passa de uma palavra a outra mudando <b>uma só letra</b> em cada passo. Ganha quem for mais rápido.',
     regla1: 'Cada passo tem de ser uma palavra portuguesa válida (valem plurais e formas verbais). Os acentos não contam.', ejemplo: ['gato','pato','pata','mata','mala'],
@@ -673,9 +673,9 @@ const CP_NOMBRE = (PAIS.cp_nombre && tr(PAIS.cp_nombre)) || t.cp;
 // ---------- Configuración (la edita el panel de administración, sin tocar el código) ----------
 // Global → lo que el país sobrescribe → variantes de experimentos (de ese país o de todos).
 const CFG_BASE = {
-  escaleras: ['4-3', '5', '6', '7'], penal_paso: 10, penal_pista: 30,
+  escaleras: ['*-3', '*-4', '*-5'], penal_paso: 10, penal_pista: 30,
   anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
-  entreno: { activo: true, requiere_diario: true, tipos: ['4-3', '4-4', '5', '6'], modo: 'intervalo', cada_horas: 3,
+  entreno: { activo: true, requiere_diario: true, tipos: ['*-3', '*-4', '*-5'], modo: 'intervalo', cada_horas: 3,
              horarios: ['09:00', '14:00', '21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
   ranking: { puntos_completar: 40, puntos_tramos: [{ hasta_s: 60, puntos: 20 }, { hasta_s: 120, puntos: 10 }], puntos_resto: 5, refresco_min: 5 },
   antitrampas: { ms_min_paso: 1200, dias_cambio_territorio: 30 }
@@ -738,10 +738,10 @@ const norm = s => { s = s.toLowerCase(); PROPIAS.forEach((c, i) => s = s.split(c
 // Reto del día. El calendario es secreto: está solo en el servidor, que da las palabras de cada escalera al
 // empezarla (empezar()). Aquí solo se sabe el tipo (letras-pasos mínimos). Sin servidor se generan en el navegador.
 const hoy = (sb && SRV.config.dia) || diaMercado();
-// Tipo "4-3": 4 letras y 3 pasos mínimos. Tipo "6": 6 letras y un mínimo que cambia cada día dentro de RANGO (el
-// servidor dice cuál al empezar). Con pocas escaleras posibles de palabras largas, un mínimo fijo no daría para un año.
-const RANGO = { 4: [3, 5], 5: [3, 5], 6: [3, 5], 7: [2, 4] };
-const tipoNK = tipo => { const [n, k] = String(tipo).split('-').map(Number); return [n, k || null]; };
+// Tipo "*-3": 3 pasos mínimos y longitud al azar (4 a 7 letras; el servidor dice cuál al empezar). "4-3": 4 letras.
+const LONGITUDES = [4, 5, 6, 7];
+const tipoNK = tipo => { const [n, k] = String(tipo).split('-').map(Number); return [n || null, k]; };
+const longitudAzar = rnd => { const ls = LONGITUDES.filter(n => SETS[n]); return ls[Math.floor(rnd() * ls.length)]; };
 const DIA = { retos: CFG.escaleras.map(tipo => ({ tipo, minimo: tipoNK(tipo)[1] })) };
 document.title = t.marca;
 $('mk').textContent = bandera(P) + ' ' + P;
@@ -833,8 +833,8 @@ async function abrirEscalera(i){
       st.retos[i] = { ...r, inicio: x.inicio, fin: x.fin, minimo: x.minimo }; guardar(); return;
     } catch (e) { sinPuntuar(e); }
   }
-  const [n, k] = tipoNK(r.tipo);
-  st.retos[i] = { ...r, ...generarEscalera(azar(P + ':' + IDI_ST() + ':' + hoy + ':' + r.tipo + ':' + i), n, k) }; guardar();
+  const [n, k] = tipoNK(r.tipo), rnd = azar(P + ':' + IDI_ST() + ':' + hoy + ':' + r.tipo + ':' + i);
+  st.retos[i] = { ...r, ...generarEscalera(rnd, n || longitudAzar(rnd), k) }; guardar();
 }
 // Empieza a jugar la escalera st.i en cuanto tiene sus palabras (el botón queda en «Cargando…» mientras tanto).
 async function jugarEscalera(boton){
@@ -1032,7 +1032,7 @@ function pFin(){
     <p class="hint" style="text-align:center;margin-top:0">${esc(t.desglose(CFG.ranking.puntos_completar, misPuntos().lista))}</p>
     <p class="pos" id="pos"></p>` : ''}
     ${llamada}
-    <div class="res" style="grid-template-columns:repeat(${RS().length === 4 ? 2 : Math.min(RS().length, 3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}${st.esc[i].pistas?' · '+esc(t.pistaN(st.esc[i].pistas)):''}</small></div>`).join('')}</div>
+    <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}${st.esc[i].pistas?' · '+esc(t.pistaN(st.esc[i].pistas)):''}</small></div>`).join('')}</div>
     <div class="stats"><div><b>${perfil.jugadas}</b><span>${esc(t.diasJugados)}</span></div><div><b>${perfil.racha}</b><span>${esc(t.racha)}</span></div><div><b id="next">--:--</b><span>${esc(t.proxima)}</span></div></div>
     <h3>${esc(t.compartirTit)}</h3>
     <pre class="share" id="share">${esc(textoCompartir())}</pre>
@@ -1129,18 +1129,17 @@ function generarEscalera(rnd, n, k){
   for (let intento = 0; intento < 200; intento++) {
     const a = lista[Math.floor(rnd() * lista.length)];
     const tot = bfs(a, S).dist, com = bfs(a, C);
-    const [lo, hi] = k ? [k, k] : RANGO[n];
-    const fines = lista.filter(w => tot.get(w) >= lo && tot.get(w) <= hi && com.dist.get(w) === tot.get(w));
+    const fines = lista.filter(w => tot.get(w) === k && com.dist.get(w) === k);
     if (!fines.length) continue;
-    const fin = fines[Math.floor(rnd() * fines.length)]; k = tot.get(fin);
+    const fin = fines[Math.floor(rnd() * fines.length)];
     const sol = [fin]; while (sol[0] !== a) sol.unshift(com.padre.get(sol[0]));
     return { inicio: a, fin, minimo: k, solucion: sol };
   }
   return null;
 }
 function escaleraEntreno(semilla){
-  const rnd = azar(semilla), tipos = EC.tipos.map(tipoNK).filter(([n]) => SETS[n]);
-  for (let intento = 0; intento < 20; intento++) { const [n, k] = tipos[Math.floor(rnd() * tipos.length)]; const r = generarEscalera(rnd, n, k); if (r) return r; }
+  const rnd = azar(semilla), tipos = EC.tipos.map(tipoNK).filter(([n]) => !n || SETS[n]);
+  for (let intento = 0; intento < 20; intento++) { const [n, k] = tipos[Math.floor(rnd() * tipos.length)]; const r = generarEscalera(rnd, n || longitudAzar(rnd), k); if (r) return r; }
   return null;
 }
 // Una solución más corta (preferentemente por palabras comunes), para enseñarla al terminar: el servidor no la da.
@@ -1243,7 +1242,7 @@ function pFinRep(){
     <div class="total xl" id="totalRep">${fmt(total())}</div>
     <p class="sub">${esc(t.otroRes(fmt(total()), fmt(totalMostrado())))}</p>
     <div class="ok-box aviso-otro">${esc(t.otroAviso)}</div>
-    <div class="res" style="grid-template-columns:repeat(${RS().length === 4 ? 2 : Math.min(RS().length, 3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}</small></div>`).join('')}</div>
+    <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}</small></div>`).join('')}</div>
     <button class="btn" id="otro">${esc(t.otroMas)}</button>
     <button class="btn sec" id="volver">${esc(t.volver)}</button>
   </div>`;
