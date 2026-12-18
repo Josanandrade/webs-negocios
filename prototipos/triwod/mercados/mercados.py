@@ -1,4 +1,4 @@
-"""Fichas de país (mercados) de La escalera del día, generadas a partir de fuentes públicas.
+"""Fichas de país (mercados) de Triwod, generadas a partir de fuentes públicas.
 
 Uso:
   python3 mercados.py descargar            # baja la fuente de Google (libaddressinput) a mercados/fuentes/

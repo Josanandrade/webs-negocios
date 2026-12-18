@@ -23,11 +23,12 @@
 - S1: validación de keywords, prueba en vivo de las APIs de la BDNS y NOAA, licencia de NOAA, ficha de competidores.
 - S2: monorepo `adsense-sites` + CI + Cloudflare Pages.
 
-## La escalera del día (juego, `prototipos/laescaleradeldia/`)
+## Triwod (juego, antes «La escalera del día»; `prototipos/triwod/`)
+- 2026-12-18: cambio de nombre a Triwod (dominio triwod.com, libre según el usuario; sin comprar).
 - 2026-12-17: arquitectura internacional (país e idioma independientes, fichas de país generadas de fuentes públicas, retos por idioma, clasificaciones individual/territorial/entre países, antitrampas, panel de mercados, métricas por país). Ver `ARQUITECTURA.md` y `PAISES.md` del prototipo.
 - Cada país juega solo en su idioma oficial, con palabras y retos propios: es-ES y en-US, validadas. Países: ES activo, US beta (en inglés).
 - 2026-12-18: migración internacional aplicada en Supabase y datos es-ES, en-US y mercados cargados. La web se conecta a Supabase (sesión anónima, partida cronometrada en servidor, registro con email, clasificaciones reales, eventos) y vuelve al modo local si no hay conexión.
-- Pendiente: activar el acceso anónimo y las URL de redirección en Supabase; SMTP propio (decisión del usuario); panel de administración y entrenamiento contra Supabase; calendario con semilla fuera del repositorio (el repo es público); nombre y dominio en inglés; solicitud de H5 Games Ads; revisión legal de licencias de diccionarios.
+- Pendiente: actualizar en Supabase las URL de redirección a la nueva carpeta prototipos/triwod; configurar Resend (SMTP); panel de administración y entrenamiento contra Supabase; calendario con semilla fuera del repositorio (el repo es público); comprar triwod.com (autorización del usuario); solicitud de H5 Games Ads; revisión legal de licencias de diccionarios.
 
 ## Gastos acumulados
 0 €

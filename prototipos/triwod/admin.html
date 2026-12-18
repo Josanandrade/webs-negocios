@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panel · La escalera del día</title>
+<title>Panel · Triwod</title>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f2ea,#14132a);--card:light-dark(#fff,#1e1c3d);--ink:light-dark(#17153b,#f3f0ff);--mute:light-dark(#5b587a,#aaa6cc);--line:light-dark(#17153b22,#ffffff22);--acc:#ff5a36;--ok:#1f9d6b;--yel:#ffd23f}
 *{box-sizing:border-box}
@@ -42,13 +42,13 @@ th:first-child,td:first-child{text-align:left}
 </style>
 </head>
 <body>
-<header><h1>Panel de administración · La escalera del día</h1><a href="index.html">Abrir el juego →</a></header>
+<header><h1>Panel de administración · Triwod</h1><a href="index.html">Abrir el juego →</a></header>
 <p class="wrap" style="margin-top:12px;font-size:14px;background:#fff6d8;border:1px solid #e8d48a;border-radius:8px;padding:10px 12px">⚠️ El juego ya está conectado a Supabase: con conexión lee los países y la configuración del servidor. Este panel todavía guarda solo en este navegador, así que sus cambios afectan al juego únicamente si se abre en modo local (<code>index.html?local</code>). Conectar el panel es el siguiente paso.</p>
 <div class="wrap" id="app"></div>
 <div class="barra"><span class="estado" id="estado"></span><button id="reset">Volver a los valores por defecto</button><button class="p" id="guardar">Guardar configuración</button></div>
 <script>
 {
-// Prototipo: la configuración se guarda en este navegador (localStorage "escalera-admin") y el juego la lee al abrirse.
+// Prototipo: la configuración se guarda en este navegador (localStorage "triwod-admin") y el juego la lee al abrirse.
 // En producción, este panel escribe en las tablas config y experimentos de Supabase (solo usuarios con rol admin)
 // y el juego la descarga al cargar: los cambios se aplican sin tocar el código ni desplegar.
 const TIPOS = ['4-3','4-4','4-5','5-4','5-5'];
@@ -66,7 +66,7 @@ const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const esObj = x => x && typeof x === 'object' && !Array.isArray(x);
 const fundir = (a, b) => { const o = { ...a }; for (const k in b || {}) o[k] = esObj(a[k]) && esObj(b[k]) ? fundir(a[k], b[k]) : b[k]; return o; };
-let adm = get('escalera-admin', null) || { base: {}, experimentos: [] };
+let adm = get('triwod-admin', null) || { base: {}, experimentos: [] };
 let mk = JSON.parse(JSON.stringify(adm.paises || {}));
 let c = fundir(BASE, adm.base);
 let exps = JSON.parse(JSON.stringify(adm.experimentos || []));
@@ -110,7 +110,7 @@ function pintar(){
     <h2>Entrenamiento</h2>
     <p class="n">Escaleras extra que no cuentan para el ranking, con un límite que se recarga.</p>
     ${chk('e_activo','Entrenamiento activado',c.entreno.activo)}
-    ${chk('e_req','Solo después de jugar la escalera del día',c.entreno.requiere_diario)}
+    ${chk('e_req','Solo después de jugar el reto de hoy',c.entreno.requiere_diario)}
     <label><span>Cómo se desbloquean</span><select id="e_modo"><option value="intervalo" ${c.entreno.modo==='intervalo'?'selected':''}>Cada X horas</option><option value="horarios" ${c.entreno.modo==='horarios'?'selected':''}>A horas fijas</option></select></label>
     ${num('e_horas','Cada cuántas horas (modo "cada X horas")',c.entreno.cada_horas,0.25,24,0.25)}
     <label><span>Horas fijas (modo "horas fijas")</span><input type="text" id="e_horarios" value="${esc(c.entreno.horarios.join(', '))}" placeholder="09:00, 14:00, 21:00"></label>
@@ -183,13 +183,13 @@ $('guardar').onclick = () => {
   if (e) { $('estado').textContent = 'No se ha guardado: ' + e; return; }
   // Se guarda solo lo que difiere de los valores por defecto.
   adm = { base: c, experimentos: exps, paises: mk, guardado: new Date().toISOString() };
-  localStorage.setItem('escalera-admin', JSON.stringify(adm));
+  localStorage.setItem('triwod-admin', JSON.stringify(adm));
   $('estado').textContent = 'Guardado a las ' + new Date().toLocaleTimeString('es-ES') + '. El juego lo aplicará la próxima vez que se abra.';
 };
-$('reset').onclick = () => { if (!confirm('¿Volver a la configuración por defecto, borrar los experimentos y los ajustes de países?')) return; localStorage.removeItem('escalera-admin'); adm = { base: {}, experimentos: [] }; c = fundir(BASE, {}); exps = []; mk = {}; pintar(); $('estado').textContent = 'Configuración por defecto restablecida.'; };
+$('reset').onclick = () => { if (!confirm('¿Volver a la configuración por defecto, borrar los experimentos y los ajustes de países?')) return; localStorage.removeItem('triwod-admin'); adm = { base: {}, experimentos: [] }; c = fundir(BASE, {}); exps = []; mk = {}; pintar(); $('estado').textContent = 'Configuración por defecto restablecida.'; };
 
 function metricas(){
-  const ev = get('escalera-eventos', []);
+  const ev = get('triwod-eventos', []);
   if (!ev.length) { $('met').innerHTML = '<p class="n">Aún no hay eventos. Juega una partida en este navegador y vuelve.</p>'; return; }
   const varDe = e => Object.entries(e.var || {}).map(([k,v]) => k + ': ' + v).join(' · ') || 'sin experimento';
   const clave = e => (e.pais || '—') + ' | ' + (e.idioma || '—') + ' | ' + varDe(e);

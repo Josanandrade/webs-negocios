@@ -5,8 +5,8 @@ Supabase → Authentication → Emails → SMTP Settings → Enable custom SMTP:
 
 | Campo | Valor |
 |---|---|
-| Sender email | una dirección de un dominio verificado en Resend (p. ej. `escalera@<dominio>`) |
-| Sender name | La escalera del día |
+| Sender email | una dirección de un dominio verificado en Resend (p. ej. `hola@<dominio>` (con triwod.com: `hola@triwod.com`)) |
+| Sender name | Triwod |
 | Host | smtp.resend.com |
 | Port | 465 |
 | Username | resend |

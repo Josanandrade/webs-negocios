@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La escalera del día</title>
+<title>Triwod</title>
 <meta name="claude:search" content="Prototipo de juego diario de palabras multipaís y multiidioma (español e inglés; España y Estados Unidos): escaleras en las que se cambia una letra en cada paso para pasar de una palabra a otra, contrarreloj, con clasificaciones por provincia o estado. Selector de país e idioma, teclado en pantalla, pistas, pausa publicitaria simulada y resultado para compartir. Parecido a un juego de palabras diario tipo escalera de Lewis Carroll.">
 <meta name="description" content="Tres escaleras de palabras cada día. Cambia una letra en cada paso y llega a la palabra final en el menor tiempo. Juega por tu provincia o tu estado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 10px}
 .logo{font:800 22px/1 Rubik,sans-serif;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
-.logo svg{flex:none}
+.logo{gap:3px}.logo .tl{font:800 15px/1 Rubik,sans-serif;font-style:normal;width:24px;height:26px;display:grid;place-items:center;border-radius:6px;background:var(--ink);color:var(--bg)}.logo .tl.v{background:var(--ok);color:#fff}
+.eslogan{margin:0 0 6px;font:800 14px Rubik,sans-serif;color:var(--ok)}
 .num{font:700 13px Rubik,sans-serif;background:var(--ink);color:var(--bg);padding:4px 9px;border-radius:99px}
 main{flex:1;display:flex;flex-direction:column}
 .card{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 var(--ink)}
@@ -126,7 +127,7 @@ select.sel{width:100%;font:700 17px Nunito,sans-serif;padding:10px 12px;border:3
 <body>
 <div class="app">
 <header>
-  <div class="logo"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><rect x="2" y="0" width="4" height="30" rx="2" fill="currentColor"/><rect x="20" y="0" width="4" height="30" rx="2" fill="currentColor"/><rect x="4" y="5" width="18" height="3.5" rx="1.5" fill="#ff5a36"/><rect x="4" y="13" width="18" height="3.5" rx="1.5" fill="currentColor"/><rect x="4" y="21" width="18" height="3.5" rx="1.5" fill="currentColor"/></svg><span id="marca">La escalera del día</span></div>
+  <div class="logo" id="marca" role="img" aria-label="Triwod"><i class="tl v">T</i><i class="tl v">R</i><i class="tl v">I</i><i class="tl">W</i><i class="tl">O</i><i class="tl">D</i></div>
   <div class="hd"><button class="trofeo mk" id="mk">🌐</button><button class="trofeo" id="verRanking" aria-label="🏆">🏆</button><span class="num" id="num"></span></div>
 </header>
 <main id="main"><p>Cargando la escalera de hoy…</p></main>
@@ -174,14 +175,14 @@ if (!URLP.has('local')) {
 // Las palabras y los retos son de la edición del país (es-ES, en-US...): cada país tiene los suyos, aunque comparta
 // idioma con otro (el español de México acepta palabras que el de España no, y al revés).
 // Los países se activan o desactivan en el panel (oculto / beta / activo). En producción la lista sale de la tabla paises.
-const ADM = store.get('escalera-admin', null) || {};
+const ADM = store.get('triwod-admin', null) || {};
 const estadoPais = c => SRV ? (SRV.paises[c]?.estado || 'oculto') : (ADM.paises?.[c]?.estado || DATOS.paises[c].estado);
 const reinicioDe = c => SRV?.paises[c]?.reinicio || ADM.paises?.[c]?.reinicio || DATOS.paises[c].reinicio;
 const idiomaDe = c => DATOS.paises[c].idiomas[0];
 const PAISES = Object.keys(DATOS.paises).filter(c => estadoPais(c) !== 'oculto' && DATOS.ediciones[idiomaDe(c) + '-' + c]);
 function paisInicial(){
   // ?pais= en la URL → país elegido antes → región del navegador (es-ES, en-US) → país cuyo idioma habla el navegador.
-  const g = store.get('escalera-mercado', null) || {};
+  const g = store.get('triwod-mercado', null) || {};
   const nav = (navigator.languages || [navigator.language || 'es']).map(x => x.toLowerCase());
   const qp = (URLP.get('pais') || '').toUpperCase();
   return [qp, g.pais, ...nav.map(x => (x.split('-')[1] || '').toUpperCase())].find(x => PAISES.includes(x))
@@ -205,7 +206,7 @@ const LISTA_GRUPOS = Object.keys(PAIS.grupos || {}).sort((a, b) => NOMBRE_GRUPO(
 // ---------- Textos ----------
 const T = {
   es: {
-    marca: 'La escalera del día', num: n => 'Nº ' + n, cargando: 'Cargando la escalera de hoy…',
+    marca: 'Triwod · Tres palabras del día', eslogan: 'Tres palabras. Un día. Un campeón.', num: n => 'Nº ' + n, cargando: 'Cargando la escalera de hoy…',
     escaleras: n => `${n} escalera${n>1?'s':''}.<br>1 cronómetro.`,
     lema: 'Pasa de una palabra a otra cambiando <b>una sola letra</b> en cada paso. Gana quien llega antes.',
     regla1: 'Cada paso tiene que ser una palabra válida en español (valen plurales y conjugaciones).', ejemplo: ['gato','pato','palo','pelo'],
@@ -227,7 +228,7 @@ const T = {
     noDic: w => w + ' no está en el diccionario', usada: 'Esa palabra ya la has usado', bien: '¡Bien! Sigue subiendo',
     completada: i => `¡Escalera ${i} completada!`, pasos: (n, m) => `${n} pasos (mínimo ${m})`, pausa: 'Pausa publicitaria',
     pausaTxt: 'Aquí irá un anuncio corto de Google. El cronómetro está parado.', siguiente: 'Siguiente escalera',
-    compartir: (n, t, filas, terr) => `La escalera del día nº ${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJuego por ' + terr : ''}\nlaescaleradeldia.com`,
+    compartir: (n, t, filas, terr) => `Triwod nº ${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJuego por ' + terr : ''}\ntriwod.com`,
     pasosCorto: (n, m) => `${n}/${m} pasos`,
     hechas: '¡Escaleras de hoy completadas!', totalPen: 'tiempo total con penalizaciones', pistaN: n => n + ' pista' + (n>1?'s':''),
     diasJugados: 'días jugados', racha: 'racha', proxima: 'próxima escalera', copiar: 'Copiar resultado', copiado: '¡Copiado!', selecciona: 'Selecciona y copia el texto',
@@ -237,7 +238,7 @@ const T = {
     maximo: m => `(máximo ${m}).`, disponibles: (c, m) => `<b>${c}</b> de ${m} disponibles`, entrenar: 'Entrenar', sinCargas: 'Sin escaleras: vuelve más tarde',
     alMaximo: m => `Tienes el máximo acumulado (${m}).`, nuevaEn: (n, t) => (n > 1 ? n + ' escaleras nuevas en ' : 'Nueva escalera en ') + t,
     entrenoAd: 'Una escalera extra. No cuenta para el ranking.', entrenoAdTxt: 'Aquí irá un anuncio corto de Google antes de la escalera.',
-    volver: 'Volver a la escalera del día', entrenoHecha: 'Escalera de entrenamiento completada',
+    volver: 'Volver al reto de hoy', entrenoHecha: 'Escalera de entrenamiento completada',
     record: (n, m) => `🏅 Tu mejor marca en escaleras de ${n} letras y ${m} pasos.`, entrenos: 'entrenamientos', disp: 'disponibles', otra: 'Otra escalera',
     clasif: u => `Clasificación de ${u}`, ejemplo_: 'Ejemplo', datosInv: 'Datos inventados para ver cómo funcionará.',
     ganaMediana: u => `Gana la ${u} con la mediana más baja.`, hoy: 'Hoy', semana: 'Semana', mes: 'Mes', jugadores: 'Jugadores',
@@ -271,7 +272,7 @@ const T = {
     panel: 'panel de administración'
   },
   en: {
-    marca: 'Daily Word Ladder', num: n => '#' + n, cargando: 'Loading today’s ladder…',
+    marca: 'Triwod · Three Words of the Day', eslogan: 'Three words. One day. One champion.', num: n => '#' + n, cargando: 'Loading today’s ladder…',
     escaleras: n => `${n} ladder${n>1?'s':''}.<br>1 clock.`,
     lema: 'Get from one word to another by changing <b>one letter</b> at each step. Fastest wins.',
     regla1: 'Every step must be a valid English word (plurals and verb forms count).', ejemplo: ['cold','cord','card','ward','warm'],
@@ -293,7 +294,7 @@ const T = {
     noDic: w => w + ' isn’t in the dictionary', usada: 'You already used that word', bien: 'Nice! Keep climbing',
     completada: i => `Ladder ${i} done!`, pasos: (n, m) => `${n} steps (minimum ${m})`, pausa: 'Ad break',
     pausaTxt: 'A short Google ad will go here. The clock is stopped.', siguiente: 'Next ladder',
-    compartir: (n, t, filas, terr) => `Daily Word Ladder #${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nPlaying for ' + terr : ''}\nlaescaleradeldia.com`,
+    compartir: (n, t, filas, terr) => `Triwod #${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nPlaying for ' + terr : ''}\ntriwod.com`,
     pasosCorto: (n, m) => `${n}/${m} steps`,
     hechas: 'Today’s ladders done!', totalPen: 'total time with penalties', pistaN: n => n + ' hint' + (n>1?'s':''),
     diasJugados: 'days played', racha: 'streak', proxima: 'next ladder', copiar: 'Copy result', copiado: 'Copied!', selecciona: 'Select and copy the text',
@@ -351,7 +352,7 @@ const CFG_BASE = {
   ranking: { minimo_jugadores: 15, refresco_min: 5 },
   antitrampas: { ms_min_paso: 1200, dias_cambio_territorio: 30 }
 };
-const ID = store.get('escalera-id', null) || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); store.set('escalera-id', v); return v; })();
+const ID = store.get('triwod-id', null) || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); store.set('triwod-id', v); return v; })();
 const unidad = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
 // Con servidor: su configuración (global + país + variantes de experimentos ya asignadas) y el perfil del jugador.
 if (sb) {
@@ -380,9 +381,9 @@ const EC = CFG.entreno, CARGA_MAX = EC.maximo, CARGA_MS = EC.cada_horas * 3600e3
 
 // Métricas: en producción, cada evento va a la tabla eventos con país, idioma y dispositivo.
 function registrar(tipo, datos){
-  const ev = store.get('escalera-eventos', []);
+  const ev = store.get('triwod-eventos', []);
   ev.push({ t: Date.now(), id: ID, pais: P, idioma: L, tipo, var: VARIANTES, ...datos });
-  store.set('escalera-eventos', ev.slice(-3000));
+  store.set('triwod-eventos', ev.slice(-3000));
   if (sb) sb.rpc('registrar_evento', { p_tipo: tipo, p_datos: { ...datos, var: VARIANTES }, p_pais: P, p_idioma: L, p_dispositivo: ID })
     .then(r => r.error && console.warn('evento', r.error.message));
 }
@@ -414,29 +415,29 @@ const DIA0 = IDI.dias[((dif % IDI.dias.length) + IDI.dias.length) % IDI.dias.len
 const DIA = { ...DIA0, retos: CFG.escaleras.map(x => DIA0.tipos[x] && { ...DIA0.tipos[x], tipo: x }).filter(Boolean) };
 const NUM = dif + 1;
 $('num').textContent = t.num(NUM);
-$('marca').textContent = t.marca; document.title = t.marca;
+document.title = t.marca;
 $('mk').textContent = bandera(P) + ' ' + P;
 $('mk').setAttribute('aria-label', t.mercado + ': ' + nombrePais(P) + ', ' + IDI.nombre);
 $('proto').innerHTML = esc(sb ? t.protoOnline : t.proto) + ' · <a href="admin.html" style="color:inherit">' + esc(t.panel) + '</a>';
 
 // ---------- Jugador: perfil (por país), cuenta (una, con su país) y participación oficial ----------
-const KEY = 'escalera-' + P + '-' + hoy;
+const KEY = 'triwod-' + P + '-' + hoy;
 let modo = 'diario';
-let perfil = store.get('escalera-perfil-' + P, null) || (P === 'ES' && store.get('escalera-perfil', null)) || { cp: '', territorio: '', jugadas: 0, racha: 0, ultimo: '' };
+let perfil = store.get('triwod-perfil-' + P, null) || (P === 'ES' && store.get('triwod-perfil', null)) || { cp: '', territorio: '', jugadas: 0, racha: 0, ultimo: '' };
 // Cuenta simulada: { usuario, email, pais, territorio, cp, creada }. En producción: Supabase Auth + guardar_perfil().
-let cuenta = store.get('escalera-cuenta', null);
+let cuenta = store.get('triwod-cuenta', null);
 if (sb) {   // con servidor, la cuenta es la del perfil (y el email el de la sesión; sin confirmar no sale en la clasificación)
   const u = SRV.usuario || {}, f = SRV.perfil;
   cuenta = f ? { usuario: f.usuario, email: u.email || u.new_email || '', pais: f.pais, territorio: f.territorio, cp: f.cp || '', idioma: f.idioma,
                  creada: String(f.creado).slice(0, 10), confirmada: !!u.email_confirmed_at && !u.is_anonymous } : null;
 }
-else if (cuenta && !cuenta.pais) { cuenta.pais = 'ES'; cuenta.territorio = terrDeCp(cuenta.cp, DATOS.paises.ES) || ''; store.set('escalera-cuenta', cuenta); }
+else if (cuenta && !cuenta.pais) { cuenta.pais = 'ES'; cuenta.territorio = terrDeCp(cuenta.cp, DATOS.paises.ES) || ''; store.set('triwod-cuenta', cuenta); }
 const cuentaAqui = () => cuenta && cuenta.pais === P;
 let regOculto = false;
 let stDia = store.get(KEY, null) || { fase:'intro', i:0, idioma: L, retos: DIA.retos, esc: DIA.retos.map(()=>({pasos:[], ms:0, pistas:0, hecho:false})), desde:null, adFin:null };
 let tecleo = '', msg = '', msgErr = false, tick = null;
 let st = stDia;
-const guardar = () => { if (modo === 'diario') store.set(KEY, st); else { ent.partida = st; store.set('escalera-entreno-' + ED, ent); } };
+const guardar = () => { if (modo === 'diario') store.set(KEY, st); else { ent.partida = st; store.set('triwod-entreno-' + ED, ent); } };
 
 // Código postal → territorio: el patrón que encaja con el prefijo más largo (igual que territorio_de_cp en el servidor).
 function terrDeCp(cp, pais = PAIS){
@@ -469,7 +470,7 @@ function campoTerr(id, valor){
 function leerTerr(id){ const v = $(id).value; return POR_PREFIJO ? (cpValido(v) ? terrDeCp(v) : '') : v; }
 
 // Una participación oficial al día: si ya jugó hoy en otro país (o su cuenta es de otro país), esta no puntúa.
-const OFI = store.get('escalera-oficial', null);
+const OFI = store.get('triwod-oficial', null);
 const oficialEnOtro = () => OFI && OFI.pais !== P && Date.now() - OFI.t < 20 * 3600e3 ? OFI.pais : null;
 
 // Partida oficial en el servidor: las llamadas van en cola (en orden) y no frenan el juego. El servidor cronometra
@@ -534,6 +535,7 @@ function render(){
 function pIntro(){
   const otro = oficialEnOtro(), deOtro = cuenta && !cuentaAqui();
   $('main').innerHTML = `<div class="card">
+    <p class="eslogan">${esc(t.eslogan)}</p>
     <h1>${t.escaleras(RS().length)}</h1>
     <p class="big">${t.lema}</p>
     <ul class="rules">
@@ -552,14 +554,14 @@ function pIntro(){
     campo.addEventListener(POR_PREFIJO ? 'input' : 'change', e => {
       if (POR_PREFIJO) { const v = limpiarCp(e.target.value); e.target.value = v; perfil.cp = v; $('cpinfo').textContent = cpTexto(v); $('cpinfo').classList.toggle('bad', v.length >= (PAIS.cp.ejemplo || '').length && !cpValido(v)); }
       else perfil.territorio = e.target.value;
-      store.set('escalera-perfil-' + P, perfil); $('go').disabled = !miTerr();
+      store.set('triwod-perfil-' + P, perfil); $('go').disabled = !miTerr();
     });
   }
   if (!EC.requiere_diario) { $('main').insertAdjacentHTML('beforeend', tarjetaEntreno()); enlazarEntreno(); }
   $('go').addEventListener('click', () => {
     if (!cuentaAqui() && !miTerr()) return;
     st.oficial = !deOtro && !otro; st.idioma = L;
-    if (st.oficial) store.set('escalera-oficial', { pais: P, fecha: hoy, t: Date.now() });
+    if (st.oficial) store.set('triwod-oficial', { pais: P, fecha: hoy, t: Date.now() });
     registrar('dia_inicio', { escaleras: RS().map(r => r.tipo), oficial: st.oficial }); st.fase = 'juego'; st.desde = Date.now(); guardar(); empezarSrv(0); render();
   });
 }
@@ -639,7 +641,7 @@ function perfilFin(){
   if (perfil.ultimo === hoy) return;
   const ay = diaMercado(Date.now() - 864e5);
   perfil.racha = perfil.ultimo === ay ? perfil.racha + 1 : 1; perfil.jugadas++; perfil.ultimo = hoy;
-  store.set('escalera-perfil-' + P, perfil);
+  store.set('triwod-perfil-' + P, perfil);
 }
 function textoCompartir(){
   const em = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣'];
@@ -670,7 +672,7 @@ function pFin(){
 
 // ---------- Entrenamiento (no cuenta para la clasificación; un banco por idioma) ----------
 // En producción las escaleras y las recargas las da el servidor (como el reto diario), para que no se puedan saltar.
-let ent = store.get('escalera-entreno-' + ED, null) || (ED === 'es-ES' && store.get('escalera-entreno', null));
+let ent = store.get('triwod-entreno-' + ED, null) || (ED === 'es-ES' && store.get('triwod-entreno', null));
 if (!ent || typeof ent.cargas !== 'number') ent = { cargas: Math.min(EC.inicial, CARGA_MAX), desde: Date.now(), hechas: 0, mejor: {}, partida: null, n: 0 };
 ent.cargas = Math.min(ent.cargas, CARGA_MAX);
 // Momentos de recarga entre dos instantes, en la zona horaria del país. Modo "intervalo": cada X horas desde la
@@ -693,11 +695,11 @@ function recargar(){
   if (EC.modo === 'horarios') { veces = horariosEntre(ent.desde, ahora).length; ent.desde = ahora; }
   else if (ent.cargas >= CARGA_MAX) { ent.desde = ahora; return false; }
   else { veces = Math.floor((ahora - ent.desde) / CARGA_MS); if (veces > 0) ent.desde += veces * CARGA_MS; }
-  if (veces <= 0) { store.set('escalera-entreno-' + ED, ent); return false; }
+  if (veces <= 0) { store.set('triwod-entreno-' + ED, ent); return false; }
   const antes = ent.cargas;
   ent.cargas = Math.min(CARGA_MAX, ent.cargas + veces * EC.por_recarga);
   if (ent.cargas >= CARGA_MAX && EC.modo !== 'horarios') ent.desde = ahora;
-  store.set('escalera-entreno-' + ED, ent); return ent.cargas > antes;
+  store.set('triwod-entreno-' + ED, ent); return ent.cargas > antes;
 }
 function textoRecarga(){
   recargar();
@@ -747,7 +749,7 @@ function empezarEntreno(){
   const cada = CFG.anuncios.antes_entreno_cada, conAnuncio = cada > 0 && (ent.n - 1) % cada === 0;
   ent.partida = { fase: conAnuncio ? 'anuncio' : 'juego', i: 0, idioma: L, retos: [{ ...r, tipo: r.fin.length + '-' + r.minimo }], esc: [{pasos:[], ms:0, pistas:0, hecho:false}], desde: conAnuncio ? null : Date.now(), adFin: Date.now() + AD_SEG*1000 };
   registrar('entreno_inicio', { tipo: r.fin.length + '-' + r.minimo }); if (conAnuncio) registrar('anuncio', { posicion: 'antes_entreno' });
-  modo = 'entreno'; st = ent.partida; tecleo = ''; msg = ''; store.set('escalera-entreno-' + ED, ent); render(); scrollTo(0, 0);
+  modo = 'entreno'; st = ent.partida; tecleo = ''; msg = ''; store.set('triwod-entreno-' + ED, ent); render(); scrollTo(0, 0);
 }
 function registrarEntreno(){
   const r = st.retos[0], x = transcurrido(0) + penal(0), clave = r.fin.length + '-' + r.minimo;
@@ -755,7 +757,7 @@ function registrarEntreno(){
   if (st.record) ent.mejor[clave] = x;
   ent.hechas = (ent.hechas || 0) + 1;
 }
-function volverAlDiario(){ modo = 'diario'; st = stDia; ent.partida = null; store.set('escalera-entreno-' + ED, ent); render(); scrollTo(0, 0); }
+function volverAlDiario(){ modo = 'diario'; st = stDia; ent.partida = null; store.set('triwod-entreno-' + ED, ent); render(); scrollTo(0, 0); }
 function pAnuncioEnt(){
   $('main').innerHTML = `<div class="ad card">
     <h2>${esc(t.entrenoTit)}</h2>
@@ -928,7 +930,7 @@ function pMercado(){
     <button class="btn" id="mkOk">${esc(t.guardar)}</button><button class="btn sec" id="mkNo">${esc(t.volverBtn)}</button></div>`;
   pintarTxt();
   $('mkPais').onchange = pintarTxt;
-  $('mkOk').onclick = () => { store.set('escalera-mercado', { pais: $('mkPais').value }); location.href = location.pathname; };
+  $('mkOk').onclick = () => { store.set('triwod-mercado', { pais: $('mkPais').value }); location.href = location.pathname; };
   $('mkNo').onclick = () => render();
 }
 $('mk').addEventListener('click', () => { if (st.fase === 'juego') return aviso(t.terminaPrimero, true); pMercado(); scrollTo(0, 0); });
@@ -995,8 +997,8 @@ function enlazarCuenta(){
     }
     cuenta = { usuario, email, pais: P, territorio: terr, cp, idioma: L, creada: hoy, confirmada: false }; registrar('registro', {});
     if (POR_PREFIJO) perfil.cp = cp; else perfil.territorio = terr;
-    if (!sb) store.set('escalera-cuenta', cuenta);
-    store.set('escalera-perfil-' + P, perfil); pFin();
+    if (!sb) store.set('triwod-cuenta', cuenta);
+    store.set('triwod-perfil-' + P, perfil); pFin();
   };
   $('rgo').addEventListener('click', () => crear($('ru').value.trim(), $('re').value.trim()));
   if ($('rgoogle')) $('rgoogle').addEventListener('click', () => { const u = $('ru').value.trim() || 'player_' + Math.floor(Math.random()*9000+1000); crear(u, $('re').value.trim() || u + '@gmail.com'); });

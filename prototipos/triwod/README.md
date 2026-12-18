@@ -1,4 +1,6 @@
-# La escalera del día (prototipo)
+# Triwod (prototipo)
+
+**Triwod · Three Words of the Day / Tres palabras del día** — «Three words. One day. One champion.» Dominio previsto: triwod.com (sin comprar). Antes se llamaba «La escalera del día».
 
 Juego diario: 3 escaleras de palabras (cambia una letra en cada paso), un cronómetro.
 Entre escalera y escalera hay una pausa reservada para un anuncio corto (H5 Games Ads, `adBreak()`), que hay que solicitar a Google aparte.
@@ -58,7 +60,7 @@ Pendiente antes de lanzar: revisar la lista de palabras a mano, confirmar las li
 
 ## Supabase
 
-Proyecto `laescaleradeldia` (región eu-west-3, París). El 2026-12-18 se aplicó la migración internacional y se cargaron `semilla_es-ES.sql`, `semilla_en-US.sql` y `mercados.sql` (comprobado: mismos retos que el repositorio). Pendiente en el panel de Supabase:
+Proyecto `laescaleradeldia` (se creó con el nombre anterior; el nombre del proyecto no afecta a nada y se puede cambiar en Settings → General; región eu-west-3, París). El 2026-12-18 se aplicó la migración internacional y se cargaron `semilla_es-ES.sql`, `semilla_en-US.sql` y `mercados.sql` (comprobado: mismos retos que el repositorio). Pendiente en el panel de Supabase:
 - Activar el acceso anónimo (Authentication → Sign In / Providers → Allow anonymous sign-ins) y el email.
 - Authentication → URL Configuration: poner la dirección de la web en Site URL y en Redirect URLs (la de la vista previa de Vercel mientras se prueba).
 - El correo de Supabase por defecto solo envía a los miembros del equipo del proyecto y con límite por hora: para que otras personas confirmen su cuenta hace falta un SMTP propio.
