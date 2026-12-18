@@ -1,0 +1,6 @@
+# Proyecto de Vercel «triwod» (Root Directory = prototipos/triwod): solo se sirve el juego y el panel.
+generador/
+mercados/
+supabase/
+*.md
+plantilla.html
