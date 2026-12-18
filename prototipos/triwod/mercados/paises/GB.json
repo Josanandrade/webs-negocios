@@ -1,0 +1,142 @@
+{
+ "codigo": "GB",
+ "estado": "activo",
+ "idiomas": [
+  "en"
+ ],
+ "zona": "Europe/London",
+ "reinicio": "00:00",
+ "unidad": {
+  "en": [
+   "region",
+   "regions"
+  ],
+  "es": [
+   "región",
+   "regiones"
+  ]
+ },
+ "grupo": {
+  "en": [
+   "nation",
+   "nations",
+   "My nation"
+  ],
+  "es": [
+   "nación",
+   "naciones",
+   "Mi nación"
+  ]
+ },
+ "cp": {
+  "regex": "GIR[ ]?0AA|((AB|AL|B|BA|BB|BD|BH|BL|BN|BR|BS|BT|BX|CA|CB|CF|CH|CM|CO|CR|CT|CV|CW|DA|DD|DE|DG|DH|DL|DN|DT|DY|E|EC|EH|EN|EX|FK|FY|G|GL|GY|GU|HA|HD|HG|HP|HR|HS|HU|HX|IG|IM|IP|IV|JE|KA|KT|KW|KY|L|LA|LD|LE|LL|LN|LS|LU|M|ME|MK|ML|N|NE|NG|NN|NP|NR|NW|OL|OX|PA|PE|PH|PL|PO|PR|RG|RH|RM|S|SA|SE|SG|SK|SL|SM|SN|SO|SP|SR|SS|ST|SW|SY|TA|TD|TF|TN|TQ|TR|TS|TW|UB|W|WA|WC|WD|WF|WN|WR|WS|WV|YO|ZE)(\\d[\\dA-Z]?[ ]?\\d[ABD-HJLN-UW-Z]{2}))|BFPO[ ]?\\d{1,4}",
+  "ejemplo": "EC1Y 8SY",
+  "modo": "eleccion",
+  "max": 8,
+  "numerico": false
+ },
+ "grupos": {
+  "ENG": {
+   "en": "England",
+   "es": "Inglaterra"
+  },
+  "SCT": {
+   "en": "Scotland",
+   "es": "Escocia"
+  },
+  "WLS": {
+   "en": "Wales",
+   "es": "Gales"
+  },
+  "NIR": {
+   "en": "Northern Ireland",
+   "es": "Irlanda del Norte"
+  }
+ },
+ "territorios": [
+  {
+   "c": "EM",
+   "n": "East Midlands",
+   "g": "ENG"
+  },
+  {
+   "c": "EE",
+   "n": "East of England",
+   "g": "ENG"
+  },
+  {
+   "c": "LDN",
+   "n": "London",
+   "g": "ENG"
+  },
+  {
+   "c": "NE",
+   "n": "North East",
+   "g": "ENG"
+  },
+  {
+   "c": "NW",
+   "n": "North West",
+   "g": "ENG"
+  },
+  {
+   "c": "NIR",
+   "n": "Northern Ireland",
+   "g": "NIR"
+  },
+  {
+   "c": "SCT",
+   "n": "Scotland",
+   "g": "SCT"
+  },
+  {
+   "c": "SE",
+   "n": "South East",
+   "g": "ENG"
+  },
+  {
+   "c": "SW",
+   "n": "South West",
+   "g": "ENG"
+  },
+  {
+   "c": "WLS",
+   "n": "Wales",
+   "g": "WLS"
+  },
+  {
+   "c": "WM",
+   "n": "West Midlands",
+   "g": "ENG"
+  },
+  {
+   "c": "YH",
+   "n": "Yorkshire and the Humber",
+   "g": "ENG"
+  }
+ ],
+ "fuentes": [
+  {
+   "dato": "Formato del código postal, divisiones (ISO 3166-2) y prefijos postales",
+   "fuente": "Google libaddressinput (Apache 2.0)",
+   "url": "https://raw.githubusercontent.com/google/libaddressinput/master/testdata/countryinfo.txt",
+   "sha256": "51a5da9ac621f3457b96b99de798a47a02004f57e4289c1dd587a95730dad720",
+   "fecha": "2026-12-17"
+  },
+  {
+   "dato": "Divisiones cuando la fuente anterior no las tiene",
+   "fuente": "ISO 3166-2 vía pycountry (Debian iso-codes, LGPL-2.1)",
+   "url": "https://salsa.debian.org/iso-codes-team/iso-codes"
+  },
+  {
+   "dato": "Zona horaria",
+   "fuente": "IANA tz database (zone.tab)",
+   "url": "https://www.iana.org/time-zones"
+  },
+  {
+   "dato": "Regiones ITL 1",
+   "fuente": "Office for National Statistics, International Territorial Levels (ITL)",
+   "url": "https://www.ons.gov.uk/methodology/geography/ukgeographies/eurostat"
+  }
+ ]
+}

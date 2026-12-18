@@ -1,5 +1,5 @@
 {
-  "_leeme": "Un bloque por idioma con lo común (alfabeto, teclado, frecuencias, malsonantes, umbrales) y, dentro, \"ediciones\": una por país cuyo idioma oficial (el primero) es este; cada país juega solo en ese idioma, con el diccionario de su variante regional, retos propios (semilla secreta TRIWOD_SEMILLA, nunca en el repositorio) y vetos propios. Para un país nuevo con un idioma existente: añadir su edición y ejecutar generar.py, validar.py y semilla_sql.py con el código de la edición (p. ej. es-MX). Las rutas son relativas a la carpeta 'fuentes'.",
+  "_leeme": "Un bloque por idioma con lo común (alfabeto, teclado, frecuencias, malsonantes, umbrales) y, dentro, \"ediciones\": una por país cuyo idioma oficial (el primero) es este; cada país juega solo en ese idioma, con el diccionario de su variante regional, retos propios (semilla secreta TRIWOD_SEMILLA, nunca en el repositorio) y vetos propios. Para un país nuevo con un idioma existente: añadir su edición y ejecutar generar.py, validar.py y semilla_sql.py con el código de la edición (p. ej. es-MX). Las rutas son relativas a la carpeta 'fuentes'. Vale como paso todo el diccionario de la variante; inicio, fin y solución salen de las palabras comunes sin nombres propios ni excluir_extremos (formas raras) ni obscenas/LDNOOBW (normas de anuncios).",
   "es": {
     "nombre": "Español",
     "alfabeto": "abcdefghijklmnñopqrstuvwxyz",
@@ -13,8 +13,7 @@
     "malsonantes": "ldnoobw/es",
     "comun": 25000,
     "muy_comun": 8000,
-    "bloqueo": "puta puto coño pene culo joder polla nazi nazis teta tetas caca pedo mear pis follar ojete ano anal sexo cagar zorra porno mamar verga cipote chocho",
-    "excluir_extremos": "alla alli aqui caca coño culo daba dale dame dara dare date dean debe deja dejo deme dije dile dilo dime dira dire eran eras eres esta este esto ello grey hall haya hice hizo hubo iban ibas iran iras iria irme irse irte jane juan juro lady lord luis mear miss nazi paul pene pude pudo puta puto rita sean seas sera sere sexo sexy show sida sido sois srta troy vais vaya veis vete york yang boom rock tour test golf chef chip film jazz cuan unas unos coja andan andas canta carla colin corea dados damos dando danos daran daras daria darle darme darse darte demos denme diana diego diera diles dimos dinos diran diras diria diste entro estan estas esten estes estoy fuera fuese gatos grant green habia habra habre hayan hayas hazlo hazme hazte henry irnos joder jorge juega lados llega lleva manda maria marta meses niego pares patas pelos podia podra podre polis polla porno pueda puede puedo queda quedo quita quito ratas romeo salga salio seran seras serlo simon solia suele tenia vamos vayan vayas vendi vendo venia verga verme yendo zorra huele huelo cuida pito rabo pipi homo moro coca opio gaza droga porro semen orgia orina pezon utero tanga sexys meado mamon perra judas judio judia gueto mason islam indio rain true tell home gray bren veer rafe tate sato dais daos dalo dele dese elle iros dela crie guie guio ande lave tose pate pepe rafa rene lulu tito mari dina adan maya ejem momo data amame oyeme unete usalo hazla hazle dadle dadme darla darlo daros denle denos dense serle serte daban dabas erais ibais ireis irian irias seais fuere diese sufra muera corra parta huela jugue supon deten estad haced beses cases sueno pario bruno celia dante guido leila luisa lucio pedro ramon roman roque silva weber volvo neron apolo milan japon siria congo andes belen jerez gales force grand dance cross stand clubs rouge voila pelis",
+    "excluir_extremos": "alla alli aqui caca coño culo daba dale dame dara dare date dean debe deja dejo deme dije dile dilo dime dira dire eran eras eres esta este esto ello grey hall haya hice hizo hubo iban ibas iran iras iria irme irse irte jane juan juro lady lord luis mear miss nazi paul pene pude pudo puta puto rita sean seas sera sere sexo sexy show sida sido sois srta troy vais vaya veis vete york yang boom rock tour test golf chef chip film jazz cuan unas unos coja andan andas canta carla colin corea dados damos dando danos daran daras daria darle darme darse darte demos denme diana diego diera diles dimos dinos diran diras diria diste entro estan estas esten estes estoy fuera fuese gatos grant green habia habra habre hayan hayas hazlo hazme hazte henry irnos joder jorge juega lados llega lleva manda maria marta meses niego pares patas pelos podia podra podre polis polla porno pueda puede puedo queda quedo quita quito ratas romeo salga salio seran seras serlo simon solia suele tenia vamos vayan vayas vendi vendo venia verga verme yendo zorra huele huelo cuida pipi sexys rain true tell home gray bren veer rafe tate sato dais daos dalo dele dese elle iros dela crie guie guio ande lave tose pate pepe rafa rene lulu tito mari dina adan maya ejem momo data amame oyeme unete usalo hazla hazle dadle dadme darla darlo daros denle denos dense serle serte daban dabas erais ibais ireis irian irias seais fuere diese sufra muera corra parta huela jugue supon deten estad haced beses cases sueno pario bruno celia dante guido leila luisa lucio pedro ramon roman roque silva weber volvo neron apolo milan japon siria congo andes belen jerez gales force grand dance cross stand clubs rouge voila pelis",
     "licencias": [
       {
         "dato": "Diccionario (validez de las palabras)",
@@ -41,7 +40,9 @@
         "id_base": 0
       }
     },
-    "_vetos_regionales": "Al crear ediciones de América (es-MX, es-AR...) añadir en bloqueo_extra 'coge coger coges cogen cogi cogia cogio cogid cogida cogido' (malsonante allí) y revisar con un hablante nativo."
+    "_vetos_regionales": "Al crear ediciones de América (es-MX, es-AR...) añadir en bloqueo_extra 'coge coger coges cogen cogi cogia cogio cogid cogida cogido' (malsonante allí) y revisar con un hablante nativo.",
+    "obscenas": "puta puto coño pene culo joder polla nazi nazis teta tetas caca pedo mear pis follar ojete ano anal sexo cagar zorra porno mamar verga cipote chocho semen orgia meado mamon pito rabo",
+    "excluir_nombres_propios": true
   },
   "en": {
     "nombre": "English",
@@ -52,12 +53,11 @@
       "asdfghjkl",
       "<zxcvbnm>"
     ],
-    "frecuencias": "en/en_50k.txt",
+    "frecuencias": "en/en_full.txt",
     "malsonantes": "ldnoobw/en",
     "comun": 20000,
     "muy_comun": 7000,
-    "bloqueo": "anal anus arse ass butt cock crap cunt damn dick dildo dyke fag fags fuck homo jerk jizz kike nazi nazis nude penis piss poop porn prick pube puss pussy rape raped scum semen sexy shag shit slag slut smut spic tits titty turd twat vulva whore wank boob boobs balls bitch bitchy sperm gook gooks negro nigga",
-    "excluir_extremos": "dont cant wont isnt etc okay yeah gonna wanna gotta dude ain mrs sir yes nah hey wow boom ugh huh hmm ooh aah oops jeez lol omg tv dvd ok kill dead died dies drug drugs gun guns sex babe bong dong dope fart hell hick hobo hump lube lust perv pimp puke shiv wuss nuke barf burp bimbo booby booty booze butch craps fatso fatty feces groin harem jihad kraut loony moron idiot opium pubic queer sissy slave spank swine thong trans urine vomit wench screw sahib pasha gimme lemme innit dunno outta sorta kinda dost hast thee thou thine shalt nigh smurf taser telly lorry bloke pacey laird bonny senor chemo comm baht lire psst hiya dibs biff fink duff shay whit ahem whew ling quid dang ouch phew whee wham yikes howdy golly gosh heck yummy whoa shoo",
+    "excluir_extremos": "dont cant wont isnt etc okay yeah gonna wanna gotta dude ain mrs sir yes nah hey wow boom ugh huh hmm ooh aah oops jeez lol omg tv dvd ok kill dead died dies drug drugs gun guns sex gimme lemme innit dunno outta sorta kinda dost hast thee thou thine shalt nigh smurf taser telly lorry bloke pacey laird bonny senor comm baht lire psst hiya dibs biff fink duff shay whit ahem whew ling quid dang ouch phew whee wham yikes howdy golly gosh heck yummy whoa shoo",
     "licencias": [
       {
         "dato": "Diccionario (validez de las palabras)",
@@ -79,11 +79,152 @@
       }
     ],
     "excluir_nombres_propios": true,
-    "malsonantes_fuera_del_diccionario": true,
     "ediciones": {
       "US": {
         "hunspell": "en/en_US",
         "id_base": 1000000
+      },
+      "GB": {
+        "hunspell": "en/en_GB",
+        "id_base": 2000000,
+        "licencias": [
+          {
+            "dato": "Diccionario (en_GB)",
+            "fuente": "LibreOffice dictionaries, en_GB (Marco A. G. Pinto)",
+            "licencia": "LGPL-3.0",
+            "url": "https://github.com/LibreOffice/dictionaries/tree/master/en"
+          }
+        ]
+      }
+    },
+    "obscenas": "anal anus arse ass butt cock crap cunt damn dick dildo dyke fag fags fuck homo jerk jizz kike nazi nazis nude penis piss poop porn prick pube puss pussy rape raped scum semen sexy shag shit slag slut smut spic tits titty turd twat vulva whore wank boob boobs balls bitch bitchy sperm gook gooks negro nigga dong lube perv pimp booby booty spank thong pubic bimbo kraut wench"
+  },
+  "fr": {
+    "nombre": "Français",
+    "alfabeto": "abcdefghijklmnopqrstuvwxyz",
+    "conservar": "",
+    "teclado": [
+      "azertyuiop",
+      "qsdfghjklm",
+      "<wxcvbn>"
+    ],
+    "frecuencias": "fr/fr_full.txt",
+    "malsonantes": "ldnoobw/fr",
+    "comun": 25000,
+    "muy_comun": 9000,
+    "obscenas": "",
+    "excluir_extremos": "ok okay ouais bah hein euh hum oups bof mdr lol ben",
+    "excluir_nombres_propios": true,
+    "licencias": [
+      {
+        "dato": "Diccionario (validez de las palabras)",
+        "fuente": "Grammalecte, dictionnaire orthographique français 7.5 (Olivier R.), vía wooorm/dictionaries",
+        "licencia": "MPL-2.0",
+        "url": "https://grammalecte.net/"
+      },
+      {
+        "dato": "Frecuencias (qué palabras son comunes)",
+        "fuente": "hermitdave/FrequencyWords, 2018 (OpenSubtitles)",
+        "licencia": "CC BY-SA 4.0 (datos), MIT (código)",
+        "url": "https://github.com/hermitdave/FrequencyWords"
+      },
+      {
+        "dato": "Palabras malsonantes (fuera de inicio y fin)",
+        "fuente": "LDNOOBW",
+        "licencia": "CC BY 4.0",
+        "url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words"
+      }
+    ],
+    "ediciones": {
+      "FR": {
+        "hunspell": "fr/fr_FR",
+        "id_base": 3000000
+      }
+    }
+  },
+  "it": {
+    "nombre": "Italiano",
+    "alfabeto": "abcdefghijklmnopqrstuvwxyz",
+    "conservar": "",
+    "teclado": [
+      "qwertyuiop",
+      "asdfghjkl",
+      "<zxcvbnm>"
+    ],
+    "frecuencias": "it/it_full.txt",
+    "malsonantes": "ldnoobw/it",
+    "comun": 25000,
+    "muy_comun": 9000,
+    "obscenas": "",
+    "excluir_extremos": "ok okay boh beh ehi mah uffa",
+    "excluir_nombres_propios": true,
+    "licencias": [
+      {
+        "dato": "Diccionario (validez de las palabras)",
+        "fuente": "LibreOffice dictionaries, it_IT (Davide Prina)",
+        "licencia": "GPL-3.0 (la lista derivada se publica con la misma licencia)",
+        "url": "https://github.com/LibreOffice/dictionaries/tree/master/it_IT"
+      },
+      {
+        "dato": "Frecuencias (qué palabras son comunes)",
+        "fuente": "hermitdave/FrequencyWords, 2018 (OpenSubtitles)",
+        "licencia": "CC BY-SA 4.0 (datos), MIT (código)",
+        "url": "https://github.com/hermitdave/FrequencyWords"
+      },
+      {
+        "dato": "Palabras malsonantes (fuera de inicio y fin)",
+        "fuente": "LDNOOBW",
+        "licencia": "CC BY 4.0",
+        "url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words"
+      }
+    ],
+    "ediciones": {
+      "IT": {
+        "hunspell": "it/it_IT",
+        "id_base": 4000000
+      }
+    }
+  },
+  "pt": {
+    "nombre": "Português",
+    "alfabeto": "abcdefghijklmnopqrstuvwxyz",
+    "conservar": "",
+    "teclado": [
+      "qwertyuiop",
+      "asdfghjkl",
+      "<zxcvbnm>"
+    ],
+    "frecuencias": "pt/pt_full.txt",
+    "malsonantes": "ldnoobw/pt",
+    "comun": 25000,
+    "muy_comun": 9000,
+    "obscenas": "",
+    "excluir_extremos": "ok okay pois ola olá",
+    "excluir_nombres_propios": true,
+    "licencias": [
+      {
+        "dato": "Diccionario (validez de las palabras)",
+        "fuente": "LibreOffice dictionaries, pt_PT (Projecto Natura)",
+        "licencia": "GPL-2.0 / LGPL-2.1 / MPL-1.1 (se usa MPL-1.1)",
+        "url": "https://github.com/LibreOffice/dictionaries/tree/master/pt_PT"
+      },
+      {
+        "dato": "Frecuencias (qué palabras son comunes)",
+        "fuente": "hermitdave/FrequencyWords, 2018 (OpenSubtitles)",
+        "licencia": "CC BY-SA 4.0 (datos), MIT (código)",
+        "url": "https://github.com/hermitdave/FrequencyWords"
+      },
+      {
+        "dato": "Palabras malsonantes (fuera de inicio y fin)",
+        "fuente": "LDNOOBW",
+        "licencia": "CC BY 4.0",
+        "url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words"
+      }
+    ],
+    "ediciones": {
+      "PT": {
+        "hunspell": "pt/pt_PT",
+        "id_base": 5000000
       }
     }
   }

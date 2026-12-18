@@ -7,12 +7,24 @@ cfg = json.loads((raiz / "generador/idiomas.json").read_text(encoding="utf-8"))
 # Idioma: textos, alfabeto y teclado. Edición (idioma-PAÍS): palabras y retos propios de ese país.
 idiomas = {i: {"nombre": c["nombre"], "alfabeto": c["alfabeto"], "teclado": c["teclado"]} for i, c in cfg.items() if not i.startswith("_")}
 ediciones = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((raiz / "generador/datos").glob("*.json"))}
-# Solo palabras: el calendario (dias, soluciones) es secreto y no puede ir en la web.
-ediciones = {e: {"palabras": d["palabras"], "comunes": d["comunes"]} for e, d in ediciones.items()}
+# Solo palabras: el calendario (dias, soluciones) es secreto y no puede ir en la web. Cada edición va en su propio
+# fichero palabras/<edición>.<huella>.json, que la web pide solo para el país elegido (todas juntas pesan ~1,7 MB).
+# La huella cambia cuando cambian las palabras: así el navegador nunca usa una lista vieja de la caché.
+import hashlib
+carpeta = raiz / "palabras"
+carpeta.mkdir(exist_ok=True)
+for viejo in carpeta.glob("*.json"):
+    viejo.unlink()
+eds = {}
+for e, d in ediciones.items():
+    txt = json.dumps({"palabras": d["palabras"], "comunes": d["comunes"]}, ensure_ascii=False, separators=(",", ":"))
+    nombre = f"palabras/{e}.{hashlib.sha256(txt.encode()).hexdigest()[:10]}.json"
+    (raiz / nombre).write_text(txt, encoding="utf-8")
+    eds[e] = nombre
 paises = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((raiz / "mercados/paises").glob("*.json"))}
 for f in paises.values():
     f.pop("fuentes", None)
-datos = json.dumps({"idiomas": idiomas, "ediciones": ediciones, "paises": paises}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+datos = json.dumps({"idiomas": idiomas, "eds": eds, "paises": paises}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 html = (raiz / "plantilla.html").read_text(encoding="utf-8").replace("__DATOS__", datos)
 (raiz / "index.html").write_text(html, encoding="utf-8")
 print("index.html", len(html), "bytes; ediciones:", ", ".join(ediciones), "; países:", ", ".join(paises))

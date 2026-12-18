@@ -12,7 +12,7 @@ def cargar(edicion):
     base = {k: v for k, v in todo[idioma].items() if k != "ediciones"}
     ed = todo[idioma]["ediciones"][pais]
     cfg = {**base, **ed, "idioma": idioma, "pais": pais, "edicion": edicion}
-    cfg["bloqueo"] = (base["bloqueo"] + " " + ed.get("bloqueo_extra", "")).strip()
+    cfg["obscenas"] = (base.get("obscenas", "") + " " + ed.get("obscenas_extra", "")).strip()
     cfg["excluir_extremos"] = (base["excluir_extremos"] + " " + ed.get("excluir_extremos_extra", "")).strip()
     cfg["licencias"] = base["licencias"] + ed.get("licencias", [])
     return cfg

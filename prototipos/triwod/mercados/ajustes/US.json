@@ -1,6 +1,6 @@
 {
   "_leeme": "Lo que no sale automático de las fuentes para Estados Unidos. Solo compiten los 50 estados y DC; los territorios y los códigos militares (AA, AE, AP) quedan fuera.",
-  "estado": "beta",
+  "estado": "activo",
   "idiomas": ["en"],
   "zona": "America/New_York",
   "reinicio": "00:00",

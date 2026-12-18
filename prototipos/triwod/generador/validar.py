@@ -5,8 +5,9 @@ Comprueba, día a día y tipo a tipo:
   - que inicio, fin y cada paso de la solución son palabras del diccionario del juego, solo con letras del alfabeto;
   - que cada paso cambia exactamente una letra, sin repetir palabras, y que la solución tiene "minimo" pasos;
   - que NO existe un camino más corto en todo el diccionario (el mínimo anunciado es el real);
-  - que inicio, fin y solución no contienen palabras malsonantes (si se da la carpeta de fuentes, también la lista LDNOOBW);
-  - que inicio y fin son palabras comunes (las que se usan para pistas).
+  - que inicio, fin y solución no contienen obscenidades (lista del idioma; con la carpeta de fuentes, también LDNOOBW);
+  - que inicio y fin son palabras comunes (las que se usan para pistas);
+  - que ninguna pareja inicio–fin se repite en todo el calendario (ni al revés ni en otro tipo).
 Devuelve código 1 si hay errores.
 """
 import sys, json, pathlib, datetime
@@ -18,8 +19,9 @@ IDIOMA = sys.argv[1]   # código de la edición, p. ej. es-ES
 CFG = cargar(IDIOMA)
 D = json.loads((AQUI / "datos" / f"{IDIOMA}.json").read_text(encoding="utf-8"))
 D["dias"] = json.loads((AQUI / "privado" / f"{IDIOMA}.json").read_text(encoding="utf-8"))["dias"]
-TIPOS = ["4-3", "4-4", "4-5", "5-4", "5-5"]
-malas = set(CFG["bloqueo"].split())
+TIPOS = sorted(D["dias"][0]["tipos"])   # "4-3" = mínimo fijo; "6" = mínimo variable dentro de RANGO
+RANGO = {5: (3, 5), 6: (3, 5), 7: (2, 4)}   # el mismo que generar.py
+malas = set(CFG.get("obscenas", "").split())
 if len(sys.argv) > 2:
     ruta = pathlib.Path(sys.argv[2]) / CFG["malsonantes"]
     malas |= {l.strip().lower() for l in ruta.read_text(encoding="utf-8").splitlines() if l.strip() and " " not in l.strip()}
@@ -32,10 +34,6 @@ for n, s in S.items():
     raras = [w for w in s if not set(w) <= abc or len(w) != int(n)]
     if raras:
         err.append(f"palabras de {n} letras con caracteres fuera del alfabeto: {raras[:5]}")
-    m = s & malas
-    if m:
-        (err if CFG.get("malsonantes_fuera_del_diccionario") else avisos).append(
-            f"palabras de la lista de malsonantes que el diccionario acepta como paso: {sorted(m)[:10]}")
 
 
 def vecinos(w, s):
@@ -55,6 +53,7 @@ def distancia(a, b, s):
 
 
 dif1 = lambda a, b: len(a) == len(b) and sum(x != y for x, y in zip(a, b)) == 1
+parejas = {}
 fecha0 = datetime.date.fromisoformat(D["dias"][0]["fecha"])
 for i, dia in enumerate(D["dias"]):
     f = dia["fecha"]
@@ -64,10 +63,15 @@ for i, dia in enumerate(D["dias"]):
         r = dia["tipos"].get(t)
         if not r:
             err.append(f"{f} {t}: falta"); continue
-        n, k = t.split("-")
+        n, k = (t.split("-") + [None])[:2]
         a, b, sol, s = r["inicio"], r["fin"], r["solucion"], S[n]
-        if r["minimo"] != int(k):
-            err.append(f"{f} {t}: mínimo {r['minimo']} no corresponde al tipo")
+        lo, hi = (int(k), int(k)) if k else RANGO[int(n)]
+        if not lo <= r["minimo"] <= hi or len(a) != int(n):
+            err.append(f"{f} {t}: mínimo {r['minimo']} o longitud no corresponde al tipo")
+        par = frozenset((a, b))
+        if par in parejas:
+            err.append(f"{f} {t}: la pareja {a}–{b} ya salió el {parejas[par]}")
+        parejas[par] = f
         if sol[0] != a or sol[-1] != b or len(sol) != r["minimo"] + 1:
             err.append(f"{f} {t}: la solución no va de {a} a {b} en {r['minimo']} pasos")
         if len(set(sol)) != len(sol):
@@ -91,13 +95,13 @@ for i, dia in enumerate(D["dias"]):
 for otra in sorted((AQUI / "privado").glob(CFG["idioma"] + "-??.json")):
     if otra.stem == IDIOMA:
         continue
-    O = {d["fecha"]: {(r["inicio"], r["fin"]) for r in d["tipos"].values()} for d in json.loads(otra.read_text(encoding="utf-8"))["dias"]}
+    O = {d["fecha"]: {frozenset((r["inicio"], r["fin"])) for r in d["tipos"].values()} for d in json.loads(otra.read_text(encoding="utf-8"))["dias"]}
     for dia in D["dias"]:
-        iguales = {(r["inicio"], r["fin"]) for r in dia["tipos"].values()} & O.get(dia["fecha"], set())
+        iguales = {frozenset((r["inicio"], r["fin"])) for r in dia["tipos"].values()} & O.get(dia["fecha"], set())
         if iguales:
             err.append(f"{dia['fecha']}: mismo reto que {otra.stem} {sorted(iguales)}")
 
-print(f"{IDIOMA}: {len(D['dias'])} días × {len(TIPOS)} tipos, {sum(len(s) for s in S.values())} palabras válidas")
+print(f"{IDIOMA}: {len(D['dias'])} días × {len(TIPOS)} tipos ({' '.join(TIPOS)}), {len(parejas)} parejas distintas, {sum(len(s) for s in S.values())} palabras válidas")
 for a in avisos[:10]:
     print("  aviso:", a)
 for e in err[:50]:

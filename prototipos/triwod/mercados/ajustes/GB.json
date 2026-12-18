@@ -1,0 +1,118 @@
+{
+  "_leeme": "Reino Unido compite por las 12 regiones ITL 1 de la ONS (9 de Inglaterra, Escocia, Gales, Irlanda del Norte), con filtro por nación. Los códigos postales no siguen esos límites: el jugador elige su región.",
+  "estado": "activo",
+  "idiomas": [
+    "en"
+  ],
+  "zona": "Europe/London",
+  "reinicio": "00:00",
+  "unidad": {
+    "en": [
+      "region",
+      "regions"
+    ],
+    "es": [
+      "región",
+      "regiones"
+    ]
+  },
+  "grupo": {
+    "en": [
+      "nation",
+      "nations",
+      "My nation"
+    ],
+    "es": [
+      "nación",
+      "naciones",
+      "Mi nación"
+    ]
+  },
+  "grupos": {
+    "ENG": {
+      "en": "England",
+      "es": "Inglaterra"
+    },
+    "SCT": {
+      "en": "Scotland",
+      "es": "Escocia"
+    },
+    "WLS": {
+      "en": "Wales",
+      "es": "Gales"
+    },
+    "NIR": {
+      "en": "Northern Ireland",
+      "es": "Irlanda del Norte"
+    }
+  },
+  "territorios": [
+    {
+      "c": "NE",
+      "n": "North East",
+      "g": "ENG"
+    },
+    {
+      "c": "NW",
+      "n": "North West",
+      "g": "ENG"
+    },
+    {
+      "c": "YH",
+      "n": "Yorkshire and the Humber",
+      "g": "ENG"
+    },
+    {
+      "c": "EM",
+      "n": "East Midlands",
+      "g": "ENG"
+    },
+    {
+      "c": "WM",
+      "n": "West Midlands",
+      "g": "ENG"
+    },
+    {
+      "c": "EE",
+      "n": "East of England",
+      "g": "ENG"
+    },
+    {
+      "c": "LDN",
+      "n": "London",
+      "g": "ENG"
+    },
+    {
+      "c": "SE",
+      "n": "South East",
+      "g": "ENG"
+    },
+    {
+      "c": "SW",
+      "n": "South West",
+      "g": "ENG"
+    },
+    {
+      "c": "WLS",
+      "n": "Wales",
+      "g": "WLS"
+    },
+    {
+      "c": "SCT",
+      "n": "Scotland",
+      "g": "SCT"
+    },
+    {
+      "c": "NIR",
+      "n": "Northern Ireland",
+      "g": "NIR"
+    }
+  ],
+  "fuentes": [
+    {
+      "dato": "Regiones ITL 1",
+      "fuente": "Office for National Statistics, International Territorial Levels (ITL)",
+      "url": "https://www.ons.gov.uk/methodology/geography/ukgeographies/eurostat"
+    }
+  ]
+}

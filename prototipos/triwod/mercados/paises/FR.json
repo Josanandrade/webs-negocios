@@ -1,0 +1,148 @@
+{
+ "codigo": "FR",
+ "estado": "activo",
+ "idiomas": [
+  "fr"
+ ],
+ "zona": "Europe/Paris",
+ "reinicio": "00:00",
+ "unidad": {
+  "fr": [
+   "région",
+   "régions"
+  ],
+  "es": [
+   "región",
+   "regiones"
+  ],
+  "en": [
+   "region",
+   "regions"
+  ]
+ },
+ "grupo": null,
+ "cp": {
+  "regex": "\\d{2}[ ]?\\d{3}",
+  "ejemplo": "33380",
+  "modo": "prefijo",
+  "max": 5,
+  "numerico": true
+ },
+ "grupos": {},
+ "territorios": [
+  {
+   "c": "ARA",
+   "n": "Auvergne-Rhône-Alpes",
+   "cp": "01|03|07|15|26|38|42|43|63|69|73|74"
+  },
+  {
+   "c": "BFC",
+   "n": "Bourgogne-Franche-Comté",
+   "cp": "21|25|39|58|70|71|89|90"
+  },
+  {
+   "c": "BRE",
+   "n": "Bretagne",
+   "cp": "22|29|35|56"
+  },
+  {
+   "c": "CVL",
+   "n": "Centre-Val de Loire",
+   "cp": "18|28|36|37|41|45"
+  },
+  {
+   "c": "COR",
+   "n": "Corse",
+   "cp": "20"
+  },
+  {
+   "c": "GES",
+   "n": "Grand Est",
+   "cp": "08|10|51|52|54|55|57|67|68|88"
+  },
+  {
+   "c": "971",
+   "n": "Guadeloupe",
+   "cp": "971|977|978"
+  },
+  {
+   "c": "973",
+   "n": "Guyane",
+   "cp": "973"
+  },
+  {
+   "c": "HDF",
+   "n": "Hauts-de-France",
+   "cp": "02|59|60|62|80"
+  },
+  {
+   "c": "974",
+   "n": "La Réunion",
+   "cp": "974"
+  },
+  {
+   "c": "972",
+   "n": "Martinique",
+   "cp": "972"
+  },
+  {
+   "c": "976",
+   "n": "Mayotte",
+   "cp": "976"
+  },
+  {
+   "c": "NOR",
+   "n": "Normandie",
+   "cp": "14|27|50|61|76"
+  },
+  {
+   "c": "NAQ",
+   "n": "Nouvelle-Aquitaine",
+   "cp": "16|17|19|23|24|33|40|47|64|79|86|87"
+  },
+  {
+   "c": "OCC",
+   "n": "Occitanie",
+   "cp": "09|11|12|30|31|32|34|46|48|65|66|81|82"
+  },
+  {
+   "c": "PDL",
+   "n": "Pays de la Loire",
+   "cp": "44|49|53|72|85"
+  },
+  {
+   "c": "PAC",
+   "n": "Provence-Alpes-Côte d’Azur",
+   "cp": "04|05|06|13|83|84"
+  },
+  {
+   "c": "IDF",
+   "n": "Île-de-France",
+   "cp": "75|77|78|91|92|93|94|95"
+  }
+ ],
+ "fuentes": [
+  {
+   "dato": "Formato del código postal, divisiones (ISO 3166-2) y prefijos postales",
+   "fuente": "Google libaddressinput (Apache 2.0)",
+   "url": "https://raw.githubusercontent.com/google/libaddressinput/master/testdata/countryinfo.txt",
+   "sha256": "51a5da9ac621f3457b96b99de798a47a02004f57e4289c1dd587a95730dad720",
+   "fecha": "2026-12-17"
+  },
+  {
+   "dato": "Divisiones cuando la fuente anterior no las tiene",
+   "fuente": "ISO 3166-2 vía pycountry (Debian iso-codes, LGPL-2.1)",
+   "url": "https://salsa.debian.org/iso-codes-team/iso-codes"
+  },
+  {
+   "dato": "Zona horaria",
+   "fuente": "IANA tz database (zone.tab)",
+   "url": "https://www.iana.org/time-zones"
+  },
+  {
+   "dato": "Regiones y sus departamentos",
+   "fuente": "INSEE, Code officiel géographique 2024",
+   "url": "https://www.insee.fr/fr/information/2560452"
+  }
+ ]
+}

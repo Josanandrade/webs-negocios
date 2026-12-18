@@ -1,0 +1,133 @@
+{
+ "codigo": "PT",
+ "estado": "activo",
+ "idiomas": [
+  "pt"
+ ],
+ "zona": "Europe/Lisbon",
+ "reinicio": "00:00",
+ "unidad": {
+  "pt": [
+   "distrito",
+   "distritos"
+  ],
+  "es": [
+   "distrito",
+   "distritos"
+  ],
+  "en": [
+   "district",
+   "districts"
+  ]
+ },
+ "grupo": null,
+ "cp": {
+  "regex": "\\d{4}-\\d{3}",
+  "ejemplo": "2725-079",
+  "modo": "eleccion",
+  "max": 8,
+  "numerico": true
+ },
+ "grupos": {},
+ "territorios": [
+  {
+   "c": "01",
+   "n": "Aveiro"
+  },
+  {
+   "c": "02",
+   "n": "Beja"
+  },
+  {
+   "c": "03",
+   "n": "Braga"
+  },
+  {
+   "c": "04",
+   "n": "Bragança"
+  },
+  {
+   "c": "05",
+   "n": "Castelo Branco"
+  },
+  {
+   "c": "06",
+   "n": "Coimbra"
+  },
+  {
+   "c": "08",
+   "n": "Faro"
+  },
+  {
+   "c": "09",
+   "n": "Guarda"
+  },
+  {
+   "c": "10",
+   "n": "Leiria"
+  },
+  {
+   "c": "11",
+   "n": "Lisboa"
+  },
+  {
+   "c": "12",
+   "n": "Portalegre"
+  },
+  {
+   "c": "13",
+   "n": "Porto"
+  },
+  {
+   "c": "30",
+   "n": "Região Autónoma da Madeira"
+  },
+  {
+   "c": "20",
+   "n": "Região Autónoma dos Açores"
+  },
+  {
+   "c": "14",
+   "n": "Santarém"
+  },
+  {
+   "c": "15",
+   "n": "Setúbal"
+  },
+  {
+   "c": "16",
+   "n": "Viana do Castelo"
+  },
+  {
+   "c": "17",
+   "n": "Vila Real"
+  },
+  {
+   "c": "18",
+   "n": "Viseu"
+  },
+  {
+   "c": "07",
+   "n": "Évora"
+  }
+ ],
+ "fuentes": [
+  {
+   "dato": "Formato del código postal, divisiones (ISO 3166-2) y prefijos postales",
+   "fuente": "Google libaddressinput (Apache 2.0)",
+   "url": "https://raw.githubusercontent.com/google/libaddressinput/master/testdata/countryinfo.txt",
+   "sha256": "51a5da9ac621f3457b96b99de798a47a02004f57e4289c1dd587a95730dad720",
+   "fecha": "2026-12-17"
+  },
+  {
+   "dato": "Divisiones cuando la fuente anterior no las tiene",
+   "fuente": "ISO 3166-2 vía pycountry (Debian iso-codes, LGPL-2.1)",
+   "url": "https://salsa.debian.org/iso-codes-team/iso-codes"
+  },
+  {
+   "dato": "Zona horaria",
+   "fuente": "IANA tz database (zone.tab)",
+   "url": "https://www.iana.org/time-zones"
+  }
+ ]
+}

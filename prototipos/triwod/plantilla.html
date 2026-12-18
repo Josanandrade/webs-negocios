@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Triwod</title>
-<meta name="claude:search" content="Prototipo de juego diario de palabras multipaís y multiidioma (español e inglés; España y Estados Unidos): escaleras en las que se cambia una letra en cada paso para pasar de una palabra a otra, contrarreloj, con clasificaciones por provincia o estado. Selector de país e idioma, teclado en pantalla, pistas, pausa publicitaria simulada y resultado para compartir. Parecido a un juego de palabras diario tipo escalera de Lewis Carroll.">
-<meta name="description" content="Tres escaleras de palabras cada día. Cambia una letra en cada paso y llega a la palabra final en el menor tiempo. Juega por tu provincia o tu estado.">
+<meta name="claude:search" content="Juego diario de palabras multipaís (España, Estados Unidos, Reino Unido, Francia, Italia y Portugal), cada país en su idioma y con sus palabras: escaleras de 4 a 7 letras en las que se cambia una letra en cada paso, contrarreloj, con clasificaciones por provincia, estado o región. Selector de país, teclado en pantalla, pistas, pausa publicitaria simulada y resultado para compartir.">
+<meta name="description" content="Escaleras de palabras cada día. Cambia una letra en cada paso y llega a la palabra final en el menor tiempo. Juega por tu provincia o tu estado.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Triwod">
 <meta property="og:url" content="https://www.triwod.com/">
 <meta property="og:title" content="Triwod · Tres palabras del día">
-<meta property="og:description" content="Tres palabras. Un día. Un campeón. Cambia una letra en cada paso y juega por tu provincia.">
+<meta property="og:description" content="Palabras. Un día. Un campeón. Cambia una letra en cada paso y juega por tu provincia.">
 <meta property="og:image" content="https://www.triwod.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -204,7 +204,7 @@ const ADM = store.get('triwod-admin', null) || {};
 const estadoPais = c => SRV ? (SRV.paises[c]?.estado || 'oculto') : (ADM.paises?.[c]?.estado || DATOS.paises[c].estado);
 const reinicioDe = c => SRV?.paises[c]?.reinicio || ADM.paises?.[c]?.reinicio || DATOS.paises[c].reinicio;
 const idiomaDe = c => DATOS.paises[c].idiomas[0];
-const PAISES = Object.keys(DATOS.paises).filter(c => estadoPais(c) !== 'oculto' && DATOS.ediciones[idiomaDe(c) + '-' + c]);
+const PAISES = Object.keys(DATOS.paises).filter(c => estadoPais(c) !== 'oculto' && DATOS.eds[idiomaDe(c) + '-' + c]);
 function paisInicial(){
   // ?pais= en la URL → país elegido antes → región del navegador (es-ES, en-US) → país cuyo idioma habla el navegador.
   const g = store.get('triwod-mercado', null) || {};
@@ -216,6 +216,12 @@ function paisInicial(){
 const P = paisInicial(), L = idiomaDe(P);
 const PAIS = { ...DATOS.paises[P], reinicio: reinicioDe(P) };
 const ED = L + '-' + P;                                     // edición del país: es-ES, en-US...
+// Palabras de la edición: un fichero por país, pedido solo para el país elegido (con reintento si falla la red).
+DATOS.ediciones = {};
+for (let i = 0; i < 3 && !DATOS.ediciones[ED]; i++) {
+  try { const r = await aTiempo(fetch(DATOS.eds[ED]), 15000); if (r.ok) DATOS.ediciones[ED] = await r.json(); } catch (e) { console.warn('Triwod: palabras', e?.message || e); }
+}
+if (!DATOS.ediciones[ED]) { document.body.innerHTML = '<p style="padding:2em;font:16px system-ui">No se han podido cargar las palabras. Revisa la conexión y recarga la página. · Could not load the words: check your connection and reload.</p>'; throw new Error('sin palabras'); }
 const IDI = { ...DATOS.idiomas[L], ...DATOS.ediciones[ED] };
 document.documentElement.lang = L;
 const nombreIdioma = i => { try { return new Intl.DisplayNames([L], { type: 'language' }).of(i); } catch(e) { return DATOS.idiomas[i]?.nombre || i; } };
@@ -231,7 +237,7 @@ const LISTA_GRUPOS = Object.keys(PAIS.grupos || {}).sort((a, b) => NOMBRE_GRUPO(
 // ---------- Textos ----------
 const T = {
   es: {
-    marca: 'Triwod · Tres palabras del día', eslogan: 'Tres palabras. Un día. Un campeón.', cargando: 'Cargando la escalera de hoy…',
+    marca: 'Triwod · Tres palabras del día', eslogan: 'Palabras. Un día. Un campeón.', cargando: 'Cargando la escalera de hoy…',
     escaleras: n => `${n} escalera${n>1?'s':''}.<br>1 cronómetro.`,
     lema: 'Pasa de una palabra a otra cambiando <b>una sola letra</b> en cada paso. Gana quien llega antes.',
     regla1: 'Cada paso tiene que ser una palabra válida en español (valen plurales y conjugaciones).', ejemplo: ['gato','pato','palo','pelo'],
@@ -277,11 +283,11 @@ const T = {
     volver: 'Volver al reto de hoy', entrenoHecha: 'Escalera de entrenamiento completada',
     record: (n, m) => `🏅 Tu mejor marca en escaleras de ${n} letras y ${m} pasos.`, entrenos: 'entrenamientos', disp: 'disponibles', otra: 'Otra escalera',
     clasif: u => `Clasificación de ${u}`, ejemplo_: 'Ejemplo', datosInv: 'Datos inventados para ver cómo funcionará.',
-    comoPuntua: (c, n, tramos, r) => `Cómo se puntúa: ${c} puntos por completar las ${n} escaleras y, por cada escalera, ${tramos.map(([s, p]) => `${p} si la haces en menos de ${s}`).join(', ')} y ${r} si tardas más. Tu provincia suma los puntos de todos sus jugadores: cuantos más jugáis, más opciones de ganar.`,
+    comoPuntua: (c, n, tramos, r) => `Cómo se puntúa: ${c} puntos por completar las ${n} escaleras y, por cada escalera, ${tramos.map(([s, p]) => `${p} si la haces en menos de ${s}`).join(', ')} y ${r} si tardas más. Tu ${UNI[0]} suma los puntos de todos sus jugadores: cuantos más jugáis, más opciones de ganar.`,
     puntosPara: (p, x) => `+${p} puntos para ${x}`, sumarias: (p, x) => `Con tu cuenta sumarías ${p} puntos para ${x}`,
     desglose: (c, l) => `${c} por completar · ${l.map(x => '+' + x).join(' · ')}`, ptsCorto: 'puntos',
     posicion: (a, b, x, c, d, pa) => `Puesto ${a} de ${b} en ${x} · ${c} de ${d} en ${pa}`, serias: 'Con tu tiempo quedarías: ',
-    regla4: (c, m) => `Cada día sumas puntos para tu provincia: <b>${c} por completar</b> y hasta <b>${m} más</b> según lo rápido que hagas cada escalera.`, hoy: 'Hoy', semana: 'Semana', mes: 'Mes', jugadores: 'Jugadores',
+    regla4: (c, m) => `Cada día sumas puntos para tu ${UNI[0]}: <b>${c} por completar</b> y hasta <b>${m} más</b> según lo rápido que hagas cada escalera.`, hoy: 'Hoy', semana: 'Semana', mes: 'Mes', jugadores: 'Jugadores',
     todo: p => 'Todo ' + p, filtrar: g => 'Filtrar por ' + g, tJug: 'Jug.', tPts: 'Puntos', tPtsC: 'Pts', tVict: 'Victorias', tTiempo: 'Tiempo', tJugador: 'Jugador',
 
     actualizada: h => `Actualizada a las <b>${h}</b>`, seActualiza: 'Se actualiza en', nadaPeriodo: 'Aún no ha terminado ningún día de este periodo.',
@@ -318,7 +324,7 @@ const T = {
     panel: 'panel de administración'
   },
   en: {
-    marca: 'Triwod · Three Words of the Day', eslogan: 'Three words. One day. One champion.', cargando: 'Loading today’s ladder…',
+    marca: 'Triwod · Three Words of the Day', eslogan: 'Words. One day. One champion.', cargando: 'Loading today’s ladder…',
     escaleras: n => `${n} ladder${n>1?'s':''}.<br>1 clock.`,
     lema: 'Get from one word to another by changing <b>one letter</b> at each step. Fastest wins.',
     regla1: 'Every step must be a valid English word (plurals and verb forms count).', ejemplo: ['cold','cord','card','ward','warm'],
@@ -364,11 +370,11 @@ const T = {
     volver: 'Back to today’s ladder', entrenoHecha: 'Practice ladder done',
     record: (n, m) => `🏅 Your best time for ${n}-letter, ${m}-step ladders.`, entrenos: 'practice games', disp: 'available', otra: 'Another ladder',
     clasif: u => `${u[0].toUpperCase() + u.slice(1)} rankings`, ejemplo_: 'Sample', datosInv: 'Made-up data to show how it will work.',
-    comoPuntua: (c, n, tramos, r) => `Scoring: ${c} points for completing the ${n} ladders and, for each ladder, ${tramos.map(([s, p]) => `${p} if you do it in under ${s}`).join(', ')} and ${r} if it takes longer. Your state adds up the points of all its players: the more of you play, the better your chances.`,
+    comoPuntua: (c, n, tramos, r) => `Scoring: ${c} points for completing the ${n} ladders and, for each ladder, ${tramos.map(([s, p]) => `${p} if you do it in under ${s}`).join(', ')} and ${r} if it takes longer. Your ${UNI[0]} adds up the points of all its players: the more of you play, the better your chances.`,
     puntosPara: (p, x) => `+${p} points for ${x}`, sumarias: (p, x) => `With an account you’d add ${p} points for ${x}`,
     desglose: (c, l) => `${c} for completing · ${l.map(x => '+' + x).join(' · ')}`, ptsCorto: 'points',
     posicion: (a, b, x, c, d, pa) => `#${a} of ${b} in ${x} · #${c} of ${d} in ${pa}`, serias: 'Your time would place you: ',
-    regla4: (c, m) => `Every day you score points for your state: <b>${c} for completing</b> and up to <b>${m} more</b> depending on how fast you do each ladder.`, hoy: 'Today', semana: 'Week', mes: 'Month', jugadores: 'Players',
+    regla4: (c, m) => `Every day you score points for your ${UNI[0]}: <b>${c} for completing</b> and up to <b>${m} more</b> depending on how fast you do each ladder.`, hoy: 'Today', semana: 'Week', mes: 'Month', jugadores: 'Players',
     todo: p => 'All of ' + p, filtrar: g => 'Filter by ' + g, tJug: 'Players', tPts: 'Points', tPtsC: 'Pts', tVict: 'Wins', tTiempo: 'Time', tJugador: 'Player',
 
     actualizada: h => `Updated at <b>${h}</b>`, seActualiza: 'Next update in', nadaPeriodo: 'No day in this period has finished yet.',
@@ -403,18 +409,273 @@ const T = {
     noServidor: m => 'This game doesn’t score: ' + m, cargandoRk: 'Loading…', sinTiempos: 'No confirmed times yet today.',
     retoDistinto: 'the puzzle doesn’t match the server’s',
     panel: 'admin panel'
+  },
+  fr: {
+    marca: 'Triwod · Les mots du jour', eslogan: 'Des mots. Un jour. Un champion.', cargando: 'Chargement de l’échelle du jour…',
+    escaleras: n => `${n} échelle${n>1?'s':''}.<br>1 chrono.`,
+    lema: 'Passez d’un mot à un autre en changeant <b>une seule lettre</b> à chaque étape. Le plus rapide gagne.',
+    regla1: 'Chaque étape doit être un mot français valide (pluriels et formes conjuguées acceptés). Les accents ne comptent pas.', ejemplo: ['mars','mers','mere','mare','rare'],
+    regla2: (p, q) => `Chaque échelle a un <b>nombre minimum d’étapes</b>. Chaque étape en trop ajoute <b>+${p} s</b> ; chaque indice, <b>+${q} s</b>.`,
+    regla3: 'Les mots du jour apparaissent quand vous appuyez sur <b>Commencer</b>, et le chrono démarre à ce moment-là.',
+    juegasComo: (u, t) => `Vous jouez en tant que <b>@${u}</b> pour <b>${t}</b>. Votre temps d’aujourd’hui comptera dans le classement.`,
+    cuentaOtroPais: p => `Votre compte joue pour <b>${p}</b>. Vous pouvez jouer ici, mais cela ne comptera pas.`,
+    yaOficial: p => `Vous avez déjà joué l’échelle officielle du jour en <b>${p}</b>. Cette partie ne comptera pas dans le classement.`,
+    tuCp: 'Votre code postal', tuTerr: u => 'Votre ' + u, eligeTerr: u => 'Choisissez votre ' + u,
+    sinCuenta: u => `Vous pouvez jouer sans compte. À la fin, nous vous montrerons comment faire compter votre temps pour votre ${u}.`,
+    empezar: 'Commencer',
+    cpVacio: u => `Saisissez votre code postal pour jouer pour votre ${u}.`,
+    cpNoEs: p => `Ce code n’est pas de ${p}.`, cpFaltan: (t, n) => (t ? t + '. ' : '') + `Encore ${n} caractère${n>1?'s':''}.`,
+    cpJugaras: t => `Vous jouerez pour ${t}.`, cpMal: 'Ce code n’est pas valide.',
+    escaleraDe: (i, n, m) => `Échelle ${i} sur ${n} · minimum ${m} étapes`, entreno: 'Entraînement', noCuenta: 'ne compte pas pour le classement',
+    minimo: m => `minimum ${m} étapes`, noOficial: 'non officielle',
+    deshacer: '↩ Annuler', pista: s => `💡 Indice +${s} s`, subir: 'Valider', borrar: 'Effacer',
+    pistaTxt: (w, s) => `Indice : essayez ${w} (+${s} s)`, faltanLetras: 'Il manque des lettres', unaLetra: w => 'Changez une seule lettre de ' + w,
+    noDic: w => w + ' n’est pas dans le dictionnaire', usada: 'Vous avez déjà utilisé ce mot', bien: 'Bien ! Continuez',
+    completada: i => `Échelle ${i} terminée !`, pasos: (n, m) => `${n} étapes (minimum ${m})`, pausa: 'Pause publicitaire',
+    pausaTxt: 'Une courte annonce Google s’affichera ici. Le chrono est arrêté.', siguiente: 'Échelle suivante',
+    compartir: (t, filas, terr) => `Triwod 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJe joue pour ' + terr : ''}`,
+    compartirTit: 'Partagez votre temps', copiaTxt: 'Texte copié : collez-le dans votre publication.',
+    jugarPor: x => '🏆 Jouez pour ' + x, jugarPorTxt: x => `Chaque partie ajoute des points à ${x}. Plus vous êtes nombreux, plus vous avez de chances.`,
+    lidera: x => `🏆 ${x} est en tête du classement du jour`, puesto: (x, p, n, d, l) => `🏆 ${x} : ${p}e sur ${n}, à ${d} points de ${l}`,
+    sinPuntos: x => `🏆 ${x} n’a pas encore de points aujourd’hui`,
+    traeGente: (x, primero) => `Chaque partie compte. ${primero ? 'Jouez aujourd’hui pour que ' + x + ' reste en tête' : 'Jouez aujourd’hui et aidez ' + x + ' à remonter'} 👇`,
+    pasosCorto: (n, m) => `${n}/${m} étapes`,
+    hechas: 'Échelles du jour terminées !', totalPen: 'temps total avec pénalités', pistaN: n => n + ' indice' + (n>1?'s':''),
+    diasJugados: 'jours joués', racha: 'série', proxima: 'prochaine échelle', copiar: 'Copier le résultat', copiado: 'Copié !', selecciona: 'Sélectionnez et copiez le texte',
+    soluciones: 'Solutions du jour',
+    otroTit: '🔁 Nouvel essai', otroTxt: 'Rejouez les échelles du jour en regardant une annonce.',
+    otroAviso: '⚠️ Cela ne compte pas pour le classement et n’ajoute pas de points : seule votre première partie du jour compte.',
+    otroBtn: 'Regarder une annonce et rejouer', otroTag: 'Essai en plus · ne compte pas', otroAdTxt: 'Grâce à cette annonce, vous pouvez rejouer.',
+    otroEmpezar: 'Commencer (ne compte pas)', otroFin: 'Essai en plus terminé', otroMas: 'Encore un essai (avec annonce)',
+    otroRes: (x, o) => `Cet essai : ${x}. Votre temps officiel du jour reste ${o}.`,
+    entrenoTit: 'Entraînement', entrenoNo: 'ne compte pas', entrenoTxt: 'Des échelles en plus pour vous entraîner.',
+    nuevasA: (n, h) => `${n > 1 ? n + ' nouvelles' : 'Une nouvelle'} à ${h}`, recargaCada: (n, h) => `${n > 1 ? n + ' se rechargent' : 'Une se recharge'} toutes les ${h} h`,
+    maximo: m => `(${m} maximum).`, disponibles: (c, m) => `<b>${c}</b> sur ${m} disponibles`, entrenar: 'S’entraîner', sinCargas: 'Plus d’échelles : revenez plus tard',
+    alMaximo: m => `Vous avez le maximum en réserve (${m}).`, nuevaEn: (n, t) => (n > 1 ? n + ' nouvelles échelles dans ' : 'Nouvelle échelle dans ') + t,
+    entrenoAd: 'Une échelle en plus. Elle ne compte pas pour le classement.', entrenoAdTxt: 'Une courte annonce Google s’affichera ici avant l’échelle.',
+    volver: 'Retour à l’échelle du jour', entrenoHecha: 'Échelle d’entraînement terminée',
+    record: (n, m) => `🏅 Votre meilleur temps pour les échelles de ${n} lettres et ${m} étapes.`, entrenos: 'entraînements', disp: 'disponibles', otra: 'Une autre échelle',
+    clasif: u => `Classement par ${u}`, ejemplo_: 'Exemple', datosInv: 'Données inventées pour montrer le fonctionnement.',
+    comoPuntua: (c, n, tramos, r) => `Calcul des points : ${c} points pour terminer les ${n} échelles et, pour chaque échelle, ${tramos.map(([s, p]) => `${p} si vous la faites en moins de ${s}`).join(', ')} et ${r} si c’est plus long. Votre ${UNI[0]} additionne les points de tous ses joueurs : plus vous êtes nombreux, plus vous avez de chances.`,
+    puntosPara: (p, x) => `+${p} points pour ${x}`, sumarias: (p, x) => `Avec un compte, vous ajouteriez ${p} points à ${x}`,
+    desglose: (c, l) => `${c} pour avoir terminé · ${l.map(x => '+' + x).join(' · ')}`, ptsCorto: 'points',
+    posicion: (a, b, x, c, d, pa) => `${a}e sur ${b} en ${x} · ${c}e sur ${d} en ${pa}`, serias: 'Avec votre temps, vous seriez : ',
+    regla4: (c, m) => `Chaque jour, vous marquez des points pour votre ${UNI[0]} : <b>${c} pour terminer</b> et jusqu’à <b>${m} de plus</b> selon votre rapidité sur chaque échelle.`, hoy: 'Aujourd’hui', semana: 'Semaine', mes: 'Mois', jugadores: 'Joueurs',
+    todo: p => 'Toute la ' + p, filtrar: g => 'Filtrer par ' + g, tJug: 'Joueurs', tPts: 'Points', tPtsC: 'Pts', tVict: 'Victoires', tTiempo: 'Temps', tJugador: 'Joueur',
+    actualizada: h => `Mis à jour à <b>${h}</b>`, seActualiza: 'Prochaine mise à jour dans', nadaPeriodo: 'Aucun jour de cette période n’est encore terminé.',
+    ningunaGano: (u, g) => `Aucune ${u} de ce ${g} n’a encore gagné.`, victoriasTxt: (u, ambito, h) => `Victoires = jours où la ${u} a fini première ${ambito}. Les jours se clôturent à ${h}.`,
+    deSuGrupo: g => 'dans son ' + g, dePais: p => 'en ' + p, tu: 'vous', jugadoresTxt: 'Classement individuel du jour par la somme des temps des échelles. Seule la première partie du jour de chaque compte compte.',
+    internacional: 'Bientôt : des compétitions entre pays, avec un défi commun pour tous.',
+    terminaPrimero: 'Terminez l’échelle pour voir le classement', volverBtn: 'Retour',
+    cuentaOk: (t, terr, u) => `✅ Votre ${t} compte pour <b>${terr}</b> en tant que <b>@${u}</b>.`, enlace: e => ` Nous avons envoyé un lien à ${e} pour confirmer votre compte (simulé).`,
+    noCuentaHoy: 'Le temps d’aujourd’hui ne compte pas pour le classement.', hacerQueCuente: 'Le faire compter',
+    quieres: (t, terr) => `Voulez-vous que votre ${t} compte${terr ? ' pour ' + terr : ''} ?`,
+    regTxt: 'Sans e-mail ni mot de passe : juste un nom. Votre première partie du jour compte.',
+    usuario: 'Nom d’utilisateur', usuarioEj: 'ex. : marie_lyon', email: 'E-mail', cp: 'Code postal',
+    edad: (c, p) => `J’ai 15 ans ou plus, j’accepte les ${c} et j’ai lu la ${p}.`, condicionesLink: 'conditions d’utilisation', privacidadLink: 'politique de confidentialité', crear: 'Créer le compte et le faire compter', o: 'ou', google: 'Continuer avec Google', ahoraNo: 'Pas maintenant',
+    errUsuario: 'Le nom doit avoir de 3 à 20 lettres, chiffres ou tirets bas (sans espaces ni accents).', errEmail: 'Vérifiez l’e-mail.',
+    errCp: p => 'Saisissez un code valide de ' + p + '.', errTerr: u => 'Choisissez votre ' + u + '.', errEdad: 'Cochez la case d’âge et de confidentialité pour continuer.',
+    noPuntua: 'Ce n’est pas la partie officielle du jour : elle ne rapporte pas de points.',
+    mercado: 'Choisissez votre pays', pais: 'Pays', guardar: 'Enregistrer', beta: 'bêta',
+    mercadoTxt: (h, z, i) => `On y joue en ${i}, avec les mots et les défis du pays. Votre classement et votre code postal sont ceux de ce pays. L’échelle change chaque jour à ${h} (${z}).`,
+    avisoCuenta: p => `Votre compte est de ${p} : dans un autre pays, vous pouvez jouer, mais cela ne comptera pas.`,
+    proto: 'Prototype · les comptes sont simulés (enregistrés seulement dans ce navigateur) et le classement est un exemple',
+    protoOnline: 'Bêta · connecté au serveur : comptes, temps et classements réels',
+    confirma: e => ` Nous avons envoyé un lien à ${e} : ouvrez-le pour confirmer votre compte et apparaître au classement.`,
+    errUsado: 'Ce nom est déjà pris. Essayez-en un autre.', errEmailUsado: 'Cet e-mail a déjà un compte. Utilisez « J’ai un compte ».',
+    yaTengo: 'Vous avez un compte ? Récupérez-le', entrar: 'Récupérer mon compte', entrarTxt: 'Saisissez votre nom d’utilisateur et votre code de récupération. Votre compte passera sur cet appareil.',
+    entrarOk: e => `C’est fait : ouvrez sur cet appareil le lien envoyé à ${e}.`, salir: 'Se déconnecter', privacidad: 'Confidentialité', condiciones: 'Conditions', urlPriv: 'confidentialite.html', urlCond: 'cgu.html', borrarDatos: 'Supprimer mes données',
+    borrarConf: 'Votre compte, votre nom, vos parties et vos statistiques seront supprimés définitivement, dans ce navigateur et sur notre serveur (y compris les points ajoutés aujourd’hui pour votre équipe). Vous confirmez ?',
+    borrado: 'Vos données ont été supprimées.', borrarErr: 'Nous n’avons pas pu supprimer vos données. Réessayez ou contactez-nous.',
+    codigoTit: '🔑 Votre code de récupération du compte', codigo: 'Code de récupération', codigoImg: '📸 Enregistrer en image', codigoCopiar: 'Copier le code', codigoOk: 'Je l’ai noté',
+    codigoTxt: u => `Notez-le ou prenez-le en photo. Si vous changez de téléphone ou effacez les données du navigateur, connectez-vous avec votre nom @${u} et ce code. Ne le partagez avec personne.`,
+    codigoVer: '🔑 Code de récupération du compte', codigoNuevo: 'Nous allons créer un nouveau code et l’ancien ne marchera plus. Continuer ?', codigoPie: 'Votre code de récupération du compte',
+    errCodigo: 'Nom ou code incorrect.', errBloq: 'Trop de tentatives. Réessayez dans une heure.', errTienes: 'Cet appareil a déjà un autre compte. Pour récupérer le vôtre, touchez d’abord « Supprimer mes données » en bas.',
+    noServidor: m => 'Cette partie ne rapporte pas de points : ' + m, cargandoRk: 'Chargement…', sinTiempos: 'Pas encore de temps confirmés aujourd’hui.',
+    retoDistinto: 'le défi ne correspond pas à celui du serveur',
+    panel: 'panneau d’administration'
+  },
+  it: {
+    marca: 'Triwod · Le parole del giorno', eslogan: 'Parole. Un giorno. Un campione.', cargando: 'Caricamento della scala di oggi…',
+    escaleras: n => `${n} scal${n>1?'e':'a'}.<br>1 cronometro.`,
+    lema: 'Passa da una parola all’altra cambiando <b>una sola lettera</b> a ogni passo. Vince chi è più veloce.',
+    regla1: 'Ogni passo deve essere una parola italiana valida (valgono plurali e forme verbali). Gli accenti non contano.', ejemplo: ['cane','cave','nave','neve'],
+    regla2: (p, q) => `Ogni scala ha un <b>numero minimo di passi</b>. Ogni passo in più aggiunge <b>+${p} s</b>; ogni aiuto, <b>+${q} s</b>.`,
+    regla3: 'Le parole di oggi compaiono quando premi <b>Inizia</b>, e il cronometro parte in quel momento.',
+    juegasComo: (u, t) => `Giochi come <b>@${u}</b> per <b>${t}</b>. Il tempo di oggi conterà in classifica.`,
+    cuentaOtroPais: p => `Il tuo account gioca per <b>${p}</b>. Puoi giocare qui, ma non conterà.`,
+    yaOficial: p => `Hai già giocato la scala ufficiale di oggi in <b>${p}</b>. Questa partita non conterà in classifica.`,
+    tuCp: 'Il tuo CAP', tuTerr: u => 'La tua ' + u, eligeTerr: u => 'Scegli la tua ' + u,
+    sinCuenta: u => `Puoi giocare senza account. Alla fine ti mostreremo come far contare il tuo tempo per la tua ${u}.`,
+    empezar: 'Inizia',
+    cpVacio: u => `Inserisci il tuo CAP per giocare per la tua ${u}.`,
+    cpNoEs: p => `Questo codice non è di ${p}.`, cpFaltan: (t, n) => (t ? t + '. ' : '') + `Mancano ${n} caratter${n>1?'i':'e'}.`,
+    cpJugaras: t => `Giocherai per ${t}.`, cpMal: 'Questo codice non è valido.',
+    escaleraDe: (i, n, m) => `Scala ${i} di ${n} · minimo ${m} passi`, entreno: 'Allenamento', noCuenta: 'non conta per la classifica',
+    minimo: m => `minimo ${m} passi`, noOficial: 'non ufficiale',
+    deshacer: '↩ Annulla', pista: s => `💡 Aiuto +${s} s`, subir: 'Invio', borrar: 'Cancella',
+    pistaTxt: (w, s) => `Aiuto: prova ${w} (+${s} s)`, faltanLetras: 'Mancano lettere', unaLetra: w => 'Cambia una sola lettera di ' + w,
+    noDic: w => w + ' non è nel dizionario', usada: 'Hai già usato questa parola', bien: 'Bene! Continua a salire',
+    completada: i => `Scala ${i} completata!`, pasos: (n, m) => `${n} passi (minimo ${m})`, pausa: 'Pausa pubblicitaria',
+    pausaTxt: 'Qui comparirà un breve annuncio di Google. Il cronometro è fermo.', siguiente: 'Scala successiva',
+    compartir: (t, filas, terr) => `Triwod 🪜\n⏱️ ${t}\n${filas}${terr ? '\nGioco per ' + terr : ''}`,
+    compartirTit: 'Condividi il tuo tempo', copiaTxt: 'Testo copiato: incollalo nel tuo post.',
+    jugarPor: x => '🏆 Gioca per ' + x, jugarPorTxt: x => `Ogni partita aggiunge punti a ${x}. Più siete a giocare, più possibilità avete.`,
+    lidera: x => `🏆 ${x} guida la classifica di oggi`, puesto: (x, p, n, d, l) => `🏆 ${x}: ${p}ª su ${n}, a ${d} punti da ${l}`,
+    sinPuntos: x => `🏆 ${x} non ha ancora punti oggi`,
+    traeGente: (x, primero) => `Ogni partita conta. ${primero ? 'Gioca oggi perché ' + x + ' resti in testa' : 'Gioca oggi e aiuta ' + x + ' a salire in classifica'} 👇`,
+    pasosCorto: (n, m) => `${n}/${m} passi`,
+    hechas: 'Scale di oggi completate!', totalPen: 'tempo totale con penalità', pistaN: n => n + ' aiut' + (n>1?'i':'o'),
+    diasJugados: 'giorni giocati', racha: 'serie', proxima: 'prossima scala', copiar: 'Copia il risultato', copiado: 'Copiato!', selecciona: 'Seleziona e copia il testo',
+    soluciones: 'Soluzioni di oggi',
+    otroTit: '🔁 Un altro tentativo', otroTxt: 'Rigioca le scale di oggi guardando un annuncio.',
+    otroAviso: '⚠️ Non conta per la classifica e non aggiunge punti: conta solo la tua prima partita del giorno.',
+    otroBtn: 'Guarda un annuncio e rigioca', otroTag: 'Tentativo extra · non conta', otroAdTxt: 'Grazie a questo annuncio puoi giocare di nuovo.',
+    otroEmpezar: 'Inizia (non conta)', otroFin: 'Tentativo extra finito', otroMas: 'Un altro tentativo (con annuncio)',
+    otroRes: (x, o) => `Questo tentativo: ${x}. Il tuo tempo ufficiale di oggi resta ${o}.`,
+    entrenoTit: 'Allenamento', entrenoNo: 'non conta', entrenoTxt: 'Scale extra per allenarti.',
+    nuevasA: (n, h) => `${n > 1 ? n + ' nuove' : 'Una nuova'} alle ${h}`, recargaCada: (n, h) => `${n > 1 ? 'Se ne ricaricano ' + n : 'Se ne ricarica una'} ogni ${h} h`,
+    maximo: m => `(massimo ${m}).`, disponibles: (c, m) => `<b>${c}</b> di ${m} disponibili`, entrenar: 'Allenati', sinCargas: 'Nessuna scala: torna più tardi',
+    alMaximo: m => `Hai il massimo accumulato (${m}).`, nuevaEn: (n, t) => (n > 1 ? n + ' nuove scale tra ' : 'Nuova scala tra ') + t,
+    entrenoAd: 'Una scala extra. Non conta per la classifica.', entrenoAdTxt: 'Qui comparirà un breve annuncio di Google prima della scala.',
+    volver: 'Torna alla scala di oggi', entrenoHecha: 'Scala di allenamento completata',
+    record: (n, m) => `🏅 Il tuo miglior tempo nelle scale di ${n} lettere e ${m} passi.`, entrenos: 'allenamenti', disp: 'disponibili', otra: 'Un’altra scala',
+    clasif: u => `Classifica per ${u}`, ejemplo_: 'Esempio', datosInv: 'Dati inventati per mostrare come funzionerà.',
+    comoPuntua: (c, n, tramos, r) => `Come si fanno punti: ${c} punti per completare le ${n} scale e, per ogni scala, ${tramos.map(([s, p]) => `${p} se la fai in meno di ${s}`).join(', ')} e ${r} se ci metti di più. La tua ${UNI[0]} somma i punti di tutti i suoi giocatori: più siete, più possibilità avete.`,
+    puntosPara: (p, x) => `+${p} punti per ${x}`, sumarias: (p, x) => `Con un account aggiungeresti ${p} punti a ${x}`,
+    desglose: (c, l) => `${c} per aver completato · ${l.map(x => '+' + x).join(' · ')}`, ptsCorto: 'punti',
+    posicion: (a, b, x, c, d, pa) => `${a}º su ${b} in ${x} · ${c}º su ${d} in ${pa}`, serias: 'Con il tuo tempo saresti: ',
+    regla4: (c, m) => `Ogni giorno fai punti per la tua ${UNI[0]}: <b>${c} per completare</b> e fino a <b>${m} in più</b> in base alla velocità in ogni scala.`, hoy: 'Oggi', semana: 'Settimana', mes: 'Mese', jugadores: 'Giocatori',
+    todo: p => 'Tutta l’' + p, filtrar: g => 'Filtra per ' + g, tJug: 'Giocatori', tPts: 'Punti', tPtsC: 'Pt', tVict: 'Vittorie', tTiempo: 'Tempo', tJugador: 'Giocatore',
+    actualizada: h => `Aggiornata alle <b>${h}</b>`, seActualiza: 'Prossimo aggiornamento tra', nadaPeriodo: 'Nessun giorno di questo periodo è ancora finito.',
+    ningunaGano: (u, g) => `Nessuna ${u} di questa ${g} ha ancora vinto.`, victoriasTxt: (u, ambito, h) => `Vittorie = giorni in cui la ${u} è arrivata prima ${ambito}. I giorni si chiudono alle ${h}.`,
+    deSuGrupo: g => 'nella sua ' + g, dePais: p => 'in ' + p, tu: 'tu', jugadoresTxt: 'Classifica individuale di oggi per la somma dei tempi delle scale. Conta la prima partita del giorno di ogni account.',
+    internacional: 'Presto: sfide tra paesi, con un’unica sfida uguale per tutti.',
+    terminaPrimero: 'Finisci la scala per vedere la classifica', volverBtn: 'Indietro',
+    cuentaOk: (t, terr, u) => `✅ Il tuo ${t} conta per <b>${terr}</b> come <b>@${u}</b>.`, enlace: e => ` Abbiamo inviato un link a ${e} per confermare l’account (simulato).`,
+    noCuentaHoy: 'Il tempo di oggi non conta per la classifica.', hacerQueCuente: 'Fallo contare',
+    quieres: (t, terr) => `Vuoi che il tuo ${t} conti${terr ? ' per ' + terr : ''}?`,
+    regTxt: 'Niente email né password: solo un nome. Conta la tua prima partita del giorno.',
+    usuario: 'Nome utente', usuarioEj: 'es. giulia_roma', email: 'Email', cp: 'CAP',
+    edad: (c, p) => `Ho almeno 14 anni, accetto le ${c} e ho letto l’${p}.`, condicionesLink: 'condizioni d’uso', privacidadLink: 'informativa sulla privacy', crear: 'Crea l’account e fallo contare', o: 'o', google: 'Continua con Google', ahoraNo: 'Non ora',
+    errUsuario: 'Il nome deve avere da 3 a 20 lettere, numeri o trattini bassi (senza spazi né accenti).', errEmail: 'Controlla l’email.',
+    errCp: p => 'Inserisci un codice valido di ' + p + '.', errTerr: u => 'Scegli la tua ' + u + '.', errEdad: 'Spunta la casella dell’età e della privacy per continuare.',
+    noPuntua: 'Non è la partita ufficiale di oggi, quindi non dà punti.',
+    mercado: 'Scegli il tuo paese', pais: 'Paese', guardar: 'Salva', beta: 'beta',
+    mercadoTxt: (h, z, i) => `Si gioca in ${i}, con le parole e le sfide proprie del paese. La tua classifica e il tuo CAP sono di questo paese. La scala cambia ogni giorno alle ${h} (${z}).`,
+    avisoCuenta: p => `Il tuo account è di ${p}: in un altro paese puoi giocare, ma non conterà.`,
+    proto: 'Prototipo · gli account sono simulati (salvati solo in questo browser) e la classifica è un esempio',
+    protoOnline: 'Beta · collegato al server: account, tempi e classifiche reali',
+    confirma: e => ` Abbiamo inviato un link a ${e}: aprilo per confermare l’account e comparire in classifica.`,
+    errUsado: 'Questo nome è già in uso. Provane un altro.', errEmailUsado: 'Questa email ha già un account. Usa «Ho un account».',
+    yaTengo: 'Hai un account? Recuperalo', entrar: 'Recupera il mio account', entrarTxt: 'Inserisci il nome utente e il codice di recupero. Il tuo account passerà a questo dispositivo.',
+    entrarOk: e => `Fatto: apri su questo dispositivo il link inviato a ${e}.`, salir: 'Esci', privacidad: 'Privacy', condiciones: 'Condizioni', urlPriv: 'privacy-it.html', urlCond: 'termini.html', borrarDatos: 'Cancella i miei dati',
+    borrarConf: 'Il tuo account, il nome, le partite e le statistiche saranno cancellati per sempre, in questo browser e sul nostro server (compresi i punti aggiunti oggi per la tua squadra). Sei sicuro?',
+    borrado: 'I tuoi dati sono stati cancellati.', borrarErr: 'Non siamo riusciti a cancellare i tuoi dati. Riprova o contattaci.',
+    codigoTit: '🔑 Il tuo codice di recupero dell’account', codigo: 'Codice di recupero', codigoImg: '📸 Salva come immagine', codigoCopiar: 'Copia il codice', codigoOk: 'L’ho salvato',
+    codigoTxt: u => `Scrivilo o fagli una foto. Se cambi telefono o cancelli i dati del browser, entra con il tuo nome @${u} e questo codice. Non condividerlo con nessuno.`,
+    codigoVer: '🔑 Codice di recupero dell’account', codigoNuevo: 'Creeremo un nuovo codice e quello vecchio smetterà di funzionare. Continuare?', codigoPie: 'Il tuo codice di recupero dell’account',
+    errCodigo: 'Nome o codice errato.', errBloq: 'Troppi tentativi. Riprova tra un’ora.', errTienes: 'Questo dispositivo ha già un altro account. Per recuperare il tuo, tocca prima «Cancella i miei dati» in fondo.',
+    noServidor: m => 'Questa partita non dà punti: ' + m, cargandoRk: 'Caricamento…', sinTiempos: 'Ancora nessun tempo confermato oggi.',
+    retoDistinto: 'la sfida non coincide con quella del server',
+    panel: 'pannello di amministrazione'
+  },
+  pt: {
+    marca: 'Triwod · As palavras do dia', eslogan: 'Palavras. Um dia. Um campeão.', cargando: 'A carregar a escada de hoje…',
+    escaleras: n => `${n} escada${n>1?'s':''}.<br>1 cronómetro.`,
+    lema: 'Passa de uma palavra a outra mudando <b>uma só letra</b> em cada passo. Ganha quem for mais rápido.',
+    regla1: 'Cada passo tem de ser uma palavra portuguesa válida (valem plurais e formas verbais). Os acentos não contam.', ejemplo: ['gato','pato','pata','mata','mala'],
+    regla2: (p, q) => `Cada escada tem um <b>número mínimo de passos</b>. Cada passo a mais soma <b>+${p} s</b>; cada pista, <b>+${q} s</b>.`,
+    regla3: 'As palavras de hoje aparecem quando carregas em <b>Começar</b>, e o cronómetro arranca nesse momento.',
+    juegasComo: (u, t) => `Estás a jogar como <b>@${u}</b> por <b>${t}</b>. O tempo de hoje conta para a classificação.`,
+    cuentaOtroPais: p => `A tua conta joga por <b>${p}</b>. Podes jogar aqui, mas não conta.`,
+    yaOficial: p => `Já jogaste a escada oficial de hoje em <b>${p}</b>. Este jogo não conta para a classificação.`,
+    tuCp: 'O teu código postal', tuTerr: u => 'O teu ' + u, eligeTerr: u => 'Escolhe o teu ' + u,
+    sinCuenta: u => `Podes jogar sem conta. No fim, mostramos-te como fazer o teu tempo contar pelo teu ${u}.`,
+    empezar: 'Começar',
+    cpVacio: u => `Escreve o teu código postal para jogar pelo teu ${u}.`,
+    cpNoEs: p => `Esse código não é de ${p}.`, cpFaltan: (t, n) => (t ? t + '. ' : '') + `Falta${n>1?'m':''} ${n} caráter${n>1?'es':''}.`,
+    cpJugaras: t => `Vais jogar por ${t}.`, cpMal: 'Esse código não é válido.',
+    escaleraDe: (i, n, m) => `Escada ${i} de ${n} · mínimo ${m} passos`, entreno: 'Treino', noCuenta: 'não conta para a classificação',
+    minimo: m => `mínimo ${m} passos`, noOficial: 'não oficial',
+    deshacer: '↩ Desfazer', pista: s => `💡 Pista +${s} s`, subir: 'Enviar', borrar: 'Apagar',
+    pistaTxt: (w, s) => `Pista: experimenta ${w} (+${s} s)`, faltanLetras: 'Faltam letras', unaLetra: w => 'Muda exatamente uma letra de ' + w,
+    noDic: w => w + ' não está no dicionário', usada: 'Já usaste essa palavra', bien: 'Boa! Continua a subir',
+    completada: i => `Escada ${i} concluída!`, pasos: (n, m) => `${n} passos (mínimo ${m})`, pausa: 'Pausa publicitária',
+    pausaTxt: 'Aqui vai aparecer um anúncio curto da Google. O cronómetro está parado.', siguiente: 'Escada seguinte',
+    compartir: (t, filas, terr) => `Triwod 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJogo por ' + terr : ''}`,
+    compartirTit: 'Partilha o teu tempo', copiaTxt: 'Texto copiado: cola-o na tua publicação.',
+    jugarPor: x => '🏆 Joga por ' + x, jugarPorTxt: x => `Cada jogo soma pontos para ${x}. Quanto mais jogarem, mais hipóteses têm.`,
+    lidera: x => `🏆 ${x} lidera a classificação de hoje`, puesto: (x, p, n, d, l) => `🏆 ${x}: ${p}.º de ${n}, a ${d} pontos de ${l}`,
+    sinPuntos: x => `🏆 ${x} ainda não tem pontos hoje`,
+    traeGente: (x, primero) => `Cada jogo conta. ${primero ? 'Joga hoje para que ' + x + ' continue no topo' : 'Joga hoje e ajuda ' + x + ' a subir na classificação'} 👇`,
+    pasosCorto: (n, m) => `${n}/${m} passos`,
+    hechas: 'Escadas de hoje concluídas!', totalPen: 'tempo total com penalizações', pistaN: n => n + ' pista' + (n>1?'s':''),
+    diasJugados: 'dias jogados', racha: 'sequência', proxima: 'próxima escada', copiar: 'Copiar resultado', copiado: 'Copiado!', selecciona: 'Seleciona e copia o texto',
+    soluciones: 'Soluções de hoje',
+    otroTit: '🔁 Outra tentativa', otroTxt: 'Volta a jogar as escadas de hoje em troca de ver um anúncio.',
+    otroAviso: '⚠️ Não conta para a classificação nem soma pontos: só conta o teu primeiro jogo do dia.',
+    otroBtn: 'Ver um anúncio e jogar outra vez', otroTag: 'Tentativa extra · não conta', otroAdTxt: 'Graças a este anúncio podes voltar a jogar.',
+    otroEmpezar: 'Começar (não conta)', otroFin: 'Tentativa extra terminada', otroMas: 'Outra tentativa (com anúncio)',
+    otroRes: (x, o) => `Nesta tentativa: ${x}. O teu tempo oficial de hoje continua a ser ${o}.`,
+    entrenoTit: 'Treino', entrenoNo: 'não conta', entrenoTxt: 'Escadas extra para treinar.',
+    nuevasA: (n, h) => `${n > 1 ? n + ' novas' : 'Uma nova'} às ${h}`, recargaCada: (n, h) => `${n > 1 ? 'Recarregam-se ' + n : 'Recarrega-se uma'} a cada ${h} h`,
+    maximo: m => `(máximo ${m}).`, disponibles: (c, m) => `<b>${c}</b> de ${m} disponíveis`, entrenar: 'Treinar', sinCargas: 'Sem escadas: volta mais tarde',
+    alMaximo: m => `Tens o máximo acumulado (${m}).`, nuevaEn: (n, t) => (n > 1 ? n + ' escadas novas daqui a ' : 'Nova escada daqui a ') + t,
+    entrenoAd: 'Uma escada extra. Não conta para a classificação.', entrenoAdTxt: 'Aqui vai aparecer um anúncio curto da Google antes da escada.',
+    volver: 'Voltar à escada de hoje', entrenoHecha: 'Escada de treino concluída',
+    record: (n, m) => `🏅 O teu melhor tempo em escadas de ${n} letras e ${m} passos.`, entrenos: 'treinos', disp: 'disponíveis', otra: 'Outra escada',
+    clasif: u => `Classificação por ${u}`, ejemplo_: 'Exemplo', datosInv: 'Dados inventados para mostrar como vai funcionar.',
+    comoPuntua: (c, n, tramos, r) => `Como se pontua: ${c} pontos por completar as ${n} escadas e, por cada escada, ${tramos.map(([s, p]) => `${p} se a fizeres em menos de ${s}`).join(', ')} e ${r} se demorares mais. O teu ${UNI[0]} soma os pontos de todos os seus jogadores: quanto mais jogarem, mais hipóteses têm.`,
+    puntosPara: (p, x) => `+${p} pontos para ${x}`, sumarias: (p, x) => `Com conta somarias ${p} pontos para ${x}`,
+    desglose: (c, l) => `${c} por completar · ${l.map(x => '+' + x).join(' · ')}`, ptsCorto: 'pontos',
+    posicion: (a, b, x, c, d, pa) => `${a}.º de ${b} em ${x} · ${c}.º de ${d} em ${pa}`, serias: 'Com o teu tempo ficarias: ',
+    regla4: (c, m) => `Todos os dias somas pontos para o teu ${UNI[0]}: <b>${c} por completar</b> e até <b>${m} a mais</b> conforme a rapidez em cada escada.`, hoy: 'Hoje', semana: 'Semana', mes: 'Mês', jugadores: 'Jogadores',
+    todo: p => 'Todo ' + p, filtrar: g => 'Filtrar por ' + g, tJug: 'Jogadores', tPts: 'Pontos', tPtsC: 'Pts', tVict: 'Vitórias', tTiempo: 'Tempo', tJugador: 'Jogador',
+    actualizada: h => `Atualizada às <b>${h}</b>`, seActualiza: 'Próxima atualização daqui a', nadaPeriodo: 'Ainda não terminou nenhum dia neste período.',
+    ningunaGano: (u, g) => `Nenhum ${u} desta ${g} ganhou ainda.`, victoriasTxt: (u, ambito, h) => `Vitórias = dias em que o ${u} ficou em primeiro ${ambito}. Os dias fecham às ${h}.`,
+    deSuGrupo: g => 'na sua ' + g, dePais: p => 'em ' + p, tu: 'tu', jugadoresTxt: 'Classificação individual de hoje pela soma dos tempos das escadas. Conta o primeiro jogo do dia de cada conta.',
+    internacional: 'Em breve: competições entre países, com um desafio igual para todos.',
+    terminaPrimero: 'Termina a escada para ver a classificação', volverBtn: 'Voltar',
+    cuentaOk: (t, terr, u) => `✅ O teu ${t} conta para <b>${terr}</b> como <b>@${u}</b>.`, enlace: e => ` Enviámos uma ligação para ${e} para confirmares a conta (simulado).`,
+    noCuentaHoy: 'O tempo de hoje não conta para a classificação.', hacerQueCuente: 'Fazer com que conte',
+    quieres: (t, terr) => `Queres que o teu ${t} conte${terr ? ' para ' + terr : ''}?`,
+    regTxt: 'Sem email nem palavras-passe: só um nome. Conta o teu primeiro jogo do dia.',
+    usuario: 'Nome de utilizador', usuarioEj: 'ex.: joana_porto', email: 'Email', cp: 'Código postal',
+    edad: (c, p) => `Tenho 13 anos ou mais, aceito os ${c} e li a ${p}.`, condicionesLink: 'termos de utilização', privacidadLink: 'política de privacidade', crear: 'Criar conta e fazer contar', o: 'ou', google: 'Continuar com o Google', ahoraNo: 'Agora não',
+    errUsuario: 'O nome tem de ter de 3 a 20 letras, números ou traços baixos (sem espaços nem acentos).', errEmail: 'Verifica o email.',
+    errCp: p => 'Escreve um código válido de ' + p + '.', errTerr: u => 'Escolhe o teu ' + u + '.', errEdad: 'Marca a caixa da idade e da privacidade para continuar.',
+    noPuntua: 'Este não é o jogo oficial de hoje, por isso não pontua.',
+    mercado: 'Escolhe o teu país', pais: 'País', guardar: 'Guardar', beta: 'beta',
+    mercadoTxt: (h, z, i) => `Joga-se em ${i}, com as palavras e os desafios próprios do país. A tua classificação é deste país. A escada muda todos os dias às ${h} (${z}).`,
+    avisoCuenta: p => `A tua conta é de ${p}: noutro país podes jogar, mas não conta.`,
+    proto: 'Protótipo · as contas são simuladas (guardadas só neste navegador) e a classificação é um exemplo',
+    protoOnline: 'Beta · ligado ao servidor: contas, tempos e classificações reais',
+    confirma: e => ` Enviámos uma ligação para ${e}: abre-a para confirmares a conta e apareceres na classificação.`,
+    errUsado: 'Esse nome já está a ser usado. Experimenta outro.', errEmailUsado: 'Esse email já tem conta. Usa «Já tenho conta».',
+    yaTengo: 'Já tens conta? Recupera-a', entrar: 'Recuperar a minha conta', entrarTxt: 'Escreve o teu nome de utilizador e o código de recuperação. A tua conta passa para este dispositivo.',
+    entrarOk: e => `Feito: abre neste dispositivo a ligação que enviámos para ${e}.`, salir: 'Terminar sessão', privacidad: 'Privacidade', condiciones: 'Termos', urlPriv: 'privacidade.html', urlCond: 'termos.html', borrarDatos: 'Apagar os meus dados',
+    borrarConf: 'A tua conta, o teu nome, os teus jogos e estatísticas serão apagados para sempre, neste navegador e no nosso servidor (incluindo os pontos que somaste hoje para a tua equipa). Tens a certeza?',
+    borrado: 'Os teus dados foram apagados.', borrarErr: 'Não conseguimos apagar os teus dados. Tenta outra vez ou contacta-nos.',
+    codigoTit: '🔑 O teu código de recuperação da conta', codigo: 'Código de recuperação', codigoImg: '📸 Guardar como imagem', codigoCopiar: 'Copiar código', codigoOk: 'Já o guardei',
+    codigoTxt: u => `Aponta-o ou tira-lhe uma fotografia. Se mudares de telemóvel ou apagares os dados do navegador, entra com o teu nome @${u} e este código. Não o partilhes com ninguém.`,
+    codigoVer: '🔑 Código de recuperação da conta', codigoNuevo: 'Vamos criar um código novo e o antigo deixa de funcionar. Continuar?', codigoPie: 'O teu código de recuperação da conta',
+    errCodigo: 'Nome ou código errado.', errBloq: 'Demasiadas tentativas. Tenta outra vez daqui a uma hora.', errTienes: 'Este dispositivo já tem outra conta. Para recuperares a tua, toca primeiro em «Apagar os meus dados», em baixo.',
+    noServidor: m => 'Este jogo não pontua: ' + m, cargandoRk: 'A carregar…', sinTiempos: 'Ainda não há tempos confirmados hoje.',
+    retoDistinto: 'o desafio não coincide com o do servidor',
+    panel: 'painel de administração'
   }
 };
-const t = T[L] || T.en;
+const t = { ...T.en, ...(T[L] || {}) };
 // En países donde el código postal tiene otro nombre (postcode, Eircode...), basta con añadirlo a la ficha del país.
 const CP_NOMBRE = (PAIS.cp_nombre && tr(PAIS.cp_nombre)) || t.cp;
 
 // ---------- Configuración (la edita el panel de administración, sin tocar el código) ----------
 // Global → lo que el país sobrescribe → variantes de experimentos (de ese país o de todos).
 const CFG_BASE = {
-  escaleras: ['4-3', '4-4', '5-5'], penal_paso: 10, penal_pista: 30,
+  escaleras: ['4-3', '5', '6', '7'], penal_paso: 10, penal_pista: 30,
   anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
-  entreno: { activo: true, requiere_diario: true, tipos: ['4-3', '4-4', '5-4', '5-5'], modo: 'intervalo', cada_horas: 3,
+  entreno: { activo: true, requiere_diario: true, tipos: ['4-3', '4-4', '5', '6'], modo: 'intervalo', cada_horas: 3,
              horarios: ['09:00', '14:00', '21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
   ranking: { puntos_completar: 40, puntos_tramos: [{ hasta_s: 60, puntos: 20 }, { hasta_s: 120, puntos: 10 }], puntos_resto: 5, refresco_min: 5 },
   antitrampas: { ms_min_paso: 1200, dias_cambio_territorio: 30 }
@@ -477,7 +738,11 @@ const norm = s => { s = s.toLowerCase(); PROPIAS.forEach((c, i) => s = s.split(c
 // Reto del día. El calendario es secreto: está solo en el servidor, que da las palabras de cada escalera al
 // empezarla (empezar()). Aquí solo se sabe el tipo (letras-pasos mínimos). Sin servidor se generan en el navegador.
 const hoy = (sb && SRV.config.dia) || diaMercado();
-const DIA = { retos: CFG.escaleras.map(tipo => ({ tipo, minimo: +tipo.split('-')[1] })) };
+// Tipo "4-3": 4 letras y 3 pasos mínimos. Tipo "6": 6 letras y un mínimo que cambia cada día dentro de RANGO (el
+// servidor dice cuál al empezar). Con pocas escaleras posibles de palabras largas, un mínimo fijo no daría para un año.
+const RANGO = { 4: [3, 5], 5: [3, 5], 6: [3, 5], 7: [2, 4] };
+const tipoNK = tipo => { const [n, k] = String(tipo).split('-').map(Number); return [n, k || null]; };
+const DIA = { retos: CFG.escaleras.map(tipo => ({ tipo, minimo: tipoNK(tipo)[1] })) };
 document.title = t.marca;
 $('mk').textContent = bandera(P) + ' ' + P;
 $('mk').setAttribute('aria-label', t.mercado + ': ' + nombrePais(P) + ', ' + IDI.nombre);
@@ -568,7 +833,7 @@ async function abrirEscalera(i){
       st.retos[i] = { ...r, inicio: x.inicio, fin: x.fin, minimo: x.minimo }; guardar(); return;
     } catch (e) { sinPuntuar(e); }
   }
-  const [n, k] = r.tipo.split('-').map(Number);
+  const [n, k] = tipoNK(r.tipo);
   st.retos[i] = { ...r, ...generarEscalera(azar(P + ':' + IDI_ST() + ':' + hoy + ':' + r.tipo + ':' + i), n, k) }; guardar();
 }
 // Empieza a jugar la escalera st.i en cuanto tiene sus palabras (el botón queda en «Cargando…» mientras tanto).
@@ -767,7 +1032,7 @@ function pFin(){
     <p class="hint" style="text-align:center;margin-top:0">${esc(t.desglose(CFG.ranking.puntos_completar, misPuntos().lista))}</p>
     <p class="pos" id="pos"></p>` : ''}
     ${llamada}
-    <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}${st.esc[i].pistas?' · '+esc(t.pistaN(st.esc[i].pistas)):''}</small></div>`).join('')}</div>
+    <div class="res" style="grid-template-columns:repeat(${RS().length === 4 ? 2 : Math.min(RS().length, 3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}${st.esc[i].pistas?' · '+esc(t.pistaN(st.esc[i].pistas)):''}</small></div>`).join('')}</div>
     <div class="stats"><div><b>${perfil.jugadas}</b><span>${esc(t.diasJugados)}</span></div><div><b>${perfil.racha}</b><span>${esc(t.racha)}</span></div><div><b id="next">--:--</b><span>${esc(t.proxima)}</span></div></div>
     <h3>${esc(t.compartirTit)}</h3>
     <pre class="share" id="share">${esc(textoCompartir())}</pre>
@@ -864,16 +1129,17 @@ function generarEscalera(rnd, n, k){
   for (let intento = 0; intento < 200; intento++) {
     const a = lista[Math.floor(rnd() * lista.length)];
     const tot = bfs(a, S).dist, com = bfs(a, C);
-    const fines = lista.filter(w => tot.get(w) === k && com.dist.get(w) === k);
+    const [lo, hi] = k ? [k, k] : RANGO[n];
+    const fines = lista.filter(w => tot.get(w) >= lo && tot.get(w) <= hi && com.dist.get(w) === tot.get(w));
     if (!fines.length) continue;
-    const fin = fines[Math.floor(rnd() * fines.length)];
+    const fin = fines[Math.floor(rnd() * fines.length)]; k = tot.get(fin);
     const sol = [fin]; while (sol[0] !== a) sol.unshift(com.padre.get(sol[0]));
     return { inicio: a, fin, minimo: k, solucion: sol };
   }
   return null;
 }
 function escaleraEntreno(semilla){
-  const rnd = azar(semilla), tipos = EC.tipos.map(x => x.split('-').map(Number)).filter(([n]) => SETS[n]);
+  const rnd = azar(semilla), tipos = EC.tipos.map(tipoNK).filter(([n]) => SETS[n]);
   for (let intento = 0; intento < 20; intento++) { const [n, k] = tipos[Math.floor(rnd() * tipos.length)]; const r = generarEscalera(rnd, n, k); if (r) return r; }
   return null;
 }
@@ -977,7 +1243,7 @@ function pFinRep(){
     <div class="total xl" id="totalRep">${fmt(total())}</div>
     <p class="sub">${esc(t.otroRes(fmt(total()), fmt(totalMostrado())))}</p>
     <div class="ok-box aviso-otro">${esc(t.otroAviso)}</div>
-    <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}</small></div>`).join('')}</div>
+    <div class="res" style="grid-template-columns:repeat(${RS().length === 4 ? 2 : Math.min(RS().length, 3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}</small></div>`).join('')}</div>
     <button class="btn" id="otro">${esc(t.otroMas)}</button>
     <button class="btn sec" id="volver">${esc(t.volver)}</button>
   </div>`;

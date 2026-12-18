@@ -94,6 +94,9 @@ def ficha(pais):
     solo = set(aj["solo"].split()) if aj.get("solo") else None
     grupo_de = {t: g for g, ts in aj.get("grupo_de", {}).items() for t in ts.split()}
     terr = []
+    if aj.get("territorios"):   # lista fijada en los ajustes (con su prefijo postal, si lo hay)
+        isos = []
+        terr = [{**t, "_ej": []} for t in aj["territorios"]]
     for i, c in enumerate(isos):
         if solo and c not in solo:
             continue
@@ -104,7 +107,7 @@ def ficha(pais):
             t["cp"] = zips[i]
         t["_ej"] = [e for r in (ejemplos[i].split(":") if i < len(ejemplos) else []) for e in r.split(",") if e]
         terr.append(t)
-    if not terr or aj.get("iso_tipos"):   # sin divisiones en la fuente (o se piden otras): lista oficial ISO 3166-2
+    if (not terr and not aj.get("territorios")) or aj.get("iso_tipos"):   # sin divisiones en la fuente (o se piden otras): lista oficial ISO 3166-2
         terr, grupos_iso = iso_subdivisiones(pais, aj.get("iso_tipos"))
         aj.setdefault("grupos", grupos_iso)
         if grupos_iso:

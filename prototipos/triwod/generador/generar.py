@@ -1,13 +1,17 @@
 """Genera las palabras válidas y los retos diarios de una edición (idioma + país: cada país tiene sus palabras).
-Uso: TRIWOD_SEMILLA=<secreto> [TRIWOD_DESDE=AAAA-MM-DD] python3 generar.py <edición> <carpeta de fuentes>
-- datos/<edición>.json: palabras válidas y comunes (públicas: van en la web para validar y dar pistas).
+Uso: TRIWOD_SEMILLA=<secreto> [TRIWOD_DESDE=AAAA-MM-DD] [TRIWOD_DIAS=365] python3 generar.py <edición> <carpeta de fuentes>
+     TRIWOD_ANALIZAR=1 python3 generar.py <edición> <fuentes>   → cuántas parejas posibles hay de cada tipo (no escribe nada)
+- datos/<edición>.json: palabras válidas y comunes de 4 a 7 letras (públicas: la web las usa para validar y dar pistas).
 - privado/<edición>.json: el calendario de retos (SECRETO: no va en la web ni en el repositorio, que es público;
   solo en la tabla retos de Supabase). La semilla es secreta y no se guarda: el calendario de verdad es el de Supabase.
-La configuración (alfabeto, diccionario de la variante, frecuencias, exclusiones, licencias) está en idiomas.json.
-- Diccionario Hunspell: formas base (singular, masculino, infinitivo...). Con spylls se aceptan además las formas
-  flexionadas (plurales, conjugaciones) que aparecen en la lista de frecuencias y el diccionario reconoce.
-- Frecuencias: deciden qué palabras son "comunes". Inicio, fin y solución salen solo de palabras base comunes.
-- Se quitan las palabras malsonantes (lista del idioma + LDNOOBW) de todo: no se pueden ni escribir.
+Reglas:
+- Vale como paso toda palabra del diccionario oficial abierto de la variante (Hunspell), sea cual sea su significado,
+  más las formas flexionadas (plurales, conjugaciones) que aparecen en la lista de frecuencias y el diccionario reconoce.
+- Inicio, fin y solución salen de palabras base comunes (lista de frecuencias). Ahí no entran: nombres propios,
+  extranjerismos y formas raras (excluir_extremos) ni obscenidades (lista del idioma + LDNOOBW), por las normas de las
+  redes de anuncios y porque el reto del día lo ve todo el mundo.
+- Una pareja inicio–fin no se repite nunca en el calendario (ni al revés, ni en otro tipo); una palabra sí puede volver
+  con otra pareja, pero no antes de VENTANA retos de su longitud.
 Necesita: pip install spylls
 """
 import os, sys, json, random, unicodedata, datetime, pathlib
@@ -18,15 +22,23 @@ from edicion import cargar
 EDICION, FUENTES = sys.argv[1], pathlib.Path(sys.argv[2])
 OUT = AQUI / "datos" / f"{EDICION}.json"
 PRIV = AQUI / "privado" / f"{EDICION}.json"
-SEMILLA = os.environ.get("TRIWOD_SEMILLA") or sys.exit("Falta TRIWOD_SEMILLA (secreta; no la guardes en el repositorio)")
+ANALIZAR = bool(os.environ.get("TRIWOD_ANALIZAR"))
+SEMILLA = os.environ.get("TRIWOD_SEMILLA") or ("analisis" if ANALIZAR else sys.exit("Falta TRIWOD_SEMILLA (secreta; no la guardes en el repositorio)"))
 CFG = cargar(EDICION)
 DIC, FREQ = str(FUENTES / CFG["hunspell"]), FUENTES / CFG["frecuencias"]
 INICIO = datetime.date.fromisoformat(os.environ.get("TRIWOD_DESDE", (datetime.date.today() + datetime.timedelta(days=1)).isoformat()))
 DIAS = int(os.environ.get("TRIWOD_DIAS", "365"))
-# Tipos de escalera (longitud, pasos mínimos). Cada día se genera una de cada tipo;
-# el panel de administración elige cuántas y cuáles se juegan en cada país (p. ej. ["4-3", "4-4", "5-5"]).
-RETOS = [(4, 3), (4, 4), (4, 5), (5, 4), (5, 5)]
-VENTANA = {4: 100, 5: 160}   # cuántas palabras recientes no se repiten como inicio/fin, por longitud
+LONG = (4, 5, 6, 7)
+# Tipos de escalera. "4-3" = 4 letras y 3 pasos mínimos. "6" = 6 letras y un mínimo que cambia cada día dentro de
+# RANGO (las palabras largas tienen pocas escaleras posibles: con un mínimo fijo no llegarían para un año sin repetir).
+# Cada día se genera uno de cada tipo; el panel de administración elige cuáles se juegan (p. ej. ["4-3","5-4","6","7"]).
+RETOS = [tuple(map(int, t.split("-"))) if "-" in t else (int(t), None) for t in CFG.get("tipos", "4-3 4-4 5 6 7").split()]
+RANGO = {5: (3, 5), 6: (3, 5), 7: (2, 4)}
+nombre_tipo = lambda n, k: f"{n}-{k}" if k else str(n)
+# Palabras "comunes" (pistas, inicio y fin): rango en la lista de frecuencias. Las largas son menos frecuentes, así que
+# para 6 y 7 letras el corte es más amplio (siguen siendo palabras del diccionario que aparecen en textos reales).
+CORTE_LARGAS = CFG.get("comun_largas", 100000)
+VENTANA = {4: 60, 5: 100, 6: 100, 7: 100}   # retos de esa longitud antes de que una palabra pueda volver a salir
 CONSERVAR = CFG["conservar"]  # letras con tilde/diacrítico que son letras propias (ñ en español)
 
 
@@ -39,29 +51,24 @@ def norm(w):
     return w
 
 
-def malsonantes():
+def lista_malsonantes():
     ruta = FUENTES / CFG["malsonantes"]
     return {norm(l.strip().lower()) for l in ruta.read_text(encoding="utf-8").splitlines() if l.strip() and " " not in l.strip()} if ruta.exists() else set()
 
 
-BLOQUEO = set(CFG["bloqueo"].split())       # no se aceptan ni como paso intermedio
-# Lista LDNOOBW: en inglés se quita de todo (ni como paso). En español tiene falsos positivos (asno, trío, orina),
-# así que no se usa para generar; validar.py comprueba después que ninguna sale en inicio, fin ni solución.
-MALAS = BLOQUEO | malsonantes() if CFG.get("malsonantes_fuera_del_diccionario") else BLOQUEO
-BLOQUEO = MALAS
 ok = set(CFG["alfabeto"])
-acept = {4: set(), 5: set()}
+acept = {n: set() for n in LONG}
 from spylls.hunspell import Dictionary
 hun = Dictionary.from_files(DIC)
 propios = set()   # palabras que también son nombres propios (Harry, Mick...): válidas, pero no de inicio/fin
-for line in open(DIC + ".dic", encoding="utf-8").read().splitlines()[1:]:
-    st = line.split("/")[0].strip()
+for line in open(DIC + ".dic", encoding="utf-8", errors="ignore").read().splitlines()[1:]:
+    st = line.split("/")[0].split("\t")[0].strip()
     if not st or st != st.lower():  # fuera nombres propios y siglas
         if st[:1].isupper():
             propios.add(norm(st.lower()))
         continue
     w = norm(st)
-    if len(w) in acept and set(w) <= ok and w not in BLOQUEO:
+    if len(w) in acept and set(w) <= ok:
         acept[len(w)].add(w)
 
 base = {n: set(s) for n, s in acept.items()}   # formas base (lemas) del diccionario
@@ -72,13 +79,14 @@ for i, line in enumerate(open(FREQ, encoding="utf-8")):
         break
     w = norm(orig)
     rango.setdefault(w, i)
-    if len(w) in acept and set(w) <= ok and w not in BLOQUEO and w not in acept[len(w)] and hun.lookup(orig):
+    if len(w) in acept and set(w) <= ok and w not in acept[len(w)] and hun.lookup(orig):
         acept[len(w)].add(w)
-EXCLUIR_EXTREMOS = set(CFG["excluir_extremos"].split()) | MALAS
+EXCLUIR_EXTREMOS = set(CFG["excluir_extremos"].split()) | set(CFG.get("obscenas", "").split()) | lista_malsonantes()
 if CFG.get("excluir_nombres_propios"):
     EXCLUIR_EXTREMOS |= propios
-comun = {n: {w for w in s if rango.get(w, 10**9) < CFG["comun"] and w not in EXCLUIR_EXTREMOS} for n, s in base.items()}
-muy = {n: {w for w in s if rango.get(w, 10**9) < CFG["muy_comun"] and w not in EXCLUIR_EXTREMOS} for n, s in base.items()}
+corte = lambda n, c: c if n < 6 else CORTE_LARGAS
+comun = {n: {w for w in s if rango.get(w, 10**9) < corte(n, CFG["comun"]) and w not in EXCLUIR_EXTREMOS} for n, s in base.items()}
+muy = {n: {w for w in s if rango.get(w, 10**9) < corte(n, CFG["muy_comun"]) and w not in EXCLUIR_EXTREMOS} for n, s in base.items()}
 
 
 def vecinos(s):
@@ -111,8 +119,7 @@ GC = {n: {w: G[n][w] & comun[n] for w in comun[n] if w in G[n]} for n in G}   # 
 
 def camino_comun(n, a, b, k):
     """Camino de longitud k de a a b solo por palabras comunes (o None)."""
-    gc = GC[n]
-    db = bfs(gc, b)
+    gc, db = GC[n], bfs(GC[n], b)
     if db.get(a) != k:
         return None
     p = [a]
@@ -120,6 +127,22 @@ def camino_comun(n, a, b, k):
         p.append(min((y for y in gc[p[-1]] if db.get(y) == db[p[-1]] - 1), key=lambda y: rango.get(y, 10**9)))
     return p
 
+
+# Para cada tipo, las parejas posibles: a y b muy comunes, a distancia k en el diccionario y con un camino de k pasos
+# por palabras comunes. Se calculan una vez (son pocas miles) y el calendario las va gastando.
+PAREJAS = {}
+for n, k in RETOS:
+    pares = []
+    for a in sorted(muy[n]):
+        da = bfs(G[n], a)
+        dca = bfs(GC[n], a) if a in GC[n] else {}
+        lo, hi = (k, k) if k else RANGO[n]
+        pares += [(a, b, v) for b, v in da.items() if lo <= v <= hi and b in muy[n] and dca.get(b) == v and a < b]
+    PAREJAS[(n, k)] = pares
+print(EDICION, "palabras", {n: len(acept[n]) for n in LONG}, "comunes", {n: len(comun[n]) for n in LONG}, "muy comunes", {n: len(muy[n]) for n in LONG})
+print("parejas posibles por tipo:", {nombre_tipo(n, k): len(v) for (n, k), v in PAREJAS.items()})
+if ANALIZAR:
+    sys.exit(0)
 
 # Cada país juega retos propios: se evitan los retos que las ediciones anteriores del mismo idioma (en el orden de
 # idiomas.json) tienen ese mismo día. Así una edición ya publicada nunca cambia al añadir otra.
@@ -132,44 +155,46 @@ for e in ediciones():
     if e.split("-")[0] == CFG["idioma"] and ruta.exists():
         for dia in json.loads(ruta.read_text(encoding="utf-8"))["dias"]:
             for r in dia["tipos"].values():
-                OTRAS.setdefault(dia["fecha"], set()).update({(r["inicio"], r["fin"]), (r["fin"], r["inicio"])})
+                OTRAS.setdefault(dia["fecha"], set()).add(frozenset((r["inicio"], r["fin"])))
 
+# Los días ya publicados antes de INICIO se conservan y sus parejas cuentan como usadas: tampoco se repiten de un año a otro.
+previos = [d for d in json.loads(PRIV.read_text(encoding="utf-8"))["dias"] if d["fecha"] < INICIO.isoformat()] if PRIV.exists() else []
 rnd = random.Random(f"{SEMILLA}:{EDICION}")
-usadas, dias = [], []
-DIST = {}
+for v in PAREJAS.values():
+    rnd.shuffle(v)
+usadas_par = {frozenset((r["inicio"], r["fin"])) for d in previos for r in d["tipos"].values()}
+ultima, dias = {}, list(previos)   # ultima[palabra] = nº de reto de su longitud en que salió por última vez
+cuenta = {n: 0 for n in LONG}
 for d in range(DIAS):
     fecha = INICIO + datetime.timedelta(days=d)
     retos = {}
     for n, k in RETOS:
-      # Si con la ventana completa no sale ningún reto, se reduce (antes repetir una palabra que quedarse sin día).
-      for ventana in (VENTANA[n], VENTANA[n] // 2, VENTANA[n] // 4):
-        recientes = set([w for w in usadas if len(w) == n][-ventana:])
-        cand = sorted(muy[n] - recientes)
-        for _ in range(20000 if ventana == VENTANA[n] else 5000):
-            a = rnd.choice(cand)
-            da = DIST.get((n, a)) or DIST.setdefault((n, a), bfs(G[n], a))   # distancias desde a (no cambian)
-            fin = [b for b, v in da.items() if v == k and b in muy[n] and b not in recientes]
-            if not fin:
-                continue
-            b = rnd.choice(sorted(fin))
-            if (a, b) in OTRAS.get(fecha.isoformat(), ()):
-                continue
-            p = camino_comun(n, a, b, k)
-            if p:
-                retos[f"{n}-{k}"] = ({"inicio": a, "fin": b, "minimo": k, "solucion": p})
-                usadas += [a, b]
+        cuenta[n] += 1
+        elegido = None
+        for ventana in (VENTANA[n], VENTANA[n] // 2, VENTANA[n] // 4, 0):   # si no queda nada, se acorta la espera
+            for i, (a, b, m) in enumerate(PAREJAS[(n, k)]):
+                par = frozenset((a, b))
+                if par in usadas_par or par in OTRAS.get(fecha.isoformat(), ()):
+                    continue
+                if any(cuenta[n] - ultima.get(w, -10**9) <= ventana for w in (a, b)):
+                    continue
+                elegido = (a, b) if rnd.random() < 0.5 else (b, a); minimo = m
+                PAREJAS[(n, k)].pop(i)
                 break
-        else:
-            continue
-        break
-      else:
-        raise SystemExit(f"Sin reto para {fecha} longitud {n}")
-    dias.append({"n": d + 1, "fecha": fecha.isoformat(), "tipos": retos})
+            if elegido:
+                break
+        if not elegido:
+            raise SystemExit(f"Sin pareja nueva para {fecha} tipo {nombre_tipo(n, k)}: hacen falta más palabras comunes o menos días")
+        a, b = elegido
+        usadas_par.add(frozenset(elegido))
+        ultima[a] = ultima[b] = cuenta[n]
+        retos[nombre_tipo(n, k)] = {"inicio": a, "fin": b, "minimo": minimo, "solucion": camino_comun(n, a, b, minimo)}
+    dias.append({"n": len(dias) + 1, "fecha": fecha.isoformat(), "tipos": retos})
 
 json.dump({"palabras": {str(n): " ".join(sorted(s)) for n, s in acept.items()},
            "comunes": {str(n): " ".join(sorted(s)) for n, s in comun.items()}},  # preferidas para pistas
           open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 PRIV.parent.mkdir(exist_ok=True)
 json.dump({"dias": dias}, open(PRIV, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-print(EDICION, {n: (len(acept[n]), len(base[n]), len(comun[n]), len(muy[n])) for n in acept})
-print(f"calendario: {dias[0]['fecha']} … {dias[-1]['fecha']} en {PRIV} (no lo subas al repositorio)")
+quedan = {nombre_tipo(n, k): len(v) for (n, k), v in PAREJAS.items()}
+print(f"calendario: {dias[0]['fecha']} … {dias[-1]['fecha']} en {PRIV} (no lo subas al repositorio); parejas sin usar: {quedan}")

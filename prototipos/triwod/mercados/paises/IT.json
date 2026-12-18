@@ -1,0 +1,220 @@
+{
+ "codigo": "IT",
+ "estado": "activo",
+ "idiomas": [
+  "it"
+ ],
+ "zona": "Europe/Rome",
+ "reinicio": "00:00",
+ "unidad": {
+  "it": [
+   "regione",
+   "regioni"
+  ],
+  "es": [
+   "región",
+   "regiones"
+  ],
+  "en": [
+   "region",
+   "regions"
+  ]
+ },
+ "grupo": {
+  "it": [
+   "macroregione",
+   "macroregioni",
+   "La mia macroregione"
+  ],
+  "es": [
+   "macrorregión",
+   "macrorregiones",
+   "Mi macrorregión"
+  ],
+  "en": [
+   "macro-region",
+   "macro-regions",
+   "My macro-region"
+  ]
+ },
+ "cp": {
+  "regex": "\\d{5}",
+  "ejemplo": "00144",
+  "modo": "prefijo",
+  "max": 5,
+  "numerico": true
+ },
+ "grupos": {
+  "NO": {
+   "it": "Nord-Ovest",
+   "es": "Noroeste",
+   "en": "North-West"
+  },
+  "NE": {
+   "it": "Nord-Est",
+   "es": "Noreste",
+   "en": "North-East"
+  },
+  "C": {
+   "it": "Centro",
+   "es": "Centro",
+   "en": "Centre"
+  },
+  "S": {
+   "it": "Sud",
+   "es": "Sur",
+   "en": "South"
+  },
+  "I": {
+   "it": "Isole",
+   "es": "Islas",
+   "en": "Islands"
+  }
+ },
+ "territorios": [
+  {
+   "c": "65",
+   "n": "Abruzzo",
+   "cp": "64|65|66|67",
+   "g": "S"
+  },
+  {
+   "c": "77",
+   "n": "Basilicata",
+   "cp": "75|85",
+   "g": "S"
+  },
+  {
+   "c": "78",
+   "n": "Calabria",
+   "cp": "87|88[01]|88[89]|89[01]|89[89]",
+   "g": "S"
+  },
+  {
+   "c": "72",
+   "n": "Campania",
+   "cp": "80|81|82|83|84",
+   "g": "S"
+  },
+  {
+   "c": "45",
+   "n": "Emilia-Romagna",
+   "cp": "29|40|41|42|43|44|47[015]|47[89]|48",
+   "g": "NE"
+  },
+  {
+   "c": "36",
+   "n": "Friuli-Venezia Giulia",
+   "cp": "330[1-5]|33100|330[7-9]|33170|3401|341[0-689]|34062|34[01]7",
+   "g": "NE"
+  },
+  {
+   "c": "62",
+   "n": "Lazio",
+   "cp": "00|01|02|03|04",
+   "g": "C"
+  },
+  {
+   "c": "42",
+   "n": "Liguria",
+   "cp": "16|17|12071|18|19",
+   "g": "NO"
+  },
+  {
+   "c": "25",
+   "n": "Lombardia",
+   "cp": "20|208|20900|21|22|23[01]|23[89]|24|25|26[01]|26[89]|27|46",
+   "g": "NO"
+  },
+  {
+   "c": "57",
+   "n": "Marche",
+   "cp": "60|61|62|63|638|63900",
+   "g": "C"
+  },
+  {
+   "c": "67",
+   "n": "Molise",
+   "cp": "860[1-4]|86100|860[7-9]|86170",
+   "g": "S"
+  },
+  {
+   "c": "21",
+   "n": "Piemonte",
+   "cp": "10|12|18025|13[01]|13[89]|14|15|28[01]|28[89]",
+   "g": "NO"
+  },
+  {
+   "c": "75",
+   "n": "Puglia",
+   "cp": "70|71|72|73|74|76[01]",
+   "g": "S"
+  },
+  {
+   "c": "88",
+   "n": "Sardegna",
+   "cp": "070[14]|0703[0-79]|07100|070[235]|0802|08020|0702|0703[08]|08037|0804[024-9]|080[1-3]|08100|0901|0901[013-7]|0902[012579]|0903[015-9]|09040|090[1-5][0-9]|0906[0-6]|080[1-4]|090[7-9]|09170|0801[039]|0803[04]|0912[1-9]|0913[0-4]|0901[0289]|0902[03468]|0903[0234]|0904|0803[035]|08043",
+   "g": "I"
+  },
+  {
+   "c": "82",
+   "n": "Sicilia",
+   "cp": "90|91|92|93|94|95|96|97|98",
+   "g": "I"
+  },
+  {
+   "c": "52",
+   "n": "Toscana",
+   "cp": "50|51|52|53|54|55|56|57|58|59",
+   "g": "C"
+  },
+  {
+   "c": "32",
+   "n": "Trentino-Alto Adige",
+   "cp": "38|39",
+   "g": "NE"
+  },
+  {
+   "c": "55",
+   "n": "Umbria",
+   "cp": "05|06",
+   "g": "C"
+  },
+  {
+   "c": "23",
+   "n": "Valle d'Aosta",
+   "cp": "11",
+   "g": "NO"
+  },
+  {
+   "c": "34",
+   "n": "Veneto",
+   "cp": "30|31|32|35|36|37|45",
+   "g": "NE"
+  }
+ ],
+ "fuentes": [
+  {
+   "dato": "Formato del código postal, divisiones (ISO 3166-2) y prefijos postales",
+   "fuente": "Google libaddressinput (Apache 2.0)",
+   "url": "https://raw.githubusercontent.com/google/libaddressinput/master/testdata/countryinfo.txt",
+   "sha256": "51a5da9ac621f3457b96b99de798a47a02004f57e4289c1dd587a95730dad720",
+   "fecha": "2026-12-17"
+  },
+  {
+   "dato": "Divisiones cuando la fuente anterior no las tiene",
+   "fuente": "ISO 3166-2 vía pycountry (Debian iso-codes, LGPL-2.1)",
+   "url": "https://salsa.debian.org/iso-codes-team/iso-codes"
+  },
+  {
+   "dato": "Zona horaria",
+   "fuente": "IANA tz database (zone.tab)",
+   "url": "https://www.iana.org/time-zones"
+  },
+  {
+   "dato": "Macrorregiones (NUTS 1)",
+   "fuente": "ISTAT, ripartizioni geografiche",
+   "url": "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/"
+  }
+ ]
+}

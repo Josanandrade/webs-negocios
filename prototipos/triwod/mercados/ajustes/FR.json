@@ -1,0 +1,122 @@
+{
+  "_leeme": "Francia compite por regiones (las 13 metropolitanas y las 5 de ultramar; códigos ISO 3166-2:FR). La región sale del código postal: sus 2 primeras cifras son el departamento (3 en ultramar). Mónaco (980), San Pedro y Miquelón (975) y las colectividades del Pacífico (98x) quedan fuera.",
+  "estado": "activo",
+  "idiomas": [
+    "fr"
+  ],
+  "zona": "Europe/Paris",
+  "reinicio": "00:00",
+  "unidad": {
+    "fr": [
+      "région",
+      "régions"
+    ],
+    "es": [
+      "región",
+      "regiones"
+    ],
+    "en": [
+      "region",
+      "regions"
+    ]
+  },
+  "territorios": [
+    {
+      "c": "ARA",
+      "n": "Auvergne-Rhône-Alpes",
+      "cp": "01|03|07|15|26|38|42|43|63|69|73|74"
+    },
+    {
+      "c": "BFC",
+      "n": "Bourgogne-Franche-Comté",
+      "cp": "21|25|39|58|70|71|89|90"
+    },
+    {
+      "c": "BRE",
+      "n": "Bretagne",
+      "cp": "22|29|35|56"
+    },
+    {
+      "c": "CVL",
+      "n": "Centre-Val de Loire",
+      "cp": "18|28|36|37|41|45"
+    },
+    {
+      "c": "COR",
+      "n": "Corse",
+      "cp": "20"
+    },
+    {
+      "c": "GES",
+      "n": "Grand Est",
+      "cp": "08|10|51|52|54|55|57|67|68|88"
+    },
+    {
+      "c": "HDF",
+      "n": "Hauts-de-France",
+      "cp": "02|59|60|62|80"
+    },
+    {
+      "c": "IDF",
+      "n": "Île-de-France",
+      "cp": "75|77|78|91|92|93|94|95"
+    },
+    {
+      "c": "NOR",
+      "n": "Normandie",
+      "cp": "14|27|50|61|76"
+    },
+    {
+      "c": "NAQ",
+      "n": "Nouvelle-Aquitaine",
+      "cp": "16|17|19|23|24|33|40|47|64|79|86|87"
+    },
+    {
+      "c": "OCC",
+      "n": "Occitanie",
+      "cp": "09|11|12|30|31|32|34|46|48|65|66|81|82"
+    },
+    {
+      "c": "PDL",
+      "n": "Pays de la Loire",
+      "cp": "44|49|53|72|85"
+    },
+    {
+      "c": "PAC",
+      "n": "Provence-Alpes-Côte d’Azur",
+      "cp": "04|05|06|13|83|84"
+    },
+    {
+      "c": "971",
+      "n": "Guadeloupe",
+      "cp": "971|977|978"
+    },
+    {
+      "c": "972",
+      "n": "Martinique",
+      "cp": "972"
+    },
+    {
+      "c": "973",
+      "n": "Guyane",
+      "cp": "973"
+    },
+    {
+      "c": "974",
+      "n": "La Réunion",
+      "cp": "974"
+    },
+    {
+      "c": "976",
+      "n": "Mayotte",
+      "cp": "976"
+    }
+  ],
+  "fuentes": [
+    {
+      "dato": "Regiones y sus departamentos",
+      "fuente": "INSEE, Code officiel géographique 2024",
+      "url": "https://www.insee.fr/fr/information/2560452"
+    }
+  ]
+}

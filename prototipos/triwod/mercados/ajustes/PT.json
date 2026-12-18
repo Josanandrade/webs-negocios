@@ -1,0 +1,106 @@
+{
+  "_leeme": "Portugal compite por distrito (18) y región autónoma (Açores, Madeira); ISO 3166-2:PT. El código postal no sigue los límites de los distritos: el jugador elige el suyo.",
+  "estado": "activo",
+  "idiomas": [
+    "pt"
+  ],
+  "zona": "Europe/Lisbon",
+  "reinicio": "00:00",
+  "unidad": {
+    "pt": [
+      "distrito",
+      "distritos"
+    ],
+    "es": [
+      "distrito",
+      "distritos"
+    ],
+    "en": [
+      "district",
+      "districts"
+    ]
+  },
+  "territorios": [
+    {
+      "c": "04",
+      "n": "Bragança"
+    },
+    {
+      "c": "05",
+      "n": "Castelo Branco"
+    },
+    {
+      "c": "06",
+      "n": "Coimbra"
+    },
+    {
+      "c": "07",
+      "n": "Évora"
+    },
+    {
+      "c": "08",
+      "n": "Faro"
+    },
+    {
+      "c": "09",
+      "n": "Guarda"
+    },
+    {
+      "c": "10",
+      "n": "Leiria"
+    },
+    {
+      "c": "11",
+      "n": "Lisboa"
+    },
+    {
+      "c": "12",
+      "n": "Portalegre"
+    },
+    {
+      "c": "13",
+      "n": "Porto"
+    },
+    {
+      "c": "14",
+      "n": "Santarém"
+    },
+    {
+      "c": "15",
+      "n": "Setúbal"
+    },
+    {
+      "c": "16",
+      "n": "Viana do Castelo"
+    },
+    {
+      "c": "17",
+      "n": "Vila Real"
+    },
+    {
+      "c": "18",
+      "n": "Viseu"
+    },
+    {
+      "c": "20",
+      "n": "Região Autónoma dos Açores"
+    },
+    {
+      "c": "30",
+      "n": "Região Autónoma da Madeira"
+    },
+    {
+      "c": "01",
+      "n": "Aveiro"
+    },
+    {
+      "c": "02",
+      "n": "Beja"
+    },
+    {
+      "c": "03",
+      "n": "Braga"
+    }
+  ],
+  "fuentes": []
+}
