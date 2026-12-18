@@ -474,12 +474,10 @@ const ABC = IDI.alfabeto;
 const PROPIAS = [...ABC].filter(c => !/[a-z]/.test(c));   // letras propias con diacrítico (ñ)
 const norm = s => { s = s.toLowerCase(); PROPIAS.forEach((c, i) => s = s.split(c).join(String.fromCharCode(1 + i))); s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); PROPIAS.forEach((c, i) => s = s.split(String.fromCharCode(1 + i)).join(c)); return s; };
 
-// Reto del día (en el prototipo, si la fecha queda fuera de la lista, se recicla)
+// Reto del día. El calendario es secreto: está solo en el servidor, que da las palabras de cada escalera al
+// empezarla (empezar()). Aquí solo se sabe el tipo (letras-pasos mínimos). Sin servidor se generan en el navegador.
 const hoy = (sb && SRV.config.dia) || diaMercado();
-const ini = new Date(IDI.dias[0].fecha + 'T00:00:00Z'), act = new Date(hoy + 'T00:00:00Z');
-const dif = Math.round((act - ini) / 864e5);
-const DIA0 = IDI.dias[((dif % IDI.dias.length) + IDI.dias.length) % IDI.dias.length];
-const DIA = { ...DIA0, retos: CFG.escaleras.map(x => DIA0.tipos[x] && { ...DIA0.tipos[x], tipo: x }).filter(Boolean) };
+const DIA = { retos: CFG.escaleras.map(tipo => ({ tipo, minimo: +tipo.split('-')[1] })) };
 document.title = t.marca;
 $('mk').textContent = bandera(P) + ' ' + P;
 $('mk').setAttribute('aria-label', t.mercado + ': ' + nombrePais(P) + ', ' + IDI.nombre);
@@ -559,11 +557,25 @@ function sinPuntuar(e){
   stDia.oficial = false; stDia.motivo = e?.message || String(e); store.set(KEY, stDia);
   if (st === stDia) { if (st.fase === 'juego') { aviso(t.noServidor(stDia.motivo), true); const b = document.querySelector('.par'); if (b && !b.querySelector('.tag')) b.insertAdjacentHTML('beforeend', ` · <span class="tag">${esc(t.noOficial)}</span>`); } else if (st.fase === 'fin') pFin(); }
 }
-function empezarSrv(i){
-  if (!enServidor()) return;
-  const r = RS()[i];
-  llamar('empezar', { p_pais: P, p_idioma: L, p_idx: i })
-    .then(x => { const s = x?.[0]; if (!s || s.inicio !== r.inicio || s.fin !== r.fin) throw new Error(t.retoDistinto); }).catch(sinPuntuar);
+// Abre la escalera i: con servidor, empezar() la registra, pone en marcha su reloj y da sus palabras. Sin servidor
+// (o si falla, y entonces no puntúa) se genera aquí. La partida guarda las palabras para seguir si se recarga.
+async function abrirEscalera(i){
+  const r = st.retos[i]; if (r.inicio) return;
+  if (enServidor()) {
+    try {
+      const x = (await llamar('empezar', { p_pais: P, p_idioma: L, p_idx: i }))?.[0];
+      if (!x) throw new Error(t.retoDistinto);
+      st.retos[i] = { ...r, inicio: x.inicio, fin: x.fin, minimo: x.minimo }; guardar(); return;
+    } catch (e) { sinPuntuar(e); }
+  }
+  const [n, k] = r.tipo.split('-').map(Number);
+  st.retos[i] = { ...r, ...generarEscalera(azar(P + ':' + IDI_ST() + ':' + hoy + ':' + r.tipo + ':' + i), n, k) }; guardar();
+}
+// Empieza a jugar la escalera st.i en cuanto tiene sus palabras (el botón queda en «Cargando…» mientras tanto).
+async function jugarEscalera(boton){
+  if (boton) { boton.disabled = true; boton.textContent = t.cargandoRk; }
+  await abrirEscalera(st.i);
+  st.fase = 'juego'; st.desde = Date.now(); st.adFin = null; tecleo = ''; guardar(); render();
 }
 function terminarSrv(i){
   if (!enServidor()) return;
@@ -603,7 +615,7 @@ function siguientePista(){
 function render(){
   clearInterval(tick); tick = null;
   if (st.fase === 'intro') return pIntro();
-  if (st.fase === 'juego') return pJuego();
+  if (st.fase === 'juego') { if (!reto().inicio) { $('main').innerHTML = `<p>${esc(t.cargando)}</p>`; return jugarEscalera(); } return pJuego(); }
   if (st.fase === 'anuncio') return modo === 'entreno' ? pAnuncioEnt() : modo === 'repetir' && st.recompensa ? pAnuncioRep() : pAnuncio();
   return modo === 'diario' ? pFin() : modo === 'repetir' ? pFinRep() : pFinEnt();
 }
@@ -639,7 +651,7 @@ function pIntro(){
     if (!cuentaAqui() && !miTerr()) return;
     st.oficial = !deOtro && !otro; st.idioma = L;
     if (st.oficial) store.set('triwod-oficial', { pais: P, fecha: hoy, t: Date.now() });
-    registrar('dia_inicio', { escaleras: RS().map(r => r.tipo), oficial: st.oficial }); st.fase = 'juego'; st.desde = Date.now(); guardar(); empezarSrv(0); render();
+    registrar('dia_inicio', { escaleras: RS().map(r => r.tipo), oficial: st.oficial }); jugarEscalera($('go'));
   });
 }
 
@@ -696,7 +708,7 @@ function terminarEscalera(){
   registrar('escalera_fin', { modo, tipo: reto().tipo || (reto().fin.length + '-' + reto().minimo), ms: e.ms, pasos: e.pasos.length, minimo: reto().minimo, pistas: e.pistas });
   if (st.i < RS().length - 1) {
     if (CFG.anuncios.entre_escaleras) { st.fase = 'anuncio'; st.adFin = Date.now() + AD_SEG*1000; registrar('anuncio', { posicion: 'entre_escaleras' }); }
-    else { st.i++; st.desde = Date.now(); tecleo = ''; if (modo === 'diario') empezarSrv(st.i); }
+    else { st.i++; return jugarEscalera(); }
   }
   else { st.fase = 'fin'; if (modo === 'diario') { perfilFin(); registrar('dia_fin', { total: total(), oficial: st.oficial !== false }); } else if (modo === 'entreno') registrarEntreno(); else registrar('otro_intento_fin', { total: total() }); }
   guardar(); render();
@@ -712,7 +724,7 @@ function pAnuncio(){
   const b = $('seguir');
   const upd = () => { const s = Math.ceil((st.adFin - Date.now())/1000); if (s <= 0) { $('cd').textContent = '✓'; b.disabled = false; clearInterval(tick); } else $('cd').textContent = s; };
   upd(); tick = setInterval(upd, 200);
-  b.addEventListener('click', () => { st.i++; st.fase = 'juego'; st.desde = Date.now(); st.adFin = null; tecleo = ''; guardar(); empezarSrv(st.i); render(); });
+  b.addEventListener('click', () => { st.i++; jugarEscalera(b); });
 }
 function perfilFin(){
   if (perfil.ultimo === hoy) return;
@@ -761,7 +773,7 @@ function pFin(){
     <pre class="share" id="share">${esc(textoCompartir())}</pre>
     <div class="redes"><button class="btn x" id="shX">X</button><button class="btn fb" id="shFb">Facebook</button><button class="btn cp" id="copiar">${esc(t.copiar)}</button></div>
     <p class="hint" id="shInfo" role="status"></p>
-    <details style="margin-top:12px"><summary><b>${esc(t.soluciones)}</b></summary>${RS().map(r=>`<p class="ex">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
+    <details style="margin-top:12px"><summary><b>${esc(t.soluciones)}</b></summary>${RS().map(r=>`<p class="ex">${solucionDe(r).map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
   </div>
   ${tarjetaOtro()}
   ${tarjetaEntreno()}
@@ -844,25 +856,38 @@ function textoRecarga(){
   if (ent.cargas >= CARGA_MAX) return t.alMaximo(CARGA_MAX);
   return t.nuevaEn(EC.por_recarga, hms(Math.max(0, Math.ceil((proximaRecarga() - Date.now()) / 1000))));
 }
-// Pares del calendario diario: nunca salen en el entrenamiento (así no se adelantan retos).
-const PARES_DIARIOS = new Set(IDI.dias.flatMap(d => Object.values(d.tipos).flatMap(r => [r.inicio+'>'+r.fin, r.fin+'>'+r.inicio])));
 function azar(semilla){ let h = 2166136261; for (const c of semilla) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1e9) / 1e9; }; }
 function bfs(desde, S){ const dist = new Map([[desde, 0]]), padre = new Map(), q = [desde]; while (q.length) { const x = q.shift(); for (const y of vecinos(x, S)) if (!dist.has(y)) { dist.set(y, dist.get(x)+1); padre.set(y, x); q.push(y); } } return { dist, padre }; }
-function escaleraEntreno(semilla){
-  const rnd = azar(semilla);
-  const tipos = EC.tipos.map(x => x.split('-').map(Number)).filter(([n]) => SETS[n]);
+// Escalera de n letras con k pasos mínimos, de inicio a fin por palabras comunes (sin servidor y entrenamiento local).
+function generarEscalera(rnd, n, k){
+  const C = COM[n], S = SETS[n], lista = [...C];
   for (let intento = 0; intento < 200; intento++) {
-    const [n, k] = tipos[Math.floor(rnd() * tipos.length)];
-    const C = COM[n], S = SETS[n], lista = [...C];
     const a = lista[Math.floor(rnd() * lista.length)];
     const tot = bfs(a, S).dist, com = bfs(a, C);
-    const fines = lista.filter(w => tot.get(w) === k && com.dist.get(w) === k && !PARES_DIARIOS.has(a+'>'+w));
+    const fines = lista.filter(w => tot.get(w) === k && com.dist.get(w) === k);
     if (!fines.length) continue;
     const fin = fines[Math.floor(rnd() * fines.length)];
     const sol = [fin]; while (sol[0] !== a) sol.unshift(com.padre.get(sol[0]));
     return { inicio: a, fin, minimo: k, solucion: sol };
   }
   return null;
+}
+function escaleraEntreno(semilla){
+  const rnd = azar(semilla), tipos = EC.tipos.map(x => x.split('-').map(Number)).filter(([n]) => SETS[n]);
+  for (let intento = 0; intento < 20; intento++) { const [n, k] = tipos[Math.floor(rnd() * tipos.length)]; const r = generarEscalera(rnd, n, k); if (r) return r; }
+  return null;
+}
+// Una solución más corta (preferentemente por palabras comunes), para enseñarla al terminar: el servidor no la da.
+function solucionDe(r){
+  if (r.solucion) return r.solucion;
+  const n = String(r.fin.length), S = setsDe(n), C = COM[n], { dist } = bfs(r.fin, S);
+  if (!dist.has(r.inicio)) return [r.inicio, r.fin];
+  const sol = [r.inicio];
+  while (sol[sol.length - 1] !== r.fin) {
+    const x = sol[sol.length - 1], op = vecinos(x, S).filter(y => dist.get(y) === dist.get(x) - 1);
+    op.sort((a, b) => (C.has(b) ? 1 : 0) - (C.has(a) ? 1 : 0)); sol.push(op[0]);
+  }
+  return sol;
 }
 function tarjetaEntreno(){
   if (!EC.activo) return '';
@@ -877,15 +902,41 @@ function tarjetaEntreno(){
   </div>`;
 }
 function enlazarEntreno(){ const b = $('entrenar'); if (b) b.addEventListener('click', empezarEntreno); }
-function empezarEntreno(){
+// Con servidor, las escaleras disponibles las lleva él: el contador se pone al día con lo que dice.
+async function sincronizarEntreno(){
+  if (!sb || !EC.activo) return;
+  try {
+    const x = ok(await aTiempo(sb.rpc('estado_entreno', { p_pais: P })))?.[0]; if (!x) return;
+    ent.cargas = Math.min(x.cargas, CARGA_MAX);
+    if (EC.modo !== 'horarios') ent.desde = x.proxima ? Date.parse(x.proxima) - CARGA_MS : Date.now();
+    store.set('triwod-entreno-' + ED, ent);
+    const el = $('tent'); if (el && modo === 'diario') { el.outerHTML = tarjetaEntreno(); enlazarEntreno(); }
+  } catch (e) { console.warn('entreno', e?.message || e); }
+}
+// Con servidor, la escalera sale de su banco de entrenamiento (nunca coincide con un reto diario) y él gasta la
+// carga. Si no la da (sin conexión, o hoy no jugaste la oficial en el servidor), se genera aquí: no puntúa igualmente.
+async function empezarEntreno(){
   recargar(); if (ent.cargas <= 0) return;
-  const r = escaleraEntreno(L + ':' + hoy + '#' + (ent.n || 0)); if (!r) return;
+  let r = null, srv = null, conAnuncio = null;
+  if (sb) {
+    document.querySelectorAll('#entrenar').forEach(b => { b.disabled = true; b.textContent = t.cargandoRk; });
+    try {
+      const x = ok(await aTiempo(sb.rpc('empezar_entreno', { p_pais: P, p_idioma: L })))?.[0];
+      if (x) { r = { inicio: x.inicio, fin: x.fin, minimo: x.minimo }; srv = x.id; conAnuncio = x.con_anuncio; }
+    } catch (e) {
+      if (/No te quedan/.test(e?.message || '')) { ent.cargas = 0; await sincronizarEntreno(); return render(); }
+      console.warn('entreno local (' + (e?.message || e) + ')');
+    }
+  }
+  if (!r) r = escaleraEntreno(L + ':' + hoy + '#' + (ent.n || 0) + ':' + ID);
+  if (!r) return;
   if (ent.cargas === CARGA_MAX && EC.modo !== 'horarios') ent.desde = Date.now();
   ent.cargas--;
   ent.n = (ent.n || 0) + 1;
   // Pausa publicitaria antes de la escalera de entrenamiento, cada N entrenamientos (configurable).
-  const cada = CFG.anuncios.antes_entreno_cada, conAnuncio = cada > 0 && (ent.n - 1) % cada === 0;
-  ent.partida = { fase: conAnuncio ? 'anuncio' : 'juego', i: 0, idioma: L, retos: [{ ...r, tipo: r.fin.length + '-' + r.minimo }], esc: [{pasos:[], ms:0, pistas:0, hecho:false}], desde: conAnuncio ? null : Date.now(), adFin: Date.now() + AD_SEG*1000 };
+  const cada = CFG.anuncios.antes_entreno_cada;
+  if (conAnuncio === null) conAnuncio = cada > 0 && (ent.n - 1) % cada === 0;
+  ent.partida = { fase: conAnuncio ? 'anuncio' : 'juego', i: 0, idioma: L, srv, retos: [{ ...r, tipo: r.fin.length + '-' + r.minimo }], esc: [{pasos:[], ms:0, pistas:0, hecho:false}], desde: conAnuncio ? null : Date.now(), adFin: Date.now() + AD_SEG*1000 };
   registrar('entreno_inicio', { tipo: r.fin.length + '-' + r.minimo }); if (conAnuncio) registrar('anuncio', { posicion: 'antes_entreno' });
   modo = 'entreno'; st = ent.partida; tecleo = ''; msg = ''; store.set('triwod-entreno-' + ED, ent); render(); scrollTo(0, 0);
 }
@@ -937,6 +988,8 @@ function registrarEntreno(){
   st.record = !ent.mejor[clave] || x < ent.mejor[clave];
   if (st.record) ent.mejor[clave] = x;
   ent.hechas = (ent.hechas || 0) + 1;
+  if (sb && st.srv) sb.rpc('terminar_entreno', { p_id: st.srv, p_pasos: [...st.esc[0].pasos], p_pistas: st.esc[0].pistas })
+    .then(x => x.error && console.warn('entreno', x.error.message));
 }
 function volverAlDiario(){ modo = 'diario'; st = stDia; ent.partida = null; store.set('triwod-entreno-' + ED, ent); render(); scrollTo(0, 0); }
 function pAnuncioEnt(){
@@ -960,7 +1013,7 @@ function pFinEnt(){
     <div class="total">${fmt(x)}</div>
     <p class="sub">${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())} · ${esc(t.pasosCorto(e.pasos.length, r.minimo))}${e.pistas?' · '+esc(t.pistaN(e.pistas)):''}</p>
     ${st.record?`<div class="ok-box">${esc(t.record(r.fin.length, r.minimo))}</div>`:''}
-    <p class="ex" style="justify-content:center;margin-top:12px">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>
+    <p class="ex" style="justify-content:center;margin-top:12px">${solucionDe(r).map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>
     <div class="stats"><div><b>${ent.hechas}</b><span>${esc(t.entrenos)}</span></div><div><b>${ent.cargas}</b><span>${esc(t.disp)}</span></div></div>
     <p class="hint" id="recarga" style="text-align:center">${esc(textoRecarga())}</p>
     <button class="btn" id="entrenar" ${ent.cargas>0?'':'disabled'}>${esc(ent.cargas>0?t.otra:t.sinCargas)}</button>
@@ -1227,6 +1280,7 @@ document.addEventListener('keydown', ev => {
 registrar('sesion', { ref: document.referrer ? new URL(document.referrer).hostname : '' });
 if (ent.partida && (stDia.fase === 'fin' || !EC.requiere_diario)) { modo = 'entreno'; st = ent.partida; }
 render();
+sincronizarEntreno();
 document.documentElement.dataset.listo = sb ? 'servidor' : 'local';   // para las pruebas automáticas
 }
 </script>

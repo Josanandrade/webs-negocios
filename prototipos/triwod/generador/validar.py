@@ -17,6 +17,7 @@ from edicion import cargar
 IDIOMA = sys.argv[1]   # código de la edición, p. ej. es-ES
 CFG = cargar(IDIOMA)
 D = json.loads((AQUI / "datos" / f"{IDIOMA}.json").read_text(encoding="utf-8"))
+D["dias"] = json.loads((AQUI / "privado" / f"{IDIOMA}.json").read_text(encoding="utf-8"))["dias"]
 TIPOS = ["4-3", "4-4", "4-5", "5-4", "5-5"]
 malas = set(CFG["bloqueo"].split())
 if len(sys.argv) > 2:
@@ -87,7 +88,7 @@ for i, dia in enumerate(D["dias"]):
             err.append(f"{f} {t}: el camino más corto real es {dmin}, no {r['minimo']}")
 
 # Cada país juega retos propios: ningún reto puede coincidir el mismo día con otra edición del mismo idioma.
-for otra in sorted((AQUI / "datos").glob(CFG["idioma"] + "-*.json")):
+for otra in sorted((AQUI / "privado").glob(CFG["idioma"] + "-??.json")):
     if otra.stem == IDIOMA:
         continue
     O = {d["fecha"]: {(r["inicio"], r["fin"]) for r in d["tipos"].values()} for d in json.loads(otra.read_text(encoding="utf-8"))["dias"]}

@@ -10,13 +10,14 @@ Plataforma multipaís y multiidioma: hoy España (activo, en español) y Estados
 - `index.html`: el juego completo en un solo archivo (se abre en cualquier navegador). Botón de la bandera: país (el idioma va con el país).
 - `admin.html`: panel de administración (prototipo): mercados (activar/ocultar/beta por país, hora de reinicio, puntos de la clasificación, RPM estimado), escaleras del día, penalizaciones, anuncios, entrenamiento, experimentos A/B por país y métricas por país. En el prototipo guarda la configuración en el navegador; en producción, en Supabase.
 - `plantilla.html`: el código fuente del juego; `index.html` se genera a partir de ella.
-- `generador/`: `idiomas.json` (configuración de cada idioma), `edicion.py` (configuración de cada edición), `generar.py` (escaleras de 120 días por edición a partir de un diccionario Hunspell y una lista de frecuencias; necesita `pip install spylls`), `validar.py` (validación automática), `semilla_sql.py` (escribe `supabase/semilla_<edición>.sql`) y `construir.py` (mete idiomas y países en `plantilla.html` → `index.html`, y la lista de países en `admin.html`).
+- `generador/`: `idiomas.json` (configuración de cada idioma), `edicion.py` (configuración de cada edición), `generar.py` (calendario de 365 días por edición a partir de un diccionario Hunspell y una lista de frecuencias, con una semilla secreta; necesita `pip install spylls`), `validar.py` (validación automática), `semilla_sql.py` (escribe `generador/privado/semilla_<edición>.sql`, que no va al repositorio) y `construir.py` (mete idiomas y países en `plantilla.html` → `index.html`, y la lista de países en `admin.html`).
 - `mercados/`: `catalogo.json` (investigación de ~50 países), `ajustes/XX.json` (lo que revisa una persona), `paises/XX.json` (ficha generada y validada) y `mercados.py`.
 
 ```
-python3 generador/generar.py es-ES ruta/fuentes     # → generador/datos/es-ES.json (una edición = idioma + país)
+TRIWOD_SEMILLA=<secreto> python3 generador/generar.py es-ES ruta/fuentes   # → datos/es-ES.json (palabras, público)
+                                                    #   y privado/es-ES.json (calendario, SECRETO)
 python3 generador/validar.py es-ES ruta/fuentes
-python3 generador/semilla_sql.py es-ES              # → supabase/semilla_es-ES.sql
+python3 generador/semilla_sql.py es-ES              # → generador/privado/semilla_es-ES.sql (SECRETO: solo a Supabase)
 python3 mercados/mercados.py ficha ES US && python3 mercados/mercados.py sql ES US
 python3 generador/construir.py
 ```
@@ -51,7 +52,7 @@ Decisión: se juega sin cuenta; al terminar la primera partida se ofrece registr
   - `clasificacion_en_vivo(ccaa)`: la que ve la web. Clasificación de hoy de toda España o de una comunidad autónoma (tabla `provincias` con su CCAA). Se guarda una copia y se recalcula como mucho cada `ranking.refresco_min` minutos (configurable), para aguantar miles de consultas.
   - `clasificacion_jugadores(fecha, provincia)` y `victorias(desde, hasta, minimo, ccaa)` (máx. 2 meses por consulta) para el ranking individual y las victorias semanales y mensuales.
 - `supabase/migrations/20261218000000_internacional.sql`: convierte el esquema en multipaís (países, territorios, idiomas, partidas por país e idioma, antitrampas, métricas por país). Solo se puede aplicar con las tablas de partidas vacías (lo comprueba). Las funciones de arriba pasan a recibir país e idioma; ver `ARQUITECTURA.md`.
-- Datos: `supabase/semilla_es-ES.sql`, `semilla_en-US.sql` y `mercados.sql`, cargados en ese orden (sustituyen a `seed.sql`).
+- Datos: `generador/privado/semilla_<edición>.sql` (no está en el repositorio: tiene el calendario) y `mercados.sql`, cargados en ese orden (sustituyen a `seed.sql`).
 
 ## Juego conectado (desde el 2026-12-18)
 
@@ -61,15 +62,17 @@ Decisión: se juega sin cuenta; al terminar la primera partida se ofrece registr
 - Registro (E14): `guardar_perfil` sobre la sesión anónima, que ya puntúa, y `codigo_recuperacion()` muestra un código XXXX-XXXX una sola vez. «¿Ya tienes cuenta?» pide nombre y código (`recuperar_cuenta`) y pasa la cuenta a este dispositivo. Sin email ni Google.
 - Clasificaciones reales (`clasificacion_en_vivo`, `clasificacion_jugadores`, `victorias`) y eventos en `eventos`.
 - Sin conexión, si falla la carga o con `?local` en la URL, funciona en modo local como el prototipo (el artefacto de Claude siempre va en local: no deja conectar con otros servidores).
-- Pendiente: panel de administración contra Supabase (hoy guarda en el navegador) y entrenamiento con el banco del servidor (hoy local).
+- Calendario secreto (E16): la web no lleva retos ni soluciones; cada escalera la da `empezar` al pulsar «Empezar» (sin servidor se genera una en el móvil, que no puntúa). La solución que se enseña al final la calcula el móvil.
+- Entrenamiento (E17): `estado_entreno` / `empezar_entreno` / `terminar_entreno`: las escaleras salen del banco del servidor (nunca coinciden con un reto diario) y el servidor lleva las cargas. Si no la da (sin conexión, o hoy no se jugó la oficial en el servidor), se genera una en el móvil.
+- Panel de administración (`admin.html`): entra con el email del administrador (enlace mágico); lee y guarda en Supabase la configuración, los países y los experimentos, enseña las métricas de todos los jugadores y avisa de picos de registros (`alertas_registros`).
 
 Probado de extremo a extremo con supabase-js real contra un PostgreSQL local con las mismas migraciones (partida anónima, pista, registro, usuario repetido, confirmación, clasificaciones, eventos, salir, enlace mágico, EE. UU.).
 
-Pendiente antes de lanzar: protección contra cuentas falsas que suman puntos (tope de cuentas nuevas por dispositivo/día, avisos por picos de registros en un territorio); revisar la lista de palabras a mano, confirmar las licencias de los datos, generar el calendario con una semilla fuera del repositorio (el repositorio es público y hoy cualquiera puede ver las soluciones), correo propio (SMTP) y la solicitud de H5 Games Ads.
+Pendiente antes de lanzar: confirmar las licencias de los datos, que una persona nativa repase las palabras (E18 es una primera revisión), correo de contacto propio y la solicitud de H5 Games Ads. El calendario antiguo (hasta el 2027-04-15) sigue en el historial de git, pero desde el 2026-12-19 el del servidor es otro.
 
 ## Supabase
 
-Proyecto `laescaleradeldia` (se creó con el nombre anterior; el nombre del proyecto no afecta a nada y se puede cambiar en Settings → General; región eu-west-3, París). El 2026-12-18 se aplicó la migración internacional y se cargaron `semilla_es-ES.sql`, `semilla_en-US.sql` y `mercados.sql` (comprobado: mismos retos que el repositorio). Pendiente en el panel de Supabase:
+Proyecto `laescaleradeldia` (se creó con el nombre anterior; el nombre del proyecto no afecta a nada y se puede cambiar en Settings → General; región eu-west-3, París). El 2026-12-18 se aplicó la migración internacional y se cargaron las semillas y `mercados.sql`. El 2026-12-18 se sustituyó el calendario desde el 2026-12-19 por el secreto (365 días por edición, comprobado con md5) y el banco de entrenamiento. Pendiente en el panel de Supabase:
 - Activar el acceso anónimo (Authentication → Sign In / Providers → Allow anonymous sign-ins) y el email.
 - Authentication → URL Configuration: poner la dirección de la web en Site URL y en Redirect URLs (la de la vista previa de Vercel mientras se prueba).
 - El correo de Supabase por defecto solo envía a los miembros del equipo del proyecto y con límite por hora: para que otras personas confirmen su cuenta hace falta un SMTP propio.

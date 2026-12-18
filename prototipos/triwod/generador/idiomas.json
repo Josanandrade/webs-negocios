@@ -1,5 +1,5 @@
 {
-  "_leeme": "Un bloque por idioma con lo común (alfabeto, teclado, frecuencias, malsonantes, umbrales) y, dentro, \"ediciones\": una por país cuyo idioma oficial (el primero) es este; cada país juega solo en ese idioma, con el diccionario de su variante regional, su semilla (retos distintos en cada país) y vetos propios. Para un país nuevo con un idioma existente: añadir su edición y ejecutar generar.py, validar.py y semilla_sql.py con el código de la edición (p. ej. es-MX). Las rutas son relativas a la carpeta 'fuentes'.",
+  "_leeme": "Un bloque por idioma con lo común (alfabeto, teclado, frecuencias, malsonantes, umbrales) y, dentro, \"ediciones\": una por país cuyo idioma oficial (el primero) es este; cada país juega solo en ese idioma, con el diccionario de su variante regional, retos propios (semilla secreta TRIWOD_SEMILLA, nunca en el repositorio) y vetos propios. Para un país nuevo con un idioma existente: añadir su edición y ejecutar generar.py, validar.py y semilla_sql.py con el código de la edición (p. ej. es-MX). Las rutas son relativas a la carpeta 'fuentes'.",
   "es": {
     "nombre": "Español",
     "alfabeto": "abcdefghijklmnñopqrstuvwxyz",
@@ -14,7 +14,7 @@
     "comun": 25000,
     "muy_comun": 8000,
     "bloqueo": "puta puto coño pene culo joder polla nazi nazis teta tetas caca pedo mear pis follar ojete ano anal sexo cagar zorra porno mamar verga cipote chocho",
-    "excluir_extremos": "alla alli aqui caca coño culo daba dale dame dara dare date dean debe deja dejo deme dije dile dilo dime dira dire eran eras eres esta este esto ello grey hall haya hice hizo hubo iban ibas iran iras iria irme irse irte jane juan juro lady lord luis mear miss nazi paul pene pude pudo puta puto rita sean seas sera sere sexo sexy show sida sido sois srta troy vais vaya veis vete york yang boom rock tour test golf chef chip film jazz cuan unas unos coja andan andas canta carla colin corea dados damos dando danos daran daras daria darle darme darse darte demos denme diana diego diera diles dimos dinos diran diras diria diste entro estan estas esten estes estoy fuera fuese gatos grant green habia habra habre hayan hayas hazlo hazme hazte henry irnos joder jorge juega lados llega lleva manda maria marta meses niego pares patas pelos podia podra podre polis polla porno pueda puede puedo queda quedo quita quito ratas romeo salga salio seran seras serlo simon solia suele tenia vamos vayan vayas vendi vendo venia verga verme yendo zorra huele huelo cuida",
+    "excluir_extremos": "alla alli aqui caca coño culo daba dale dame dara dare date dean debe deja dejo deme dije dile dilo dime dira dire eran eras eres esta este esto ello grey hall haya hice hizo hubo iban ibas iran iras iria irme irse irte jane juan juro lady lord luis mear miss nazi paul pene pude pudo puta puto rita sean seas sera sere sexo sexy show sida sido sois srta troy vais vaya veis vete york yang boom rock tour test golf chef chip film jazz cuan unas unos coja andan andas canta carla colin corea dados damos dando danos daran daras daria darle darme darse darte demos denme diana diego diera diles dimos dinos diran diras diria diste entro estan estas esten estes estoy fuera fuese gatos grant green habia habra habre hayan hayas hazlo hazme hazte henry irnos joder jorge juega lados llega lleva manda maria marta meses niego pares patas pelos podia podra podre polis polla porno pueda puede puedo queda quedo quita quito ratas romeo salga salio seran seras serlo simon solia suele tenia vamos vayan vayas vendi vendo venia verga verme yendo zorra huele huelo cuida pito rabo pipi homo moro coca opio gaza droga porro semen orgia orina pezon utero tanga sexys meado mamon perra judas judio judia gueto mason islam indio rain true tell home gray bren veer rafe tate sato dais daos dalo dele dese elle iros dela crie guie guio ande lave tose pate pepe rafa rene lulu tito mari dina adan maya ejem momo data amame oyeme unete usalo hazla hazle dadle dadme darla darlo daros denle denos dense serle serte daban dabas erais ibais ireis irian irias seais fuere diese sufra muera corra parta huela jugue supon deten estad haced beses cases sueno pario bruno celia dante guido leila luisa lucio pedro ramon roman roque silva weber volvo neron apolo milan japon siria congo andes belen jerez gales force grand dance cross stand clubs rouge voila pelis",
     "licencias": [
       {
         "dato": "Diccionario (validez de las palabras)",
@@ -38,7 +38,6 @@
     "ediciones": {
       "ES": {
         "hunspell": "es/es_ES",
-        "semilla": 20261217,
         "id_base": 0
       }
     },
@@ -58,7 +57,7 @@
     "comun": 20000,
     "muy_comun": 7000,
     "bloqueo": "anal anus arse ass butt cock crap cunt damn dick dildo dyke fag fags fuck homo jerk jizz kike nazi nazis nude penis piss poop porn prick pube puss pussy rape raped scum semen sexy shag shit slag slut smut spic tits titty turd twat vulva whore wank boob boobs balls bitch bitchy sperm gook gooks negro nigga",
-    "excluir_extremos": "dont cant wont isnt etc okay yeah gonna wanna gotta dude ain mrs sir yes nah hey wow boom ugh huh hmm ooh aah oops jeez lol omg tv dvd ok kill dead died dies drug drugs gun guns sex",
+    "excluir_extremos": "dont cant wont isnt etc okay yeah gonna wanna gotta dude ain mrs sir yes nah hey wow boom ugh huh hmm ooh aah oops jeez lol omg tv dvd ok kill dead died dies drug drugs gun guns sex babe bong dong dope fart hell hick hobo hump lube lust perv pimp puke shiv wuss nuke barf burp bimbo booby booty booze butch craps fatso fatty feces groin harem jihad kraut loony moron idiot opium pubic queer sissy slave spank swine thong trans urine vomit wench screw sahib pasha gimme lemme innit dunno outta sorta kinda dost hast thee thou thine shalt nigh smurf taser telly lorry bloke pacey laird bonny senor chemo comm baht lire psst hiya dibs biff fink duff shay whit ahem whew ling quid dang ouch phew whee wham yikes howdy golly gosh heck yummy whoa shoo",
     "licencias": [
       {
         "dato": "Diccionario (validez de las palabras)",
@@ -84,7 +83,6 @@
     "ediciones": {
       "US": {
         "hunspell": "en/en_US",
-        "semilla": 20261217,
         "id_base": 1000000
       }
     }

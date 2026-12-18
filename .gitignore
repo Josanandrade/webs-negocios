@@ -27,3 +27,6 @@ pnpm-debug.log*
 # Deployment
 .vercel/
 .railway/
+
+# Triwod: calendario de retos (soluciones). Secreto: solo en Supabase.
+prototipos/triwod/generador/privado/

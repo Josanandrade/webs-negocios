@@ -7,6 +7,8 @@ cfg = json.loads((raiz / "generador/idiomas.json").read_text(encoding="utf-8"))
 # Idioma: textos, alfabeto y teclado. Edición (idioma-PAÍS): palabras y retos propios de ese país.
 idiomas = {i: {"nombre": c["nombre"], "alfabeto": c["alfabeto"], "teclado": c["teclado"]} for i, c in cfg.items() if not i.startswith("_")}
 ediciones = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((raiz / "generador/datos").glob("*.json"))}
+# Solo palabras: el calendario (dias, soluciones) es secreto y no puede ir en la web.
+ediciones = {e: {"palabras": d["palabras"], "comunes": d["comunes"]} for e, d in ediciones.items()}
 paises = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((raiz / "mercados/paises").glob("*.json"))}
 for f in paises.values():
     f.pop("fuentes", None)

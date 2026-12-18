@@ -1,5 +1,8 @@
 """Genera las palabras válidas y los retos diarios de una edición (idioma + país: cada país tiene sus palabras).
-Uso: python3 generar.py <edición> <carpeta de fuentes> [salida.json]   (p. ej. generar.py es-MX ~/fuentes)
+Uso: TRIWOD_SEMILLA=<secreto> [TRIWOD_DESDE=AAAA-MM-DD] python3 generar.py <edición> <carpeta de fuentes>
+- datos/<edición>.json: palabras válidas y comunes (públicas: van en la web para validar y dar pistas).
+- privado/<edición>.json: el calendario de retos (SECRETO: no va en la web ni en el repositorio, que es público;
+  solo en la tabla retos de Supabase). La semilla es secreta y no se guarda: el calendario de verdad es el de Supabase.
 La configuración (alfabeto, diccionario de la variante, frecuencias, exclusiones, licencias) está en idiomas.json.
 - Diccionario Hunspell: formas base (singular, masculino, infinitivo...). Con spylls se aceptan además las formas
   flexionadas (plurales, conjugaciones) que aparecen en la lista de frecuencias y el diccionario reconoce.
@@ -7,17 +10,19 @@ La configuración (alfabeto, diccionario de la variante, frecuencias, exclusione
 - Se quitan las palabras malsonantes (lista del idioma + LDNOOBW) de todo: no se pueden ni escribir.
 Necesita: pip install spylls
 """
-import sys, json, random, unicodedata, datetime, pathlib
+import os, sys, json, random, unicodedata, datetime, pathlib
 from collections import deque
 
 AQUI = pathlib.Path(__file__).parent
 from edicion import cargar
 EDICION, FUENTES = sys.argv[1], pathlib.Path(sys.argv[2])
-OUT = sys.argv[3] if len(sys.argv) > 3 else AQUI / "datos" / f"{EDICION}.json"
+OUT = AQUI / "datos" / f"{EDICION}.json"
+PRIV = AQUI / "privado" / f"{EDICION}.json"
+SEMILLA = os.environ.get("TRIWOD_SEMILLA") or sys.exit("Falta TRIWOD_SEMILLA (secreta; no la guardes en el repositorio)")
 CFG = cargar(EDICION)
 DIC, FREQ = str(FUENTES / CFG["hunspell"]), FUENTES / CFG["frecuencias"]
-INICIO = datetime.date(2026, 12, 17)   # reto nº 1 (el mismo día en todos los idiomas)
-DIAS = 120
+INICIO = datetime.date.fromisoformat(os.environ.get("TRIWOD_DESDE", (datetime.date.today() + datetime.timedelta(days=1)).isoformat()))
+DIAS = int(os.environ.get("TRIWOD_DIAS", "365"))
 # Tipos de escalera (longitud, pasos mínimos). Cada día se genera una de cada tipo;
 # el panel de administración elige cuántas y cuáles se juegan en cada país (p. ej. ["4-3", "4-4", "5-5"]).
 RETOS = [(4, 3), (4, 4), (4, 5), (5, 4), (5, 5)]
@@ -123,21 +128,23 @@ OTRAS = {}
 for e in ediciones():
     if e == EDICION:
         break
-    ruta = AQUI / "datos" / f"{e}.json"
+    ruta = AQUI / "privado" / f"{e}.json"
     if e.split("-")[0] == CFG["idioma"] and ruta.exists():
         for dia in json.loads(ruta.read_text(encoding="utf-8"))["dias"]:
             for r in dia["tipos"].values():
                 OTRAS.setdefault(dia["fecha"], set()).update({(r["inicio"], r["fin"]), (r["fin"], r["inicio"])})
 
-rnd = random.Random(CFG["semilla"])
+rnd = random.Random(f"{SEMILLA}:{EDICION}")
 usadas, dias = [], []
 for d in range(DIAS):
     fecha = INICIO + datetime.timedelta(days=d)
     retos = {}
     for n, k in RETOS:
-        recientes = set([w for w in usadas if len(w) == n][-VENTANA[n]:])
+      # Si con la ventana completa no sale ningún reto, se reduce (antes repetir una palabra que quedarse sin día).
+      for ventana in (VENTANA[n], VENTANA[n] // 2, VENTANA[n] // 4):
+        recientes = set([w for w in usadas if len(w) == n][-ventana:])
         cand = sorted(muy[n] - recientes)
-        for _ in range(20000):
+        for _ in range(20000 if ventana == VENTANA[n] else 5000):
             a = rnd.choice(cand)
             da = bfs(G[n], a)
             fin = [b for b, v in da.items() if v == k and b in muy[n] and b not in recientes]
@@ -152,12 +159,16 @@ for d in range(DIAS):
                 usadas += [a, b]
                 break
         else:
-            raise SystemExit(f"Sin reto para {fecha} longitud {n}")
+            continue
+        break
+      else:
+        raise SystemExit(f"Sin reto para {fecha} longitud {n}")
     dias.append({"n": d + 1, "fecha": fecha.isoformat(), "tipos": retos})
 
 json.dump({"palabras": {str(n): " ".join(sorted(s)) for n, s in acept.items()},
-           "comunes": {str(n): " ".join(sorted(s)) for n, s in comun.items()},  # preferidas para pistas
-           "dias": dias}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+           "comunes": {str(n): " ".join(sorted(s)) for n, s in comun.items()}},  # preferidas para pistas
+          open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+PRIV.parent.mkdir(exist_ok=True)
+json.dump({"dias": dias}, open(PRIV, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(EDICION, {n: (len(acept[n]), len(base[n]), len(comun[n]), len(muy[n])) for n in acept})
-for x in dias[:3]:
-    print(x["fecha"], {t: " > ".join(r["solucion"]) for t, r in x["tipos"].items()})
+print(f"calendario: {dias[0]['fecha']} … {dias[-1]['fecha']} en {PRIV} (no lo subas al repositorio)")

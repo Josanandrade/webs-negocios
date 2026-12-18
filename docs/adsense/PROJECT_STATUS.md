@@ -31,7 +31,8 @@
 - 2026-12-17: arquitectura internacional (país e idioma independientes, fichas de país generadas de fuentes públicas, retos por idioma, clasificaciones individual/territorial/entre países, antitrampas, panel de mercados, métricas por país). Ver `ARQUITECTURA.md` y `PAISES.md` del prototipo.
 - Cada país juega solo en su idioma oficial, con palabras y retos propios: es-ES y en-US, validadas. Países: ES activo, US beta (en inglés).
 - 2026-12-18: migración internacional aplicada en Supabase y datos es-ES, en-US y mercados cargados. La web se conecta a Supabase (sesión anónima, partida cronometrada en servidor, registro con email, clasificaciones reales, eventos) y vuelve al modo local si no hay conexión.
-- Pendiente: panel de administración y entrenamiento contra Supabase; calendario con semilla fuera del repositorio (el repo es público); solicitud de H5 Games Ads; revisión legal de licencias de diccionarios.
+- 2026-12-18 (punto 2): calendario secreto (semilla fuera del repo, 365 días por edición solo en Supabase desde el 2026-12-19; la web ya no lleva soluciones), revisión manual de las palabras de inicio/fin/solución (E18), panel de administración contra Supabase (entra por email), entrenamiento con el banco del servidor y alerta de picos de registros (migración `alerta_registros` aplicada).
+- Pendiente: solicitud de H5 Games Ads; revisión legal de licencias y de las páginas legales (faltan los datos del titular); repaso de palabras por un nativo; subir el límite de inicios de sesión anónimos de Supabase antes de lanzar; renovar el calendario antes del 2027-12-18.
 
 ## Gastos acumulados
 0 €
