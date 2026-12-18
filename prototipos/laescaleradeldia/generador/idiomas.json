@@ -1,5 +1,5 @@
 {
-  "_leeme": "Un bloque por idioma con lo común (alfabeto, teclado, frecuencias, malsonantes, umbrales) y, dentro, \"ediciones\": una por país que juega ese idioma, con el diccionario de su variante regional, su semilla (retos distintos en cada país) y vetos propios. Para un país nuevo con un idioma existente: añadir su edición y ejecutar generar.py, validar.py y semilla_sql.py con el código de la edición (p. ej. es-MX). Las rutas son relativas a la carpeta 'fuentes'.",
+  "_leeme": "Un bloque por idioma con lo común (alfabeto, teclado, frecuencias, malsonantes, umbrales) y, dentro, \"ediciones\": una por país cuyo idioma oficial (el primero) es este; cada país juega solo en ese idioma, con el diccionario de su variante regional, su semilla (retos distintos en cada país) y vetos propios. Para un país nuevo con un idioma existente: añadir su edición y ejecutar generar.py, validar.py y semilla_sql.py con el código de la edición (p. ej. es-MX). Las rutas son relativas a la carpeta 'fuentes'.",
   "es": {
     "nombre": "Español",
     "alfabeto": "abcdefghijklmnñopqrstuvwxyz",
@@ -40,15 +40,9 @@
         "hunspell": "es/es_ES",
         "semilla": 20261217,
         "id_base": 0
-      },
-      "US": {
-        "hunspell": "es/es_US",
-        "semilla": 20261218,
-        "id_base": 2000000,
-        "bloqueo_extra": "coge coger coges cogen cogi cogia cogio cogid cogida cogido",
-        "_nota": "Español de Estados Unidos (RLA-ES es_US). 'coger' es malsonante en México y buena parte de América. Revisar con un hablante nativo antes de lanzar."
       }
-    }
+    },
+    "_vetos_regionales": "Al crear ediciones de América (es-MX, es-AR...) añadir en bloqueo_extra 'coge coger coges cogen cogi cogia cogio cogid cogida cogido' (malsonante allí) y revisar con un hablante nativo."
   },
   "en": {
     "nombre": "English",

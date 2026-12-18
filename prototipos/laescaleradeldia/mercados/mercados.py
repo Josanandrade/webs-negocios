@@ -118,7 +118,8 @@ def ficha(pais):
     f = {
         "codigo": pais,
         "estado": aj.get("estado", "oculto"),
-        "idiomas": aj.get("idiomas") or [l.split("-")[0] for l in lista(x, "languages")] or [x.get("lang", "en")],
+        # Regla de producto: cada país juega solo en su primer idioma oficial.
+        "idiomas": (aj.get("idiomas") or [l.split("-")[0] for l in lista(x, "languages")] or [x.get("lang", "en")])[:1],
         "zona": aj.get("zona", zona_de(pais)),
         "reinicio": aj.get("reinicio", "00:00"),
         "unidad": aj.get("unidad", {"es": ["región", "regiones"], "en": ["region", "regions"]}),
@@ -174,7 +175,7 @@ def borrador(pais):
         sys.exit(f"{ruta} ya existe")
     uni = p.get("unidad", "región")
     aj = {"_leeme": "Borrador generado por mercados.py: revisa idiomas, zona, nombres y, si hace falta, añade grupos.",
-          "estado": "oculto", "idiomas": p.get("idiomas", ["en"]), "zona": zona_de(pais), "reinicio": "00:00",
+          "estado": "oculto", "idiomas": p.get("idiomas", ["en"])[:1], "zona": zona_de(pais), "reinicio": "00:00",
           "unidad": {"es": [uni, uni + "s"], "en": ["region", "regions"]}, "fuentes": []}
     ruta.write_text(json.dumps(aj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Escrito", ruta)

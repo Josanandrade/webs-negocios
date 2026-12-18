@@ -145,33 +145,31 @@ const pad = n => String(n).padStart(2,'0');
 const fmt = ms => { const s = Math.max(0, Math.round(ms/1000)); return Math.floor(s/60)+':'+pad(s%60); };
 const hms = s => Math.floor(s/3600) + ':' + pad(Math.floor(s%3600/60)) + ':' + pad(s%60);
 
-// ---------- Mercado: país e idioma, independientes ----------
-// El país decide la clasificación, el código postal y la hora a la que cambia el reto; el idioma, los textos y el teclado.
-// Las palabras y los retos son de la edición (idioma + país: es-ES, es-US, en-US...): cada país tiene los suyos, aunque
-// comparta idioma con otro (el español de México acepta palabras que el de España no, y al revés).
+// ---------- Mercado: país ----------
+// Cada país juega solo en su idioma oficial (el primero de su ficha): EE. UU. en inglés, España y México en español.
+// El país decide el idioma (textos y teclado), la clasificación, el código postal y la hora a la que cambia el reto.
+// Las palabras y los retos son de la edición del país (es-ES, en-US...): cada país tiene los suyos, aunque comparta
+// idioma con otro (el español de México acepta palabras que el de España no, y al revés).
 // Los países se activan o desactivan en el panel (oculto / beta / activo). En producción la lista sale de la tabla paises.
 const ADM = store.get('escalera-admin', null) || {};
 const estadoPais = c => ADM.paises?.[c]?.estado || DATOS.paises[c].estado;
-const PAISES = Object.keys(DATOS.paises).filter(c => estadoPais(c) !== 'oculto');
-const IDIOMAS = Object.keys(DATOS.idiomas);
-const idiomasDe = c => DATOS.paises[c].idiomas.filter(i => DATOS.ediciones[i + '-' + c]);
+const idiomaDe = c => DATOS.paises[c].idiomas[0];
+const PAISES = Object.keys(DATOS.paises).filter(c => estadoPais(c) !== 'oculto' && DATOS.ediciones[idiomaDe(c) + '-' + c]);
 const URLP = new URLSearchParams(location.search);
-function mercadoInicial(){
+function paisInicial(){
+  // ?pais= en la URL → país elegido antes → región del navegador (es-ES, en-US) → país cuyo idioma habla el navegador.
   const g = store.get('escalera-mercado', null) || {};
   const nav = (navigator.languages || [navigator.language || 'es']).map(x => x.toLowerCase());
-  const ql = URLP.get('idioma'), qp = (URLP.get('pais') || '').toUpperCase();
-  let idioma = IDIOMAS.includes(ql) ? ql : IDIOMAS.includes(g.idioma) ? g.idioma : nav.map(x => x.split('-')[0]).find(x => IDIOMAS.includes(x)) || 'es';
-  let pais = PAISES.includes(qp) ? qp : PAISES.includes(g.pais) ? g.pais : nav.map(x => (x.split('-')[1] || '').toUpperCase()).find(x => PAISES.includes(x));
-  if (!pais) pais = PAISES.find(c => DATOS.paises[c].idiomas[0] === idioma) || PAISES[0] || 'ES';
-  // Solo se juega en los idiomas que tienen edición en ese país.
-  if (!idiomasDe(pais).includes(idioma)) idioma = idiomasDe(pais)[0];
-  return { pais, idioma };
+  const qp = (URLP.get('pais') || '').toUpperCase();
+  return [qp, g.pais, ...nav.map(x => (x.split('-')[1] || '').toUpperCase())].find(x => PAISES.includes(x))
+    || PAISES.find(c => nav.some(x => x.split('-')[0] === idiomaDe(c))) || PAISES[0] || 'ES';
 }
-const { pais: P, idioma: L } = mercadoInicial();
+const P = paisInicial(), L = idiomaDe(P);
 const PAIS = { ...DATOS.paises[P], ...(ADM.paises?.[P]?.reinicio ? { reinicio: ADM.paises[P].reinicio } : {}) };
-const ED = L + '-' + P;                                     // edición: es-ES, es-US, en-US...
+const ED = L + '-' + P;                                     // edición del país: es-ES, en-US...
 const IDI = { ...DATOS.idiomas[L], ...DATOS.ediciones[ED] };
 document.documentElement.lang = L;
+const nombreIdioma = i => { try { return new Intl.DisplayNames([L], { type: 'language' }).of(i); } catch(e) { return DATOS.idiomas[i]?.nombre || i; } };
 const nombrePais = c => { try { return new Intl.DisplayNames([L], { type: 'region' }).of(c); } catch(e) { return c; } };
 const bandera = c => String.fromCodePoint(...[...c].map(x => 0x1F1A5 + x.charCodeAt(0)));
 const tr = o => typeof o === 'string' ? o : (o?.[L] || o?.en || o?.['*'] || Object.values(o || {})[0] || '');
@@ -236,8 +234,8 @@ const T = {
     errUsuario: 'El usuario debe tener de 3 a 20 letras, números o guion bajo (sin espacios ni tildes).', errEmail: 'Revisa el email.',
     errCp: p => 'Pon un código postal válido de ' + p + '.', errTerr: u => 'Elige tu ' + u + '.', errEdad: 'Marca la casilla de edad y privacidad para continuar.',
     noPuntua: 'Esta partida no es la oficial de hoy, así que no puntúa.',
-    mercado: 'País e idioma', pais: 'País', idioma: 'Idioma', guardar: 'Guardar', beta: 'beta',
-    mercadoTxt: (h, z) => `El país decide tu clasificación y tu código postal. La escalera cambia cada día a las ${h} (${z}). Cada país tiene sus propias palabras y retos en cada idioma.`,
+    mercado: 'Elige tu país', pais: 'País', guardar: 'Guardar', beta: 'beta',
+    mercadoTxt: (h, z, i) => `Se juega en ${i}, con palabras y retos propios del país. Tu clasificación y tu código postal son de este país. La escalera cambia cada día a las ${h} (${z}).`,
     avisoCuenta: p => `Tu cuenta es de ${p}: en otro país podrás jugar, pero sin puntuar.`,
     proto: 'Prototipo · las cuentas son simuladas (se guardan solo en este navegador) y la clasificación es de ejemplo',
     panel: 'panel de administración'
@@ -295,8 +293,8 @@ const T = {
     errUsuario: 'Usernames have 3 to 20 letters, numbers or underscores (no spaces or accents).', errEmail: 'Check the email.',
     errCp: p => 'Enter a valid code from ' + p + '.', errTerr: u => 'Choose your ' + u + '.', errEdad: 'Tick the age and privacy box to continue.',
     noPuntua: 'This isn’t today’s official game, so it doesn’t score.',
-    mercado: 'Country and language', pais: 'Country', idioma: 'Language', guardar: 'Save', beta: 'beta',
-    mercadoTxt: (h, z) => `Your country sets your rankings and postal code. The ladder changes every day at ${h} (${z}). Each country has its own words and puzzles in each language.`,
+    mercado: 'Choose your country', pais: 'Country', guardar: 'Save', beta: 'beta',
+    mercadoTxt: (h, z, i) => `Played in ${i}, with the country’s own words and puzzles. Your rankings and postal code belong to this country. The ladder changes every day at ${h} (${z}).`,
     avisoCuenta: p => `Your account is from ${p}: in another country you can play, but it won’t count.`,
     proto: 'Prototype · accounts are simulated (stored only in this browser) and the rankings are sample data',
     panel: 'admin panel'
@@ -369,7 +367,7 @@ const DIA = { ...DIA0, retos: CFG.escaleras.map(x => DIA0.tipos[x] && { ...DIA0.
 const NUM = dif + 1;
 $('num').textContent = t.num(NUM);
 $('marca').textContent = t.marca; document.title = t.marca;
-$('mk').textContent = bandera(P) + ' ' + L.toUpperCase();
+$('mk').textContent = bandera(P) + ' ' + P;
 $('mk').setAttribute('aria-label', t.mercado + ': ' + nombrePais(P) + ', ' + IDI.nombre);
 $('proto').innerHTML = esc(t.proto) + ' · <a href="admin.html" style="color:inherit">' + esc(t.panel) + '</a>';
 
@@ -802,21 +800,15 @@ $('verRanking').addEventListener('click', () => { if (st.fase === 'juego') retur
 function pMercado(){
   clearInterval(tick);
   const fichaDe = c => DATOS.paises[c], horaDe = c => (ADM.paises?.[c]?.reinicio || fichaDe(c).reinicio);
-  const pintarTxt = () => { const c = $('mkPais').value; $('mkTxt').textContent = t.mercadoTxt(horaDe(c), fichaDe(c).zona.split('/').pop().replace(/_/g, ' ')) + (cuenta && cuenta.pais !== c ? ' ' + t.avisoCuenta(nombrePais(cuenta.pais)) : ''); };
+  const pintarTxt = () => { const c = $('mkPais').value; $('mkTxt').textContent = t.mercadoTxt(horaDe(c), fichaDe(c).zona.split('/').pop().replace(/_/g, ' '), nombreIdioma(idiomaDe(c))) + (cuenta && cuenta.pais !== c ? ' ' + t.avisoCuenta(nombrePais(cuenta.pais)) : ''); };
   $('main').innerHTML = `<div class="card"><h2>${esc(t.mercado)}</h2>
     <label for="mkPais">${esc(t.pais)}</label>
     <select id="mkPais" class="sel">${PAISES.map(c => `<option value="${c}" ${c===P?'selected':''}>${bandera(c)} ${esc(nombrePais(c))}${estadoPais(c)==='beta'?' ('+esc(t.beta)+')':''}</option>`).join('')}</select>
-    <label for="mkIdioma">${esc(t.idioma)}</label>
-    <select id="mkIdioma" class="sel"></select>
     <p class="hint" id="mkTxt"></p>
     <button class="btn" id="mkOk">${esc(t.guardar)}</button><button class="btn sec" id="mkNo">${esc(t.volverBtn)}</button></div>`;
-  // Idiomas con edición propia en el país elegido (cada país tiene sus palabras).
-  const opciones = c => { const prev = $('mkIdioma').value || L, ids = idiomasDe(c);
-    $('mkIdioma').innerHTML = ids.map(i => `<option value="${i}">${esc(DATOS.idiomas[i].nombre)}</option>`).join('');
-    $('mkIdioma').value = ids.includes(prev) ? prev : ids[0]; };
-  opciones(P); pintarTxt();
-  $('mkPais').onchange = () => { opciones($('mkPais').value); pintarTxt(); };
-  $('mkOk').onclick = () => { store.set('escalera-mercado', { pais: $('mkPais').value, idioma: $('mkIdioma').value }); location.href = location.pathname; };
+  pintarTxt();
+  $('mkPais').onchange = pintarTxt;
+  $('mkOk').onclick = () => { store.set('escalera-mercado', { pais: $('mkPais').value }); location.href = location.pathname; };
   $('mkNo').onclick = () => render();
 }
 $('mk').addEventListener('click', () => { if (st.fase === 'juego') return aviso(t.terminaPrimero, true); pMercado(); scrollTo(0, 0); });

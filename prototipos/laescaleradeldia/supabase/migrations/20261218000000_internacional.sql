@@ -2,9 +2,9 @@
 --
 -- Conceptos:
 --   idioma  = alfabeto, teclado y textos (es, en).
---   edición = diccionario + calendario de retos de un idioma EN UN PAÍS (es-ES, es-MX, es-US, en-US...). Cada país
---             tiene sus propias palabras aunque comparta idioma (el español de México acepta "chido" y no "haced") y su
---             propia semilla, así que los retos de cada país son distintos.
+--   edición = diccionario + calendario de retos de un idioma EN UN PAÍS (es-ES, es-MX, en-US...). Cada país juega
+--             solo en su primer idioma oficial y tiene sus propias palabras aunque comparta idioma con otro (el español
+--             de México acepta "chido" y no "haced") y su propia semilla, así que los retos de cada país son distintos.
 --   país    = mercado: se activa o desactiva desde el panel (oculto / beta / activo), tiene su zona horaria y su hora de
 --             reinicio, su sistema de código postal, sus divisiones territoriales y su configuración (que pisa a la global).
 --   territorio = la división que compite (provincia, estado, condado...), opcionalmente agrupada (CCAA, región censal...).
@@ -83,7 +83,7 @@ create index entreno_retos_edicion on public.entreno_retos (edicion, tipo);
 create table public.paises (
   codigo         char(2) primary key check (codigo ~ '^[A-Z]{2}$'),       -- ISO 3166-1
   estado         text not null default 'oculto' check (estado in ('oculto', 'beta', 'activo')),
-  idiomas        text[] not null check (cardinality(idiomas) > 0),        -- el primero es el predeterminado
+  idiomas        text[] not null check (cardinality(idiomas) = 1),        -- regla de producto: solo su primer idioma oficial
   zona_horaria   text not null,                                           -- IANA, p. ej. Europe/Madrid
   hora_reinicio  time not null default '00:00',                           -- hora local a la que cambia el reto
   cp_regex       text,                                                    -- formato del código postal (null: sin CP)

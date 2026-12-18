@@ -58,7 +58,7 @@ const BASE = {
   entreno: { activo: true, requiere_diario: true, tipos: ['4-3','4-4','5-4','5-5'], modo: 'intervalo', cada_horas: 3, horarios: ['09:00','14:00','21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
   ranking: { minimo_jugadores: 15, refresco_min: 5 }
 };
-const MERCADOS = /*MERCADOS*/{"ES": {"estado": "activo", "idiomas": ["es"], "zona": "Europe/Madrid", "reinicio": "00:00", "unidad": {"es": ["provincia", "provincias"], "en": ["province", "provinces"]}, "n": 52}, "US": {"estado": "beta", "idiomas": ["en", "es"], "zona": "America/New_York", "reinicio": "00:00", "unidad": {"es": ["estado", "estados"], "en": ["state", "states"]}, "n": 51}}/*FIN*/;
+const MERCADOS = /*MERCADOS*/{"ES": {"estado": "activo", "idiomas": ["es"], "zona": "Europe/Madrid", "reinicio": "00:00", "unidad": {"es": ["provincia", "provincias"], "en": ["province", "provinces"]}, "n": 52}, "US": {"estado": "beta", "idiomas": ["en"], "zona": "America/New_York", "reinicio": "00:00", "unidad": {"es": ["estado", "estados"], "en": ["state", "states"]}, "n": 51}}/*FIN*/;
 const ESTADOS = { oculto: 'Oculto (nadie lo ve)', beta: 'Beta (visible, en pruebas)', activo: 'Activo' };
 const nombrePais = x => { try { return new Intl.DisplayNames(['es'], { type: 'region' }).of(x); } catch(e) { return x; } };
 const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } };
@@ -79,7 +79,7 @@ function pintar(){
   <section class="ancho">
     <h2>Mercados</h2>
     <p class="n">Cada país se activa sin tocar el código. <b>Oculto</b>: no aparece en el selector. <b>Beta</b>: se puede jugar y aparece marcado como beta. La hora de reinicio es la hora local del país en la que cambia el reto. Los campos vacíos usan la configuración general. Añadir un país nuevo: ver ARQUITECTURA.md.</p>
-    <table><tr><th>País</th><th>Estado</th><th>Idiomas</th><th>Zona horaria</th><th>Reinicio</th><th>Territorios</th><th>Jugadores mínimos por territorio</th><th>RPM estimado (€)</th></tr>
+    <table><tr><th>País</th><th>Estado</th><th>Idioma</th><th>Zona horaria</th><th>Reinicio</th><th>Territorios</th><th>Jugadores mínimos por territorio</th><th>RPM estimado (€)</th></tr>
     ${Object.entries(MERCADOS).map(([p, m]) => { const a = mk[p] || {}; return `<tr data-p="${p}"><td><b>${p}</b> ${esc(nombrePais(p))}</td>
       <td><select class="m_est">${Object.entries(ESTADOS).map(([k,v]) => `<option value="${k}" ${(a.estado||m.estado)===k?'selected':''}>${v}</option>`).join('')}</select></td>
       <td>${m.idiomas.join(', ')}</td><td>${esc(m.zona)}</td>

@@ -2,8 +2,7 @@
  "codigo": "US",
  "estado": "beta",
  "idiomas": [
-  "en",
-  "es"
+  "en"
  ],
  "zona": "America/New_York",
  "reinicio": "00:00",
