@@ -29,7 +29,6 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;pad
 .logo{font:800 22px/1 Rubik,sans-serif;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
 .logo{gap:3px}.logo .tl{font:800 15px/1 Rubik,sans-serif;font-style:normal;width:24px;height:26px;display:grid;place-items:center;border-radius:6px;background:var(--ink);color:var(--bg)}.logo .tl.v{background:var(--ok);color:#fff}
 .eslogan{margin:0 0 6px;font:800 14px Rubik,sans-serif;color:var(--ok)}
-.num{font:700 13px Rubik,sans-serif;background:var(--ink);color:var(--bg);padding:4px 9px;border-radius:99px}
 main{flex:1;display:flex;flex-direction:column}
 .card{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 var(--ink)}
 h1{font:800 clamp(30px,8vw,42px)/1.05 Rubik,sans-serif;margin:6px 0 10px;letter-spacing:-1px}
@@ -97,7 +96,7 @@ button,.k{-webkit-user-select:none;user-select:none}
 .ambito{display:flex;gap:6px;margin:8px 0}.ambito button{flex:1;border:2px solid var(--ink);border-radius:99px;background:var(--card);color:var(--ink);font:700 14px Nunito,sans-serif;padding:6px}.ambito button.on{background:var(--ink);color:var(--bg)}
 .redes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .redes .btn{margin:0;min-height:48px;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
-.redes .ig{background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)}.redes .x{background:#000}.redes .fb{background:#1877f2}.redes .cp{background:var(--card);color:var(--ink)}
+.redes .cp{grid-column:1/-1}.redes .x{background:#000}.redes .fb{background:#1877f2}.redes .cp{background:var(--card);color:var(--ink)}
 h3{font:800 18px Rubik,sans-serif;margin:16px 0 0}
 .sub{text-align:center;color:var(--mute);font-weight:700}
 pre.share{white-space:pre-wrap;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:10px;font:600 14px/1.4 ui-monospace,monospace;margin:10px 0 0}
@@ -149,7 +148,7 @@ select.sel{width:100%;font:700 17px Nunito,sans-serif;padding:10px 12px;border:3
 <div class="app">
 <header>
   <div class="logo" id="marca" role="img" aria-label="Triwod"><i class="tl v">T</i><i class="tl v">R</i><i class="tl v">I</i><i class="tl">W</i><i class="tl">O</i><i class="tl">D</i></div>
-  <div class="hd"><button class="trofeo mk" id="mk">🌐</button><button class="trofeo" id="verRanking" aria-label="🏆">🏆</button><span class="num" id="num"></span></div>
+  <div class="hd"><button class="trofeo mk" id="mk">🌐</button><button class="trofeo" id="verRanking" aria-label="🏆">🏆</button></div>
 </header>
 <main id="main"><p>Cargando la escalera de hoy…</p></main>
 <p class="proto" id="proto"></p>
@@ -232,7 +231,7 @@ const LISTA_GRUPOS = Object.keys(PAIS.grupos || {}).sort((a, b) => NOMBRE_GRUPO(
 // ---------- Textos ----------
 const T = {
   es: {
-    marca: 'Triwod · Tres palabras del día', eslogan: 'Tres palabras. Un día. Un campeón.', num: n => 'Nº ' + n, cargando: 'Cargando la escalera de hoy…',
+    marca: 'Triwod · Tres palabras del día', eslogan: 'Tres palabras. Un día. Un campeón.', cargando: 'Cargando la escalera de hoy…',
     escaleras: n => `${n} escalera${n>1?'s':''}.<br>1 cronómetro.`,
     lema: 'Pasa de una palabra a otra cambiando <b>una sola letra</b> en cada paso. Gana quien llega antes.',
     regla1: 'Cada paso tiene que ser una palabra válida en español (valen plurales y conjugaciones).', ejemplo: ['gato','pato','palo','pelo'],
@@ -254,14 +253,13 @@ const T = {
     noDic: w => w + ' no está en el diccionario', usada: 'Esa palabra ya la has usado', bien: '¡Bien! Sigue subiendo',
     completada: i => `¡Escalera ${i} completada!`, pasos: (n, m) => `${n} pasos (mínimo ${m})`, pausa: 'Pausa publicitaria',
     pausaTxt: 'Aquí irá un anuncio corto de Google. El cronómetro está parado.', siguiente: 'Siguiente escalera',
-    compartir: (n, t, filas, terr) => `Triwod nº ${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJuego por ' + terr : ''}`,
+    compartir: (t, filas, terr) => `Triwod 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJuego por ' + terr : ''}`,
     compartirTit: 'Comparte tu tiempo', copiaTxt: 'Texto copiado: pégalo en tu publicación.',
-    igTxt: 'Imagen descargada: súbela a tu historia de Instagram y añade el sticker de enlace con triwod.com.',
     jugarPor: x => '🏆 Juega por ' + x, jugarPorTxt: x => `Cada partida suma puntos para ${x}. Cuantos más jugáis, más opciones de ganar.`,
     lidera: x => `🏆 ${x} lidera hoy la clasificación`, puesto: (x, p, n, d, l) => `🏆 ${x}: puesto ${p} de ${n}, a ${d} puntos de ${l}`,
     sinPuntos: x => `🏆 ${x} aún no suma puntos hoy`,
-    traeGente: (x, primero) => `Cada partida suma. Trae a tu gente ${primero ? 'para que ' + x + ' siga arriba' : 'para subir ' + x + ' en la clasificación'} 👇`,
-    tiempoImg: 'tiempo total', pasosImg: 'pasos',
+    traeGente: (x, primero) => `Cada partida suma. ${primero ? 'Juega hoy para que ' + x + ' siga arriba' : 'Juega hoy y ayuda a subir a ' + x + ' en la clasificación'} 👇`,
+   
     pasosCorto: (n, m) => `${n}/${m} pasos`,
     hechas: '¡Escaleras de hoy completadas!', totalPen: 'tiempo total con penalizaciones', pistaN: n => n + ' pista' + (n>1?'s':''),
     diasJugados: 'días jugados', racha: 'racha', proxima: 'próxima escalera', copiar: 'Copiar resultado', copiado: '¡Copiado!', selecciona: 'Selecciona y copia el texto',
@@ -320,7 +318,7 @@ const T = {
     panel: 'panel de administración'
   },
   en: {
-    marca: 'Triwod · Three Words of the Day', eslogan: 'Three words. One day. One champion.', num: n => '#' + n, cargando: 'Loading today’s ladder…',
+    marca: 'Triwod · Three Words of the Day', eslogan: 'Three words. One day. One champion.', cargando: 'Loading today’s ladder…',
     escaleras: n => `${n} ladder${n>1?'s':''}.<br>1 clock.`,
     lema: 'Get from one word to another by changing <b>one letter</b> at each step. Fastest wins.',
     regla1: 'Every step must be a valid English word (plurals and verb forms count).', ejemplo: ['cold','cord','card','ward','warm'],
@@ -342,14 +340,13 @@ const T = {
     noDic: w => w + ' isn’t in the dictionary', usada: 'You already used that word', bien: 'Nice! Keep climbing',
     completada: i => `Ladder ${i} done!`, pasos: (n, m) => `${n} steps (minimum ${m})`, pausa: 'Ad break',
     pausaTxt: 'A short Google ad will go here. The clock is stopped.', siguiente: 'Next ladder',
-    compartir: (n, t, filas, terr) => `Triwod #${n} 🪜\n⏱️ ${t}\n${filas}${terr ? '\nPlaying for ' + terr : ''}`,
+    compartir: (t, filas, terr) => `Triwod 🪜\n⏱️ ${t}\n${filas}${terr ? '\nPlaying for ' + terr : ''}`,
     compartirTit: 'Share your time', copiaTxt: 'Text copied: paste it into your post.',
-    igTxt: 'Image downloaded: add it to your Instagram story and use the link sticker with triwod.com.',
     jugarPor: x => '🏆 Play for ' + x, jugarPorTxt: x => `Every game adds points for ${x}. The more of you play, the better your chances.`,
     lidera: x => `🏆 ${x} leads today’s rankings`, puesto: (x, p, n, d, l) => `🏆 ${x}: #${p} of ${n}, ${d} points behind ${l}`,
     sinPuntos: x => `🏆 ${x} has no points yet today`,
-    traeGente: (x, primero) => `Every game counts. Bring your people ${primero ? 'to keep ' + x + ' on top' : 'to push ' + x + ' up the rankings'} 👇`,
-    tiempoImg: 'total time', pasosImg: 'steps',
+    traeGente: (x, primero) => `Every game counts. ${primero ? 'Play today to keep ' + x + ' on top' : 'Play today and help push ' + x + ' up the rankings'} 👇`,
+   
     pasosCorto: (n, m) => `${n}/${m} steps`,
     hechas: 'Today’s ladders done!', totalPen: 'total time with penalties', pistaN: n => n + ' hint' + (n>1?'s':''),
     diasJugados: 'days played', racha: 'streak', proxima: 'next ladder', copiar: 'Copy result', copiado: 'Copied!', selecciona: 'Select and copy the text',
@@ -483,8 +480,6 @@ const ini = new Date(IDI.dias[0].fecha + 'T00:00:00Z'), act = new Date(hoy + 'T0
 const dif = Math.round((act - ini) / 864e5);
 const DIA0 = IDI.dias[((dif % IDI.dias.length) + IDI.dias.length) % IDI.dias.length];
 const DIA = { ...DIA0, retos: CFG.escaleras.map(x => DIA0.tipos[x] && { ...DIA0.tipos[x], tipo: x }).filter(Boolean) };
-const NUM = dif + 1;
-$('num').textContent = t.num(NUM);
 document.title = t.marca;
 $('mk').textContent = bandera(P) + ' ' + P;
 $('mk').setAttribute('aria-label', t.mercado + ': ' + nombrePais(P) + ', ' + IDI.nombre);
@@ -744,7 +739,7 @@ function textoCompartir(){
   const filas = RS().map((r,i) => `${em[i]} ${t.pasosCorto(st.esc[i].pasos.length, r.minimo)} · ${fmt(transcurrido(i)+penal(i))}${st.esc[i].pistas?' · 💡'+st.esc[i].pistas:''}`).join('\n');
   // El puesto solo se comparte si es real (con servidor); en modo local la clasificación es de ejemplo.
   const sit = sb ? situacion() : null, x = nombreTerr(miTerr());
-  return t.compartir(NUM, fmt(totalMostrado()), filas, x) + '\n⭐ ' + misPuntos().total + ' ' + t.ptsCorto + (sit ? '\n' + sit.texto : '') + (x ? '\n' + t.traeGente(x, sit?.pos === 1) : '');
+  return t.compartir(fmt(totalMostrado()), filas, x) + '\n⭐ ' + misPuntos().total + ' ' + t.ptsCorto + (sit ? '\n' + sit.texto : '') + (x ? '\n' + t.traeGente(x, sit?.pos === 1) : '');
 }
 function pFin(){
   // Lo primero: el tiempo en grande y, si aún no cuenta, la llamada a jugar por su territorio (lleva al registro).
@@ -764,7 +759,7 @@ function pFin(){
     <div class="stats"><div><b>${perfil.jugadas}</b><span>${esc(t.diasJugados)}</span></div><div><b>${perfil.racha}</b><span>${esc(t.racha)}</span></div><div><b id="next">--:--</b><span>${esc(t.proxima)}</span></div></div>
     <h3>${esc(t.compartirTit)}</h3>
     <pre class="share" id="share">${esc(textoCompartir())}</pre>
-    <div class="redes"><button class="btn ig" id="shIg">Instagram</button><button class="btn x" id="shX">X</button><button class="btn fb" id="shFb">Facebook</button><button class="btn cp" id="copiar">${esc(t.copiar)}</button></div>
+    <div class="redes"><button class="btn x" id="shX">X</button><button class="btn fb" id="shFb">Facebook</button><button class="btn cp" id="copiar">${esc(t.copiar)}</button></div>
     <p class="hint" id="shInfo" role="status"></p>
     <details style="margin-top:12px"><summary><b>${esc(t.soluciones)}</b></summary>${RS().map(r=>`<p class="ex">${r.solucion.map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
   </div>
@@ -799,46 +794,12 @@ const WEB = 'https://www.triwod.com/';
 function infoCompartir(x){ const el = $('shInfo'); if (el) el.textContent = x; }
 async function copiarTexto(x){ try { await navigator.clipboard.writeText(x); return true; } catch(e) { return false; } }
 const abrir = u => window.open(u, '_blank', 'noopener,width=600,height=560');
-// Imagen 1080×1920 (historia de Instagram) con el resultado.
-async function imagenResultado(){
-  try { await Promise.all(['800 200px Rubik', '700 40px Nunito'].map(f => document.fonts.load(f))); } catch(e) {}
-  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d'), INK = '#17153b', VERDE = '#1e9e6a';
-  g.fillStyle = '#ffd23f'; g.fillRect(0, 0, W, H);
-  const caja = (x, y, w, h, r, fondo, borde) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fondo; g.fill(); if (borde) { g.lineWidth = 8; g.strokeStyle = borde; g.stroke(); } };
-  [...'TRIWOD'].forEach((l, k) => { const x = 120 + k * 145; caja(x, 170, 125, 140, 24, k < 3 ? VERDE : INK); g.fillStyle = k < 3 ? '#fff' : '#ffd23f'; g.font = '800 84px Rubik'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(l, x + 62, 244); });
-  g.fillStyle = INK; g.font = '700 46px Nunito'; g.fillText(t.marca.split(' · ')[1] || '', W / 2, 380);
-  caja(80, 470, W - 160, 1170, 48, '#fffdf5', INK);
-  g.fillStyle = INK; g.font = '800 56px Rubik'; g.fillText(t.num(NUM), W / 2, 570);
-  g.font = '800 230px Rubik'; g.fillText(fmt(totalMostrado()), W / 2, 760);
-  g.fillStyle = '#4a4670'; g.font = '700 42px Nunito'; g.fillText(t.tiempoImg + ' · ⭐ ' + misPuntos().total + ' ' + t.ptsCorto, W / 2, 900);
-  RS().forEach((r, i) => { const y = 1030 + i * 150, e = st.esc[i];
-    caja(150, y - 60, W - 300, 120, 28, i % 2 ? '#fff6d6' : '#ffe98f');
-    g.fillStyle = INK; g.textAlign = 'left'; g.font = '800 64px Rubik'; g.fillText(String(i + 1), 200, y);
-    g.font = '700 44px Nunito'; g.fillText(e.pasos.length + '/' + r.minimo + ' ' + t.pasosImg + (e.pistas ? ' · 💡' + e.pistas : ''), 290, y);
-    g.textAlign = 'right'; g.font = '800 64px Rubik'; g.fillText(fmt(transcurrido(i) + penal(i)), W - 200, y); g.textAlign = 'center'; });
-  const terr = nombreTerr(miTerr());
-  if (terr) { g.fillStyle = VERDE; g.font = '800 50px Rubik'; g.fillText((L === 'es' ? 'Juego por ' : 'Playing for ') + terr, W / 2, 1500); }
-  const sit = sb ? situacion() : null;
-  if (sit) { g.fillStyle = INK; g.font = '700 34px Nunito'; g.fillText(sit.texto.replace('🏆 ', ''), W / 2, 1575); }
-  g.fillStyle = INK; g.font = '800 64px Rubik'; g.fillText('triwod.com', W / 2, 1760);
-  g.font = '700 40px Nunito'; g.fillText(t.eslogan, W / 2, 1840);
-  return new Promise(ok => c.toBlob(ok, 'image/png'));
-}
 function enlazarCompartir(){
   const texto = () => textoCompartir();
   $('shX').onclick = () => { registrar('compartir', { red: 'x' }); abrir('https://x.com/intent/post?text=' + encodeURIComponent(texto()) + '&url=' + encodeURIComponent(WEB)); };
   $('shFb').onclick = async () => {   // Facebook no deja precargar texto: se copia para pegarlo
     registrar('compartir', { red: 'facebook' }); if (await copiarTexto(texto() + ' ' + WEB)) infoCompartir(t.copiaTxt);
     abrir('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(WEB));
-  };
-  $('shIg').onclick = async () => {   // Instagram no tiene enlace para compartir desde la web: imagen + menú del móvil
-    registrar('compartir', { red: 'instagram' });
-    const blob = await imagenResultado(), f = new File([blob], 'triwod-' + NUM + '.png', { type: 'image/png' });
-    await copiarTexto(texto() + ' ' + WEB);
-    if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], text: texto() + ' ' + WEB }); return; } catch(e) { if (e.name === 'AbortError') return; } }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
-    infoCompartir(t.igTxt);
   };
   $('copiar').onclick = async () => {
     registrar('compartir', { red: 'copiar' });

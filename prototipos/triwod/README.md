@@ -25,8 +25,9 @@ python3 generador/construir.py
 
 - Al terminar: el tiempo en grande y, debajo, «🏆 Juega por <provincia>», que lleva a la pantalla de registro.
 - Compartir solo tiempos y pasos de cada escalera (nunca las palabras), con enlace a https://www.triwod.com/:
-  X (texto + enlace), Facebook (enlace con vista previa `og.png`; Facebook no deja precargar texto, así que se copia),
-  Instagram (imagen 1080×1920 para historias: menú de compartir del móvil o descarga; el enlace va con el sticker de enlace) y copiar.
+  X (texto + enlace), Facebook (enlace con vista previa `og.png`; Facebook no deja precargar texto, así que se copia) y copiar.
+  Sin Instagram (decisión del usuario: no funcionaba como quería) y sin número de día (ni en la cabecera ni en el texto).
+  El texto termina invitando a jugar: «Cada partida suma. Juega hoy para que Sevilla siga arriba 👇».
 - Sin zoom por doble toque en el teclado (`touch-action: manipulation`), sin quitar el zoom con dos dedos (accesibilidad).
 
 ## Entrenamiento y configuración
