@@ -33,14 +33,14 @@ Consecuencia en países con varios idiomas oficiales: Canadá juega en inglés (
 
 - Registro único (Supabase Auth) con un país y un territorio. En los países con CP → división automático, el territorio se deduce del código postal (el patrón con el prefijo más largo gana); en el resto se elige de una lista y el CP solo se valida.
 - El reloj es el del servidor (`empezar` / `terminar`), cada paso se valida contra el diccionario del idioma y la partida queda marcada como sospechosa si va más rápido que `antitrampas.ms_min_paso` por paso: no entra en las clasificaciones. El país y el territorio solo se cambian una vez cada `antitrampas.dias_cambio_territorio` días. `revisar_trampas()` lista las partidas sospechosas y los dispositivos compartidos.
-- Solo puntúan las cuentas con email confirmado que terminan todas las escaleras del día.
+- Puntúan las cuentas con perfil (nombre de usuario y territorio, sin email: E14) que terminan todas las escaleras del día.
 
 ## Clasificaciones
 
 - **Individual**: `clasificacion_jugadores(pais, idioma, fecha, territorio)`.
 - **Territorial**: `clasificacion_territorios(...)` (**por puntos**, sin mínimo de jugadores: cada jugador que completa el día suma `ranking.puntos_completar` (40) + por cada escalera, según su tiempo con penalizaciones, 20 si tarda menos de 1′, 10 si menos de 2′ y 5 si más (`ranking.puntos_tramos`, `ranking.puntos_resto`); máximo 100, mínimo 55. Gana el territorio que más suma: más jugadores = más opciones. Migraciones `20261218120000_puntos.sql` y `20261218150000_puntos_tramos.sql`) y `clasificacion_en_vivo(pais, idioma, grupo)`, que es la que consulta la web y se recalcula como mucho cada `ranking.refresco_min` minutos. `victorias()` para la semana y el mes.
 - **Nacional**: `clasificacion_jugadores` sin territorio (todo el país).
-- **Mi puesto**: `mi_posicion(pais, idioma, territorio)`: puesto de hoy en mi territorio y en mi país por la suma de tiempos; sin cuenta confirmada dice dónde quedaría.
+- **Mi puesto**: `mi_posicion(pais, idioma, territorio)`: puesto de hoy en mi territorio y en mi país por la suma de tiempos; sin cuenta dice dónde quedaría.
 - **Internacional (preparado, sin uso todavía)**: como cada país juega retos distintos, sus tiempos no se comparan. Una competición entre países (tabla `competiciones`) jugará una **edición común** (`es-INT`, `en-INT`; tabla `ediciones` con país vacío), generada solo con palabras válidas en todas las ediciones participantes.
 
 ## Configuración y panel
@@ -121,4 +121,5 @@ La lista de frecuencias exige atribución (y, si se publica la lista derivada, c
 | E11 | 2026-12-18 | Clasificación de territorios por suma de puntos (50 por terminar + hasta 50 por rapidez), sin mínimo de jugadores; el texto para compartir dice el puesto real y anima a traer gente de la misma provincia | Decisión del usuario: que gane la provincia que más aporte y que los de abajo compartan para remontar. Riesgo: cuentas falsas para sumar puntos (ver pendientes) |
 | E12 | 2026-12-18 | Puntos por tramos de tiempo (40 + 20/10/5 por escalera) en lugar de rapidez relativa; clasificación individual por provincia y por país, y puesto propio al terminar | Decisión del usuario: que el sistema se entienda. No se bloquean cuentas múltiples (más tráfico); riesgos anotados: límite de 100 emails/día de Resend y credibilidad del ranking |
 | E13 | 2026-12-18 | Páginas legales estáticas (ES/EN) y «Borrar mis datos» para cualquier sesión, también la anónima: `borrar_mi_cuenta()` borra el usuario de Auth (perfil, partidas y entrenos en cascada) y sus eventos, y el juego limpia su almacenamiento local | RGPD (información y supresión) y LSSI (aviso legal) antes de la beta. Los textos son un borrador: falta el titular y la revisión de un abogado |
+| E14 | 2026-12-18 | Cuenta sin email: el perfil (nombre y territorio) se guarda sobre la sesión anónima del dispositivo y ya puntúa. Para cambiar de móvil, código de recuperación XXXX-XXXX (se guarda solo su huella; 5 intentos por hora y nombre): `recuperar_cuenta` pasa perfil, partidas, entrenos y eventos a la sesión nueva y borra la antigua | Decisión del usuario: muchos jugadores mayores no tienen email. Menos datos personales y sin límite de Resend. Riesgos: perder la cuenta sin el código; más facilidad para cuentas múltiples (aceptado) |
 | E8 | 2026-12-17 | Sin comparación de tiempos entre países en el día a día; competiciones internacionales con una edición común | Con retos distintos por país, comparar tiempos no sería justo |

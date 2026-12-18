@@ -38,7 +38,7 @@ python3 generador/construir.py
 
 ## Cuentas y clasificación (Supabase)
 
-Decisión: se juega sin cuenta; al terminar la primera partida se ofrece registrarse (usuario, email y código postal, o Google) para que el tiempo cuente para la provincia.
+Decisión: se juega sin cuenta; al terminar la primera partida se ofrece registrarse (nombre de usuario y código postal, sin email desde E14) para que el tiempo cuente para la provincia.
 
 - `supabase/migrations/20261217000000_escalera.sql`: tablas y funciones. Probado en un PostgreSQL 16 local con un `auth` simulado.
   - Todo jugador tiene sesión: quien no se registra juega como usuario anónimo de Supabase. Al registrarse se le añade el email a ese mismo usuario, así que la partida que acaba de jugar pasa a ser suya.
@@ -57,7 +57,7 @@ Decisión: se juega sin cuenta; al terminar la primera partida se ofrece registr
 `index.html` se conecta a Supabase al abrirse (supabase-js 2.119.2 desde jsDelivr, clave publicable en el código: es pública por diseño y los datos los protegen RLS y las funciones):
 - Sesión anónima automática; países (estado y hora de reinicio) y configuración (`config_para`, con las variantes de experimentos) del servidor.
 - Partida oficial: `empezar` / `pedir_pista` / `terminar` en cola, sin frenar el juego; el tiempo final que se enseña es el del servidor. Si el servidor rechaza algo (otro país, cuenta de otro país...), la partida sigue pero no puntúa y se dice por qué.
-- Registro: `guardar_perfil` + email en la misma sesión anónima (`updateUser`); al abrir el enlace del email la cuenta queda confirmada y entra en la clasificación. «¿Ya tienes cuenta?» envía un enlace mágico (sin contraseña). Sin Google por ahora.
+- Registro (E14): `guardar_perfil` sobre la sesión anónima, que ya puntúa, y `codigo_recuperacion()` muestra un código XXXX-XXXX una sola vez. «¿Ya tienes cuenta?» pide nombre y código (`recuperar_cuenta`) y pasa la cuenta a este dispositivo. Sin email ni Google.
 - Clasificaciones reales (`clasificacion_en_vivo`, `clasificacion_jugadores`, `victorias`) y eventos en `eventos`.
 - Sin conexión, si falla la carga o con `?local` en la URL, funciona en modo local como el prototipo (el artefacto de Claude siempre va en local: no deja conectar con otros servidores).
 - Pendiente: panel de administración contra Supabase (hoy guarda en el navegador) y entrenamiento con el banco del servidor (hoy local).

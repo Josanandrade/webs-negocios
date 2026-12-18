@@ -135,6 +135,7 @@ td small{color:var(--mute);font-size:12px}
 .vivo b{color:var(--ink)}
 .dot-vivo{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:4px;vertical-align:middle}
 .proto{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+.codigo .cod{font:800 40px/1.2 ui-monospace,Menlo,monospace;letter-spacing:3px;text-align:center;color:var(--acc);background:var(--bg);border:3px dashed var(--ink);border-radius:14px;padding:14px 6px;margin:12px 0;user-select:all}
 .pie{font-size:12px;color:var(--mute);text-align:center;margin:6px 0 18px}.pie a,.pie button{color:inherit;background:none;border:0;font:inherit;text-decoration:underline;padding:4px;cursor:pointer}.chk a{color:inherit}
 .mk{width:auto;padding:0 9px;font:700 13px Rubik,sans-serif;white-space:nowrap}
 select.sel{width:100%;font:700 17px Nunito,sans-serif;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);margin-top:6px}
@@ -182,6 +183,10 @@ if (!URLP.has('local')) {
     const { createClient } = await aTiempo(import(SB_LIB));
     const cli = createClient(SB_URL, SB_KEY);
     let { data: { session } } = await aTiempo(cli.auth.getSession());
+    if (session) {   // la cuenta pudo pasar a otro móvil (código de recuperación) o borrarse: entonces, sesión nueva
+      const g = await aTiempo(cli.auth.getUser());
+      if (g.error && g.error.status >= 400 && g.error.status < 500) { await cli.auth.signOut({ scope: 'local' }); session = null; }
+    }
     if (!session) session = ok(await aTiempo(cli.auth.signInAnonymously())).session;
     const filas = ok(await aTiempo(cli.from('paises').select('codigo,estado,hora_reinicio')));
     SRV = { paises: Object.fromEntries(filas.map(x => [x.codigo, { estado: x.estado, reinicio: String(x.hora_reinicio).slice(0, 5) }])) };
@@ -277,13 +282,13 @@ const T = {
 
     actualizada: h => `Actualizada a las <b>${h}</b>`, seActualiza: 'Se actualiza en', nadaPeriodo: 'Aún no ha terminado ningún día de este periodo.',
     ningunaGano: (u, g) => `Ninguna ${u} de esta ${g} ha ganado aún.`, victoriasTxt: (u, ambito, h) => `Victorias = días en los que la ${u} quedó primera ${ambito}. Los días se cierran a las ${h}.`,
-    deSuGrupo: g => 'de su ' + g, dePais: p => 'de ' + p, tu: 'tú', jugadoresTxt: 'Clasificación individual de hoy por la suma de los tiempos de las escaleras. Solo cuentan las cuentas confirmadas, una partida por día.',
+    deSuGrupo: g => 'de su ' + g, dePais: p => 'de ' + p, tu: 'tú', jugadoresTxt: 'Clasificación individual de hoy por la suma de los tiempos de las escaleras. Cuenta la primera partida del día de cada cuenta.',
     internacional: 'Próximamente: competiciones entre países, con un reto común para todos.',
     terminaPrimero: 'Termina la escalera para ver la clasificación', volverBtn: 'Volver',
     cuentaOk: (t, terr, u) => `✅ Tu ${t} cuenta para <b>${terr}</b> como <b>@${u}</b>.`, enlace: e => ` Te hemos enviado un enlace a ${e} para confirmar la cuenta (simulado).`,
     noCuentaHoy: 'Tu tiempo de hoy no cuenta para la clasificación.', hacerQueCuente: 'Hacer que cuente',
     quieres: (t, terr) => `¿Quieres que tu ${t} cuente${terr ? ' para ' + terr : ''}?`,
-    regTxt: 'Crea tu cuenta en 20 segundos. Sin contraseñas: te enviamos un enlace al email. Solo cuenta la primera partida del día de cada cuenta.',
+    regTxt: 'Sin email ni contraseñas: solo un nombre. Cuenta la primera partida del día.',
     usuario: 'Nombre de usuario', usuarioEj: 'ej. lucia_sevilla', email: 'Email', cp: 'Código postal',
     edad: (c, p) => `Tengo 14 años o más, acepto las ${c} y he leído la ${p}.`, condicionesLink: 'condiciones', privacidadLink: 'política de privacidad', crear: 'Crear cuenta y sumar', o: 'o', google: 'Continuar con Google', ahoraNo: 'Ahora no',
     errUsuario: 'El usuario debe tener de 3 a 20 letras, números o guion bajo (sin espacios ni tildes).', errEmail: 'Revisa el email.',
@@ -296,10 +301,14 @@ const T = {
     protoOnline: 'Beta · conectado al servidor: cuentas, tiempos y clasificaciones reales',
     confirma: e => ` Te hemos enviado un enlace a ${e}: ábrelo para confirmar la cuenta y salir en la clasificación.`,
     errUsado: 'Ese nombre de usuario ya existe. Prueba con otro.', errEmailUsado: 'Ese email ya tiene cuenta. Usa «Ya tengo cuenta».',
-    yaTengo: '¿Ya tienes cuenta? Entra', entrar: 'Enviarme el enlace', entrarTxt: 'Te enviaremos un enlace para entrar (sin contraseña).',
+    yaTengo: '¿Ya tienes cuenta? Recupérala', entrar: 'Recuperar mi cuenta', entrarTxt: 'Escribe tu nombre de usuario y tu código de recuperación. Tu cuenta pasará a este móvil.',
     entrarOk: e => `Listo: abre el enlace que te hemos enviado a ${e} en este dispositivo.`, salir: 'Salir', privacidad: 'Privacidad', condiciones: 'Condiciones', urlPriv: 'privacidad.html', urlCond: 'condiciones.html', borrarDatos: 'Borrar mis datos',
     borrarConf: 'Se borrarán para siempre tu cuenta, tu nombre de usuario, tus partidas y tus estadísticas en este navegador y en nuestro servidor (también los puntos que hayas sumado hoy para tu equipo). ¿Seguro?',
     borrado: 'Tus datos se han borrado.', borrarErr: 'No se han podido borrar tus datos. Inténtalo de nuevo o escríbenos.',
+    codigoTit: '🔑 Tu código para recuperar la cuenta', codigo: 'Código de recuperación', codigoImg: '📸 Guardar como imagen', codigoCopiar: 'Copiar código', codigoOk: 'Ya lo he guardado',
+    codigoTxt: u => `Apúntalo o hazle una foto. Si cambias de móvil o borras los datos del navegador, entra con tu nombre @${u} y este código. No se lo des a nadie.`,
+    codigoVer: '🔑 Código para recuperar tu cuenta', codigoNuevo: 'Crearemos un código nuevo y el anterior dejará de valer. ¿Seguimos?', codigoPie: 'Código para recuperar tu cuenta',
+    errCodigo: 'Nombre o código incorrectos.', errBloq: 'Demasiados intentos. Prueba dentro de una hora.', errTienes: 'Este móvil ya tiene otra cuenta. Si quieres recuperar la tuya, primero pulsa «Borrar mis datos» abajo del todo.',
     noServidor: m => 'Esta partida no puntúa: ' + m, cargandoRk: 'Cargando…', sinTiempos: 'Todavía no hay tiempos confirmados hoy.',
     retoDistinto: 'el reto no coincide con el del servidor',
     panel: 'panel de administración'
@@ -356,13 +365,13 @@ const T = {
 
     actualizada: h => `Updated at <b>${h}</b>`, seActualiza: 'Next update in', nadaPeriodo: 'No day in this period has finished yet.',
     ningunaGano: (u, g) => `No ${u} in this ${g} has won yet.`, victoriasTxt: (u, ambito, h) => `Wins = days the ${u} finished first ${ambito}. Days close at ${h}.`,
-    deSuGrupo: g => 'in its ' + g, dePais: p => 'in ' + p, tu: 'you', jugadoresTxt: 'Today’s individual rankings by the sum of your ladder times. Only confirmed accounts count, one game per day.',
+    deSuGrupo: g => 'in its ' + g, dePais: p => 'in ' + p, tu: 'you', jugadoresTxt: 'Today’s individual rankings by the sum of your ladder times. Each account’s first game of the day counts.',
     internacional: 'Coming soon: competitions between countries, with one shared puzzle for everyone.',
     terminaPrimero: 'Finish the ladder to see the rankings', volverBtn: 'Back',
     cuentaOk: (t, terr, u) => `✅ Your ${t} counts for <b>${terr}</b> as <b>@${u}</b>.`, enlace: e => ` We sent a link to ${e} to confirm your account (simulated).`,
     noCuentaHoy: 'Today’s time doesn’t count for the rankings.', hacerQueCuente: 'Make it count',
     quieres: (t, terr) => `Want your ${t} to count${terr ? ' for ' + terr : ''}?`,
-    regTxt: 'Create your account in 20 seconds. No passwords: we email you a link. Only each account’s first game of the day counts.',
+    regTxt: 'No email, no passwords: just a name. Your first game of the day counts.',
     usuario: 'Username', usuarioEj: 'e.g. jane_austin', email: 'Email', cp: 'ZIP code',
     edad: (c, p) => `I am 14 or older, I accept the ${c} and I have read the ${p}.`, condicionesLink: 'terms', privacidadLink: 'privacy policy', crear: 'Create account and count it', o: 'or', google: 'Continue with Google', ahoraNo: 'Not now',
     errUsuario: 'Usernames have 3 to 20 letters, numbers or underscores (no spaces or accents).', errEmail: 'Check the email.',
@@ -375,10 +384,14 @@ const T = {
     protoOnline: 'Beta · connected to the server: real accounts, times and rankings',
     confirma: e => ` We sent a link to ${e}: open it to confirm your account and appear in the rankings.`,
     errUsado: 'That username is taken. Try another one.', errEmailUsado: 'That email already has an account. Use “I have an account”.',
-    yaTengo: 'Have an account? Sign in', entrar: 'Email me a link', entrarTxt: 'We’ll email you a sign-in link (no password).',
+    yaTengo: 'Have an account? Recover it', entrar: 'Recover my account', entrarTxt: 'Enter your username and recovery code. Your account will move to this device.',
     entrarOk: e => `Done: open the link we sent to ${e} on this device.`, salir: 'Sign out', privacidad: 'Privacy', condiciones: 'Terms', urlPriv: 'privacy.html', urlCond: 'terms.html', borrarDatos: 'Delete my data',
     borrarConf: 'Your account, username, games and stats will be deleted for good, in this browser and on our server (including any points you added for your team today). Are you sure?',
     borrado: 'Your data has been deleted.', borrarErr: 'We could not delete your data. Please try again or contact us.',
+    codigoTit: '🔑 Your account recovery code', codigo: 'Recovery code', codigoImg: '📸 Save as image', codigoCopiar: 'Copy code', codigoOk: 'I’ve saved it',
+    codigoTxt: u => `Write it down or take a photo. If you change phones or clear your browser data, sign in with your username @${u} and this code. Don’t share it with anyone.`,
+    codigoVer: '🔑 Account recovery code', codigoNuevo: 'We’ll create a new code and the old one will stop working. Continue?', codigoPie: 'Your account recovery code',
+    errCodigo: 'Wrong username or code.', errBloq: 'Too many attempts. Try again in an hour.', errTienes: 'This device already has another account. To recover yours, first tap “Delete my data” at the bottom.',
     noServidor: m => 'This game doesn’t score: ' + m, cargandoRk: 'Loading…', sinTiempos: 'No confirmed times yet today.',
     retoDistinto: 'the puzzle doesn’t match the server’s',
     panel: 'admin panel'
@@ -487,8 +500,7 @@ let perfil = store.get('triwod-perfil-' + P, null) || (P === 'ES' && store.get('
 let cuenta = store.get('triwod-cuenta', null);
 if (sb) {   // con servidor, la cuenta es la del perfil (y el email el de la sesión; sin confirmar no sale en la clasificación)
   const u = SRV.usuario || {}, f = SRV.perfil;
-  cuenta = f ? { usuario: f.usuario, email: u.email || u.new_email || '', pais: f.pais, territorio: f.territorio, cp: f.cp || '', idioma: f.idioma,
-                 creada: String(f.creado).slice(0, 10), confirmada: !!u.email_confirmed_at && !u.is_anonymous } : null;
+  cuenta = f ? { usuario: f.usuario, pais: f.pais, territorio: f.territorio, cp: f.cp || '', idioma: f.idioma, creada: String(f.creado).slice(0, 10) } : null;
 }
 else if (cuenta && !cuenta.pais) { cuenta.pais = 'ES'; cuenta.territorio = terrDeCp(cuenta.cp, DATOS.paises.ES) || ''; store.set('triwod-cuenta', cuenta); }
 const cuentaAqui = () => cuenta && cuenta.pais === P;
@@ -1095,70 +1107,99 @@ $('mk').addEventListener('click', () => { if (st.fase === 'juego') return aviso(
 
 // ---------- Registro tras la partida (simulado) ----------
 const usuarioValido = u => /^[a-z0-9_]{3,20}$/i.test(u);
-const emailValido = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 function tarjetaCuenta(dentro){
   const caja = x => dentro ? x : `<div class="card" style="margin-top:16px">${x}</div>`;
   if (st.oficial === false) return caja(`<p class="hint" style="margin:0;text-align:center">${esc(st.motivo ? t.noServidor(st.motivo) : t.noPuntua)}</p>`);
-  if (cuentaAqui()) return caja(`<div class="ok-box" style="margin:0">${t.cuentaOk(fmt(totalMostrado()), esc(nombreTerr(cuenta.territorio)), esc(cuenta.usuario))}${sb ? (cuenta.confirmada ? '' : esc(t.confirma(cuenta.email))) : cuenta.creada===hoy?esc(t.enlace(cuenta.email)):''}</div>${sb ? `<button class="link" id="salir">${esc(t.salir)}</button>` : ''}`);
+  if (cuentaAqui()) return caja(`<div class="ok-box" style="margin:0">${t.cuentaOk(fmt(totalMostrado()), esc(nombreTerr(cuenta.territorio)), esc(cuenta.usuario))}</div><button class="link" id="verCodigo">${esc(t.codigoVer)}</button>`);
   const terr = nombreTerr(miTerr());
   return `<div class="card reg" style="margin-top:16px">
     <h2>${esc(t.quieres(fmt(totalMostrado()), terr))}</h2>
     <p class="hint" style="margin-top:0">${esc(t.regTxt)}</p>
     <label for="ru">${esc(t.usuario)}</label>
     <input id="ru" class="u" type="text" maxlength="20" autocomplete="username" placeholder="${esc(t.usuarioEj)}" autocapitalize="off" spellcheck="false">
-    <label for="re">${esc(t.email)}</label>
-    <input id="re" type="email" autocomplete="email" placeholder="you@email.com">
     ${campoTerr('rc', POR_PREFIJO ? perfil.cp : perfil.territorio)}
     <label class="chk"><input type="checkbox" id="rok"><span>${t.edad(`<a href="${t.urlCond}" target="_blank" rel="noopener">${esc(t.condicionesLink)}</a>`, `<a href="${t.urlPriv}" target="_blank" rel="noopener">${esc(t.privacidadLink)}</a>`)}</span></label>
     <div class="hint bad" id="rerr" role="alert"></div>
     <button class="btn" id="rgo">${esc(t.crear)}</button>
-    ${sb ? `<button class="link" id="rya">${esc(t.yaTengo)}</button>` : `<div class="o">${esc(t.o)}</div>
-    <button class="btn g" id="rgoogle">${esc(t.google)}</button>`}
+    ${sb ? `<button class="link" id="rya">${esc(t.yaTengo)}</button>` : ''}
     <button class="link" id="rno">${esc(t.ahoraNo)}</button>
   </div>`;
 }
-// Entrar con una cuenta que ya existe (otro dispositivo): enlace mágico al email, sin contraseña.
+// Recuperar una cuenta en este dispositivo: nombre de usuario + código de recuperación (sin email).
 function formEntrar(caja){
-  caja.innerHTML = `<p class="hint">${esc(t.entrarTxt)}</p><input id="le" type="email" autocomplete="email" placeholder="you@email.com">
+  caja.innerHTML = `<p class="hint">${esc(t.entrarTxt)}</p>
+    <label for="lu">${esc(t.usuario)}</label><input id="lu" class="u" type="text" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false">
+    <label for="lc">${esc(t.codigo)}</label><input id="lc" class="u" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX">
     <div class="hint bad" id="lerr" role="alert"></div><button class="btn sec" id="lgo">${esc(t.entrar)}</button>`;
   $('lgo').onclick = async () => {
-    const email = $('le').value.trim(); if (!emailValido(email)) return $('lerr').textContent = t.errEmail;
+    const u = $('lu').value.trim().replace(/^@/, ''), c = $('lc').value.trim();
+    if (!usuarioValido(u)) return $('lerr').textContent = t.errUsuario;
+    if (c.replace(/[^a-z0-9]/gi, '').length !== 8) return $('lerr').textContent = t.errCodigo;
     $('lgo').disabled = true;
-    const r = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
-    if (r.error) { $('lgo').disabled = false; return $('lerr').textContent = r.error.message; }
-    caja.innerHTML = `<div class="ok-box">${esc(t.entrarOk(email))}</div>`;
+    const r = await sb.rpc('recuperar_cuenta', { p_usuario: u, p_codigo: c });
+    if (r.error || r.data !== 'ok') { $('lgo').disabled = false; return $('lerr').textContent = r.error ? r.error.message : { bloqueado: t.errBloq, tienes_cuenta: t.errTienes }[r.data] || t.errCodigo; }
+    registrar('recuperar', {}); location.href = location.pathname;
   };
 }
+// Código de recuperación: se ve una vez (el servidor solo guarda su huella). Se puede copiar o guardar como imagen.
+function pCodigo(codigo, volver){
+  $('main').innerHTML = `<div class="card codigo">
+    <h2>${esc(t.codigoTit)}</h2>
+    <p class="cod" id="cod">${esc(codigo)}</p>
+    <p class="hint">${esc(t.codigoTxt(cuenta.usuario))}</p>
+    <button class="btn" id="codImg">${esc(t.codigoImg)}</button>
+    <button class="btn sec" id="codCopiar">${esc(t.codigoCopiar)}</button>
+    <button class="link" id="codOk">${esc(t.codigoOk)}</button>
+  </div>`;
+  $('codCopiar').onclick = async () => { if (await copiarTexto(codigo)) $('codCopiar').textContent = t.copiado; };
+  $('codOk').onclick = () => { volver(); scrollTo(0, 0); };
+  $('codImg').onclick = async () => {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const x = c.getContext('2d');
+    x.fillStyle = '#ffd23f'; x.fillRect(0, 0, 1080, 1080);
+    x.fillStyle = '#fffdf5'; x.strokeStyle = '#17153b'; x.lineWidth = 10; x.beginPath(); x.roundRect(90, 150, 900, 780, 48); x.fill(); x.stroke();
+    x.fillStyle = '#17153b'; x.textAlign = 'center';
+    x.font = '800 64px Rubik, sans-serif'; x.fillText('TRIWOD', 540, 280);
+    x.font = '700 40px Nunito, sans-serif'; x.fillText(t.codigoPie, 540, 380);
+    x.font = '800 54px Rubik, sans-serif'; x.fillText('@' + cuenta.usuario, 540, 520);
+    x.font = '800 120px ui-monospace, Menlo, monospace'; x.fillStyle = '#ff5a36'; x.fillText(codigo, 540, 700);
+    x.fillStyle = '#4a4670'; x.font = '600 36px Nunito, sans-serif'; x.fillText('triwod.com', 540, 850);
+    const blob = await new Promise(ok => c.toBlob(ok, 'image/png')), f = new File([blob], 'triwod-codigo.png', { type: 'image/png' });
+    if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+  };
+}
+const codigoLocal = () => { const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c = ''; for (let i = 0; i < 8; i++) c += abc[crypto.getRandomValues(new Uint8Array(1))[0] % 32]; return c.slice(0, 4) + '-' + c.slice(4); };
+async function nuevoCodigo(){ return sb ? ok(await sb.rpc('codigo_recuperacion')) : codigoLocal(); }
 function enlazarCuenta(){
-  const sa = $('salir'); if (sa) sa.onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  const vc = $('verCodigo'); if (vc) vc.onclick = async () => {
+    if (!confirm(t.codigoNuevo)) return;
+    try { pCodigo(await nuevoCodigo(), pFin); } catch (e) { aviso(e?.message || String(e), true); }
+  };
   const ya = $('rya'); if (ya) ya.onclick = () => { const c = document.createElement('div'); ya.replaceWith(c); formEntrar(c); };
   if (!$('rgo')) return;
   if (POR_PREFIJO) $('rc').addEventListener('input', e => { const v = limpiarCp(e.target.value); e.target.value = v; $('rcinfo').textContent = cpTexto(v); });
   $('rno').addEventListener('click', () => { pFin(); scrollTo(0, 0); });
-  const crear = async (usuario, email) => {
+  const crear = async usuario => {
     const terr = leerTerr('rc'), err = $('rerr');
     if (!usuarioValido(usuario)) return err.textContent = t.errUsuario;
-    if (!emailValido(email)) return err.textContent = t.errEmail;
     if (!terr) return err.textContent = POR_PREFIJO ? t.errCp(nombrePais(P)) : t.errTerr(UNI[0]);
     if (!$('rok').checked) return err.textContent = t.errEdad;
     const cp = POR_PREFIJO ? $('rc').value : '';
-    if (sb) {   // perfil en el servidor y email en la sesión anónima: al confirmarlo, la sesión pasa a ser una cuenta
+    let codigo = null;
+    if (sb) {   // el perfil se guarda sobre la sesión anónima del dispositivo: desde ese momento ya puntúa
       $('rgo').disabled = true; err.textContent = '';
-      try {
-        ok(await sb.rpc('guardar_perfil', { p_usuario: usuario, p_pais: P, p_cp: cp, p_territorio: terr, p_idioma: L }));
-        ok(await sb.auth.updateUser({ email, data: { idioma: L, pais: P } }, { emailRedirectTo: location.origin + location.pathname }));   // idioma: para el email en su idioma
-      } catch (e) {
-        $('rgo').disabled = false; const m = e?.message || String(e);
-        return err.textContent = /nombre de usuario/.test(m) ? t.errUsado : /already|registered|exists/i.test(m) ? t.errEmailUsado : m;
-      }
+      try { ok(await sb.rpc('guardar_perfil', { p_usuario: usuario, p_pais: P, p_cp: cp, p_territorio: terr, p_idioma: L })); }
+      catch (e) { $('rgo').disabled = false; const m = e?.message || String(e); return err.textContent = /nombre de usuario/.test(m) ? t.errUsado : m; }
     }
-    cuenta = { usuario, email, pais: P, territorio: terr, cp, idioma: L, creada: hoy, confirmada: false }; registrar('registro', {});
+    cuenta = { usuario, pais: P, territorio: terr, cp, idioma: L, creada: hoy }; registrar('registro', {});
+    try { codigo = await nuevoCodigo(); } catch (e) { console.warn('código', e?.message || e); }
     if (POR_PREFIJO) perfil.cp = cp; else perfil.territorio = terr;
     if (!sb) store.set('triwod-cuenta', cuenta);
-    store.set('triwod-perfil-' + P, perfil); pFin(); scrollTo(0, 0);
+    store.set('triwod-perfil-' + P, perfil);
+    if (codigo) pCodigo(codigo, pFin); else pFin();
+    scrollTo(0, 0);
   };
-  $('rgo').addEventListener('click', () => crear($('ru').value.trim(), $('re').value.trim()));
-  if ($('rgoogle')) $('rgoogle').addEventListener('click', () => { const u = $('ru').value.trim() || 'player_' + Math.floor(Math.random()*9000+1000); crear(u, $('re').value.trim() || u + '@gmail.com'); });
+  $('rgo').addEventListener('click', () => crear($('ru').value.trim()));
 }
 
 document.addEventListener('keydown', ev => {
