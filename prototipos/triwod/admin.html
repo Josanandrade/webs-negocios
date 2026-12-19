@@ -62,7 +62,9 @@ const BASE = {
   escaleras: ['*-3','*-4','*-5'], penal_paso: 10, penal_pista: 30,
   anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
   entreno: { activo: true, requiere_diario: true, tipos: ['*-3','*-4','*-5'], modo: 'intervalo', cada_horas: 3, horarios: ['09:00','14:00','21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
-  ranking: { puntos_completar: 40, puntos_tramos: [{ hasta_s: 60, puntos: 20 }, { hasta_s: 120, puntos: 10 }], puntos_resto: 5, refresco_min: 5 }
+  ranking: { puntos_completar: 40, puntos_tramos: [{ hasta_s: 60, puntos: 20 }, { hasta_s: 120, puntos: 10 }], puntos_resto: 5, refresco_min: 5 },
+  rivales: { activo: true, umbrales: [{ desde: 0, rivales: 3 }, { desde: 5, rivales: 2 }, { desde: 10, rivales: 1 }, { desde: 20, rivales: 0 }],
+             recurrente_min_dias: 3, ventana_dias: 7, volver_tras_dias: 14, prob_descanso: 0.08 }
 };
 const MERCADOS = /*MERCADOS*/{"ES": {"estado": "activo", "idiomas": ["es"], "zona": "Europe/Madrid", "reinicio": "00:00", "unidad": {"es": ["provincia", "provincias"], "en": ["province", "provinces"]}, "n": 52}, "FR": {"estado": "activo", "idiomas": ["fr"], "zona": "Europe/Paris", "reinicio": "00:00", "unidad": {"fr": ["région", "régions"], "es": ["región", "regiones"], "en": ["region", "regions"]}, "n": 18}, "GB": {"estado": "activo", "idiomas": ["en"], "zona": "Europe/London", "reinicio": "00:00", "unidad": {"en": ["region", "regions"], "es": ["región", "regiones"]}, "n": 12}, "IT": {"estado": "activo", "idiomas": ["it"], "zona": "Europe/Rome", "reinicio": "00:00", "unidad": {"it": ["regione", "regioni"], "es": ["región", "regiones"], "en": ["region", "regions"]}, "n": 20}, "PT": {"estado": "activo", "idiomas": ["pt"], "zona": "Europe/Lisbon", "reinicio": "00:00", "unidad": {"pt": ["distrito", "distritos"], "es": ["distrito", "distritos"], "en": ["district", "districts"]}, "n": 20}, "US": {"estado": "activo", "idiomas": ["en"], "zona": "America/New_York", "reinicio": "00:00", "unidad": {"es": ["estado", "estados"], "en": ["state", "states"]}, "n": 51}}/*FIN*/;
 const ESTADOS = { oculto: 'Oculto (nadie lo ve)', beta: 'Beta (visible, en pruebas)', activo: 'Activo' };
@@ -163,6 +165,19 @@ function pintar(){
     <div class="chips">${TIPOS.map(t=>`<label><input type="checkbox" class="e_tipo" value="${t}" ${c.entreno.tipos.includes(t)?'checked':''}> ${NOMBRE_TIPO(t)}</label>`).join('')}</div>
   </section>
   <section class="ancho">
+    <h2>Rivales virtuales</h2>
+    <p class="n">Personajes del juego (marcados «🤖 Rival virtual») que salen en la clasificación de su provincia mientras hay pocos jugadores. No son usuarios: no cuentan en las métricas ni suman puntos para la clasificación entre provincias. El número de rivales de cada provincia se decide al empezar cada día (nunca a mitad de un reto) según sus jugadores <b>recurrentes</b>. Retirar es inmediato; para que vuelvan, la regla tiene que pedirlo varios días seguidos.</p>
+    ${chk('rv_activo','Rivales virtuales activados',c.rivales.activo)}
+    ${num('rv_u1','Con menos de N recurrentes: 3 rivales',c.rivales.umbrales[1].desde,1,1000)}
+    ${num('rv_u2','Con menos de N recurrentes: 2 rivales',c.rivales.umbrales[2].desde,1,1000)}
+    ${num('rv_u3','Con menos de N recurrentes: 1 rival (desde N, ninguno)',c.rivales.umbrales[3].desde,1,1000)}
+    ${num('rv_min','Recurrente: retos diarios completados como mínimo…',c.rivales.recurrente_min_dias,1,31)}
+    ${num('rv_vent','…en los últimos N días',c.rivales.ventana_dias,1,60)}
+    ${num('rv_volver','Días seguidos pidiendo más rivales antes de que vuelvan (0 = no vuelven solos)',c.rivales.volver_tras_dias,0,365)}
+    ${num('rv_desc','Probabilidad de que un rival no juegue un día (0 a 0,5)',c.rivales.prob_descanso,0,0.5,0.01)}
+    <div id="rvEstado"></div>
+  </section>
+  <section class="ancho">
     <h2>Experimentos A/B</h2>
     <p class="n">Cada jugador cae siempre en la misma variante (reparto por pesos). Se puede limitar a unos países (los cambios que afectan a la clasificación, como el número de escaleras, se ignoran en los experimentos para que todos compitan igual). En "cambios" se escribe solo lo que cambia respecto a la configuración de arriba, en JSON. Ejemplo: <code>{"entreno":{"cada_horas":2}}</code>.</p>
     <div id="exps">${exps.map((e,i)=>`<div class="exp" data-i="${i}">
@@ -177,7 +192,18 @@ function pintar(){
     ${esAdmin ? '' : '<div class="aviso">Sin entrar como administrador solo se ven los eventos de <b>este navegador</b>.</div>'}
     <div id="met"></div>
   </section>`;
-  enlazar(); metricas();
+  enlazar(); metricas(); rivalesEstado();
+}
+// Estado de los rivales por provincia (último día calculado), solo con servidor.
+async function rivalesEstado(){
+  const el = $('rvEstado'); if (!el || !esAdmin) return;
+  try {
+    const filas = ok(await sb.rpc('rivales_estado', { p_pais: 'ES' }));
+    if (!filas.length) { el.innerHTML = '<p class="n">Aún no se ha calculado ningún día.</p>'; return; }
+    const suma = filas.reduce((a, f) => a + f.rivales, 0);
+    el.innerHTML = `<details style="margin-top:10px"><summary>España: ${suma} rivales en juego (${esc(filas[0].fecha)})</summary><div style="overflow-x:auto"><table><tr><th>Provincia</th><th>Recurrentes</th><th>Rivales</th><th>Pide la regla</th><th>Esperando para volver desde</th></tr>
+      ${filas.map(f => `<tr><td>${esc(f.nombre)}</td><td>${f.recurrentes}</td><td>${f.apagado ? 'apagados' : f.rivales}</td><td>${f.objetivo}</td><td>${f.subir_desde ? esc(f.subir_desde) : '—'}</td></tr>`).join('')}</table></div></details>`;
+  } catch (e) { el.innerHTML = '<p class="err">No se ha podido leer el estado de los rivales: ' + esc(e?.message || e) + '</p>'; }
 }
 
 function leer(){
@@ -191,6 +217,9 @@ function leer(){
     return [p, o];
   }).filter(([, o]) => Object.keys(o).length));
   c.escaleras = [...document.querySelectorAll('#orden select')].map(s => s.value);
+  const u1 = n('rv_u1'), u2 = n('rv_u2'), u3 = n('rv_u3');
+  c.rivales = { activo: $('rv_activo').checked, umbrales: [{ desde: 0, rivales: 3 }, { desde: u1, rivales: 2 }, { desde: u2, rivales: 1 }, { desde: u3, rivales: 0 }],
+    recurrente_min_dias: n('rv_min'), ventana_dias: n('rv_vent'), volver_tras_dias: n('rv_volver'), prob_descanso: n('rv_desc') };
   c.anuncios = { entre_escaleras: $('entre_escaleras').checked, antes_entreno_cada: n('antes_entreno_cada'), segundos: n('segundos') };
   c.entreno = { activo: $('e_activo').checked, requiere_diario: $('e_req').checked, modo: $('e_modo').value, cada_horas: n('e_horas'),
     horarios: $('e_horarios').value.split(/[,\s]+/).filter(h => /^\d{1,2}:\d{2}$/.test(h)).map(h => h.padStart(5,'0')),
@@ -205,6 +234,8 @@ function leer(){
   if (!c.entreno.tipos.length) error = 'Elige al menos un tipo de escalera para el entrenamiento.';
   if (c.entreno.modo === 'horarios' && !c.entreno.horarios.length) error = 'Escribe al menos una hora fija (HH:MM).';
   if (exps.some(e => !e.id)) error = 'Cada experimento necesita un id.';
+  if (!(u1 < u2 && u2 < u3)) error = 'Los umbrales de los rivales virtuales tienen que ir de menor a mayor.';
+  if (c.rivales.recurrente_min_dias > c.rivales.ventana_dias) error = 'Los retos mínimos de un recurrente no pueden ser más que los días de la ventana.';
   return error;
 }
 function enlazar(){
