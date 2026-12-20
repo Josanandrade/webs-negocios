@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel · Triwod</title>
+<meta name="robots" content="noindex,nofollow">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f2ea,#14132a);--card:light-dark(#fff,#1e1c3d);--ink:light-dark(#17153b,#f3f0ff);--mute:light-dark(#5b587a,#aaa6cc);--line:light-dark(#17153b22,#ffffff22);--acc:#ff5a36;--ok:#1f9d6b;--yel:#ffd23f}
 *{box-sizing:border-box}
@@ -44,7 +45,7 @@ th:first-child,td:first-child{text-align:left}
 </style>
 </head>
 <body>
-<header><h1>Panel de administración · Triwod</h1><a href="index.html">Abrir el juego →</a></header>
+<header><h1>Panel de administración · Triwod</h1><a href="/">Abrir el juego →</a></header>
 <div class="wrap" id="acceso" style="margin-top:12px"></div>
 <div class="wrap" id="app"></div>
 <div class="barra"><span class="estado" id="estado"></span><button id="reset">Volver a los valores por defecto</button><button class="p" id="guardar">Guardar configuración</button></div>
@@ -52,8 +53,10 @@ th:first-child,td:first-child{text-align:left}
 {
 // Con Supabase (lo normal): el panel lee y escribe la configuración (tabla config: cada guardado es una fila nueva y
 // manda la última), los países (tabla paises) y los experimentos (tabla experimentos). Solo pueden los usuarios de
-// la tabla admins (las políticas de seguridad del servidor lo comprueban); el administrador entra con un enlace a su
-// email. El juego descarga la configuración al abrirse: los cambios se aplican sin tocar el código ni desplegar.
+// la tabla admins (las políticas de seguridad del servidor lo comprueban). Se entra en /admin con email y contraseña
+// (la primera vez, o si se olvida, se crea con un enlace al email). Hasta entrar como administrador solo se ve el
+// formulario. La sesión del panel se guarda aparte de la del juego (storageKey propio): entrar aquí no cambia el
+// jugador de este navegador. El juego descarga la configuración al abrirse: los cambios se aplican sin tocar el código ni desplegar.
 // Sin conexión (o con ?local) el panel funciona como antes, guardando solo en este navegador.
 // Tipos con retos en el calendario: longitud al azar (4 a 7 letras) y ese mínimo de pasos.
 const TIPOS = ['*-3','*-4','*-5'];
@@ -76,13 +79,16 @@ const fundir = (a, b) => { const o = { ...a }; for (const k in b || {}) o[k] = e
 const SB_URL = 'https://mncfpdlkkrgnitrrhyoq.supabase.co', SB_KEY = 'sb_publishable_siUqRmPbe5Z5M0ajD0wNKg_1rffrIsO';
 const aTiempo = (p, ms = 7000) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const ok = r => { if (r.error) throw r.error; return r.data; };
-let sb = null, esAdmin = false, SRV = null;   // SRV: { config, paises: {ES: fila}, exps: [ids] }
-if (!new URLSearchParams(location.search).has('local')) {
+let sb = null, esAdmin = false, SRV = null, sesion = null;
+const LOCAL = new URLSearchParams(location.search).has('local');
+const RECUPERAR = /type=recovery/.test(location.hash);   // vuelta del enlace para crear o cambiar la contraseña   // SRV: { config, paises: {ES: fila}, exps: [ids] }
+if (!LOCAL) {
   try {
     const { createClient } = await aTiempo(import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm'));
-    sb = createClient(SB_URL, SB_KEY);
+    sb = createClient(SB_URL, SB_KEY, { auth: { storageKey: 'triwod-panel-auth', persistSession: true, detectSessionInUrl: true } });
     const { data: { session } } = await aTiempo(sb.auth.getSession());
-    if (session) esAdmin = ok(await aTiempo(sb.rpc('es_admin'))) === true;
+    sesion = session;
+    if (session && !RECUPERAR) esAdmin = ok(await aTiempo(sb.rpc('es_admin'))) === true;
     if (esAdmin) {
       const [cf, pa, ex] = await aTiempo(Promise.all([sb.from('config').select('datos').order('id', { ascending: false }).limit(1),
         sb.from('paises').select('codigo,estado,hora_reinicio,config'), sb.from('experimentos').select('id,activo,variantes,paises').order('creado')]));
@@ -93,15 +99,42 @@ if (!new URLSearchParams(location.search).has('local')) {
 function acceso(){
   const a = $('acceso');
   if (esAdmin) { a.innerHTML = `<p class="nota" style="background:light-dark(#e3f6ec,#143a2a);border-color:#7cc9a0">✅ Conectado a Supabase como administrador: lo que guardes se aplica a todos los jugadores la próxima vez que abran el juego. <button id="salirAdm">Salir</button></p>`; $('salirAdm').onclick = async () => { await sb.auth.signOut({ scope: 'local' }); location.reload(); }; return; }
-  if (!sb) { a.innerHTML = `<p class="nota">⚠️ Sin conexión con el servidor: el panel guarda solo en este navegador y sus cambios solo afectan al juego en modo local (<code>index.html?local</code>).</p>`; return; }
-  a.innerHTML = `<div class="nota"><b>Entra como administrador</b><br>Escribe el email de tu cuenta de administrador y abre en este navegador el enlace que te enviaremos. Mientras tanto, el panel guarda solo en este navegador.<br>
-    <input type="email" id="admEmail" placeholder="tu@email.com" autocomplete="email"> <button class="p" id="admEnviar">Enviarme el enlace</button> <span id="admInfo" class="err"></span></div>`;
-  $('admEnviar').onclick = async () => {
-    const email = $('admEmail').value.trim(); if (!email) return;
-    $('admEnviar').disabled = true;
-    const r = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
-    $('admInfo').textContent = r.error ? r.error.message : 'Listo: abre el enlace del email en este navegador.';
-    $('admEnviar').disabled = !r.error;
+  if (LOCAL) { a.innerHTML = `<p class="nota">⚠️ Modo local: el panel guarda solo en este navegador y sus cambios solo afectan al juego en modo local (<code>/?local</code>).</p>`; return; }
+  if (!sb) { a.innerHTML = `<p class="nota">⚠️ No se puede conectar con el servidor. Prueba de nuevo en un rato.</p>`; return; }
+  const salir = async () => { await sb.auth.signOut({ scope: 'local' }); location.href = location.pathname; };
+  if (sesion && RECUPERAR) {
+    a.innerHTML = `<div class="nota"><b>Crea tu contraseña</b><br>Al menos 12 caracteres. Guárdala en tu gestor de contraseñas.<br>
+      <input type="password" id="admP1" autocomplete="new-password" placeholder="Nueva contraseña"> <input type="password" id="admP2" autocomplete="new-password" placeholder="Repítela">
+      <button class="p" id="admGuardar">Guardar contraseña</button> <span id="admInfo" class="err"></span></div>`;
+    $('admGuardar').onclick = async () => {
+      const p1 = $('admP1').value, p2 = $('admP2').value, info = $('admInfo');
+      if (p1.length < 12) return info.textContent = 'Tiene que tener al menos 12 caracteres.';
+      if (p1 !== p2) return info.textContent = 'Las dos contraseñas no coinciden.';
+      $('admGuardar').disabled = true;
+      const r = await sb.auth.updateUser({ password: p1 });
+      if (r.error) { $('admGuardar').disabled = false; return info.textContent = r.error.message; }
+      location.href = location.pathname;
+    };
+    return;
+  }
+  if (sesion) { a.innerHTML = `<p class="nota">⛔ Esta cuenta no tiene permiso de administrador. <button id="salirAdm">Salir</button></p>`; $('salirAdm').onclick = salir; return; }
+  a.innerHTML = `<form class="nota" id="admForm"><b>Entra como administrador</b><br>
+    <input type="email" id="admEmail" placeholder="Email" autocomplete="username" required> <input type="password" id="admPass" placeholder="Contraseña" autocomplete="current-password" required>
+    <button class="p" id="admEntrar">Entrar</button> <span id="admInfo" class="err"></span>
+    <br><button type="button" class="link" id="admOlvido" style="border:0;background:none;padding:6px 0;text-decoration:underline;font-weight:400">¿Primera vez o has olvidado la contraseña? Te enviamos un enlace para crearla</button></form>`;
+  $('admForm').onsubmit = async ev => {
+    ev.preventDefault();
+    const info = $('admInfo'); info.textContent = ''; $('admEntrar').disabled = true;
+    const r = await sb.auth.signInWithPassword({ email: $('admEmail').value.trim(), password: $('admPass').value });
+    if (r.error) { $('admEntrar').disabled = false; info.textContent = 'Email o contraseña incorrectos.'; return; }
+    location.reload();
+  };
+  $('admOlvido').onclick = async () => {
+    const email = $('admEmail').value.trim(), info = $('admInfo');
+    if (!email) { info.textContent = 'Escribe primero tu email.'; return; }
+    $('admOlvido').disabled = true;
+    const r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    info.textContent = r.error ? r.error.message : 'Si es una cuenta de administrador, te llegará un email con el enlace. Ábrelo en este navegador.';
   };
 }
 let adm = esAdmin ? { base: SRV.config, experimentos: SRV.expFilas,
@@ -323,7 +356,9 @@ function metricas(){
   $('met').innerHTML = `<div style="overflow-x:auto"><table><tr><th>País</th><th>Idioma</th><th>Variante</th><th>Sesiones</th><th>Días activos</th><th>Sesiones/día</th><th>Días completados</th><th>Entrenamientos</th><th>Escalera diaria (media)</th><th>Entrenamiento (media)</th><th>Anuncios</th><th>Anuncios/sesión</th><th>Registros</th><th>Ingresos est.</th></tr>${filas}</table></div>
   <p class="n" style="margin-top:8px">${ev.length} eventos. Ingresos estimados = anuncios × RPM del país / 1000. En producción los ingresos reales se importan de AdSense por país (tabla ingresos) y la función metricas() da usuarios, sesiones, retención D1/D7, impresiones e ingresos por país, idioma y variante.</p>`;
 }
-acceso(); pintar();
+acceso();
+// Sin entrar como administrador no se enseña el panel (salvo en modo local, para probar).
+if (esAdmin || LOCAL) pintar(); else { $('app').remove(); document.querySelector('.barra').remove(); }
 }
 </script>
 </body>

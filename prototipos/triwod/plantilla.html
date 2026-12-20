@@ -136,6 +136,24 @@ td small{color:var(--mute);font-size:12px}
 .vivo{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-top:8px}
 .vivo b{color:var(--ink)}
 .dot-vivo{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:4px;vertical-align:middle}
+.home{display:grid;gap:16px;grid-template-areas:"a" "b" "c"}
+.hcomo{grid-area:a}.hrk{grid-area:b}.hacc{grid-area:c;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.hcomo h2{font-size:28px;margin-bottom:10px}.hcomo .big{margin-bottom:8px}.hcomo .big b{font-family:Rubik,sans-serif}
+.hacc .btn{margin:0;font-size:17px;min-height:58px}.hacc small{display:block;text-align:center;color:var(--mute);font-size:13px;margin-top:4px}
+.btn.xl{min-height:66px;font-size:22px;margin-top:14px}
+.exl{--t:36px;--half:calc((var(--n) * var(--t) + (var(--n) - 1) * 6px) / 2);flex:none;padding:6px 0;gap:6px;margin:4px 0 6px}
+@media (max-width:599px){.exl{--t:30px;gap:5px;padding:2px 0}.exl .t{font-size:16px;border-width:2px;border-radius:8px}.hcomo h2{font-size:25px;margin-bottom:6px}.hcomo .big{font-size:17px;margin-bottom:6px}.hcomo{padding:14px 16px}.btn.xl{margin-top:10px}details.mas{margin-top:6px}}
+.exl .row{animation:exin .5s ease-out both}.exl .t{font-size:18px}
+.exl .t.m{background:var(--ok)!important;color:#fff!important;animation:exm .5s ease-out both;animation-delay:inherit}
+@keyframes exin{from{opacity:0;transform:translateY(-10px)}}@keyframes exm{from{transform:scale(.5)}}
+.exw{display:flex;align-items:center;justify-content:space-between;gap:8px}.exw .link{margin:0}
+details.mas{margin-top:12px}details.mas summary{color:var(--mute);font-weight:700;cursor:pointer;padding:6px 0}
+table.mini td,table.mini th{padding:9px 6px;font-size:17px}table.mini td:first-child{width:44px;font-weight:800}
+table.mini tr.p1 td{background:light-dark(#ffe7a0,#4d4214)}table.mini tr.p2 td{background:light-dark(#e6e6f0,#36345e)}table.mini tr.p3 td{background:light-dark(#f7d7bf,#4d3324)}
+table.mini tr.p1 td:first-child,table.mini tr.p2 td:first-child,table.mini tr.p3 td:first-child{font-size:22px}
+table.mini tr.me td{color:var(--acc)}
+@media (max-width:899px){table.mini tr.m5:not(.me){display:none}}
+@media (min-width:900px){body:has(.home) .app{max-width:1040px}.home{grid-template-columns:1fr 1fr;grid-template-areas:"a b" "c b";align-items:start;gap:22px}}
 .proto{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
 .codigo .cod{font:800 40px/1.2 ui-monospace,Menlo,monospace;letter-spacing:3px;text-align:center;color:var(--acc);background:var(--bg);border:3px dashed var(--ink);border-radius:14px;padding:14px 6px;margin:12px 0;user-select:all}
 .aviso-otro{border-color:#e08a00!important;background:light-dark(#fff1d0,#3a3260)!important;color:var(--ink)!important}
@@ -250,7 +268,7 @@ const T = {
     marca: 'Triwod · Tres palabras del día', eslogan: 'Tres palabras. Un día. Un campeón.', cargando: 'Cargando la escalera de hoy…',
     escaleras: n => `${n} escalera${n>1?'s':''}.<br>1 cronómetro.`,
     lema: 'Pasa de una palabra a otra cambiando <b>una sola letra</b> en cada paso. Gana quien llega antes.',
-    regla1: 'Cada paso tiene que ser una palabra válida en español (valen plurales y conjugaciones).', ejemplo: ['gato','pato','palo','pelo'],
+    regla1: 'Cada paso tiene que ser una palabra válida en español (valen plurales y conjugaciones).', ejemplo: ['gato','pato','palo','pelo','pero'],
     regla2: (p, q) => `Cada escalera tiene un <b>mínimo de pasos</b>. Cada paso de más suma <b>+${p} s</b>; cada pista, <b>+${q} s</b>.`,
     regla3: 'Las tildes no cuentan; la Ñ, sí. Las palabras de hoy se descubren al pulsar <b>Empezar</b>, y el cronómetro arranca en ese momento.',
     juegasComo: (u, t) => `Juegas como <b>@${u}</b> por <b>${t}</b>. Tu tiempo de hoy contará para la clasificación.`,
@@ -317,6 +335,12 @@ const T = {
     emailErr: 'Escribe un email válido.', emailUsado: 'Ese email ya está en otro perfil.', riesgo: '⚠️ Si no añades un email y pierdes todos tus dispositivos, podrías perder tu perfil.',
     otraOpcion: 'Otra opción: un código para apuntar', trasEmail: 'Has entrado con tu email. ¿Guardas tu perfil en este dispositivo para entrar sin email la próxima vez?',
     rivalTag: '🤖 Rival virtual', rivalesTxt: u => `🤖 Los rivales virtuales son personajes del juego que te hacen compañía mientras llegan más jugadores a tu ${u}. Se irán retirando cuando haya comunidad y no suman puntos para ninguna ${u}.`,
+    comoTit: '¿Cómo se juega?', como1: 'Transforma una palabra en otra cambiando solo una letra cada vez.', como2: 'Cada nueva palabra debe existir.', ejemploLbl: 'Ejemplo:',
+    como3: (n, u) => `Resuelve las ${n} escaleras del día lo más rápido posible y ayuda a tu ${u} a ganar.`, jugarHoy: 'Jugar reto de hoy', verOtraVez: '↻ Ver otra vez',
+    rkHoyTit: 'Clasificación de hoy', rkCompleta: 'Ver clasificación completa', rkVacio: u => `Todavía no ha jugado nadie hoy. ¡Juega y suma los primeros puntos para tu ${u}!`,
+    entrenoBtn: '🎯 Entrenamiento', entrenoTras: 'Disponible al terminar el reto de hoy', perfilBtn: '👤 Mi perfil', perfilTit: '👤 Mi perfil',
+    perfilSin: 'Todavía no tienes perfil. Juega el reto de hoy y, al terminar, podrás guardarlo con tu nombre.', perfilOtro: '¿Ya tienes perfil en otro móvil o tableta?',
+    deDondeTit: u => `¿De qué ${u} eres?`, deDondeTxt: u => `Así tus puntos cuentan para tu ${u}.`, reglasMas: 'Más detalles: puntos y penalizaciones',
     deSuGrupo: g => 'de su ' + g, dePais: p => 'de ' + p, tu: 'tú', jugadoresTxt: 'Clasificación individual de hoy por la suma de los tiempos de las escaleras. Cuenta la primera partida del día de cada cuenta.',
     internacional: 'Próximamente: competiciones entre países, con un reto común para todos.',
     terminaPrimero: 'Termina la escalera para ver la clasificación', volverBtn: 'Volver',
@@ -419,6 +443,12 @@ const T = {
     emailErr: 'Enter a valid email.', emailUsado: 'That email is already on another profile.', riesgo: '⚠️ If you don’t add an email and lose all your devices, you could lose your profile.',
     otraOpcion: 'Another option: a code to write down', trasEmail: 'You signed in with your email. Save your profile on this device so you can get in without email next time?',
     rivalTag: '🤖 Virtual rival', rivalesTxt: u => `🤖 Virtual rivals are game characters who keep you company while more players join your ${u}. They step aside as the community grows and never add points for any ${u}.`,
+    comoTit: 'How to play', como1: 'Turn one word into another by changing just one letter at a time.', como2: 'Every new word must be a real word.', ejemploLbl: 'Example:',
+    como3: (n, u) => `Solve today’s ${n} ladders as fast as you can and help your ${u} win.`, jugarHoy: 'Play today’s challenge', verOtraVez: '↻ Watch again',
+    rkHoyTit: 'Today’s ranking', rkCompleta: 'See full ranking', rkVacio: u => `Nobody has played yet today. Play and score the first points for your ${u}!`,
+    entrenoBtn: '🎯 Practice', entrenoTras: 'Available after today’s challenge', perfilBtn: '👤 My profile', perfilTit: '👤 My profile',
+    perfilSin: 'You don’t have a profile yet. Play today’s challenge and, when you finish, you can save it with your name.', perfilOtro: 'Already have a profile on another phone or tablet?',
+    deDondeTit: u => `Which ${u} are you in?`, deDondeTxt: u => `So your points count for your ${u}.`, reglasMas: 'More details: points and penalties',
     deSuGrupo: g => 'in its ' + g, dePais: p => 'in ' + p, tu: 'you', jugadoresTxt: 'Today’s individual rankings by the sum of your ladder times. Each account’s first game of the day counts.',
     internacional: 'Coming soon: competitions between countries, with one shared puzzle for everyone.',
     terminaPrimero: 'Finish the ladder to see the rankings', volverBtn: 'Back',
@@ -519,6 +549,12 @@ const T = {
     emailErr: 'Saisissez un e-mail valide.', emailUsado: 'Cet e-mail est déjà utilisé par un autre profil.', riesgo: '⚠️ Si vous n’ajoutez pas d’e-mail et perdez tous vos appareils, vous pourriez perdre votre profil.',
     otraOpcion: 'Autre option : un code à noter', trasEmail: 'Vous êtes entré avec votre e-mail. Enregistrer votre profil sur cet appareil pour entrer sans e-mail la prochaine fois ?',
     rivalTag: '🤖 Rival virtuel', rivalesTxt: u => `🤖 Les rivaux virtuels sont des personnages du jeu qui vous tiennent compagnie en attendant plus de joueurs dans votre ${u}. Ils se retirent quand la communauté grandit et ne rapportent de points à aucune ${u}.`,
+    comoTit: 'Comment jouer ?', como1: 'Transformez un mot en un autre en changeant une seule lettre à la fois.', como2: 'Chaque nouveau mot doit exister.', ejemploLbl: 'Exemple :',
+    como3: (n, u) => `Résolvez les ${n} échelles du jour le plus vite possible et aidez votre ${u} à gagner.`, jugarHoy: 'Jouer le défi du jour', verOtraVez: '↻ Revoir',
+    rkHoyTit: 'Classement du jour', rkCompleta: 'Voir le classement complet', rkVacio: u => `Personne n’a encore joué aujourd’hui. Jouez et marquez les premiers points pour votre ${u} !`,
+    entrenoBtn: '🎯 Entraînement', entrenoTras: 'Disponible après le défi du jour', perfilBtn: '👤 Mon profil', perfilTit: '👤 Mon profil',
+    perfilSin: 'Vous n’avez pas encore de profil. Jouez le défi du jour et, à la fin, vous pourrez l’enregistrer avec votre nom.', perfilOtro: 'Vous avez déjà un profil sur un autre téléphone ou une tablette ?',
+    deDondeTit: u => `Dans quelle ${u} êtes-vous ?`, deDondeTxt: u => `Pour que vos points comptent pour votre ${u}.`, reglasMas: 'Plus de détails : points et pénalités',
     deSuGrupo: g => 'dans son ' + g, dePais: p => 'en ' + p, tu: 'vous', jugadoresTxt: 'Classement individuel du jour par la somme des temps des échelles. Seule la première partie du jour de chaque compte compte.',
     internacional: 'Bientôt : des compétitions entre pays, avec un défi commun pour tous.',
     terminaPrimero: 'Terminez l’échelle pour voir le classement', volverBtn: 'Retour',
@@ -619,6 +655,12 @@ const T = {
     emailErr: 'Scrivi un’email valida.', emailUsado: 'Questa email è già in un altro profilo.', riesgo: '⚠️ Se non aggiungi un’email e perdi tutti i dispositivi, potresti perdere il profilo.',
     otraOpcion: 'Un’altra opzione: un codice da annotare', trasEmail: 'Sei entrato con la tua email. Vuoi salvare il profilo su questo dispositivo per entrare senza email la prossima volta?',
     rivalTag: '🤖 Rivale virtuale', rivalesTxt: u => `🤖 I rivali virtuali sono personaggi del gioco che ti fanno compagnia mentre arrivano più giocatori nella tua ${u}. Si ritireranno quando ci sarà una comunità e non danno punti a nessuna ${u}.`,
+    comoTit: 'Come si gioca?', como1: 'Trasforma una parola in un’altra cambiando una sola lettera alla volta.', como2: 'Ogni nuova parola deve esistere.', ejemploLbl: 'Esempio:',
+    como3: (n, u) => `Risolvi le ${n} scale del giorno il più in fretta possibile e aiuta la tua ${u} a vincere.`, jugarHoy: 'Gioca la sfida di oggi', verOtraVez: '↻ Rivedi',
+    rkHoyTit: 'Classifica di oggi', rkCompleta: 'Vedi la classifica completa', rkVacio: u => `Oggi non ha ancora giocato nessuno. Gioca e porta i primi punti alla tua ${u}!`,
+    entrenoBtn: '🎯 Allenamento', entrenoTras: 'Disponibile dopo la sfida di oggi', perfilBtn: '👤 Il mio profilo', perfilTit: '👤 Il mio profilo',
+    perfilSin: 'Non hai ancora un profilo. Gioca la sfida di oggi e, alla fine, potrai salvarlo con il tuo nome.', perfilOtro: 'Hai già un profilo su un altro telefono o tablet?',
+    deDondeTit: u => `In quale ${u} sei?`, deDondeTxt: u => `Così i tuoi punti contano per la tua ${u}.`, reglasMas: 'Più dettagli: punti e penalità',
     deSuGrupo: g => 'nella sua ' + g, dePais: p => 'in ' + p, tu: 'tu', jugadoresTxt: 'Classifica individuale di oggi per la somma dei tempi delle scale. Conta la prima partita del giorno di ogni account.',
     internacional: 'Presto: sfide tra paesi, con un’unica sfida uguale per tutti.',
     terminaPrimero: 'Finisci la scala per vedere la classifica', volverBtn: 'Indietro',
@@ -719,6 +761,12 @@ const T = {
     emailErr: 'Escreve um email válido.', emailUsado: 'Esse email já está noutro perfil.', riesgo: '⚠️ Se não juntares um email e perderes todos os dispositivos, podes perder o teu perfil.',
     otraOpcion: 'Outra opção: um código para apontar', trasEmail: 'Entraste com o teu email. Guardas o perfil neste dispositivo para entrares sem email da próxima vez?',
     rivalTag: '🤖 Rival virtual', rivalesTxt: u => `🤖 Os rivais virtuais são personagens do jogo que te fazem companhia enquanto chegam mais jogadores ao teu ${u}. Vão-se retirando quando houver comunidade e não dão pontos a nenhum ${u}.`,
+    comoTit: 'Como se joga?', como1: 'Transforma uma palavra noutra mudando só uma letra de cada vez.', como2: 'Cada nova palavra tem de existir.', ejemploLbl: 'Exemplo:',
+    como3: (n, u) => `Resolve as ${n} escadas do dia o mais depressa possível e ajuda o teu ${u} a ganhar.`, jugarHoy: 'Jogar o desafio de hoje', verOtraVez: '↻ Ver outra vez',
+    rkHoyTit: 'Classificação de hoje', rkCompleta: 'Ver a classificação completa', rkVacio: u => `Ainda ninguém jogou hoje. Joga e soma os primeiros pontos para o teu ${u}!`,
+    entrenoBtn: '🎯 Treino', entrenoTras: 'Disponível depois do desafio de hoje', perfilBtn: '👤 O meu perfil', perfilTit: '👤 O meu perfil',
+    perfilSin: 'Ainda não tens perfil. Joga o desafio de hoje e, no fim, podes guardá-lo com o teu nome.', perfilOtro: 'Já tens perfil noutro telemóvel ou tablet?',
+    deDondeTit: u => `De que ${u} és?`, deDondeTxt: u => `Assim os teus pontos contam para o teu ${u}.`, reglasMas: 'Mais detalhes: pontos e penalizações',
     deSuGrupo: g => 'na sua ' + g, dePais: p => 'em ' + p, tu: 'tu', jugadoresTxt: 'Classificação individual de hoje pela soma dos tempos das escadas. Conta o primeiro jogo do dia de cada conta.',
     internacional: 'Em breve: competições entre países, com um desafio igual para todos.',
     terminaPrimero: 'Termina a escada para ver a classificação', volverBtn: 'Voltar',
@@ -831,7 +879,8 @@ const DIA = { retos: CFG.escaleras.map(tipo => ({ tipo, minimo: tipoNK(tipo)[1] 
 document.title = t.marca;
 $('mk').textContent = bandera(P) + ' ' + P;
 $('mk').setAttribute('aria-label', t.mercado + ': ' + nombrePais(P) + ', ' + IDI.nombre);
-$('proto').innerHTML = esc(sb ? t.protoOnline : t.proto) + ' · <a href="admin.html" style="color:inherit">' + esc(t.panel) + '</a>';
+// Solo sin servidor (datos de ejemplo) se avisa abajo. El panel de administración no se enlaza desde el juego: está en /admin.
+$('proto').textContent = sb ? '' : t.proto;
 // Pie legal: privacidad, condiciones y «Borrar mis datos» (RGPD: supresión). Borra la cuenta en el servidor
 // (perfil, partidas, entrenos y eventos, en cascada) y todo lo que el juego guarda en este navegador.
 $('pie').innerHTML = `<a href="${t.urlPriv}">${esc(t.privacidad)}</a> · <a href="${t.urlCond}">${esc(t.condiciones)}</a> · <button id="borrarDatos">${esc(t.borrarDatos)}</button>`;
@@ -986,7 +1035,113 @@ function render(){
   return modo === 'diario' ? pFin() : modo === 'repetir' ? pFinRep() : pFinEnt();
 }
 
+// Pantalla inicial nueva (en prueba en /prueba o con ?nuevo): instrucciones cortas con una escalera de ejemplo
+// animada, botón grande, clasificación de territorios de hoy (datos reales, sin rivales virtuales) y accesos al
+// entrenamiento y al perfil. En ordenador, dos columnas.
+const INICIO_NUEVO = /^\/prueba(\.html)?\/?$/.test(location.pathname) || URLP.has('nuevo');
+function escaleraEjemplo(){
+  const w = t.ejemplo.map(x => x.toLocaleUpperCase(L)), n = w[0].length;
+  return `<div class="ladder exl" style="--n:${n}" role="img" aria-label="${esc(w.join(', '))}">${w.map((x, i) => `<div class="row ${i === 0 ? 'start' : i === w.length - 1 ? 'goal' : 'step'}" style="animation-delay:${(i * 0.8).toFixed(1)}s">${[...x].map((c, k) => `<span class="t${i > 0 && c !== w[i - 1][k] ? ' m' : ''}">${esc(c)}</span>`).join('')}</div>`).join('')}</div>`;
+}
+function empezarDia(boton){
+  const otro = oficialEnOtro(), deOtro = cuenta && !cuentaAqui();
+  if (!cuentaAqui() && !miTerr()) return;
+  st.oficial = !deOtro && !otro; st.idioma = L;
+  if (st.oficial) store.set('triwod-oficial', { pais: P, fecha: hoy, t: Date.now() });
+  registrar('dia_inicio', { escaleras: RS().map(r => r.tipo), oficial: st.oficial }); jugarEscalera(boton);
+}
+function pInicio(){
+  const otro = oficialEnOtro(), deOtro = cuenta && !cuentaAqui();
+  const entOk = EC.activo && !EC.requiere_diario;
+  $('main').innerHTML = `<div class="home">
+    <section class="card hcomo">
+      <h2>${esc(t.comoTit)}</h2>
+      <p class="big"><b>${esc(t.como1)}</b></p>
+      <p class="big">${esc(t.como2)}</p>
+      <div class="exw"><span class="hint" style="margin:0">${esc(t.ejemploLbl)}</span><button class="link" id="exOtra">${esc(t.verOtraVez)}</button></div>
+      <div id="exl">${escaleraEjemplo()}</div>
+      <p class="big">${esc(t.como3(RS().length, UNI[0]))}</p>
+      ${deOtro ? `<div class="ok-box">${t.cuentaOtroPais(esc(nombrePais(cuenta.pais)))}</div>` : otro ? `<div class="ok-box">${t.yaOficial(esc(nombrePais(otro)))}</div>` : ''}
+      ${cuentaAqui() ? `<div class="ok-box">${t.juegasComo(esc(cuenta.usuario), esc(nombreTerr(cuenta.territorio)))}</div>` : ''}
+      <button class="btn xl" id="go">▶ ${esc(t.jugarHoy)}</button>
+      <details class="mas"><summary>${esc(t.reglasMas)}</summary><ul class="rules">
+        <li><span class="dot">1</span><div>${esc(t.regla1)}</div></li>
+        <li><span class="dot">2</span><div>${t.regla2(PEN_PASO, PEN_PISTA)}</div></li>
+        <li><span class="dot">3</span><div>${t.regla3}</div></li>
+        <li><span class="dot">4</span><div>${t.regla4(CFG.ranking.puntos_completar, RS().length * Math.max(...CFG.ranking.puntos_tramos.map(x => x.puntos), CFG.ranking.puntos_resto))}</div></li>
+      </ul></details>
+    </section>
+    <section class="card hrk" id="rkMini">
+      <h2>🏆 ${esc(t.rkHoyTit)}${sb ? '' : ` <span class="tag">${esc(t.ejemplo_)}</span>`}</h2>
+      <div id="rkMiniT"><p class="hint">${esc(t.cargandoRk)}</p></div>
+      <button class="btn sec" id="rkFull">${esc(t.rkCompleta)}</button>
+    </section>
+    <div class="hacc">
+      ${EC.activo ? `<div><button class="btn sec" id="hEnt" ${entOk ? '' : 'disabled'}>${esc(t.entrenoBtn)}</button>${entOk ? '' : `<small>${esc(t.entrenoTras)}</small>`}</div>` : ''}
+      <div><button class="btn sec" id="hPerfil">${esc(t.perfilBtn)}</button></div>
+    </div>
+  </div>`;
+  $('exOtra').onclick = () => { $('exl').innerHTML = escaleraEjemplo(); };
+  $('go').onclick = () => cuentaAqui() || miTerr() ? empezarDia($('go')) : pDeDonde();
+  $('rkFull').onclick = () => { pRanking(); scrollTo(0, 0); };
+  if ($('hEnt')) $('hEnt').onclick = () => { clearInterval(tick); $('main').innerHTML = tarjetaEntreno() + `<button class="btn sec" id="eVolver">${esc(t.volverBtn)}</button>`; enlazarEntreno(); $('eVolver').onclick = () => render(); scrollTo(0, 0); };
+  $('hPerfil').onclick = () => { pPerfil(); scrollTo(0, 0); };
+  pintarMini();
+  tick = setInterval(() => refrescarRanking(), 1000);
+  refrescarRanking();
+}
+// Primera vez: antes de empezar se pregunta el territorio (código postal o lista), solo eso en la pantalla.
+function pDeDonde(){
+  clearInterval(tick);
+  $('main').innerHTML = `<div class="card">
+    <h2>${esc(t.deDondeTit(UNI[0]))}</h2>
+    <p class="big">${esc(t.deDondeTxt(UNI[0]))}</p>
+    ${campoTerr('cp', POR_PREFIJO ? perfil.cp : perfil.territorio)}
+    <button class="btn xl" id="go" ${miTerr() ? '' : 'disabled'}>▶ ${esc(t.empezar)}</button>
+    <p class="hint">${esc(t.sinCuenta(UNI[0]))}</p>
+    <button class="link" id="ddVolver">${esc(t.volverBtn)}</button>
+  </div>`;
+  $('cp').addEventListener(POR_PREFIJO ? 'input' : 'change', e => {
+    if (POR_PREFIJO) { const v = limpiarCp(e.target.value); e.target.value = v; perfil.cp = v; $('cpinfo').textContent = cpTexto(v); $('cpinfo').classList.toggle('bad', v.length >= (PAIS.cp.ejemplo || '').length && !cpValido(v)); }
+    else perfil.territorio = e.target.value;
+    store.set('triwod-perfil-' + P, perfil); $('go').disabled = !miTerr();
+  });
+  $('go').onclick = () => empezarDia($('go'));
+  $('ddVolver').onclick = () => { render(); scrollTo(0, 0); };
+  $('cp').focus();
+}
+// Mi perfil: con cuenta, quién eres y «Protege tu perfil»; sin cuenta, cómo crearlo y «Acceder a mi cuenta».
+function pPerfil(){
+  clearInterval(tick);
+  const con = cuentaAqui() || (cuenta && !cuentaAqui());
+  $('main').innerHTML = `<div class="card">
+    <h2>${esc(t.perfilTit)}</h2>
+    ${con ? `<div class="ok-box">${cuentaAqui() ? t.juegasComo(esc(cuenta.usuario), esc(nombreTerr(cuenta.territorio))) : t.cuentaOtroPais(esc(nombrePais(cuenta.pais)))}</div>
+      ${sb ? `<button class="btn" id="perProt">${esc(t.protegeBtn)}</button>` : ''}`
+      : `<p class="big">${esc(t.perfilSin)}</p>${sb ? `<h3>${esc(t.perfilOtro)}</h3><div id="entrarBox"></div>` : ''}`}
+  </div><button class="btn sec" id="perVolver">${esc(t.volverBtn)}</button>`;
+  if ($('perProt')) $('perProt').onclick = () => { pProteger(); scrollTo(0, 0); };
+  if ($('entrarBox')) formEntrar($('entrarBox'));
+  $('perVolver').onclick = () => { render(); scrollTo(0, 0); };
+}
+function pintarMini(){
+  const el = $('rkMiniT'); if (!el) return;
+  const d = rk.datos || (sb ? null : datosEjemplo());
+  if (!d) { el.innerHTML = `<p class="hint">${esc(t.cargandoRk)}</p>`; return; }
+  const mia = miTerr(), filas = d.territorios.filter(f => f.jugadores > 0);
+  if (!filas.length) { el.innerHTML = `<p class="big">${esc(t.rkVacio(UNI[0]))}</p>`; return; }
+  const medalla = ['🥇', '🥈', '🥉'];
+  const visibles = filas.filter((f, i) => i < 10 || f.territorio === mia);
+  let ultimo = -1;
+  el.innerHTML = `<table class="mini"><tr><th>#</th><th>${esc(UNI[0][0].toUpperCase() + UNI[0].slice(1))}</th><th>${esc(t.tJug)}</th><th>${esc(t.tPts)}</th></tr>${visibles.map(f => {
+      const i = filas.indexOf(f), salto = i > ultimo + 1 ? '<tr><td colspan="4">…</td></tr>' : ''; ultimo = i;
+      return salto + `<tr class="${i < 3 ? 'p' + (i + 1) : ''}${i >= 5 ? ' m5' : ''}${f.territorio === mia ? ' me' : ''}"><td>${i < 3 ? medalla[i] : i + 1}</td><td>${esc(f.nombre)}</td><td>${f.jugadores}</td><td><b>${f.puntos.toLocaleString(L)}</b></td></tr>`;
+    }).join('')}</table>
+    <div class="vivo"><span><span class="dot-vivo"></span>${t.actualizada(new Date(d.calculada).toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit' }))}</span><span>${esc(t.seActualiza)} <b id="rkProx">–</b></span></div>`;
+}
+
 function pIntro(){
+  if (INICIO_NUEVO) return pInicio();
   const otro = oficialEnOtro(), deOtro = cuenta && !cuentaAqui();
   $('main').innerHTML = `<div class="card">
     <p class="eslogan">${esc(t.eslogan)}</p>
@@ -1430,7 +1585,7 @@ function deServidor(clave, fn, args){
   return null;
 }
 function refrescarRanking(forzar){
-  if (!$('rkCard')) return;
+  if (!$('rkCard') && !$('rkMini')) return;
   const ahora = Date.now();
   if (sb) {
     if (!rk.cargando && (forzar || !rk.datos || ahora >= rk.proxima)) {
@@ -1442,11 +1597,11 @@ function refrescarRanking(forzar){
         rk.calculada = rk.datos.calculada; rk.proxima = Math.max(Date.parse(r.data.proxima), Date.now() + 30e3);
         for (const k in cacheSrv) delete cacheSrv[k];
         if ($('share')) $('share').textContent = textoCompartir();
-        pintarRanking();
+        pintarRanking(); pintarMini();
       });
     }
   }
-  else if (forzar || !rk.datos || ahora >= rk.calculada + REFRESCO_MS) { rk.datos = datosEjemplo(); rk.calculada = rk.datos.calculada; pintarRanking(); }
+  else if (forzar || !rk.datos || ahora >= rk.calculada + REFRESCO_MS) { rk.datos = datosEjemplo(); rk.calculada = rk.datos.calculada; pintarRanking(); pintarMini(); }
   const el = $('rkProx'); if (el) { const s = Math.max(0, Math.ceil(((sb ? rk.proxima : rk.calculada + REFRESCO_MS) - ahora) / 1000)); el.textContent = Math.floor(s / 60) + ':' + pad(s % 60); }
 }
 function tarjetaRanking(){

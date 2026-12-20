@@ -79,3 +79,7 @@ Proyecto `laescaleradeldia` (se creó con el nombre anterior; el nombre del proy
 - Authentication → URL Configuration: poner la dirección de la web en Site URL y en Redirect URLs (la de la vista previa de Vercel mientras se prueba).
 - El correo de Supabase por defecto solo envía a los miembros del equipo del proyecto y con límite por hora: para que otras personas confirmen su cuenta hace falta un SMTP propio.
 - Añadir tu usuario a la tabla `admins` para poder usar el panel.
+
+## Direcciones
+- `/`: el juego. `/prueba`: el mismo juego con la pantalla inicial nueva (E27), mientras se valida. Para pasarla a todos: en `plantilla.html`, `INICIO_NUEVO` a `true`.
+- `/admin`: panel de administración (email y contraseña; solo usuarios de la tabla `admins`). No se enlaza desde el juego.
