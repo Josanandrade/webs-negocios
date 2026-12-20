@@ -1035,10 +1035,8 @@ function render(){
   return modo === 'diario' ? pFin() : modo === 'repetir' ? pFinRep() : pFinEnt();
 }
 
-// Pantalla inicial nueva (en prueba en /prueba o con ?nuevo): instrucciones cortas con una escalera de ejemplo
-// animada, botón grande, clasificación de territorios de hoy (datos reales, sin rivales virtuales) y accesos al
-// entrenamiento y al perfil. En ordenador, dos columnas.
-const INICIO_NUEVO = /^\/prueba(\.html)?\/?$/.test(location.pathname) || URLP.has('nuevo');
+// Pantalla inicial (E27): instrucciones cortas con una escalera de ejemplo animada, botón grande, clasificación de
+// territorios de hoy (datos reales, sin rivales virtuales) y accesos al entrenamiento y al perfil. En ordenador, dos columnas.
 function escaleraEjemplo(){
   const w = t.ejemplo.map(x => x.toLocaleUpperCase(L)), n = w[0].length;
   return `<div class="ladder exl" style="--n:${n}" role="img" aria-label="${esc(w.join(', '))}">${w.map((x, i) => `<div class="row ${i === 0 ? 'start' : i === w.length - 1 ? 'goal' : 'step'}" style="animation-delay:${(i * 0.8).toFixed(1)}s">${[...x].map((c, k) => `<span class="t${i > 0 && c !== w[i - 1][k] ? ' m' : ''}">${esc(c)}</span>`).join('')}</div>`).join('')}</div>`;
@@ -1140,41 +1138,7 @@ function pintarMini(){
     <div class="vivo"><span><span class="dot-vivo"></span>${t.actualizada(new Date(d.calculada).toLocaleTimeString(L, { hour: '2-digit', minute: '2-digit' }))}</span><span>${esc(t.seActualiza)} <b id="rkProx">–</b></span></div>`;
 }
 
-function pIntro(){
-  if (INICIO_NUEVO) return pInicio();
-  const otro = oficialEnOtro(), deOtro = cuenta && !cuentaAqui();
-  $('main').innerHTML = `<div class="card">
-    <p class="eslogan">${esc(t.eslogan)}</p>
-    <h1>${t.escaleras(RS().length)}</h1>
-    <p class="big">${t.lema}</p>
-    <ul class="rules">
-      <li><span class="dot">1</span><div>${esc(t.regla1)}<div class="ex">${t.ejemplo.map(w => `<span>${esc(w)}</span>`).join('<i>→</i>')}</div></div></li>
-      <li><span class="dot">2</span><div>${t.regla2(PEN_PASO, PEN_PISTA)}</div></li>
-      <li><span class="dot">3</span><div>${t.regla3}</div></li>
-      <li><span class="dot">4</span><div>${t.regla4(CFG.ranking.puntos_completar, RS().length * Math.max(...CFG.ranking.puntos_tramos.map(x => x.puntos), CFG.ranking.puntos_resto))}</div></li>
-    </ul>
-    ${deOtro ? `<div class="ok-box">${t.cuentaOtroPais(esc(nombrePais(cuenta.pais)))}</div>` : otro ? `<div class="ok-box">${t.yaOficial(esc(nombrePais(otro)))}</div>` : ''}
-    ${cuentaAqui() ? `<div class="ok-box">${t.juegasComo(esc(cuenta.usuario), esc(nombreTerr(cuenta.territorio)))}</div>` : campoTerr('cp', POR_PREFIJO ? perfil.cp : perfil.territorio)}
-    <button class="btn" id="go" ${cuentaAqui() || miTerr() ? '' : 'disabled'}>${esc(t.empezar)}</button>
-    ${cuenta ? '' : `<p class="hint">${esc(t.sinCuenta(UNI[0]))}</p>${sb ? `<div id="entrarBox"><button class="link" id="entrar">${esc(t.yaTengo)}</button></div>` : ''}`}
-  </div>`;
-  if ($('entrar')) $('entrar').onclick = () => formEntrar($('entrarBox'));
-  if (!cuentaAqui()) {
-    const campo = $('cp');
-    campo.addEventListener(POR_PREFIJO ? 'input' : 'change', e => {
-      if (POR_PREFIJO) { const v = limpiarCp(e.target.value); e.target.value = v; perfil.cp = v; $('cpinfo').textContent = cpTexto(v); $('cpinfo').classList.toggle('bad', v.length >= (PAIS.cp.ejemplo || '').length && !cpValido(v)); }
-      else perfil.territorio = e.target.value;
-      store.set('triwod-perfil-' + P, perfil); $('go').disabled = !miTerr();
-    });
-  }
-  if (!EC.requiere_diario) { $('main').insertAdjacentHTML('beforeend', tarjetaEntreno()); enlazarEntreno(); }
-  $('go').addEventListener('click', () => {
-    if (!cuentaAqui() && !miTerr()) return;
-    st.oficial = !deOtro && !otro; st.idioma = L;
-    if (st.oficial) store.set('triwod-oficial', { pais: P, fecha: hoy, t: Date.now() });
-    registrar('dia_inicio', { escaleras: RS().map(r => r.tipo), oficial: st.oficial }); jugarEscalera($('go'));
-  });
-}
+function pIntro(){ return pInicio(); }
 
 function pJuego(){
   const r = reto(), e = E(), n = r.fin.length, idi = DATOS.idiomas[modo !== 'entreno' ? IDI_ST() : L];

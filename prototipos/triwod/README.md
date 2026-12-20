@@ -81,5 +81,5 @@ Proyecto `laescaleradeldia` (se creó con el nombre anterior; el nombre del proy
 - Añadir tu usuario a la tabla `admins` para poder usar el panel.
 
 ## Direcciones
-- `/`: el juego. `/prueba`: el mismo juego con la pantalla inicial nueva (E27), mientras se valida. Para pasarla a todos: en `plantilla.html`, `INICIO_NUEVO` a `true`.
+- `/`: el juego (`/prueba`, que se usó para validar la pantalla inicial nueva, redirige a `/`).
 - `/admin`: panel de administración (email y contraseña; solo usuarios de la tabla `admins`). No se enlaza desde el juego.
