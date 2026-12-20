@@ -106,6 +106,7 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 tr.me td{font-weight:800;color:var(--acc)}
 tr.rv td{color:var(--mute)}.tag.rvt{background:var(--mute);font-size:11px}.av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bg);font-size:15px;vertical-align:middle}
 .disp{list-style:none;padding:0;margin:8px 0}.disp li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:2px solid var(--bg)}.disp .link{margin:0}
+input.big-in{font:700 22px Nunito,sans-serif;letter-spacing:0;padding:12px 14px}
 .riesgo{border:3px solid var(--acc);border-radius:12px;padding:10px 12px;margin-top:12px;font-weight:700}
 .tag{display:inline-block;font-size:12px;font-weight:800;background:var(--acc);color:#fff;border-radius:99px;padding:1px 8px;vertical-align:middle}
 .stats{display:flex;gap:8px;margin:10px 0}
@@ -341,6 +342,10 @@ const T = {
     entrenoBtn: '🎯 Entrenamiento', entrenoTras: 'Disponible al terminar el reto de hoy', perfilBtn: '👤 Mi perfil', perfilTit: '👤 Mi perfil',
     perfilSin: 'Todavía no tienes perfil. Juega el reto de hoy y, al terminar, podrás guardarlo con tu nombre.', perfilOtro: '¿Ya tienes perfil en otro móvil o tableta?',
     deDondeTit: u => `¿De qué ${u} eres?`, deDondeTxt: u => `Así tus puntos cuentan para tu ${u}.`, reglasMas: 'Más detalles: puntos y penalizaciones',
+    regTit: x => `¿Quieres que tu tiempo cuente para ${x}?`, regNombre: 'Escribe tu nombre', regEj: 'Ej.: Carmen', apareceras: u => `Aparecerás como @${u}`,
+    regBtn: '✅ Guardar mi resultado', regAcepto: (c, p) => `Al guardar confirmas que tienes 14 años o más y aceptas las ${c} y la ${p}.`, errCorto: 'Escribe un nombre de al menos 3 letras.',
+    resGuardado: u => `✅ ¡Hecho, @${u}! Tu resultado ya cuenta.`, accederOff: 'Entrar con la huella o la cara todavía no está activado. Mientras tanto, entra con tu email o con tu código de recuperación.',
+    accederNo: 'En este móvil no hay ningún perfil guardado con la huella o la cara. Si no lo guardaste así, entra con tu email o con tu código de recuperación.', guardarOff: 'Guardar con la huella o la cara todavía no está activado. Tu resultado ya está guardado.', seguir: 'Seguir',
     deSuGrupo: g => 'de su ' + g, dePais: p => 'de ' + p, tu: 'tú', jugadoresTxt: 'Clasificación individual de hoy por la suma de los tiempos de las escaleras. Cuenta la primera partida del día de cada cuenta.',
     internacional: 'Próximamente: competiciones entre países, con un reto común para todos.',
     terminaPrimero: 'Termina la escalera para ver la clasificación', volverBtn: 'Volver',
@@ -449,6 +454,10 @@ const T = {
     entrenoBtn: '🎯 Practice', entrenoTras: 'Available after today’s challenge', perfilBtn: '👤 My profile', perfilTit: '👤 My profile',
     perfilSin: 'You don’t have a profile yet. Play today’s challenge and, when you finish, you can save it with your name.', perfilOtro: 'Already have a profile on another phone or tablet?',
     deDondeTit: u => `Which ${u} are you in?`, deDondeTxt: u => `So your points count for your ${u}.`, reglasMas: 'More details: points and penalties',
+    regTit: x => `Want your time to count for ${x}?`, regNombre: 'Type your name', regEj: 'e.g. Mary', apareceras: u => `You’ll appear as @${u}`,
+    regBtn: '✅ Save my result', regAcepto: (c, p) => `By saving you confirm you are 14 or older and accept the ${c} and the ${p}.`, errCorto: 'Type a name with at least 3 letters.',
+    resGuardado: u => `✅ Done, @${u}! Your result now counts.`, accederOff: 'Signing in with your fingerprint or face isn’t switched on yet. Meanwhile, use your email or your recovery code.',
+    accederNo: 'There’s no profile saved with your fingerprint or face on this phone. If you didn’t save it that way, use your email or your recovery code.', guardarOff: 'Saving with your fingerprint or face isn’t switched on yet. Your result is already saved.', seguir: 'Continue',
     deSuGrupo: g => 'in its ' + g, dePais: p => 'in ' + p, tu: 'you', jugadoresTxt: 'Today’s individual rankings by the sum of your ladder times. Each account’s first game of the day counts.',
     internacional: 'Coming soon: competitions between countries, with one shared puzzle for everyone.',
     terminaPrimero: 'Finish the ladder to see the rankings', volverBtn: 'Back',
@@ -555,6 +564,10 @@ const T = {
     entrenoBtn: '🎯 Entraînement', entrenoTras: 'Disponible après le défi du jour', perfilBtn: '👤 Mon profil', perfilTit: '👤 Mon profil',
     perfilSin: 'Vous n’avez pas encore de profil. Jouez le défi du jour et, à la fin, vous pourrez l’enregistrer avec votre nom.', perfilOtro: 'Vous avez déjà un profil sur un autre téléphone ou une tablette ?',
     deDondeTit: u => `Dans quelle ${u} êtes-vous ?`, deDondeTxt: u => `Pour que vos points comptent pour votre ${u}.`, reglasMas: 'Plus de détails : points et pénalités',
+    regTit: x => `Voulez-vous que votre temps compte pour ${x} ?`, regNombre: 'Écrivez votre nom', regEj: 'Ex. : Marie', apareceras: u => `Vous apparaîtrez comme @${u}`,
+    regBtn: '✅ Enregistrer mon résultat', regAcepto: (c, p) => `En enregistrant, vous confirmez avoir 15 ans ou plus et accepter les ${c} et la ${p}.`, errCorto: 'Écrivez un nom d’au moins 3 lettres.',
+    resGuardado: u => `✅ C’est fait, @${u} ! Votre résultat compte.`, accederOff: 'La connexion avec l’empreinte ou le visage n’est pas encore activée. En attendant, utilisez votre e-mail ou votre code de récupération.',
+    accederNo: 'Aucun profil n’est enregistré avec l’empreinte ou le visage sur ce téléphone. Sinon, utilisez votre e-mail ou votre code de récupération.', guardarOff: 'L’enregistrement avec l’empreinte ou le visage n’est pas encore activé. Votre résultat est déjà enregistré.', seguir: 'Continuer',
     deSuGrupo: g => 'dans son ' + g, dePais: p => 'en ' + p, tu: 'vous', jugadoresTxt: 'Classement individuel du jour par la somme des temps des échelles. Seule la première partie du jour de chaque compte compte.',
     internacional: 'Bientôt : des compétitions entre pays, avec un défi commun pour tous.',
     terminaPrimero: 'Terminez l’échelle pour voir le classement', volverBtn: 'Retour',
@@ -661,6 +674,10 @@ const T = {
     entrenoBtn: '🎯 Allenamento', entrenoTras: 'Disponibile dopo la sfida di oggi', perfilBtn: '👤 Il mio profilo', perfilTit: '👤 Il mio profilo',
     perfilSin: 'Non hai ancora un profilo. Gioca la sfida di oggi e, alla fine, potrai salvarlo con il tuo nome.', perfilOtro: 'Hai già un profilo su un altro telefono o tablet?',
     deDondeTit: u => `In quale ${u} sei?`, deDondeTxt: u => `Così i tuoi punti contano per la tua ${u}.`, reglasMas: 'Più dettagli: punti e penalità',
+    regTit: x => `Vuoi che il tuo tempo conti per ${x}?`, regNombre: 'Scrivi il tuo nome', regEj: 'Es.: Giulia', apareceras: u => `Comparirai come @${u}`,
+    regBtn: '✅ Salva il mio risultato', regAcepto: (c, p) => `Salvando confermi di avere almeno 14 anni e accetti i ${c} e l’${p}.`, errCorto: 'Scrivi un nome di almeno 3 lettere.',
+    resGuardado: u => `✅ Fatto, @${u}! Il tuo risultato conta.`, accederOff: 'L’accesso con impronta o volto non è ancora attivo. Nel frattempo usa la tua email o il codice di recupero.',
+    accederNo: 'Su questo telefono non c’è nessun profilo salvato con impronta o volto. Altrimenti usa la tua email o il codice di recupero.', guardarOff: 'Il salvataggio con impronta o volto non è ancora attivo. Il tuo risultato è già salvato.', seguir: 'Continua',
     deSuGrupo: g => 'nella sua ' + g, dePais: p => 'in ' + p, tu: 'tu', jugadoresTxt: 'Classifica individuale di oggi per la somma dei tempi delle scale. Conta la prima partita del giorno di ogni account.',
     internacional: 'Presto: sfide tra paesi, con un’unica sfida uguale per tutti.',
     terminaPrimero: 'Finisci la scala per vedere la classifica', volverBtn: 'Indietro',
@@ -767,6 +784,10 @@ const T = {
     entrenoBtn: '🎯 Treino', entrenoTras: 'Disponível depois do desafio de hoje', perfilBtn: '👤 O meu perfil', perfilTit: '👤 O meu perfil',
     perfilSin: 'Ainda não tens perfil. Joga o desafio de hoje e, no fim, podes guardá-lo com o teu nome.', perfilOtro: 'Já tens perfil noutro telemóvel ou tablet?',
     deDondeTit: u => `De que ${u} és?`, deDondeTxt: u => `Assim os teus pontos contam para o teu ${u}.`, reglasMas: 'Mais detalhes: pontos e penalizações',
+    regTit: x => `Queres que o teu tempo conte para ${x}?`, regNombre: 'Escreve o teu nome', regEj: 'Ex.: Maria', apareceras: u => `Vais aparecer como @${u}`,
+    regBtn: '✅ Guardar o meu resultado', regAcepto: (c, p) => `Ao guardar confirmas que tens 14 anos ou mais e aceitas os ${c} e a ${p}.`, errCorto: 'Escreve um nome com pelo menos 3 letras.',
+    resGuardado: u => `✅ Feito, @${u}! O teu resultado já conta.`, accederOff: 'Entrar com a impressão digital ou a cara ainda não está ativado. Entretanto, usa o teu email ou o código de recuperação.',
+    accederNo: 'Neste telemóvel não há nenhum perfil guardado com a impressão digital ou a cara. Se não o guardaste assim, usa o teu email ou o código de recuperação.', guardarOff: 'Guardar com a impressão digital ou a cara ainda não está ativado. O teu resultado já está guardado.', seguir: 'Continuar',
     deSuGrupo: g => 'na sua ' + g, dePais: p => 'em ' + p, tu: 'tu', jugadoresTxt: 'Classificação individual de hoje pela soma dos tempos das escadas. Conta o primeiro jogo do dia de cada conta.',
     internacional: 'Em breve: competições entre países, com um desafio igual para todos.',
     terminaPrimero: 'Termina a escada para ver a classificação', volverBtn: 'Voltar',
@@ -1252,9 +1273,7 @@ function textoCompartir(){
 function pFin(){
   // Lo primero: el tiempo en grande y, si aún no cuenta, la llamada a jugar por su territorio (lleva al registro).
   const ofi = st.oficial !== false, terr = nombreTerr(miTerr()) || t.tuTerr(UNI[0]);
-  const llamada = ofi && !cuentaAqui()
-    ? `<button class="btn terr" id="porTerr">${esc(t.jugarPor(terr))}</button><p class="hint" style="text-align:center">${esc(t.jugarPorTxt(terr))}</p>`
-    : tarjetaCuenta(true);
+  const llamada = tarjetaCuenta(true);
   $('main').innerHTML = `<div class="card">
     <h2 style="text-align:center">${esc(t.hechas)}</h2>
     <div class="total xl" id="total">${fmt(totalMostrado())}</div>
@@ -1275,7 +1294,6 @@ function pFin(){
   ${tarjetaEntreno()}
   <div class="card" style="margin-top:16px" id="rkCard">${tarjetaRanking()}</div>
   `;
-  if ($('porTerr')) $('porTerr').onclick = () => { pRegistro(); scrollTo(0, 0); };
   pintarPosicion();
   enlazarCuenta(); enlazarEntreno(); enlazarRanking(); enlazarCompartir(); enlazarOtro();
   const upd = () => { const s = segHastaReinicio(); const el = $('next'); if (el) el.textContent = Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60)); };
@@ -1684,20 +1702,29 @@ function tarjetaCuenta(dentro){
       ${tras ? `<div class="ok-box">${esc(t.trasEmail)}<button class="btn" id="gPk" style="margin-top:8px">${esc(t.guardarBtn)}</button><div class="hint" id="gInfo" role="status"></div></div>` : ''}
       ${sb ? `<button class="link" id="proteger">${esc(t.protegeBtn)}</button>` : ''}`);
   }
+  // Registro en un paso: solo el nombre (se adapta solo al formato del usuario) y, si no se sabe, el código postal.
   const terr = nombreTerr(miTerr());
-  return `<div class="card reg" style="margin-top:16px">
-    <h2>${esc(t.quieres(fmt(totalMostrado()), terr))}</h2>
-    <p class="hint" style="margin-top:0">${esc(t.regTxt)}</p>
-    <label for="ru">${esc(t.usuario)}</label>
-    <input id="ru" class="u" type="text" maxlength="20" autocomplete="username" placeholder="${esc(t.usuarioEj)}" autocapitalize="off" spellcheck="false">
-    ${campoTerr('rc', POR_PREFIJO ? perfil.cp : perfil.territorio)}
-    <label class="chk"><input type="checkbox" id="rok"><span>${t.edad(`<a href="${t.urlCond}" target="_blank" rel="noopener">${esc(t.condicionesLink)}</a>`, `<a href="${t.urlPriv}" target="_blank" rel="noopener">${esc(t.privacidadLink)}</a>`)}</span></label>
+  return `<div class="card reg" style="margin-top:${dentro ? '14px' : '16px'}">
+    <h2>${esc(t.regTit(terr || t.tuTerr(UNI[0])))}</h2>
+    <p class="hint" style="margin-top:0">${esc(t.jugarPorTxt(terr || UNI[0]))}</p>
+    <label for="ru">${esc(t.regNombre)}</label>
+    <input id="ru" class="u big-in" type="text" maxlength="30" autocomplete="nickname" placeholder="${esc(t.regEj)}" autocapitalize="words" spellcheck="false">
+    <div class="hint" id="ruInfo"></div>
+    ${miTerr() ? '' : campoTerr('rc', POR_PREFIJO ? perfil.cp : perfil.territorio)}
     <div class="hint bad" id="rerr" role="alert"></div>
-    <button class="btn" id="rgo">${esc(t.crear)}</button>
+    <button class="btn terr" id="rgo">${esc(t.regBtn)}</button>
+    <p class="hint" style="text-align:center">${t.regAcepto(`<a href="${t.urlCond}" target="_blank" rel="noopener">${esc(t.condicionesLink)}</a>`, `<a href="${t.urlPriv}" target="_blank" rel="noopener">${esc(t.privacidadLink)}</a>`)}</p>
     ${sb ? `<button class="link" id="rya">${esc(t.yaTengo)}</button>` : ''}
-    <button class="link" id="rno">${esc(t.ahoraNo)}</button>
   </div>`;
 }
+// Nombre escrito como sea («Carmen García») → usuario válido («Carmen_Garcia»).
+const aUsuario = x => {
+  const u = String(x || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\s.\-']+/g, '_').replace(/[^A-Za-z0-9_]/g, '').replace(/_+/g, '_').replace(/^_|_$/g, '');
+  if (u.length <= 20) return u;
+  const c = u.slice(0, 21), k = c.lastIndexOf('_');   // corta por una palabra entera si se puede
+  return k >= 3 ? c.slice(0, k) : u.slice(0, 20);
+};
 
 // ---------- Cuenta sin contraseña ----------
 // El perfil se guarda con una passkey (WebAuthn/FIDO2) de Supabase Auth: el móvil la protege con la huella, la cara
@@ -1707,6 +1734,7 @@ function tarjetaCuenta(dentro){
 // recuperación es opcional. Los códigos de recuperación antiguos siguen valiendo.
 const PASSKEY = !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
 const emailReal = e => e && !/@sin-email\.triwod\.com$/i.test(e) ? e : '';
+const desactivado = e => e?.code === 'passkey_disabled' || /passkeys? (are|is) disabled/i.test(e?.message || '');
 const cancelado = e => /abort|cancel|NotAllowed|timed? ?out/i.test((e?.name || '') + ' ' + (e?.code || '') + ' ' + (e?.message || ''));
 async function prepararTraspaso(){
   try { const tk = ok(await sb.rpc('preparar_traspaso')); if (tk) store.set('triwod-traspaso', { token: tk, t: Date.now() }); }
@@ -1734,7 +1762,7 @@ function enlazarGuardar(boton, info, alTerminar){
     catch (e) {
       boton.disabled = false; console.warn('passkey', e);
       if (cancelado(e)) return;
-      info.textContent = /credential_exists/.test(e?.code || e?.message || '') ? t.guardarYa : t.guardarErr;
+      info.textContent = desactivado(e) ? t.guardarOff : /credential_exists/.test(e?.code || e?.message || '') ? t.guardarYa : t.guardarErr;
       info.classList.add('bad');
     }
   };
@@ -1743,11 +1771,11 @@ function enlazarGuardar(boton, info, alTerminar){
 function pGuardar(){
   if (!sb) { pFin(); return; }
   $('main').innerHTML = `<div class="card">
-    <h2>${esc(t.guardadoTit(cuenta.usuario))}</h2>
+    <h2>${esc(t.resGuardado(cuenta.usuario))}</h2>
     ${PASSKEY ? `<p>${esc(t.guardarTxt)}</p><button class="btn" id="gPk">${esc(t.guardarBtn)}</button>` : `<p>${esc(t.sinPasskey2)}</p>`}
     <div class="hint" id="gInfo" role="status"></div>
     <button class="btn sec" id="gProt">${esc(t.protegeBtn)}</button>
-    <button class="link" id="gNo">${esc(t.ahoraNo)}</button>
+    <button class="link" id="gNo">${esc(t.seguir)}</button>
   </div>`;
   enlazarGuardar($('gPk'), $('gInfo'), () => { pFin(); scrollTo(0, 0); });
   $('gProt').onclick = () => { pProteger(); scrollTo(0, 0); };
@@ -1818,7 +1846,7 @@ function formEntrar(caja){
     const r = await sb.auth.signInWithPasskey();
     if (r.error) {
       b.disabled = false; try { localStorage.removeItem('triwod-traspaso'); } catch (e) {}
-      console.warn('acceso', r.error); if (!cancelado(r.error)) $('akErr').textContent = t.accederErr; return;
+      console.warn('acceso', r.error); $('akErr').textContent = desactivado(r.error) ? t.accederOff : t.accederNo; return;   // también al cancelar: el móvil dice lo mismo si no hay ninguno guardado
     }
     registrar('acceso', { metodo: 'passkey' }); location.href = location.pathname;
   };
@@ -1890,18 +1918,25 @@ function enlazarCuenta(){
   if ($('gPk') && $('gInfo')) enlazarGuardar($('gPk'), $('gInfo'));
   const ya = $('rya'); if (ya) ya.onclick = () => { const c = document.createElement('div'); ya.replaceWith(c); formEntrar(c); };
   if (!$('rgo')) return;
-  if (POR_PREFIJO) $('rc').addEventListener('input', e => { const v = limpiarCp(e.target.value); e.target.value = v; $('rcinfo').textContent = cpTexto(v); });
-  $('rno').addEventListener('click', () => { pFin(); scrollTo(0, 0); });
-  const crear = async usuario => {
-    const terr = leerTerr('rc'), err = $('rerr');
-    if (!usuarioValido(usuario)) return err.textContent = t.errUsuario;
+  if ($('rc') && POR_PREFIJO) $('rc').addEventListener('input', e => { const v = limpiarCp(e.target.value); e.target.value = v; $('rcinfo').textContent = cpTexto(v); });
+  $('ru').addEventListener('input', () => { const u = aUsuario($('ru').value); $('ruInfo').textContent = u.length >= 3 ? t.apareceras(u) : ''; });
+  const crear = async () => {
+    const err = $('rerr'), base = aUsuario($('ru').value), terr = $('rc') ? leerTerr('rc') : miTerr();
+    if (base.length < 3) return err.textContent = t.errCorto;
     if (!terr) return err.textContent = POR_PREFIJO ? t.errCp(nombrePais(P)) : t.errTerr(UNI[0]);
-    if (!$('rok').checked) return err.textContent = t.errEdad;
-    const cp = POR_PREFIJO ? $('rc').value : '';
+    const cp = POR_PREFIJO ? ($('rc') ? $('rc').value : perfil.cp) : '';
+    let usuario = base;
     if (sb) {   // el perfil se guarda sobre la sesión anónima del dispositivo: desde ese momento ya puntúa
       $('rgo').disabled = true; err.textContent = '';
-      try { ok(await sb.rpc('guardar_perfil', { p_usuario: usuario, p_pais: P, p_cp: cp, p_territorio: terr, p_idioma: L })); }
-      catch (e) { $('rgo').disabled = false; const m = e?.message || String(e); return err.textContent = /nombre de usuario/.test(m) ? t.errUsado : m; }
+      // Si el nombre ya existe, se le añade un número (Carmen_2, Carmen_37…) en lugar de pedir otro.
+      for (let k = 0; ; k++) {
+        try { ok(await sb.rpc('guardar_perfil', { p_usuario: usuario, p_pais: P, p_cp: cp, p_territorio: terr, p_idioma: L })); break; }
+        catch (e) {
+          const m = e?.message || String(e);
+          if (/nombre de usuario/.test(m) && k < 5) { const n = String(k < 2 ? k + 2 : 10 + Math.floor(Math.random() * 990)); usuario = base.slice(0, 19 - n.length) + '_' + n; continue; }
+          $('rgo').disabled = false; return err.textContent = /nombre de usuario/.test(m) ? t.errUsado : m;
+        }
+      }
     }
     cuenta = { usuario, pais: P, territorio: terr, cp, idioma: L, creada: hoy }; registrar('registro', {});
     if (POR_PREFIJO) perfil.cp = cp; else perfil.territorio = terr;
@@ -1910,7 +1945,8 @@ function enlazarCuenta(){
     pGuardar();
     scrollTo(0, 0);
   };
-  $('rgo').addEventListener('click', () => crear($('ru').value.trim()));
+  $('rgo').addEventListener('click', crear);
+  $('ru').addEventListener('keydown', e => { if (e.key === 'Enter') crear(); });
 }
 
 document.addEventListener('keydown', ev => {

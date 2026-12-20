@@ -24,6 +24,7 @@
 - S2: monorepo `adsense-sites` + CI + Cloudflare Pages.
 
 ## Triwod (juego, antes «La escalera del día»; `prototipos/triwod/`)
+- 2026-12-20: registro en un paso al terminar (E30). Comprobado en los registros de Supabase que «Acceder a mi cuenta» falla porque las passkeys siguen desactivadas en el panel de Supabase (`passkey_disabled`): **pendiente del usuario activarlas** (Authentication → Passkeys). Mientras, el juego lo explica y ofrece email o código.
 - 2026-12-20: corregido (E29) que el reto se pudiera volver a empezar con el juego abierto en dos pestañas o tras perder lo guardado en el navegador; ahora manda el servidor también para invitados.
 - 2026-12-20: la pantalla inicial nueva ya es la portada de todos (validada por el usuario, E28).
 - 2026-12-20: pantalla inicial nueva en prueba en www.triwod.com/prueba (E27), pendiente de validar por el usuario; la portada de siempre no cambia hasta entonces. Quitado el aviso «Beta» y el enlace al panel. Panel en www.triwod.com/admin con email y contraseña (el usuario crea la contraseña con el enlace «¿Primera vez…?»).
