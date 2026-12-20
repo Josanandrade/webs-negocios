@@ -3,7 +3,7 @@
   "estado": "activo",
   "idiomas": ["es"],
   "zona": "Europe/Madrid",
-  "reinicio": "00:00",
+  "reinicio": "09:00",
   "unidad": {"es": ["provincia", "provincias"], "en": ["province", "provinces"]},
   "grupo": {"es": ["comunidad autónoma", "comunidades autónomas", "Mi comunidad"], "en": ["region", "regions", "My region"]},
   "cp_excluir": "\\d{2}000",

@@ -802,7 +802,7 @@ function registrar(tipo, datos){
 }
 
 // ---------- Hora del mercado ----------
-// El reto cambia a la hora de reinicio del país, en su zona horaria (p. ej. 00:00 en Madrid; 00:00 en Nueva York
+// El reto cambia a la hora de reinicio del país, en su zona horaria (p. ej. 09:00 en Madrid; 00:00 en Nueva York
 // para todo EE. UU., así todo el país compite en la misma ventana).
 const ZONA = PAIS.zona, [RH, RM] = PAIS.reinicio.split(':').map(Number), REINICIO_S = RH * 3600 + RM * 60;
 function enZona(ms){
