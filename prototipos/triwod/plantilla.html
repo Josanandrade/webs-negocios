@@ -908,22 +908,32 @@ if (sb) {   // con servidor, la cuenta es la del perfil (y el email el de la ses
 else if (cuenta && !cuenta.pais) { cuenta.pais = 'ES'; cuenta.territorio = terrDeCp(cuenta.cp, DATOS.paises.ES) || ''; store.set('triwod-cuenta', cuenta); }
 const cuentaAqui = () => cuenta && cuenta.pais === P;
 let stDia = store.get(KEY, null) || { fase:'intro', i:0, idioma: L, retos: DIA.retos, esc: DIA.retos.map(()=>({pasos:[], ms:0, pistas:0, hecho:false})), desde:null, adFin:null };
-// Con cuenta: si el reto de hoy ya está terminado en el servidor (en otro dispositivo, o como cuenta antes de entrar en
-// ella aquí), se enseña ese resultado y no el de este dispositivo.
-if (sb && cuentaAqui()) {
+// El reto de hoy lo manda el servidor (con cuenta o como invitado): si allí hay más hecho que en este dispositivo
+// (lo jugó en otra pestaña, en otro dispositivo con su cuenta, o se perdió lo guardado aquí), se enseña lo del
+// servidor y no se deja empezar otra vez. Devuelve true si ha cambiado el estado del día.
+const progreso = x => !x ? -1 : x.fase === 'fin' ? 1000 : (x.esc || []).filter(e => e.hecho).length * 10 + (x.fase === 'juego' ? 1 : 0);
+async function sincronizarDia(){
+  if (!sb) return false;
   try {
     const n = DIA.retos.length;
     const filas = ok(await aTiempo(sb.from('partidas').select('idx,tipo,pasos,pistas,ms,penal_ms,sospecha').eq('pais', P).eq('fecha', hoy).order('idx')));
-    const igual = stDia.esc.length === n && stDia.esc.every((e, i) => e.srv && filas[i] && e.srv.ms === filas[i].ms);
-    if (filas.length === n && !igual) {
-      const retos = [];
-      for (const f of filas) { const x = ok(await aTiempo(sb.rpc('empezar', { p_pais: P, p_idioma: L, p_idx: f.idx })))?.[0]; retos.push({ tipo: f.tipo, inicio: x.inicio, fin: x.fin, minimo: x.minimo }); }
-      stDia = { fase: 'fin', i: n - 1, idioma: L, oficial: true, retos, desde: null, adFin: null,
-                esc: filas.map(f => ({ pasos: f.pasos || [], ms: f.ms, pistas: f.pistas, hecho: true, srv: { ms: f.ms, penal_ms: f.penal_ms, sospecha: f.sospecha } })) };
-      store.set(KEY, stDia);
+    const hechas = filas.filter(f => f.ms != null);
+    if (!hechas.length) return false;
+    const igual = stDia.oficial !== false && hechas.every(f => stDia.esc[f.idx]?.srv && stDia.esc[f.idx].srv.ms === f.ms);
+    if (igual || (hechas.length < n && hechas.length <= stDia.esc.filter(e => e.hecho).length)) return false;
+    const retos = DIA.retos.map(r => ({ ...r })), esc = DIA.retos.map(() => ({ pasos: [], ms: 0, pistas: 0, hecho: false }));
+    for (const f of hechas) {
+      const x = ok(await aTiempo(sb.rpc('empezar', { p_pais: P, p_idioma: L, p_idx: f.idx })))?.[0];
+      retos[f.idx] = { tipo: f.tipo, inicio: x.inicio, fin: x.fin, minimo: x.minimo };
+      esc[f.idx] = { pasos: f.pasos || [], ms: f.ms, pistas: f.pistas, hecho: true, srv: { ms: f.ms, penal_ms: f.penal_ms, sospecha: f.sospecha } };
     }
-  } catch (e) { console.warn('sincronizar día', e?.message || e); }
+    const fin = hechas.length === n;
+    stDia = { fase: fin ? 'fin' : 'juego', i: fin ? n - 1 : hechas.length, idioma: L, oficial: true, retos, desde: null, adFin: null, esc };
+    store.set(KEY, stDia);
+    return true;
+  } catch (e) { console.warn('sincronizar día', e?.message || e); return false; }
 }
+await sincronizarDia();
 let tecleo = '', msg = '', msgErr = false, tick = null;
 let st = stDia;
 const guardar = () => { if (modo === 'repetir') return; if (modo === 'diario') store.set(KEY, st); else { ent.partida = st; store.set('triwod-entreno-' + ED, ent); } };
@@ -1041,9 +1051,10 @@ function escaleraEjemplo(){
   const w = t.ejemplo.map(x => x.toLocaleUpperCase(L)), n = w[0].length;
   return `<div class="ladder exl" style="--n:${n}" role="img" aria-label="${esc(w.join(', '))}">${w.map((x, i) => `<div class="row ${i === 0 ? 'start' : i === w.length - 1 ? 'goal' : 'step'}" style="animation-delay:${(i * 0.8).toFixed(1)}s">${[...x].map((c, k) => `<span class="t${i > 0 && c !== w[i - 1][k] ? ' m' : ''}">${esc(c)}</span>`).join('')}</div>`).join('')}</div>`;
 }
-function empezarDia(boton){
+async function empezarDia(boton){
   const otro = oficialEnOtro(), deOtro = cuenta && !cuentaAqui();
   if (!cuentaAqui() && !miTerr()) return;
+  if (sb) { boton.disabled = true; const cambio = await sincronizarDia(); boton.disabled = false; if (cambio) { modo = 'diario'; st = stDia; render(); scrollTo(0, 0); return; } }
   st.oficial = !deOtro && !otro; st.idioma = L;
   if (st.oficial) store.set('triwod-oficial', { pais: P, fecha: hoy, t: Date.now() });
   registrar('dia_inicio', { escaleras: RS().map(r => r.tipo), oficial: st.oficial }); jugarEscalera(boton);
@@ -1909,6 +1920,22 @@ document.addEventListener('keydown', ev => {
   else { const k = norm(ev.key); if (k.length === 1) tecla(k); }
 });
 registrar('sesion', { ref: document.referrer ? new URL(document.referrer).hostname : '' });
+// Si el juego está abierto en otra pestaña del mismo navegador y allí se avanza, esta se pone al día (salvo en mitad
+// de una escalera). Al volver a esta pestaña se pregunta también al servidor.
+function adoptar(nuevo){
+  // Solo el día terminado, y si aquí no se ha empezado (o ya se enseña ese resultado y llegan los tiempos del servidor).
+  if (modo !== 'diario' || nuevo?.fase !== 'fin' || !(st.fase === 'intro' || (st.fase === 'fin' && JSON.stringify(nuevo.esc) !== JSON.stringify(stDia.esc)))) return;
+  stDia = nuevo; st = stDia; tecleo = ''; msg = ''; render();
+}
+addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { adoptar(JSON.parse(e.newValue)); } catch (x) {} } });
+let comprobando = false;
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible' || comprobando || modo !== 'diario' || st.fase !== 'intro') return;
+  comprobando = true;
+  const local = store.get(KEY, null); if (local) adoptar(local);
+  const antes = stDia; if (st.fase === 'intro' && await sincronizarDia()) { if (stDia.fase === 'fin' && modo === 'diario' && st === antes && st.fase === 'intro') { st = stDia; render(); } else stDia = antes; }
+  comprobando = false;
+});
 if (ent.partida && (stDia.fase === 'fin' || !EC.requiere_diario)) { modo = 'entreno'; st = ent.partida; }
 render();
 sincronizarEntreno();
