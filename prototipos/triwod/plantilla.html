@@ -74,12 +74,32 @@ input[type=text]{width:100%;font:700 20px Rubik,sans-serif;padding:10px 12px;bor
 .msg.err{color:var(--acc)}
 .tools{display:flex;gap:8px;margin:4px 0 8px}
 .tools button{flex:1;min-height:44px;border:3px solid var(--ink);border-radius:12px;background:var(--card);font-weight:800;font-family:Rubik,sans-serif}
-.kb{display:flex;flex-direction:column;gap:6px;user-select:none}
-.kr{display:flex;gap:5px;justify-content:center}
-.k{flex:1;max-width:44px;min-height:52px;border:2px solid var(--ink);border-radius:9px;background:var(--key);font:800 18px Rubik,sans-serif;text-transform:uppercase;padding:0}
-.k.w{max-width:76px;flex:1.6;font-size:13px}
-.k.go{background:var(--acc);color:#fff}
-.k:active{transform:translateY(2px)}
+.kb{display:flex;flex-direction:column;gap:7px;user-select:none;touch-action:manipulation}
+.kr{display:flex;gap:4px;justify-content:center}
+.k{flex:1;max-width:58px;height:58px;border:0;border-radius:7px;background:var(--key);box-shadow:0 2px 0 var(--ink),inset 0 0 0 1.5px var(--ink);font:800 20px Rubik,sans-serif;text-transform:uppercase;padding:0;display:grid;place-items:center}
+.k.w{max-width:90px;flex:1.5}
+.k svg{width:30px;height:30px;display:block}
+.k.go{background:var(--ok);color:#fff}
+.k.del{color:var(--ink)}
+.k:active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* Pantalla de juego (E31): ocupa justo la pantalla; el teclado siempre se ve y, si hay muchos pasos, se desplaza solo la escalera. */
+body.jugando{overflow:hidden}
+body.jugando .app{height:100vh;height:100dvh;min-height:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+body.jugando header{padding:0 4px 4px}
+body.jugando .pie,body.jugando .proto{display:none}
+body.jugando main{flex:1;min-height:0;display:flex;flex-direction:column}
+body.jugando .bar{margin:0 4px 4px}
+.ladder.juego{flex:1;min-height:0;padding:0;justify-content:stretch}
+.ladder.juego .lsc{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;scrollbar-width:none}
+.ladder.juego .lsc::-webkit-scrollbar{display:none}
+.ladder.juego .lsc>.start{margin-top:auto}.ladder.juego .lsc>.goal{margin-bottom:auto}
+.ladder.juego .row.start{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 6px 3px;margin:0 -6px}
+.ladder.juego .row.goal{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:3px 6px 4px;margin:0 -6px}
+.ladder.juego .row{gap:5px}
+body.jugando .msg{min-height:22px;margin:2px 0;font-size:15px;line-height:1.3}
+body.jugando .tools{margin:0 0 6px}
+body.jugando .tools button{min-height:38px}
+@media (max-height:600px){.k{height:50px}body.jugando .tools button{min-height:34px}}
 .ad{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center}
 .adbox{border:3px dashed var(--ink);border-radius:16px;padding:28px 14px;margin:14px 0;background:light-dark(#fff9,#0003)}
 .cd{font:800 56px Rubik,sans-serif}
@@ -326,9 +346,8 @@ const T = {
     enlaceEnviado: e => `Si ${e} está vinculado a un perfil, te llegará un enlace para entrar. Ábrelo en este dispositivo.`, esperaUnRato: 'Has pedido varios enlaces seguidos. Espera unos minutos y vuelve a intentarlo.',
     accederErr: 'No hemos podido entrar. Si guardaste tu perfil en otro dispositivo, entra desde él o usa tu email.', sinPasskey: 'Este navegador no permite entrar con la huella o la cara. Usa tu email o prueba con otro navegador.',
     guardadoTit: u => `✅ ¡Perfil creado, @${u}!`, guardarTxt: 'Guárdalo con tu móvil: la próxima vez entrarás con tu huella, tu cara o el código con el que desbloqueas el móvil. Sin contraseñas ni códigos que apuntar.',
-    guardarBtn: '📱 Guardar mi perfil con el móvil', guardarOk: '✅ Listo: tu perfil está guardado en este dispositivo.', guardarErr: 'No se ha podido guardar. Inténtalo otra vez o añade tu email en «Protege tu perfil».',
-    guardarYa: 'Este dispositivo ya estaba guardado.', sinPasskey2: 'Este navegador no permite guardar el perfil con la huella o la cara. Añade tu email para no perderlo.',
-    protegeBtn: '🛡️ Protege tu perfil', protegeTit: '🛡️ Protege tu perfil', protegeTxt: 'Así no lo perderás si cambias de móvil, se te rompe o lo pierdes.',
+    guardarBtn: '📱 Guardar mi perfil con el móvil', guardarOk: '✅ Listo: tu perfil está guardado en este dispositivo.', guardarErr: 'No se ha podido guardar. Inténtalo otra vez.',
+    guardarYa: 'Este dispositivo ya estaba guardado.', sinPasskey2: 'Este navegador no permite guardar el perfil con la huella o la cara. Tu perfil sigue guardado en este dispositivo.',
     dispositivos: '📱 Dispositivos con los que entras', sinDispositivos: 'Todavía no has guardado tu perfil en ningún dispositivo.', dispositivo: 'Dispositivo', quitar: 'Quitar',
     quitarConf: n => `¿Quitar «${n}»? Ya no podrás entrar con ese dispositivo.`, creadoEl: f => 'Guardado el ' + f, usadoEl: f => 'último uso: ' + f, guardarEste: '📱 Guardar también en este dispositivo',
     emailRec: '✉️ Email de recuperación', emailRecTxt: 'Opcional. Si pierdes todos tus dispositivos, te enviaremos un enlace para entrar. No lo usamos para nada más.',
@@ -438,9 +457,8 @@ const T = {
     enlaceEnviado: e => `If ${e} is linked to a profile, you’ll get a link to sign in. Open it on this device.`, esperaUnRato: 'You’ve asked for several links in a row. Wait a few minutes and try again.',
     accederErr: 'We couldn’t sign you in. If you saved your profile on another device, sign in there or use your email.', sinPasskey: 'This browser can’t sign in with your fingerprint or face. Use your email or try another browser.',
     guardadoTit: u => `✅ Profile created, @${u}!`, guardarTxt: 'Save it with your phone: next time you’ll get in with your fingerprint, your face or the code you unlock your phone with. No passwords, no codes to write down.',
-    guardarBtn: '📱 Save my profile with my phone', guardarOk: '✅ Done: your profile is saved on this device.', guardarErr: 'It couldn’t be saved. Try again or add your email in “Protect your profile”.',
-    guardarYa: 'This device was already saved.', sinPasskey2: 'This browser can’t save your profile with your fingerprint or face. Add your email so you don’t lose it.',
-    protegeBtn: '🛡️ Protect your profile', protegeTit: '🛡️ Protect your profile', protegeTxt: 'So you don’t lose it if you change, break or lose your phone.',
+    guardarBtn: '📱 Save my profile with my phone', guardarOk: '✅ Done: your profile is saved on this device.', guardarErr: 'It couldn’t be saved. Please try again.',
+    guardarYa: 'This device was already saved.', sinPasskey2: 'This browser can’t save your profile with your fingerprint or face. Your profile is still saved on this device.',
     dispositivos: '📱 Devices you sign in with', sinDispositivos: 'You haven’t saved your profile on any device yet.', dispositivo: 'Device', quitar: 'Remove',
     quitarConf: n => `Remove “${n}”? You won’t be able to sign in with that device any more.`, creadoEl: f => 'Saved on ' + f, usadoEl: f => 'last used: ' + f, guardarEste: '📱 Save on this device too',
     emailRec: '✉️ Recovery email', emailRecTxt: 'Optional. If you lose all your devices, we’ll email you a link to get back in. We don’t use it for anything else.',
@@ -548,9 +566,8 @@ const T = {
     enlaceEnviado: e => `Si ${e} est lié à un profil, vous recevrez un lien pour vous connecter. Ouvrez-le sur cet appareil.`, esperaUnRato: 'Vous avez demandé plusieurs liens d’affilée. Attendez quelques minutes et réessayez.',
     accederErr: 'Connexion impossible. Si vous avez enregistré votre profil sur un autre appareil, connectez-vous depuis celui-ci ou utilisez votre e-mail.', sinPasskey: 'Ce navigateur ne permet pas de se connecter avec l’empreinte ou le visage. Utilisez votre e-mail ou un autre navigateur.',
     guardadoTit: u => `✅ Profil créé, @${u} !`, guardarTxt: 'Enregistrez-le avec votre téléphone : la prochaine fois, vous entrerez avec votre empreinte, votre visage ou le code de déverrouillage. Sans mot de passe ni code à noter.',
-    guardarBtn: '📱 Enregistrer mon profil avec mon téléphone', guardarOk: '✅ C’est fait : votre profil est enregistré sur cet appareil.', guardarErr: 'L’enregistrement a échoué. Réessayez ou ajoutez votre e-mail dans « Protégez votre profil ».',
-    guardarYa: 'Cet appareil était déjà enregistré.', sinPasskey2: 'Ce navigateur ne permet pas d’enregistrer le profil avec l’empreinte ou le visage. Ajoutez votre e-mail pour ne pas le perdre.',
-    protegeBtn: '🛡️ Protégez votre profil', protegeTit: '🛡️ Protégez votre profil', protegeTxt: 'Pour ne pas le perdre si vous changez de téléphone, le cassez ou le perdez.',
+    guardarBtn: '📱 Enregistrer mon profil avec mon téléphone', guardarOk: '✅ C’est fait : votre profil est enregistré sur cet appareil.', guardarErr: 'L’enregistrement a échoué. Réessayez.',
+    guardarYa: 'Cet appareil était déjà enregistré.', sinPasskey2: 'Ce navigateur ne permet pas d’enregistrer le profil avec l’empreinte ou le visage. Votre profil reste enregistré sur cet appareil.',
     dispositivos: '📱 Appareils avec lesquels vous entrez', sinDispositivos: 'Vous n’avez encore enregistré votre profil sur aucun appareil.', dispositivo: 'Appareil', quitar: 'Retirer',
     quitarConf: n => `Retirer « ${n} » ? Vous ne pourrez plus vous connecter avec cet appareil.`, creadoEl: f => 'Enregistré le ' + f, usadoEl: f => 'dernière utilisation : ' + f, guardarEste: '📱 Enregistrer aussi sur cet appareil',
     emailRec: '✉️ E-mail de récupération', emailRecTxt: 'Facultatif. Si vous perdez tous vos appareils, nous vous enverrons un lien pour entrer. Nous ne l’utilisons pour rien d’autre.',
@@ -658,9 +675,8 @@ const T = {
     enlaceEnviado: e => `Se ${e} è collegata a un profilo, riceverai un link per entrare. Aprilo su questo dispositivo.`, esperaUnRato: 'Hai chiesto vari link di seguito. Aspetta qualche minuto e riprova.',
     accederErr: 'Non siamo riusciti a farti entrare. Se hai salvato il profilo su un altro dispositivo, entra da lì o usa la tua email.', sinPasskey: 'Questo browser non permette di entrare con l’impronta o il volto. Usa la tua email o prova un altro browser.',
     guardadoTit: u => `✅ Profilo creato, @${u}!`, guardarTxt: 'Salvalo con il telefono: la prossima volta entrerai con l’impronta, il volto o il codice di sblocco. Niente password né codici da annotare.',
-    guardarBtn: '📱 Salva il mio profilo con il telefono', guardarOk: '✅ Fatto: il tuo profilo è salvato su questo dispositivo.', guardarErr: 'Non è stato possibile salvarlo. Riprova o aggiungi la tua email in «Proteggi il tuo profilo».',
-    guardarYa: 'Questo dispositivo era già salvato.', sinPasskey2: 'Questo browser non permette di salvare il profilo con l’impronta o il volto. Aggiungi la tua email per non perderlo.',
-    protegeBtn: '🛡️ Proteggi il tuo profilo', protegeTit: '🛡️ Proteggi il tuo profilo', protegeTxt: 'Così non lo perderai se cambi telefono, si rompe o lo perdi.',
+    guardarBtn: '📱 Salva il mio profilo con il telefono', guardarOk: '✅ Fatto: il tuo profilo è salvato su questo dispositivo.', guardarErr: 'Non è stato possibile salvarlo. Riprova.',
+    guardarYa: 'Questo dispositivo era già salvato.', sinPasskey2: 'Questo browser non permette di salvare il profilo con l’impronta o il volto. Il tuo profilo resta salvato su questo dispositivo.',
     dispositivos: '📱 Dispositivi con cui entri', sinDispositivos: 'Non hai ancora salvato il profilo su nessun dispositivo.', dispositivo: 'Dispositivo', quitar: 'Rimuovi',
     quitarConf: n => `Rimuovere «${n}»? Non potrai più entrare con quel dispositivo.`, creadoEl: f => 'Salvato il ' + f, usadoEl: f => 'ultimo uso: ' + f, guardarEste: '📱 Salva anche su questo dispositivo',
     emailRec: '✉️ Email di recupero', emailRecTxt: 'Facoltativa. Se perdi tutti i dispositivi, ti manderemo un link per entrare. Non la usiamo per altro.',
@@ -768,9 +784,8 @@ const T = {
     enlaceEnviado: e => `Se ${e} estiver ligado a um perfil, vais receber uma ligação para entrar. Abre-a neste dispositivo.`, esperaUnRato: 'Pediste várias ligações seguidas. Espera uns minutos e tenta outra vez.',
     accederErr: 'Não foi possível entrar. Se guardaste o perfil noutro dispositivo, entra a partir dele ou usa o teu email.', sinPasskey: 'Este navegador não permite entrar com a impressão digital ou a cara. Usa o teu email ou experimenta outro navegador.',
     guardadoTit: u => `✅ Perfil criado, @${u}!`, guardarTxt: 'Guarda-o com o telemóvel: da próxima vez entras com a impressão digital, a cara ou o código de desbloqueio. Sem palavras-passe nem códigos para apontar.',
-    guardarBtn: '📱 Guardar o meu perfil com o telemóvel', guardarOk: '✅ Pronto: o teu perfil está guardado neste dispositivo.', guardarErr: 'Não foi possível guardar. Tenta outra vez ou junta o teu email em «Protege o teu perfil».',
-    guardarYa: 'Este dispositivo já estava guardado.', sinPasskey2: 'Este navegador não permite guardar o perfil com a impressão digital ou a cara. Junta o teu email para não o perderes.',
-    protegeBtn: '🛡️ Protege o teu perfil', protegeTit: '🛡️ Protege o teu perfil', protegeTxt: 'Assim não o perdes se mudares de telemóvel, se ele se estragar ou se o perderes.',
+    guardarBtn: '📱 Guardar o meu perfil com o telemóvel', guardarOk: '✅ Pronto: o teu perfil está guardado neste dispositivo.', guardarErr: 'Não foi possível guardar. Tenta outra vez.',
+    guardarYa: 'Este dispositivo já estava guardado.', sinPasskey2: 'Este navegador não permite guardar o perfil com a impressão digital ou a cara. O teu perfil continua guardado neste dispositivo.',
     dispositivos: '📱 Dispositivos com que entras', sinDispositivos: 'Ainda não guardaste o perfil em nenhum dispositivo.', dispositivo: 'Dispositivo', quitar: 'Retirar',
     quitarConf: n => `Retirar «${n}»? Deixas de poder entrar com esse dispositivo.`, creadoEl: f => 'Guardado a ' + f, usadoEl: f => 'última utilização: ' + f, guardarEste: '📱 Guardar também neste dispositivo',
     emailRec: '✉️ Email de recuperação', emailRecTxt: 'Opcional. Se perderes todos os dispositivos, enviamos-te uma ligação para entrar. Não o usamos para mais nada.',
@@ -1059,7 +1074,7 @@ function siguientePista(){
 
 // ---------- Pantallas ----------
 function render(){
-  clearInterval(tick); tick = null;
+  clearInterval(tick); tick = null; document.body.classList.remove('jugando');
   if (st.fase === 'intro') return pIntro();
   if (st.fase === 'juego') { if (!reto().inicio) { $('main').innerHTML = `<p>${esc(t.cargando)}</p>`; return jugarEscalera(); } return pJuego(); }
   if (st.fase === 'anuncio') return modo === 'entreno' ? pAnuncioEnt() : modo === 'repetir' && st.recompensa ? pAnuncioRep() : pAnuncio();
@@ -1140,17 +1155,17 @@ function pDeDonde(){
   $('ddVolver').onclick = () => { render(); scrollTo(0, 0); };
   $('cp').focus();
 }
-// Mi perfil: con cuenta, quién eres y «Protege tu perfil»; sin cuenta, cómo crearlo y «Acceder a mi cuenta».
+// Mi perfil: con cuenta, quién eres (y guardar el perfil con la huella o la cara si aún no se hizo aquí); sin cuenta, cómo crearlo y «Acceder a mi cuenta».
 function pPerfil(){
   clearInterval(tick);
   const con = cuentaAqui() || (cuenta && !cuentaAqui());
   $('main').innerHTML = `<div class="card">
     <h2>${esc(t.perfilTit)}</h2>
     ${con ? `<div class="ok-box">${cuentaAqui() ? t.juegasComo(esc(cuenta.usuario), esc(nombreTerr(cuenta.territorio))) : t.cuentaOtroPais(esc(nombrePais(cuenta.pais)))}</div>
-      ${sb ? `<button class="btn" id="perProt">${esc(t.protegeBtn)}</button>` : ''}`
+      ${sb && PASSKEY && cuentaAqui() && !store.get('triwod-pk-aqui', false) ? `<p class="hint">${esc(t.guardarTxt)}</p><button class="btn" id="gPk">${esc(t.guardarBtn)}</button><div class="hint" id="gInfo" role="status"></div>` : ''}`
       : `<p class="big">${esc(t.perfilSin)}</p>${sb ? `<h3>${esc(t.perfilOtro)}</h3><div id="entrarBox"></div>` : ''}`}
   </div><button class="btn sec" id="perVolver">${esc(t.volverBtn)}</button>`;
-  if ($('perProt')) $('perProt').onclick = () => { pProteger(); scrollTo(0, 0); };
+  enlazarGuardar($('gPk'), $('gInfo'));
   if ($('entrarBox')) formEntrar($('entrarBox'));
   $('perVolver').onclick = () => { render(); scrollTo(0, 0); };
 }
@@ -1172,16 +1187,31 @@ function pintarMini(){
 
 function pIntro(){ return pInicio(); }
 
+// Tamaño de casilla según el hueco real que deja el teclado: caben a lo ancho y, si se puede, todas las filas
+// previstas (mínimo + salida + meta); si no, al menos 5 a un tamaño cómodo y el resto se desplaza dentro de la escalera.
+function ajustarCasillas(){
+  const w = $('ladW'); if (!w) return;
+  const r = reto(), n = r.fin.length, filas = r.minimo + 2, H = w.clientHeight - 14;
+  const porAncho = Math.min(56, (w.clientWidth - 64 - 5 * (n - 1)) / n);
+  const alto = k => (H - 6 * (k - 1)) / k;
+  let tam = alto(filas) >= 40 ? alto(filas) : Math.max(34, alto(Math.min(filas, 5)));
+  tam = Math.floor(Math.max(26, Math.min(porAncho, tam)));
+  w.style.setProperty('--t', tam + 'px'); w.style.setProperty('--half', (tam * n + 5 * (n - 1)) / 2 + 'px');
+}
+addEventListener('resize', () => { if (st.fase === 'juego') { ajustarCasillas(); } });
+const ICO_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICO_DEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5H20a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19H8.5L2.5 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.5 9l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 function pJuego(){
+  document.body.classList.add('jugando');
   const r = reto(), e = E(), n = r.fin.length, idi = DATOS.idiomas[modo !== 'entreno' ? IDI_ST() : L];
   $('main').innerHTML = `
     <div class="bar"><div>${modo!=='entreno'?`<div class="step3">${RS().map((_,k)=>`<i class="${st.esc[k].hecho?'ok':k===st.i?'on':''}"></i>`).join('')}</div><div class="par">${esc(t.escaleraDe(st.i+1, RS().length, r.minimo))}${modo==='repetir'?` · <span class="tag">${esc(t.otroTag)}</span>`:st.oficial===false?` · <span class="tag">${esc(t.noOficial)}</span>`:''}</div>`:`<div class="par"><span class="tag">${esc(t.entreno)}</span> ${esc(t.noCuenta)} · ${esc(t.minimo(r.minimo))}</div>`}</div><div class="clock" id="clock" aria-live="off">0:00</div></div>
-    <div class="ladder" id="ladder" style="--t:min(58px,calc((100vw - 120px)/${n}));--half:calc((min(58px,calc((100vw - 120px)/${n})) * ${n} + ${6*(n-1)}px)/2)"></div>
+    <div class="ladder juego" id="ladW" style="--t:40px;--half:${(40*n+5*(n-1))/2}px"><div class="lsc" id="ladder"></div></div>
     <div class="msg ${msgErr?'err':''}" id="msg" role="status">${esc(msg)}</div>
     <div class="tools"><button id="undo" ${e.pasos.length?'':'disabled'}>${esc(t.deshacer)}</button><button id="pista">${esc(t.pista(PEN_PISTA))}</button></div>
     <div class="kb" id="kb"></div>`;
-  dibujarEscalera();
-  $('kb').innerHTML = idi.teclado.map(f => `<div class="kr">${[...f].map(c => c==='<' ? `<button class="k w go" data-k="enter">${esc(t.subir)}</button>` : c==='>' ? `<button class="k w" data-k="del" aria-label="${esc(t.borrar)}">⌫</button>` : `<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
+  $('kb').innerHTML = idi.teclado.map(f => `<div class="kr">${[...f].map(c => c==='<' ? `<button class="k w go" data-k="enter" aria-label="${esc(t.subir)}">${ICO_OK}</button>` : c==='>' ? `<button class="k w del" data-k="del" aria-label="${esc(t.borrar)}">${ICO_DEL}</button>` : `<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
+  ajustarCasillas(); dibujarEscalera();
   $('kb').addEventListener('click', ev => { const b = ev.target.closest('[data-k]'); if (b) tecla(b.dataset.k); });
   $('undo').addEventListener('click', () => { if (E().pasos.length) { E().pasos.pop(); tecleo=''; aviso(''); guardar(); pJuego(); } });
   $('pista').addEventListener('click', () => { const p = siguientePista(); if (!p) return; E().pistas++; if (enServidor()) llamar('pedir_pista', { p_pais: P, p_idx: st.i }).catch(sinPuntuar); tecleo = p; aviso(t.pistaTxt(p.toUpperCase(), PEN_PISTA)); guardar(); dibujarEscalera(); });
@@ -1198,6 +1228,8 @@ function dibujarEscalera(){
   for (let k = 0; k < Math.min(faltan, 4); k++) h += fila('', 'ghost');
   h += fila(r.fin, 'goal');
   $('ladder').innerHTML = h;
+  const cur = $('cur'), sc = $('ladder');
+  if (cur && sc.scrollHeight > sc.clientHeight) { const goal = sc.lastElementChild.offsetHeight, top = sc.firstElementChild.offsetHeight; const y = cur.offsetTop; if (y + cur.offsetHeight > sc.scrollTop + sc.clientHeight - goal - 6) sc.scrollTop = y + cur.offsetHeight - sc.clientHeight + goal + 6; else if (y < sc.scrollTop + top) sc.scrollTop = y - top - 6; }
   const m = $('msg'); if (m) { m.textContent = msg; m.className = 'msg' + (msgErr ? ' err' : ''); }
 }
 function aviso(x, err){ msg = x; msgErr = !!err; const m = $('msg'); if (m) { m.textContent = x; m.className = 'msg' + (err ? ' err' : ''); } }
@@ -1699,8 +1731,7 @@ function tarjetaCuenta(dentro){
     // Tras entrar con el enlace del email en un dispositivo nuevo: se ofrece guardar el perfil en él.
     const tras = sb && PASSKEY && store.get('triwod-tras-email', null) && SRV.usuario && !SRV.usuario.is_anonymous;
     return caja(`<div class="ok-box" style="margin:0">${t.cuentaOk(fmt(totalMostrado()), esc(nombreTerr(cuenta.territorio)), esc(cuenta.usuario))}</div>
-      ${tras ? `<div class="ok-box">${esc(t.trasEmail)}<button class="btn" id="gPk" style="margin-top:8px">${esc(t.guardarBtn)}</button><div class="hint" id="gInfo" role="status"></div></div>` : ''}
-      ${sb ? `<button class="link" id="proteger">${esc(t.protegeBtn)}</button>` : ''}`);
+      ${tras ? `<div class="ok-box">${esc(t.trasEmail)}<button class="btn" id="gPk" style="margin-top:8px">${esc(t.guardarBtn)}</button><div class="hint" id="gInfo" role="status"></div></div>` : ''}`);
   }
   // Registro en un paso: solo el nombre (se adapta solo al formato del usuario) y, si no se sabe, el código postal.
   const terr = nombreTerr(miTerr());
@@ -1749,7 +1780,7 @@ async function guardarPasskey(){
   }
   const r = await sb.auth.registerPasskey();
   if (r.error) throw r.error;
-  registrar('passkey_guardada', {});
+  registrar('passkey_guardada', {}); store.set('triwod-pk-aqui', true);
   try { localStorage.removeItem('triwod-tras-email'); } catch (e) {}
   return r.data;
 }
@@ -1762,76 +1793,22 @@ function enlazarGuardar(boton, info, alTerminar){
     catch (e) {
       boton.disabled = false; console.warn('passkey', e);
       if (cancelado(e)) return;
-      info.textContent = desactivado(e) ? t.guardarOff : /credential_exists/.test(e?.code || e?.message || '') ? t.guardarYa : t.guardarErr;
+      info.textContent = desactivado(e) ? t.guardarOff : /credential_exists/.test(e?.code || e?.message || '') ? (store.set('triwod-pk-aqui', true), t.guardarYa) : t.guardarErr;
       info.classList.add('bad');
     }
   };
 }
-// Tras crear el perfil: guardarlo con el móvil (o, si el navegador no puede, proteger con el email).
+// Tras crear el perfil: guardarlo con el móvil (huella, cara o código del móvil).
 function pGuardar(){
   if (!sb) { pFin(); return; }
   $('main').innerHTML = `<div class="card">
     <h2>${esc(t.resGuardado(cuenta.usuario))}</h2>
     ${PASSKEY ? `<p>${esc(t.guardarTxt)}</p><button class="btn" id="gPk">${esc(t.guardarBtn)}</button>` : `<p>${esc(t.sinPasskey2)}</p>`}
     <div class="hint" id="gInfo" role="status"></div>
-    <button class="btn sec" id="gProt">${esc(t.protegeBtn)}</button>
     <button class="link" id="gNo">${esc(t.seguir)}</button>
   </div>`;
   enlazarGuardar($('gPk'), $('gInfo'), () => { pFin(); scrollTo(0, 0); });
-  $('gProt').onclick = () => { pProteger(); scrollTo(0, 0); };
   $('gNo').onclick = () => { pFin(); scrollTo(0, 0); };
-}
-// «Protege tu perfil»: dispositivos guardados (y quitarlos), guardar en este, email de recuperación y código antiguo.
-async function pProteger(){
-  clearInterval(tick);
-  $('main').innerHTML = `<div class="card"><p>${esc(t.cargando)}</p></div>`;
-  let u = SRV.usuario, lista = [];
-  try { u = ok(await aTiempo(sb.auth.getUser())).user; SRV.usuario = u; } catch (e) { console.warn('usuario', e?.message || e); }
-  if (u && !u.is_anonymous) { try { lista = ok(await aTiempo(sb.auth.passkey.list())) || []; } catch (e) { console.warn('passkeys', e?.message || e); } }
-  const email = emailReal(u?.email), pend = emailReal(u?.new_email);
-  const fecha = x => x ? new Date(x).toLocaleDateString(L, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-  $('main').innerHTML = `<div class="card">
-    <h2>${esc(t.protegeTit)}</h2>
-    <p class="hint" style="margin-top:0">${esc(t.protegeTxt)}</p>
-    <h3>${esc(t.dispositivos)}</h3>
-    ${lista.length ? `<ul class="disp">${lista.map(x => `<li><div><b>${esc(x.friendly_name || t.dispositivo)}</b><br><small>${esc(t.creadoEl(fecha(x.created_at)))}${x.last_used_at ? ' · ' + esc(t.usadoEl(fecha(x.last_used_at))) : ''}</small></div><button class="link quitar" data-id="${esc(x.id)}" data-n="${esc(x.friendly_name || t.dispositivo)}">${esc(t.quitar)}</button></li>`).join('')}</ul>` : `<p class="hint">${esc(t.sinDispositivos)}</p>`}
-    ${PASSKEY ? `<button class="btn" id="gPk">${esc(lista.length ? t.guardarEste : t.guardarBtn)}</button>` : `<p class="hint">${esc(t.sinPasskey2)}</p>`}
-    <div class="hint" id="gInfo" role="status"></div>
-    <h3>${esc(t.emailRec)}</h3>
-    <p class="hint" style="margin-top:0">${esc(t.emailRecTxt)}</p>
-    ${email ? `<div class="ok-box">${esc(t.emailActual(email))}</div>` : ''}
-    ${pend ? `<div class="ok-box">${esc(t.emailPend(pend))}</div>` : ''}
-    <label for="pe">${esc(email ? t.emailCambiar : t.emailLbl)}</label>
-    <input id="pe" class="u" type="email" autocomplete="email" inputmode="email" maxlength="120" autocapitalize="off" spellcheck="false">
-    <div class="hint" id="peInfo" role="status"></div>
-    <button class="btn sec" id="peGo">${esc(t.emailGuardar)}</button>
-    ${email ? '' : `<p class="riesgo">${esc(t.riesgo)}</p>`}
-    <button class="link" id="pCod">${esc(t.otraOpcion)}</button>
-  </div>
-  <button class="btn sec" id="pVolver">${esc(t.volverBtn)}</button>`;
-  enlazarGuardar($('gPk'), $('gInfo'), pProteger);
-  document.querySelectorAll('.quitar').forEach(b => b.onclick = async () => {
-    if (!confirm(t.quitarConf(b.dataset.n))) return;
-    b.disabled = true;
-    const r = await sb.auth.passkey.delete({ passkeyId: b.dataset.id });
-    if (r.error) { b.disabled = false; return aviso(r.error.message, true); }
-    registrar('passkey_quitada', {}); pProteger();
-  });
-  $('peGo').onclick = async () => {
-    const e = $('pe').value.trim(), info = $('peInfo');
-    info.classList.add('bad');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)) return info.textContent = t.emailErr;
-    $('peGo').disabled = true; info.textContent = '';
-    const r = await sb.auth.updateUser({ email: e }, { emailRedirectTo: location.origin + location.pathname });
-    $('peGo').disabled = false;
-    if (r.error) { console.warn('email', r.error); return info.textContent = /email_exists|already/i.test(r.error.code + r.error.message) ? t.emailUsado : r.error.status === 429 ? t.esperaUnRato : r.error.message; }
-    registrar('email_recuperacion', {}); info.classList.remove('bad'); info.textContent = t.emailPend(e); $('pe').value = '';
-  };
-  $('pCod').onclick = async () => {
-    if (!confirm(t.codigoNuevo)) return;
-    try { pCodigo(await nuevoCodigo(), pProteger); } catch (e) { aviso(e?.message || String(e), true); }
-  };
-  $('pVolver').onclick = () => { render(); scrollTo(0, 0); };
 }
 // «Acceder a mi cuenta» en un dispositivo donde se juega como invitado: con la huella/cara (passkey), con un enlace
 // al email de recuperación o con un código de recuperación antiguo.
@@ -1884,37 +1861,7 @@ function formCodigo(caja){
     registrar('recuperar', {}); location.href = location.pathname;
   };
 }
-// Código de recuperación: se ve una vez (el servidor solo guarda su huella). Se puede copiar o guardar como imagen.
-function pCodigo(codigo, volver){
-  $('main').innerHTML = `<div class="card codigo">
-    <h2>${esc(t.codigoTit)}</h2>
-    <p class="cod" id="cod">${esc(codigo)}</p>
-    <p class="hint">${esc(t.codigoTxt(cuenta.usuario))}</p>
-    <button class="btn" id="codImg">${esc(t.codigoImg)}</button>
-    <button class="btn sec" id="codCopiar">${esc(t.codigoCopiar)}</button>
-    <button class="link" id="codOk">${esc(t.codigoOk)}</button>
-  </div>`;
-  $('codCopiar').onclick = async () => { if (await copiarTexto(codigo)) $('codCopiar').textContent = t.copiado; };
-  $('codOk').onclick = () => { volver(); scrollTo(0, 0); };
-  $('codImg').onclick = async () => {
-    const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const x = c.getContext('2d');
-    x.fillStyle = '#ffd23f'; x.fillRect(0, 0, 1080, 1080);
-    x.fillStyle = '#fffdf5'; x.strokeStyle = '#17153b'; x.lineWidth = 10; x.beginPath(); x.roundRect(90, 150, 900, 780, 48); x.fill(); x.stroke();
-    x.fillStyle = '#17153b'; x.textAlign = 'center';
-    x.font = '800 64px Rubik, sans-serif'; x.fillText('TRIWOD', 540, 280);
-    x.font = '700 40px Nunito, sans-serif'; x.fillText(t.codigoPie, 540, 380);
-    x.font = '800 54px Rubik, sans-serif'; x.fillText('@' + cuenta.usuario, 540, 520);
-    x.font = '800 120px ui-monospace, Menlo, monospace'; x.fillStyle = '#ff5a36'; x.fillText(codigo, 540, 700);
-    x.fillStyle = '#4a4670'; x.font = '600 36px Nunito, sans-serif'; x.fillText('triwod.com', 540, 850);
-    const blob = await new Promise(ok => c.toBlob(ok, 'image/png')), f = new File([blob], 'triwod-codigo.png', { type: 'image/png' });
-    if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
-  };
-}
-const codigoLocal = () => { const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c = ''; for (let i = 0; i < 8; i++) c += abc[crypto.getRandomValues(new Uint8Array(1))[0] % 32]; return c.slice(0, 4) + '-' + c.slice(4); };
-async function nuevoCodigo(){ return sb ? ok(await sb.rpc('codigo_recuperacion')) : codigoLocal(); }
 function enlazarCuenta(){
-  const pr = $('proteger'); if (pr) pr.onclick = () => { pProteger(); scrollTo(0, 0); };
   if ($('gPk') && $('gInfo')) enlazarGuardar($('gPk'), $('gInfo'));
   const ya = $('rya'); if (ya) ya.onclick = () => { const c = document.createElement('div'); ya.replaceWith(c); formEntrar(c); };
   if (!$('rgo')) return;

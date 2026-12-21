@@ -81,5 +81,6 @@ Proyecto `laescaleradeldia` (se creó con el nombre anterior; el nombre del proy
 - Añadir tu usuario a la tabla `admins` para poder usar el panel.
 
 ## Direcciones
-- `/`: el juego (`/prueba`, que se usó para validar la pantalla inicial nueva, redirige a `/`).
+- `/`: el juego.
+- `/prueba`: versión en prueba para validar cambios antes de pasarlos a la portada (`prueba.html`, `noindex`). Juega el mismo reto real del día. Ahora: teclado siempre visible y sin «Protege tu perfil» (E31).
 - `/admin`: panel de administración (email y contraseña; solo usuarios de la tabla `admins`). No se enlaza desde el juego.
