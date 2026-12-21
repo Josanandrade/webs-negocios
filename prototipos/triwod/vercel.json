@@ -3,10 +3,6 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
-    },
-    {
-      "source": "/prueba",
-      "destination": "/prueba.html"
     }
   ],
   "headers": [
@@ -22,19 +18,13 @@
           "value": "no-store"
         }
       ]
-    },
+    }
+  ],
+  "redirects": [
     {
-      "source": "/prueba(.html)?",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
-        }
-      ]
+      "source": "/prueba",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

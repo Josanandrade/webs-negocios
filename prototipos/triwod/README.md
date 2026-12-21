@@ -82,5 +82,5 @@ Proyecto `laescaleradeldia` (se creó con el nombre anterior; el nombre del proy
 
 ## Direcciones
 - `/`: el juego.
-- `/prueba`: versión en prueba para validar cambios antes de pasarlos a la portada (`prueba.html`, `noindex`). Juega el mismo reto real del día. Ahora: teclado siempre visible y sin «Protege tu perfil» (E31).
+- `/prueba`: redirige a `/` (se usa para validar cambios antes de pasarlos a la portada).
 - `/admin`: panel de administración (email y contraseña; solo usuarios de la tabla `admins`). No se enlaza desde el juego.
