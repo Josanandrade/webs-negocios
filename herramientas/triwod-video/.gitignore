@@ -1,0 +1,4 @@
+node_modules/
+sb.mjs
+salida/
+datos*.json

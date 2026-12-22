@@ -1,0 +1,17 @@
+{
+  "name": "triwod-video",
+  "version": "1.0.0",
+  "description": "Graba el vídeo diario de Triwod sobre la web publicada",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "esbuild": "^0.28.2",
+    "pg": "^8.23.1"
+  }
+}
