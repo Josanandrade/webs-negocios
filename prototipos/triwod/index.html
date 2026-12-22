@@ -116,7 +116,7 @@ button,.k{-webkit-user-select:none;user-select:none}
 .ambito{display:flex;gap:6px;margin:8px 0}.ambito button{flex:1;border:2px solid var(--ink);border-radius:99px;background:var(--card);color:var(--ink);font:700 14px Nunito,sans-serif;padding:6px}.ambito button.on{background:var(--ink);color:var(--bg)}
 .redes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .redes .btn{margin:0;min-height:48px;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
-.redes .cp{grid-column:1/-1}.redes .x{background:#000}.redes .fb{background:#1877f2}.redes .cp{background:var(--card);color:var(--ink)}
+.redes .cp,.redes .wa{grid-column:1/-1}.redes .wa{background:#128c7e}.redes .x{background:#000}.redes .fb{background:#1877f2}.redes .cp{background:var(--card);color:var(--ink)}
 h3{font:800 18px Rubik,sans-serif;margin:16px 0 0}
 .sub{text-align:center;color:var(--mute);font-weight:700}
 pre.share{white-space:pre-wrap;background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:10px;font:600 14px/1.4 ui-monospace,monospace;margin:10px 0 0}
@@ -1331,7 +1331,7 @@ function pFin(){
     <div class="stats"><div><b>${perfil.jugadas}</b><span>${esc(t.diasJugados)}</span></div><div><b>${perfil.racha}</b><span>${esc(t.racha)}</span></div><div><b id="next">--:--</b><span>${esc(t.proxima)}</span></div></div>
     <h3>${esc(t.compartirTit)}</h3>
     <pre class="share" id="share">${esc(textoCompartir())}</pre>
-    <div class="redes"><button class="btn x" id="shX">X</button><button class="btn fb" id="shFb">Facebook</button><button class="btn cp" id="copiar">${esc(t.copiar)}</button></div>
+    <div class="redes"><button class="btn wa" id="shWa">WhatsApp</button><button class="btn x" id="shX">X</button><button class="btn fb" id="shFb">Facebook</button><button class="btn cp" id="copiar">${esc(t.copiar)}</button></div>
     <p class="hint" id="shInfo" role="status"></p>
     <details style="margin-top:12px"><summary><b>${esc(t.soluciones)}</b></summary>${RS().map(r=>`<p class="ex">${solucionDe(r).map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
     ${P === 'ES' ? '<p class="hint" style="margin:8px 0 0"><a href="/soluciones">Ver las soluciones de días anteriores</a></p>' : ''}
@@ -1368,6 +1368,8 @@ async function copiarTexto(x){ try { await navigator.clipboard.writeText(x); ret
 const abrir = u => window.open(u, '_blank', 'noopener,width=600,height=560');
 function enlazarCompartir(){
   const texto = () => textoCompartir();
+  // WhatsApp: wa.me abre la app en el móvil y WhatsApp Web en el ordenador, con el texto ya escrito.
+  $('shWa').onclick = () => { registrar('compartir', { red: 'whatsapp' }); abrir('https://wa.me/?text=' + encodeURIComponent(texto() + '\n' + WEB)); };
   $('shX').onclick = () => { registrar('compartir', { red: 'x' }); abrir('https://x.com/intent/post?text=' + encodeURIComponent(texto()) + '&url=' + encodeURIComponent(WEB)); };
   $('shFb').onclick = async () => {   // Facebook no deja precargar texto: se copia para pegarlo
     registrar('compartir', { red: 'facebook' }); if (await copiarTexto(texto() + ' ' + WEB)) infoCompartir(t.copiaTxt);
