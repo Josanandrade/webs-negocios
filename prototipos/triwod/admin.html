@@ -39,6 +39,17 @@ th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-
 th:first-child,td:first-child{text-align:left}
 .aviso{background:light-dark(#fff4cf,#3a3410);border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:10px}
 .err{color:var(--acc);font-size:13px}
+.vivo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px}
+.vivo .big{font:800 34px/1 system-ui,sans-serif}.vivo .pt{width:12px;height:12px;border-radius:50%;background:var(--ok);display:inline-block;animation:lat 1.6s infinite}
+@keyframes lat{50%{opacity:.25}}
+.vivo .chip{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:4px 0 12px}
+.kpis div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.kpis b{display:block;font-size:24px;line-height:1.1}.kpis span{font-size:12px;color:var(--mute)}
+.barras{display:flex;align-items:flex-end;gap:3px;height:120px;margin:6px 0 2px;border-bottom:1px solid var(--line)}
+.barras .c{flex:1;display:flex;flex-direction:column-reverse;min-width:6px;height:100%}
+.barras i{display:block;background:var(--ok);border-radius:0}.barras i.s{background:light-dark(#17153b33,#ffffff33);border-radius:3px 3px 0 0}
+.ejes{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.ley{font-size:12px;color:var(--mute)}.ley i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--ok);margin:0 4px 0 10px;vertical-align:-1px}.ley i.s{background:light-dark(#17153b33,#ffffff33)}
 .nota{grid-column:1/-1;font-size:14px;background:light-dark(#fff6d8,#3a3410);border:1px solid #e8d48a;border-radius:8px;padding:10px 12px}
 .nota input{width:260px}
 #met{overflow-x:auto}
@@ -150,6 +161,11 @@ const chk = (id, txt, v) => `<label><span>${txt}</span><input type="checkbox" id
 
 function pintar(){
   $('app').innerHTML = `
+  ${esAdmin ? `<section class="ancho" id="visitas">
+    <h2>📈 Visitas</h2>
+    <div id="vivo" class="vivo"></div>
+    <div id="vdias"><p class="n">Cargando…</p></div>
+  </section>` : ''}
   <section class="ancho">
     <h2>Mercados</h2>
     <p class="n">Cada país se activa sin tocar el código. <b>Oculto</b>: no aparece en el selector. <b>Beta</b>: se puede jugar y aparece marcado como beta. La hora de reinicio es la hora local del país en la que cambia el reto. Los campos vacíos usan la configuración general. Añadir un país nuevo: ver ARQUITECTURA.md.</p>
@@ -225,7 +241,7 @@ function pintar(){
     ${esAdmin ? '' : '<div class="aviso">Sin entrar como administrador solo se ven los eventos de <b>este navegador</b>.</div>'}
     <div id="met"></div>
   </section>`;
-  enlazar(); metricas(); rivalesEstado();
+  enlazar(); metricas(); rivalesEstado(); pintarVivo(); pintarDias();
 }
 // Estado de los rivales por provincia (último día calculado), solo con servidor.
 async function rivalesEstado(){
@@ -356,6 +372,65 @@ function metricas(){
   $('met').innerHTML = `<div style="overflow-x:auto"><table><tr><th>País</th><th>Idioma</th><th>Variante</th><th>Sesiones</th><th>Días activos</th><th>Sesiones/día</th><th>Días completados</th><th>Entrenamientos</th><th>Escalera diaria (media)</th><th>Entrenamiento (media)</th><th>Anuncios</th><th>Anuncios/sesión</th><th>Registros</th><th>Ingresos est.</th></tr>${filas}</table></div>
   <p class="n" style="margin-top:8px">${ev.length} eventos. Ingresos estimados = anuncios × RPM del país / 1000. En producción los ingresos reales se importan de AdSense por país (tabla ingresos) y la función metricas() da usuarios, sesiones, retención D1/D7, impresiones e ingresos por país, idioma y variante.</p>`;
 }
+// ---------- Visitas (E33) ----------
+// En directo: canal de presencia de Supabase Realtime «en-linea» (cada pestaña abierta y visible del juego se anuncia con
+// su país y si está jugando; no se guarda nada). Por días: rpc metricas_dia(), cada minuto y cuando entra alguien.
+let VIVO = null, DIAS = null, canalVivo = null, tDias = null;
+function escucharVivo(){
+  if (!sb || !esAdmin || canalVivo) return;
+  canalVivo = sb.channel('en-linea');
+  const contar = () => {
+    const todos = Object.values(canalVivo.presenceState()).map(l => l[0] || {}), por = {};
+    for (const x of todos) por[x.p || '—'] = (por[x.p || '—'] || 0) + 1;
+    VIVO = { n: todos.length, jugando: todos.filter(x => x.j).length, por }; pintarVivo();
+  };
+  canalVivo.on('presence', { event: 'sync' }, contar)
+    .on('presence', { event: 'join' }, () => { clearTimeout(tDias); tDias = setTimeout(cargarDias, 4000); })
+    .subscribe(e => { if (e === 'SUBSCRIBED') contar(); else if (e === 'CHANNEL_ERROR' || e === 'TIMED_OUT') { VIVO = { error: e }; pintarVivo(); } });
+}
+function pintarVivo(){
+  const el = $('vivo'); if (!el) return;
+  if (!VIVO) { el.innerHTML = '<span class="n">Conectando con el directo…</span>'; return; }
+  if (VIVO.error) { el.innerHTML = '<span class="err">No se ha podido conectar con el directo (' + esc(VIVO.error) + ').</span>'; return; }
+  el.innerHTML = `<span class="pt"></span><span class="big">${VIVO.n}</span><span>${VIVO.n === 1 ? 'persona' : 'personas'} con el juego abierto ahora mismo${VIVO.n ? ` · <b>${VIVO.jugando}</b> jugando una escalera` : ''}</span>
+    ${Object.entries(VIVO.por).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<span class="chip">${esc(nombrePais(p) || p)}: ${n}</span>`).join('')}`;
+}
+async function cargarDias(){
+  if (!sb || !esAdmin) return;
+  try { DIAS = ok(await sb.rpc('metricas_dia', { p_dias: 30 })); } catch (e) { DIAS = { error: e?.message || String(e) }; }
+  pintarDias();
+}
+function pintarDias(){
+  const el = $('vdias'); if (!el) return;
+  if (!DIAS) { el.innerHTML = '<p class="n">Cargando…</p>'; return; }
+  if (DIAS.error) { el.innerHTML = '<p class="err">No se han podido cargar las visitas: ' + esc(DIAS.error) + '</p>'; return; }
+  const K = ['visitantes', 'solo_abren', 'empiezan', 'terminan', 'registros', 'entrenan', 'compartidos'];
+  const hoyM = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+  const dias = []; for (let i = 29; i >= 0; i--) dias.push(new Date(new Date(hoyM + 'T12:00:00Z') - i * 864e5).toISOString().slice(0, 10));
+  const por = {}; for (const f of DIAS.dias) { const d = por[f.f] ||= { paises: [] }; for (const k of K) d[k] = (d[k] || 0) + (+f[k] || 0); d.paises.push(f); }
+  const v = d => por[d] || { visitantes: 0, solo_abren: 0, empiezan: 0, terminan: 0, registros: 0, entrenan: 0, compartidos: 0, paises: [] };
+  const hacen = d => v(d).visitantes - v(d).solo_abren, hoy = v(hoyM), ayer = v(dias[28]);
+  const sem = dias.slice(-7).reduce((a, d) => a + hacen(d), 0), max = Math.max(1, ...dias.map(d => v(d).visitantes));
+  const fmtD = d => new Date(d + 'T12:00:00Z').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const pct = (a, b) => b ? Math.round(100 * a / b) + ' %' : '—';
+  el.innerHTML = `<div class="kpis">
+      <div><b>${hoy.visitantes}</b><span>visitantes hoy · ${hacen(hoyM)} hacen algo</span></div>
+      <div><b>${hoy.empiezan}</b><span>empiezan el reto hoy</span></div>
+      <div><b>${hoy.terminan}</b><span>lo terminan hoy</span></div>
+      <div><b>${hoy.registros}</b><span>se registran hoy</span></div>
+      <div><b>${ayer.visitantes}</b><span>visitantes ayer · ${hacen(dias[28])} hacen algo</span></div>
+      <div><b>${(sem / 7).toFixed(1)}</b><span>media diaria de los que hacen algo (7 días)</span></div>
+    </div>
+    <div class="barras" role="img" aria-label="Visitantes por día, últimos 30 días">${dias.map(d => { const x = v(d); return `<div class="c" title="${esc(fmtD(d))}: ${x.visitantes} visitantes (${x.solo_abren} solo abren) · ${x.empiezan} empiezan · ${x.terminan} terminan"><i style="height:${100 * (x.visitantes - x.solo_abren) / max}%"></i><i class="s" style="height:${100 * x.solo_abren / max}%"></i></div>`; }).join('')}</div>
+    <div class="ejes"><span>${esc(fmtD(dias[0]))}</span><span>máximo: ${max}</span><span>hoy</span></div>
+    <p class="ley"><i></i>hacen algo (empiezan, entrenan, se registran…)<i class="s"></i>solo abren la web (aquí caen también buscadores y vistas previas de enlaces)</p>
+    <div style="overflow-x:auto;margin-top:8px"><table><tr><th style="text-align:left">Día</th><th>Visitantes</th><th>Solo abren</th><th>Empiezan</th><th>Terminan</th><th>% terminan</th><th>Registros</th><th>Entrenan</th><th>Compartidos</th></tr>
+      ${dias.slice().reverse().filter(d => por[d]).map(d => { const x = v(d); return `<tr><td style="text-align:left"><details><summary>${esc(fmtD(d))}</summary>${x.paises.map(f => `<div class="n" style="margin:2px 0;white-space:nowrap">${esc(nombrePais(f.pais) || f.pais)}: ${f.visitantes} · ${f.solo_abren} solo abren · ${f.empiezan} empiezan · ${f.terminan} terminan</div>`).join('')}</details></td><td><b>${x.visitantes}</b></td><td>${x.solo_abren}</td><td>${x.empiezan}</td><td>${x.terminan}</td><td>${pct(x.terminan, x.empiezan)}</td><td>${x.registros}</td><td>${x.entrenan}</td><td>${x.compartidos}</td></tr>`; }).join('') || '<tr><td colspan="9" class="n">Sin visitas en 30 días.</td></tr>'}</table></div>
+    <p class="n" style="margin-top:8px">Hoy por horas: ${DIAS.horas_hoy.map(h => `${String(h.h).padStart(2, '0')} h: ${h.visitantes}`).join(' · ') || '—'}<br>
+      De dónde llegan (7 días): ${DIAS.origen_7d.map(o => `${esc(o.ref)}: ${o.visitantes}`).join(' · ') || '—'}<br>
+      Visitante = navegador distinto (la misma persona en el móvil y en el ordenador cuenta dos veces). Hora de España. Se actualiza cada minuto y cuando entra alguien. Última actualización: ${new Date(DIAS.calculada).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}.</p>`;
+}
+if (esAdmin) { escucharVivo(); cargarDias(); setInterval(cargarDias, 60000); setTimeout(() => { if (!VIVO) { VIVO = { error: 'sin respuesta' }; pintarVivo(); } }, 20000); }
 acceso();
 // Sin entrar como administrador no se enseña el panel (salvo en modo local, para probar).
 if (esAdmin || LOCAL) pintar(); else { $('app').remove(); document.querySelector('.barra').remove(); }

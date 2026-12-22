@@ -877,11 +877,14 @@ const PEN_PASO = CFG.penal_paso, PEN_PISTA = CFG.penal_pista, AD_SEG = CFG.anunc
 const EC = CFG.entreno, CARGA_MAX = EC.maximo, CARGA_MS = EC.cada_horas * 3600e3;
 
 // Métricas: en producción, cada evento va a la tabla eventos con país, idioma y dispositivo.
+// Robots que ejecutan JavaScript (buscadores, vistas previas de enlaces, navegadores automatizados): juegan igual,
+// pero no cuentan en las métricas ni en «en directo». (E33)
+const ROBOT = navigator.webdriver === true || /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp|telegram|discord|embedly|vercel/i.test(navigator.userAgent || '');
 function registrar(tipo, datos){
   const ev = store.get('triwod-eventos', []);
   ev.push({ t: Date.now(), id: ID, pais: P, idioma: L, tipo, var: VARIANTES, ...datos });
   store.set('triwod-eventos', ev.slice(-3000));
-  if (sb) sb.rpc('registrar_evento', { p_tipo: tipo, p_datos: { ...datos, var: VARIANTES }, p_pais: P, p_idioma: L, p_dispositivo: ID })
+  if (sb && !ROBOT) sb.rpc('registrar_evento', { p_tipo: tipo, p_datos: { ...datos, var: VARIANTES }, p_pais: P, p_idioma: L, p_dispositivo: ID })
     .then(r => r.error && console.warn('evento', r.error.message));
 }
 
@@ -1074,7 +1077,7 @@ function siguientePista(){
 
 // ---------- Pantallas ----------
 function render(){
-  clearInterval(tick); tick = null; document.body.classList.remove('jugando');
+  clearInterval(tick); tick = null; document.body.classList.remove('jugando'); try { anunciar(); } catch (e) {}   // aún sin definir en el primer render
   if (st.fase === 'intro') return pIntro();
   if (st.fase === 'juego') { if (!reto().inicio) { $('main').innerHTML = `<p>${esc(t.cargando)}</p>`; return jugarEscalera(); } return pJuego(); }
   if (st.fase === 'anuncio') return modo === 'entreno' ? pAnuncioEnt() : modo === 'repetir' && st.recompensa ? pAnuncioRep() : pAnuncio();
@@ -1903,6 +1906,17 @@ document.addEventListener('keydown', ev => {
   else { const k = norm(ev.key); if (k.length === 1) tecla(k); }
 });
 registrar('sesion', { ref: document.referrer ? new URL(document.referrer).hostname : '' });
+// «En directo» del panel (E33): cada pestaña visible se anuncia en el canal de presencia de Supabase Realtime con su
+// país y si está jugando una escalera. No se guarda nada y la clave es al azar en cada carga (no identifica a nadie).
+let EN_LINEA = null;
+const anunciar = () => { if (!EN_LINEA?.listo) return; if (document.visibilityState === 'visible') EN_LINEA.track({ p: P, j: st.fase === 'juego' ? 1 : 0 }); else EN_LINEA.untrack(); };
+if (sb && !ROBOT) {
+  try {
+    EN_LINEA = sb.channel('en-linea', { config: { presence: { key: crypto.randomUUID() } } });
+    EN_LINEA.subscribe(e => { if (e === 'SUBSCRIBED') { EN_LINEA.listo = true; anunciar(); } });
+    addEventListener('visibilitychange', anunciar);
+  } catch (e) { console.warn('en directo', e?.message || e); }
+}
 // Si el juego está abierto en otra pestaña del mismo navegador y allí se avanza, esta se pone al día (salvo en mitad
 // de una escalera). Al volver a esta pestaña se pregunta también al servidor.
 function adoptar(nuevo){
