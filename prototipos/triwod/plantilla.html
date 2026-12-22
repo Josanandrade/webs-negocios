@@ -931,7 +931,7 @@ $('mk').setAttribute('aria-label', t.mercado + ': ' + nombrePais(P) + ', ' + IDI
 $('proto').textContent = sb ? '' : t.proto;
 // Pie legal: privacidad, condiciones y «Borrar mis datos» (RGPD: supresión). Borra la cuenta en el servidor
 // (perfil, partidas, entrenos y eventos, en cascada) y todo lo que el juego guarda en este navegador.
-$('pie').innerHTML = `<a href="${t.urlPriv}">${esc(t.privacidad)}</a> · <a href="${t.urlCond}">${esc(t.condiciones)}</a> · <button id="borrarDatos">${esc(t.borrarDatos)}</button> · <button id="verCookies">${esc(t.ckPie)}</button>`;
+$('pie').innerHTML = `${P === 'ES' ? '<a href="/soluciones">Soluciones de días anteriores</a> · ' : ''}<a href="${t.urlPriv}">${esc(t.privacidad)}</a> · <a href="${t.urlCond}">${esc(t.condiciones)}</a> · <button id="borrarDatos">${esc(t.borrarDatos)}</button> · <button id="verCookies">${esc(t.ckPie)}</button>`;
 $('borrarDatos').onclick = async () => {
   if (!confirm(t.borrarConf)) return;
   if (sb) {
@@ -1334,6 +1334,7 @@ function pFin(){
     <div class="redes"><button class="btn x" id="shX">X</button><button class="btn fb" id="shFb">Facebook</button><button class="btn cp" id="copiar">${esc(t.copiar)}</button></div>
     <p class="hint" id="shInfo" role="status"></p>
     <details style="margin-top:12px"><summary><b>${esc(t.soluciones)}</b></summary>${RS().map(r=>`<p class="ex">${solucionDe(r).map(w=>`<span>${esc(w)}</span>`).join('<i>→</i>')}</p>`).join('')}</details>
+    ${P === 'ES' ? '<p class="hint" style="margin:8px 0 0"><a href="/soluciones">Ver las soluciones de días anteriores</a></p>' : ''}
   </div>
   ${tarjetaOtro()}
   ${tarjetaEntreno()}

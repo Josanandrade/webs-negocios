@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path');
 
 const SB_URL = 'https://mncfpdlkkrgnitrrhyoq.supabase.co', SB_KEY = 'sb_publishable_siUqRmPbe5Z5M0ajD0wNKg_1rffrIsO';
 const WEB = 'https://www.triwod.com';
-const PUBLICO = false;   // false mientras se prueba: noindex y fuera del mapa del sitio («Pasar a la portada» → true)
+const PUBLICO = true;    // false: noindex (para probar sin que Google lo vea)
 const PAIS = 'ES', EDICION = 'es-ES';
 
 const rpc = async (fn, args) => {
@@ -106,7 +106,7 @@ ${otros.length ? `<p class="dato">Otros caminos usados: ${otros.map(c => c.pasos
     : `<p>Estas son las soluciones de las tres escaleras del ${esc(largo)}.</p>`;
   const nav = `<nav class="dias"><span>${d.anterior ? `<a href="/soluciones/${d.anterior}">← ${esc(fechaCorta(d.anterior))}</a>` : ''}</span><a href="/soluciones">Todos los días</a><span>${d.siguiente ? `<a href="/soluciones/${d.siguiente}">${esc(fechaCorta(d.siguiente))} →</a>` : ''}</span></nav>`;
   const canonica = `${WEB}/soluciones/${f}`;
-  return pagina({ titulo, desc, canonica, indexar: PUBLICO && d.completaron > 0,
+  return pagina({ titulo, desc, canonica, indexar: PUBLICO && escs.some(e => e.completaron > 0),   // los días sin nadie que terminara no se indexan (contenido pobre)
     cuerpo: `<h1>${esc(titulo)}</h1>${resumen}${bloques}${clasif}${nav}`,
     ld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Triwod', item: WEB + '/' },

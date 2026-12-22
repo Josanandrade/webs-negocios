@@ -11,6 +11,10 @@
     {
       "source": "/soluciones/:fecha",
       "destination": "/api/soluciones?fecha=:fecha"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
     }
   ],
   "headers": [
