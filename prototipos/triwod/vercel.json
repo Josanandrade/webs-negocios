@@ -5,6 +5,10 @@
       "destination": "/admin.html"
     },
     {
+      "source": "/prueba",
+      "destination": "/prueba.html"
+    },
+    {
       "source": "/soluciones",
       "destination": "/api/soluciones"
     },
@@ -30,13 +34,19 @@
           "value": "no-store"
         }
       ]
-    }
-  ],
-  "redirects": [
+    },
     {
-      "source": "/prueba",
-      "destination": "/",
-      "permanent": false
+      "source": "/prueba(.html)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "functions": {
