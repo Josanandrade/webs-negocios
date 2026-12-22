@@ -3,6 +3,14 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
+    },
+    {
+      "source": "/soluciones",
+      "destination": "/api/soluciones"
+    },
+    {
+      "source": "/soluciones/:fecha",
+      "destination": "/api/soluciones?fecha=:fecha"
     }
   ],
   "headers": [
@@ -26,5 +34,11 @@
       "destination": "/",
       "permanent": false
     }
-  ]
+  ],
+  "functions": {
+    "api/soluciones.js": {
+      "includeFiles": "palabras/**",
+      "maxDuration": 10
+    }
+  }
 }

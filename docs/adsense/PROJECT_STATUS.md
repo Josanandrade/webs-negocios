@@ -24,6 +24,7 @@
 - S2: monorepo `adsense-sites` + CI + Cloudflare Pages.
 
 ## Triwod (juego, antes «La escalera del día»; `prototipos/triwod/`)
+- 2026-12-22: páginas de soluciones de días cerrados en prueba (E37): `www.triwod.com/soluciones` (noindex). Vídeo diario automático para redes (tarea programada 8:12, `herramientas/triwod-video/`). Análisis de palabreja.com: sin datos públicos de tráfico; su tráfico de Google viene de 1.712 páginas de soluciones diarias y usa AdSense.
 - 2026-12-22: anuncios apagados hasta tener AdSense (E36): sin pausas ni «Otro intento». Se encienden en `/admin` → «Anuncios activos».
 - 2026-12-22: visitas por día y en directo en `/admin` (E33). Datos reales hasta hoy (estimación propia de qué es robot): 2–8 visitantes humanos al día, casi todos del entorno del usuario. Google Analytics (`G-P4SYEHKYXR`) con aviso de cookies, ya en la portada (E34–E35). Pendiente: email de contacto real en las políticas y revisión legal.
 - 2026-12-21: passkeys activadas por el usuario en Supabase y comprobadas en producción (guardar y entrar; rpId `triwod.com`). En prueba en `/prueba` (E31): teclado siempre visible con teclas más grandes, ✓ verde para enviar, y fuera «Protege tu perfil». Validado por el usuario y ya en la portada (E32).
