@@ -60,6 +60,9 @@ h1{font:800 28px/1.15 Rubik,sans-serif;margin:6px 0 10px}h2{font:800 21px/1.2 Ru
 table{width:100%;border-collapse:collapse;font-size:16px}td,th{padding:6px 4px;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 20%,transparent);text-align:left}th{font-size:13px;color:var(--mute)}
 nav.dias{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin:0 0 18px}
 ul.lista{list-style:none;padding:0;margin:0}ul.lista li{padding:10px 0;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 20%,transparent)}ul.lista a{font-weight:800;text-decoration:none}
+ul.lista .escs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.esc{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:10px;padding:3px 8px 3px 3px;font:800 14px Rubik,sans-serif;background:var(--bg)}
+.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--ink);color:var(--bg);font:800 13px Rubik,sans-serif;flex:none}
+h2 .n{width:30px;height:30px;font-size:17px;border-radius:8px;margin-right:8px;vertical-align:2px}
 footer{font-size:14px;color:var(--mute);text-align:center;margin-top:24px}`;
 
 function pagina({ titulo, desc, canonica, indexar, cuerpo, ld }) {
@@ -85,7 +88,7 @@ function paginaDia(d) {
     const datos = e.completaron
       ? `La ${e.completaron === 1 ? 'completó' : 'completaron'} ${personas(e.completaron)}${e.en_minimo ? `, ${e.en_minimo} en el mínimo de pasos` : ''}${e.sin_pistas ? ` y ${e.sin_pistas} sin pedir pistas` : ''}. ${e.completaron === 1 ? 'Tiempo' : 'Tiempo mediano'}: ${reloj(e.mediana_ms)}.`
       : 'Nadie la completó ese día.';
-    return `<section class="card"><h2>Escalera ${i + 1}: de ${esc(MAY(e.inicio))} a ${esc(MAY(e.fin))}</h2>
+    return `<section class="card"><h2><span class="n">${i + 1}</span>De ${esc(MAY(e.inicio))} a ${esc(MAY(e.fin))}</h2>
 <p style="margin:0 0 8px">Mínimo ${e.minimo} pasos, cambiando una letra cada vez. ${real ? `El camino que más se usó${e.caminos[0].veces > 1 ? ` (${e.caminos[0].veces} veces)` : ''}:` : 'Una solución en el mínimo de pasos:'}</p>
 ${fila(e.inicio, 'ini')}${sol.map((w, k) => fila(w, k === sol.length - 1 ? 'fin' : '')).join('')}
 ${otros.length ? `<p class="dato">Otros caminos usados: ${otros.map(c => c.pasos.map(MAY).join(' → ')).join(' · ')}.</p>` : ''}
@@ -113,7 +116,7 @@ ${otros.length ? `<p class="dato">Otros caminos usados: ${otros.map(c => c.pasos
 
 function paginaLista(dias) {
   const titulo = 'Soluciones de Triwod de días anteriores';
-  const li = dias.map(d => `<li><a href="/soluciones/${d.fecha}">${esc(fechaLarga(d.fecha))}</a><br><span class="mini">${(d.escaleras || []).map(([a, b]) => `${esc(MAY(a))} → ${esc(MAY(b))}`).join(' · ')}${d.jugadores ? ` · ${d.jugadores === 1 ? 'jugó' : 'jugaron'} ${personas(d.jugadores)}` : ''}</span></li>`).join('');
+  const li = dias.map(d => `<li><a href="/soluciones/${d.fecha}">${esc(fechaLarga(d.fecha))}</a><div class="escs">${(d.escaleras || []).map(([a, b], i) => `<span class="esc"><span class="n">${i + 1}</span>${esc(MAY(a))} → ${esc(MAY(b))}</span>`).join('')}</div>${d.jugadores ? `<span class="mini">${d.jugadores === 1 ? 'Jugó' : 'Jugaron'} ${personas(d.jugadores)}</span>` : ''}</li>`).join('');
   return pagina({ titulo, desc: 'Todas las soluciones de Triwod, el juego diario de escaleras de palabras: las 3 escaleras de cada día, los caminos más usados y la provincia ganadora.',
     canonica: `${WEB}/soluciones`, indexar: PUBLICO,
     cuerpo: `<h1>${titulo}</h1><p>Cada día a las 9:00 hay 3 escaleras nuevas: cambia una letra en cada paso hasta llegar a la palabra final. Aquí tienes las soluciones de los días que ya han terminado; las del reto de hoy aparecen mañana.</p>
