@@ -20,3 +20,10 @@ GATO → PATO → PALO → PELO → PERO
 Cambia una letra cada vez, resuelve las 3 escaleras lo más rápido que puedas y suma puntos para tu provincia 🏆
 
 Nuevo reto cada día a las 9:00 👉 triwod.com
+
+# Vídeo para TikTok (`triwod-tiktok.mp4`)
+- 1080 × 1920, 83 s, sin sonido (añade una música en TikTok).
+- Grabado sobre la web publicada (www.triwod.com) con el reto real del 20-12-2026 en España: HOGAR → PEGAR, ABORDAR → APESTAR, FRENTE → TUERTA.
+- Los datos del servidor son una copia local con ese reto y las 4 partidas reales completas de ese día (sin nombres), para que la clasificación y el puesto que se ven sean los de ese día. No se tocó la base de datos real.
+- El reloj del juego marca el tiempo real (1:55); en el montaje se acortan las pausas de pensar entre palabras.
+- Texto propuesto: «¿Cuánto tardas tú? 🪜 Cambia una letra cada vez hasta llegar a la palabra final. Reto nuevo cada día a las 9:00 en triwod.com 🏆 #juegosdepalabras #reto #wordle #españa #triwod»
