@@ -27,3 +27,8 @@ Nuevo reto cada día a las 9:00 👉 triwod.com
 - Los datos del servidor son una copia local con ese reto y las 4 partidas reales completas de ese día (sin nombres), para que la clasificación y el puesto que se ven sean los de ese día. No se tocó la base de datos real.
 - El reloj del juego marca el tiempo real (1:55); en el montaje se acortan las pausas de pensar entre palabras.
 - Texto propuesto: «¿Cuánto tardas tú? 🪜 Cambia una letra cada vez hasta llegar a la palabra final. Reto nuevo cada día a las 9:00 en triwod.com 🏆 #juegosdepalabras #reto #wordle #españa #triwod»
+
+# Vídeo corto para TikTok (`triwod-tiktok-corto.mp4`)
+- 1080 × 1920, 30 s, sin sonido. Misma grabación que el largo: solo la escalera FRENTE → TUERTA y el resultado.
+- Gancho los primeros 4 s: «FRENTE → TUERTA cambiando una letra cada vez. ¿Lo sacas en 5 pasos? 🤔».
+- Pausas de pensar acortadas a ~0,35 s; el reloj del juego sigue marcando el tiempo real.
