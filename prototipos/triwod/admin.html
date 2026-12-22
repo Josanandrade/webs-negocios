@@ -74,7 +74,7 @@ const TIPOS = ['*-3','*-4','*-5'];
 const NOMBRE_TIPO = t => { const [n,k] = t.split('-'); return `${n === '*' ? '4 a 7 letras al azar' : n + ' letras'} · ${k} pasos`; };
 const BASE = {
   escaleras: ['*-3','*-4','*-5'], penal_paso: 10, penal_pista: 30,
-  anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
+  anuncios: { activos: false, segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
   entreno: { activo: true, requiere_diario: true, tipos: ['*-3','*-4','*-5'], modo: 'intervalo', cada_horas: 3, horarios: ['09:00','14:00','21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
   ranking: { puntos_completar: 40, puntos_tramos: [{ hasta_s: 60, puntos: 20 }, { hasta_s: 120, puntos: 10 }], puntos_resto: 5, refresco_min: 5 },
   rivales: { activo: true, umbrales: [{ desde: 0, rivales: 3 }, { desde: 5, rivales: 2 }, { desde: 10, rivales: 1 }, { desde: 20, rivales: 0 }],
@@ -195,6 +195,7 @@ function pintar(){
   <section>
     <h2>Anuncios</h2>
     <p class="n">Posiciones de la pausa publicitaria (H5 Games Ads). La duración real la marca Google; aquí solo la espera del prototipo.</p>
+    ${chk('ad_activos','<b>Anuncios activos</b> (enciéndelo solo cuando AdSense funcione; apagado no hay pausas ni «Otro intento»)',c.anuncios.activos)}
     ${chk('entre_escaleras','Entre las escaleras del día',c.anuncios.entre_escaleras)}
     ${num('antes_entreno_cada','Antes del entrenamiento: cada N escaleras (0 = nunca)',c.anuncios.antes_entreno_cada,0,20)}
     ${num('segundos','Duración de la pausa en el prototipo (s)',c.anuncios.segundos,0,60)}
@@ -269,7 +270,7 @@ function leer(){
   const u1 = n('rv_u1'), u2 = n('rv_u2'), u3 = n('rv_u3');
   c.rivales = { activo: $('rv_activo').checked, umbrales: [{ desde: 0, rivales: 3 }, { desde: u1, rivales: 2 }, { desde: u2, rivales: 1 }, { desde: u3, rivales: 0 }],
     recurrente_min_dias: n('rv_min'), ventana_dias: n('rv_vent'), volver_tras_dias: n('rv_volver'), prob_descanso: n('rv_desc') };
-  c.anuncios = { entre_escaleras: $('entre_escaleras').checked, antes_entreno_cada: n('antes_entreno_cada'), segundos: n('segundos') };
+  c.anuncios = { activos: $('ad_activos').checked, entre_escaleras: $('entre_escaleras').checked, antes_entreno_cada: n('antes_entreno_cada'), segundos: n('segundos') };
   c.entreno = { activo: $('e_activo').checked, requiere_diario: $('e_req').checked, modo: $('e_modo').value, cada_horas: n('e_horas'),
     horarios: $('e_horarios').value.split(/[,\s]+/).filter(h => /^\d{1,2}:\d{2}$/.test(h)).map(h => h.padStart(5,'0')),
     por_recarga: n('e_por'), maximo: n('e_max'), inicial: n('e_ini'),

@@ -848,7 +848,7 @@ const CP_NOMBRE = (PAIS.cp_nombre && tr(PAIS.cp_nombre)) || t.cp;
 // Global → lo que el país sobrescribe → variantes de experimentos (de ese país o de todos).
 const CFG_BASE = {
   escaleras: ['*-3', '*-4', '*-5'], penal_paso: 10, penal_pista: 30,
-  anuncios: { segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
+  anuncios: { activos: false, segundos: 5, entre_escaleras: true, antes_entreno_cada: 1 },
   entreno: { activo: true, requiere_diario: true, tipos: ['*-3', '*-4', '*-5'], modo: 'intervalo', cada_horas: 3,
              horarios: ['09:00', '14:00', '21:00'], por_recarga: 1, maximo: 3, inicial: 3 },
   ranking: { puntos_completar: 40, puntos_tramos: [{ hasta_s: 60, puntos: 20 }, { hasta_s: 120, puntos: 10 }], puntos_resto: 5, refresco_min: 5 },
@@ -879,6 +879,9 @@ function cargarConfig(){
 }
 const { c: CFG, asign: VARIANTES } = cargarConfig();
 const PEN_PASO = CFG.penal_paso, PEN_PISTA = CFG.penal_pista, AD_SEG = CFG.anuncios.segundos;
+// Interruptor general de anuncios (E36): apagado hasta que AdSense/H5 Games Ads funcione. Sin anuncios no hay pausa entre
+// escaleras ni antes del entrenamiento, y no se ofrece «Otro intento» (es a cambio de un anuncio). Se enciende en el panel.
+const ADS = CFG.anuncios.activos === true;
 const EC = CFG.entreno, CARGA_MAX = EC.maximo, CARGA_MS = EC.cada_horas * 3600e3;
 
 // Métricas: en producción, cada evento va a la tabla eventos con país, idioma y dispositivo.
@@ -1086,6 +1089,7 @@ function render(){
   clearInterval(tick); tick = null; document.body.classList.remove('jugando'); try { anunciar(); } catch (e) {}   // aún sin definir en el primer render
   if (st.fase === 'intro') return pIntro();
   if (st.fase === 'juego') { if (!reto().inicio) { $('main').innerHTML = `<p>${esc(t.cargando)}</p>`; return jugarEscalera(); } return pJuego(); }
+  if (st.fase === 'anuncio' && !ADS) { if (modo === 'diario' && st.i < RS().length - 1 && st.esc[st.i].hecho) { st.i++; return jugarEscalera(); } if (modo === 'entreno') { st.fase = 'juego'; st.desde = Date.now(); st.adFin = null; guardar(); return render(); } }
   if (st.fase === 'anuncio') return modo === 'entreno' ? pAnuncioEnt() : modo === 'repetir' && st.recompensa ? pAnuncioRep() : pAnuncio();
   return modo === 'diario' ? pFin() : modo === 'repetir' ? pFinRep() : pFinEnt();
 }
@@ -1265,7 +1269,7 @@ function terminarEscalera(){
   if (modo === 'diario') terminarSrv(st.i);
   registrar('escalera_fin', { modo, tipo: reto().tipo || (reto().fin.length + '-' + reto().minimo), ms: e.ms, pasos: e.pasos.length, minimo: reto().minimo, pistas: e.pistas });
   if (st.i < RS().length - 1) {
-    if (CFG.anuncios.entre_escaleras) { st.fase = 'anuncio'; st.adFin = Date.now() + AD_SEG*1000; registrar('anuncio', { posicion: 'entre_escaleras' }); }
+    if (ADS && CFG.anuncios.entre_escaleras) { st.fase = 'anuncio'; st.adFin = Date.now() + AD_SEG*1000; registrar('anuncio', { posicion: 'entre_escaleras' }); }
     else { st.i++; return jugarEscalera(); }
   }
   else { st.fase = 'fin'; if (modo === 'diario') { perfilFin(); registrar('dia_fin', { total: total(), oficial: st.oficial !== false }); } else if (modo === 'entreno') registrarEntreno(); else registrar('otro_intento_fin', { total: total() }); }
@@ -1491,6 +1495,7 @@ async function empezarEntreno(){
   // Pausa publicitaria antes de la escalera de entrenamiento, cada N entrenamientos (configurable).
   const cada = CFG.anuncios.antes_entreno_cada;
   if (conAnuncio === null) conAnuncio = cada > 0 && (ent.n - 1) % cada === 0;
+  if (!ADS) conAnuncio = false;
   ent.partida = { fase: conAnuncio ? 'anuncio' : 'juego', i: 0, idioma: L, srv, retos: [{ ...r, tipo: r.fin.length + '-' + r.minimo }], esc: [{pasos:[], ms:0, pistas:0, hecho:false}], desde: conAnuncio ? null : Date.now(), adFin: Date.now() + AD_SEG*1000 };
   registrar('entreno_inicio', { tipo: r.fin.length + '-' + r.minimo }); if (conAnuncio) registrar('anuncio', { posicion: 'antes_entreno' });
   modo = 'entreno'; st = ent.partida; tecleo = ''; msg = ''; store.set('triwod-entreno-' + ED, ent); render(); scrollTo(0, 0);
@@ -1499,6 +1504,7 @@ async function empezarEntreno(){
 // En producción: anuncio bonificado de H5 Games Ads, adBreak({type:'reward', beforeReward, adViewed, adDismissed}):
 // el intento solo se abre si lo ha visto. Nunca llama al servidor ni se guarda: no cuenta para nada.
 function tarjetaOtro(){
+  if (!ADS) return '';
   return `<div class="card" style="margin-top:16px">
     <h2>${esc(t.otroTit)} <span class="tag">${esc(t.entrenoNo)}</span></h2>
     <p class="hint" style="margin-top:0">${esc(t.otroTxt)}</p>
@@ -1533,7 +1539,7 @@ function pFinRep(){
     <p class="sub">${esc(t.otroRes(fmt(total()), fmt(totalMostrado())))}</p>
     <div class="ok-box aviso-otro">${esc(t.otroAviso)}</div>
     <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}</small></div>`).join('')}</div>
-    <button class="btn" id="otro">${esc(t.otroMas)}</button>
+    ${ADS ? `<button class="btn" id="otro">${esc(t.otroMas)}</button>` : ''}
     <button class="btn sec" id="volver">${esc(t.volver)}</button>
   </div>`;
   enlazarOtro(); $('volver').addEventListener('click', volverAlDia);
