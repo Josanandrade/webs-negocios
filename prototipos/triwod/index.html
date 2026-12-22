@@ -178,6 +178,11 @@ table.mini tr.me td{color:var(--acc)}
 .proto{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
 .codigo .cod{font:800 40px/1.2 ui-monospace,Menlo,monospace;letter-spacing:3px;text-align:center;color:var(--acc);background:var(--bg);border:3px dashed var(--ink);border-radius:14px;padding:14px 6px;margin:12px 0;user-select:all}
 .aviso-otro{border-color:#e08a00!important;background:light-dark(#fff1d0,#3a3260)!important;color:var(--ink)!important}
+#cookies{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(500px,calc(100% - 20px));z-index:50;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 var(--ink);padding:12px 14px;font-size:15px;line-height:1.4}
+#cookies p{margin:0 0 10px}#cookies a{color:inherit}
+#cookies .bt{display:flex;gap:10px}#cookies .bt button{flex:1;min-height:46px;border:3px solid var(--ink);border-radius:12px;background:var(--card);font:800 16px Rubik,sans-serif}
+body.jugando #cookies{display:none}
+body:has(#cookies) .app{padding-bottom:190px}
 .pie{font-size:12px;color:var(--mute);text-align:center;margin:6px 0 18px}.pie a,.pie button{color:inherit;background:none;border:0;font:inherit;text-decoration:underline;padding:4px;cursor:pointer}.chk a{color:inherit}
 .mk{width:auto;padding:0 9px;font:700 13px Rubik,sans-serif;white-space:nowrap}
 select.sel{width:100%;font:700 17px Nunito,sans-serif;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);margin-top:6px}
@@ -385,7 +390,7 @@ const T = {
     confirma: e => ` Te hemos enviado un enlace a ${e}: ábrelo para confirmar la cuenta y salir en la clasificación.`,
     errUsado: 'Ese nombre de usuario ya existe. Prueba con otro.', errEmailUsado: 'Ese email ya tiene cuenta. Usa «Ya tengo cuenta».',
     entrar: 'Recuperar mi cuenta', entrarTxt: 'Escribe tu nombre de usuario y tu código de recuperación. Tu cuenta pasará a este móvil.',
-    entrarOk: e => `Listo: abre el enlace que te hemos enviado a ${e} en este dispositivo.`, salir: 'Salir', privacidad: 'Privacidad', condiciones: 'Condiciones', urlPriv: 'privacidad.html', urlCond: 'condiciones.html', borrarDatos: 'Borrar mis datos',
+    entrarOk: e => `Listo: abre el enlace que te hemos enviado a ${e} en este dispositivo.`, salir: 'Salir', ckTxt: '🍪 ¿Nos dejas usar cookies de Google Analytics para saber cuánta gente juega y mejorar Triwod? No las usamos para publicidad.', ckSi: 'Aceptar', ckNo: 'Rechazar', ckMas: 'Más información', ckPie: 'Cookies', privacidad: 'Privacidad', condiciones: 'Condiciones', urlPriv: 'privacidad.html', urlCond: 'condiciones.html', borrarDatos: 'Borrar mis datos',
     borrarConf: 'Se borrarán para siempre tu cuenta, tu nombre de usuario, tus partidas y tus estadísticas en este navegador y en nuestro servidor (también los puntos que hayas sumado hoy para tu equipo). ¿Seguro?',
     borrado: 'Tus datos se han borrado.', borrarErr: 'No se han podido borrar tus datos. Inténtalo de nuevo o escríbenos.',
     codigoTit: '🔑 Tu código para recuperar la cuenta', codigo: 'Código de recuperación', codigoImg: '📸 Guardar como imagen', codigoCopiar: 'Copiar código', codigoOk: 'Ya lo he guardado',
@@ -496,7 +501,7 @@ const T = {
     confirma: e => ` We sent a link to ${e}: open it to confirm your account and appear in the rankings.`,
     errUsado: 'That username is taken. Try another one.', errEmailUsado: 'That email already has an account. Use “I have an account”.',
     entrar: 'Recover my account', entrarTxt: 'Enter your username and recovery code. Your account will move to this device.',
-    entrarOk: e => `Done: open the link we sent to ${e} on this device.`, salir: 'Sign out', privacidad: 'Privacy', condiciones: 'Terms', urlPriv: 'privacy.html', urlCond: 'terms.html', borrarDatos: 'Delete my data',
+    entrarOk: e => `Done: open the link we sent to ${e} on this device.`, salir: 'Sign out', ckTxt: '🍪 Can we use Google Analytics cookies to see how many people play and improve Triwod? We don’t use them for advertising.', ckSi: 'Accept', ckNo: 'Reject', ckMas: 'Learn more', ckPie: 'Cookies', privacidad: 'Privacy', condiciones: 'Terms', urlPriv: 'privacy.html', urlCond: 'terms.html', borrarDatos: 'Delete my data',
     borrarConf: 'Your account, username, games and stats will be deleted for good, in this browser and on our server (including any points you added for your team today). Are you sure?',
     borrado: 'Your data has been deleted.', borrarErr: 'We could not delete your data. Please try again or contact us.',
     codigoTit: '🔑 Your account recovery code', codigo: 'Recovery code', codigoImg: '📸 Save as image', codigoCopiar: 'Copy code', codigoOk: 'I’ve saved it',
@@ -605,7 +610,7 @@ const T = {
     confirma: e => ` Nous avons envoyé un lien à ${e} : ouvrez-le pour confirmer votre compte et apparaître au classement.`,
     errUsado: 'Ce nom est déjà pris. Essayez-en un autre.', errEmailUsado: 'Cet e-mail a déjà un compte. Utilisez « J’ai un compte ».',
     entrar: 'Récupérer mon compte', entrarTxt: 'Saisissez votre nom d’utilisateur et votre code de récupération. Votre compte passera sur cet appareil.',
-    entrarOk: e => `C’est fait : ouvrez sur cet appareil le lien envoyé à ${e}.`, salir: 'Se déconnecter', privacidad: 'Confidentialité', condiciones: 'Conditions', urlPriv: 'confidentialite.html', urlCond: 'cgu.html', borrarDatos: 'Supprimer mes données',
+    entrarOk: e => `C’est fait : ouvrez sur cet appareil le lien envoyé à ${e}.`, salir: 'Se déconnecter', ckTxt: '🍪 Acceptez-vous les cookies de Google Analytics pour savoir combien de personnes jouent et améliorer Triwod ? Nous ne les utilisons pas pour la publicité.', ckSi: 'Accepter', ckNo: 'Refuser', ckMas: 'En savoir plus', ckPie: 'Cookies', privacidad: 'Confidentialité', condiciones: 'Conditions', urlPriv: 'confidentialite.html', urlCond: 'cgu.html', borrarDatos: 'Supprimer mes données',
     borrarConf: 'Votre compte, votre nom, vos parties et vos statistiques seront supprimés définitivement, dans ce navigateur et sur notre serveur (y compris les points ajoutés aujourd’hui pour votre équipe). Vous confirmez ?',
     borrado: 'Vos données ont été supprimées.', borrarErr: 'Nous n’avons pas pu supprimer vos données. Réessayez ou contactez-nous.',
     codigoTit: '🔑 Votre code de récupération du compte', codigo: 'Code de récupération', codigoImg: '📸 Enregistrer en image', codigoCopiar: 'Copier le code', codigoOk: 'Je l’ai noté',
@@ -714,7 +719,7 @@ const T = {
     confirma: e => ` Abbiamo inviato un link a ${e}: aprilo per confermare l’account e comparire in classifica.`,
     errUsado: 'Questo nome è già in uso. Provane un altro.', errEmailUsado: 'Questa email ha già un account. Usa «Ho un account».',
     entrar: 'Recupera il mio account', entrarTxt: 'Inserisci il nome utente e il codice di recupero. Il tuo account passerà a questo dispositivo.',
-    entrarOk: e => `Fatto: apri su questo dispositivo il link inviato a ${e}.`, salir: 'Esci', privacidad: 'Privacy', condiciones: 'Condizioni', urlPriv: 'privacy-it.html', urlCond: 'termini.html', borrarDatos: 'Cancella i miei dati',
+    entrarOk: e => `Fatto: apri su questo dispositivo il link inviato a ${e}.`, salir: 'Esci', ckTxt: '🍪 Ci permetti di usare i cookie di Google Analytics per sapere quante persone giocano e migliorare Triwod? Non li usiamo per la pubblicità.', ckSi: 'Accetta', ckNo: 'Rifiuta', ckMas: 'Maggiori informazioni', ckPie: 'Cookie', privacidad: 'Privacy', condiciones: 'Condizioni', urlPriv: 'privacy-it.html', urlCond: 'termini.html', borrarDatos: 'Cancella i miei dati',
     borrarConf: 'Il tuo account, il nome, le partite e le statistiche saranno cancellati per sempre, in questo browser e sul nostro server (compresi i punti aggiunti oggi per la tua squadra). Sei sicuro?',
     borrado: 'I tuoi dati sono stati cancellati.', borrarErr: 'Non siamo riusciti a cancellare i tuoi dati. Riprova o contattaci.',
     codigoTit: '🔑 Il tuo codice di recupero dell’account', codigo: 'Codice di recupero', codigoImg: '📸 Salva come immagine', codigoCopiar: 'Copia il codice', codigoOk: 'L’ho salvato',
@@ -823,7 +828,7 @@ const T = {
     confirma: e => ` Enviámos uma ligação para ${e}: abre-a para confirmares a conta e apareceres na classificação.`,
     errUsado: 'Esse nome já está a ser usado. Experimenta outro.', errEmailUsado: 'Esse email já tem conta. Usa «Já tenho conta».',
     entrar: 'Recuperar a minha conta', entrarTxt: 'Escreve o teu nome de utilizador e o código de recuperação. A tua conta passa para este dispositivo.',
-    entrarOk: e => `Feito: abre neste dispositivo a ligação que enviámos para ${e}.`, salir: 'Terminar sessão', privacidad: 'Privacidade', condiciones: 'Termos', urlPriv: 'privacidade.html', urlCond: 'termos.html', borrarDatos: 'Apagar os meus dados',
+    entrarOk: e => `Feito: abre neste dispositivo a ligação que enviámos para ${e}.`, salir: 'Terminar sessão', ckTxt: '🍪 Deixas-nos usar cookies do Google Analytics para saber quantas pessoas jogam e melhorar o Triwod? Não os usamos para publicidade.', ckSi: 'Aceitar', ckNo: 'Recusar', ckMas: 'Mais informação', ckPie: 'Cookies', privacidad: 'Privacidade', condiciones: 'Termos', urlPriv: 'privacidade.html', urlCond: 'termos.html', borrarDatos: 'Apagar os meus dados',
     borrarConf: 'A tua conta, o teu nome, os teus jogos e estatísticas serão apagados para sempre, neste navegador e no nosso servidor (incluindo os pontos que somaste hoje para a tua equipa). Tens a certeza?',
     borrado: 'Os teus dados foram apagados.', borrarErr: 'Não conseguimos apagar os teus dados. Tenta outra vez ou contacta-nos.',
     codigoTit: '🔑 O teu código de recuperação da conta', codigo: 'Código de recuperação', codigoImg: '📸 Guardar como imagem', codigoCopiar: 'Copiar código', codigoOk: 'Já o guardei',
@@ -884,6 +889,7 @@ function registrar(tipo, datos){
   const ev = store.get('triwod-eventos', []);
   ev.push({ t: Date.now(), id: ID, pais: P, idioma: L, tipo, var: VARIANTES, ...datos });
   store.set('triwod-eventos', ev.slice(-3000));
+  if (window.gtag && GA_EVENTOS.has(tipo)) try { gtag('event', tipo, { pais: P }); } catch (e) {}
   if (sb && !ROBOT) sb.rpc('registrar_evento', { p_tipo: tipo, p_datos: { ...datos, var: VARIANTES }, p_pais: P, p_idioma: L, p_dispositivo: ID })
     .then(r => r.error && console.warn('evento', r.error.message));
 }
@@ -922,7 +928,7 @@ $('mk').setAttribute('aria-label', t.mercado + ': ' + nombrePais(P) + ', ' + IDI
 $('proto').textContent = sb ? '' : t.proto;
 // Pie legal: privacidad, condiciones y «Borrar mis datos» (RGPD: supresión). Borra la cuenta en el servidor
 // (perfil, partidas, entrenos y eventos, en cascada) y todo lo que el juego guarda en este navegador.
-$('pie').innerHTML = `<a href="${t.urlPriv}">${esc(t.privacidad)}</a> · <a href="${t.urlCond}">${esc(t.condiciones)}</a> · <button id="borrarDatos">${esc(t.borrarDatos)}</button>`;
+$('pie').innerHTML = `<a href="${t.urlPriv}">${esc(t.privacidad)}</a> · <a href="${t.urlCond}">${esc(t.condiciones)}</a> · <button id="borrarDatos">${esc(t.borrarDatos)}</button> · <button id="verCookies">${esc(t.ckPie)}</button>`;
 $('borrarDatos').onclick = async () => {
   if (!confirm(t.borrarConf)) return;
   if (sb) {
@@ -1906,6 +1912,31 @@ document.addEventListener('keydown', ev => {
   else { const k = norm(ev.key); if (k.length === 1) tecla(k); }
 });
 registrar('sesion', { ref: document.referrer ? new URL(document.referrer).hostname : '' });
+// Google Analytics (E34), solo si la persona lo acepta en el aviso de cookies (Consent Mode v2: nada de publicidad).
+// Rechazar es tan fácil como aceptar; la elección se puede cambiar en «Cookies», al pie. Sin elección, no se carga nada.
+const GA_ID = 'G-P4SYEHKYXR', GA_EVENTOS = new Set(['dia_inicio', 'dia_fin', 'registro', 'compartir', 'entreno_inicio', 'passkey_guardada']);
+function cargarGA(){
+  if (window.gtag || ROBOT) return;
+  window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+  gtag('js', new Date()); gtag('config', GA_ID, { cookie_expires: 33696000 });   // cookies de 13 meses como máximo
+  const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(sc);
+}
+function borrarCookiesGA(){
+  for (const c of document.cookie.split(';').map(x => x.split('=')[0].trim()).filter(n => /^_ga/.test(n)))
+    for (const d of ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')]) document.cookie = `${c}=; Max-Age=0; path=/${d ? '; domain=' + d : ''}`;
+}
+function avisoCookies(){
+  if (ROBOT || $('cookies')) return;
+  const el = document.createElement('div'); el.id = 'cookies'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', t.ckPie);
+  el.innerHTML = `<p>${esc(t.ckTxt)} <a href="${t.urlPriv}#cookies">${esc(t.ckMas)}</a></p><div class="bt"><button id="ckNo">${esc(t.ckNo)}</button><button id="ckSi">${esc(t.ckSi)}</button></div>`;
+  document.body.appendChild(el);
+  const elegir = v => { const antes = store.get('triwod-cookies', null)?.v; store.set('triwod-cookies', { v, t: Date.now() }); el.remove();
+    if (v === 'si') cargarGA(); else { borrarCookiesGA(); if (antes === 'si') location.reload(); } };
+  $('ckSi').onclick = () => elegir('si'); $('ckNo').onclick = () => elegir('no');
+}
+{ const ck = store.get('triwod-cookies', null); if (ck?.v === 'si') cargarGA(); else if (!ck) avisoCookies(); }
+$('verCookies').onclick = () => avisoCookies();
 // «En directo» del panel (E33): cada pestaña visible se anuncia en el canal de presencia de Supabase Realtime con su
 // país y si está jugando una escalera. No se guarda nada y la clave es al azar en cada carga (no identifica a nadie).
 let EN_LINEA = null;
