@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Generador de string-art</title>
+<meta name="claude:search" content="Generador de string-art (cuadros de hilo y clavos) a partir de una foto. Se sube y encuadra la foto, se marcan las caras, se eligen diámetro, clavos e hilo, y se obtiene la vista previa, la secuencia de clavos guiada con voz y la plantilla para imprimir. Fondo ciruela oscuro con un gran tablero redondo blanco.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2a0f20;--alto:#3d1a30;--ink:#fff3f6;--sua:#dcb9c8;--ac:#ff6483;--li:#6d3a55}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:20px 16px 56px;display:grid;gap:20px 40px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.05;font-weight:600;margin:0}
+h2{font-size:21px;font-weight:600;margin:0 0 10px}
+p{margin:0 0 12px;max-width:62ch}small,.nota{color:var(--sua);font-size:14px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+button,.boton{font:600 16px Outfit,system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:23px;border:1px solid var(--li);background:var(--alto);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button.pri{background:var(--ac);color:#2a0f20;border-color:var(--ac)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45}:focus-visible,.boton:focus-within{outline:3px solid var(--ac);outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:8px}
+#tab{position:relative;aspect-ratio:1;width:100%;max-width:min(620px,76vh);margin:auto}
+#tab canvas{width:100%;height:100%;display:block;border-radius:50%;background:#fff}
+#foto{touch-action:none;cursor:grab}
+#vacio{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#2a0f20;padding:15%}
+.bajo{margin:12px auto 0;justify-content:center}
+progress{width:100%;height:8px;accent-color:var(--ac)}
+label{display:block;font-weight:600}label output{float:right;color:var(--ac)}
+input[type=range]{width:100%;height:36px;accent-color:var(--ac);margin:0}
+select,input[type=number]{font:16px Outfit,system-ui;height:46px;width:100%;padding:0 12px;border-radius:12px;border:1px solid var(--li);background:var(--alto);color:var(--ink)}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}dt{color:var(--sua);font-size:14px}dd{margin:0;font-size:24px;font-weight:600}
+section{margin-bottom:26px}
+#clavo{font-size:clamp(88px,26vw,140px);line-height:1;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+#orden{text-align:center;min-height:3em;margin:0 auto 8px}
+#sig{text-align:center;color:var(--sua);font-size:20px;font-variant-numeric:tabular-nums}
+#hecho{width:100%;min-height:76px;font-size:22px;border-radius:20px;margin:14px 0 10px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}header{grid-column:1/-1}#izq{position:sticky;top:20px;align-self:start}}
+</style></head><body><main>
+<header><h1>Generador de string-art</h1>
+<div class="fila"><button id="mCrear" aria-pressed="true">Diseñar</button><button id="mMontar" aria-pressed="false">Montar</button></div></header>
+<div id="izq">
+ <div id="tab"><canvas id="foto" width="640" height="640" aria-label="Encuadre de la foto"></canvas><canvas id="hilo" width="1200" height="1200" hidden aria-label="Vista previa del cuadro de hilo"></canvas>
+ <div id="vacio">Sube una foto con las caras grandes y bien iluminadas</div></div>
+ <div class="fila bajo"><button id="vFoto" aria-pressed="true">Foto</button><button id="vHilo" aria-pressed="false" disabled>Hilo</button><button id="lejos" aria-pressed="false" disabled>Ver de lejos</button></div>
+ <p id="estado" class="nota" role="status" style="text-align:center;margin:12px auto"></p><progress id="prog" max="1" value="0" hidden></progress>
+</div>
+<div id="crear">
+ <section><h2>Foto</h2>
+ <p class="nota">Arrastra para encuadrar. Toca cada cara para darle prioridad; toca otra vez sobre ella para quitarla.</p>
+ <div class="fila" style="margin-bottom:14px"><label class="boton">Subir foto<input id="archivo" type="file" accept="image/*"></label><button id="sinCaras">Quitar marcas</button></div>
+ <label for="zoom">Zoom</label><input id="zoom" type="range" min="0.6" max="4" step="0.01" value="1">
+ <label for="tam">Tamaño de la marca de cara</label><input id="tam" type="range" min="0.08" max="0.45" step="0.01" value="0.2"></section>
+ <section><h2>Cuadro</h2>
+ <div class="dos"><div><label for="diam">Diámetro (cm)</label><input id="diam" type="number" min="25" max="120" value="60"></div>
+ <div><label for="grosor">Grosor del hilo</label><select id="grosor"><option value="0.1">0,10 mm extrafino</option><option value="0.15">0,15 mm fino</option><option value="0.2" selected>0,20 mm de coser</option><option value="0.3">0,30 mm grueso</option></select></div></div>
+ <label for="clavos">Clavos <output id="oClavos"></output></label><input id="clavos" type="range" min="160" max="360" step="10" value="300">
+ <label for="claridad">Claridad <output id="oClar"></output></label><input id="claridad" type="range" min="0" max="1" step="0.05" value="0.5">
+ <label for="detalle">Fuerza de los rasgos <output id="oDet"></output></label><input id="detalle" type="range" min="0.4" max="1.8" step="0.05" value="1">
+ <button id="generar" class="pri" style="width:100%;margin-top:10px">Generar cuadro</button></section>
+ <section id="datos" hidden><h2>Resultado</h2><dl id="cifras"></dl>
+ <h2>Descargas</h2><div class="fila" id="descargas"><button data-d="a4">Plantilla en hojas A4</button><button data-d="grande">Plantilla en una hoja</button><button data-d="txt">Secuencia en texto</button><button data-d="png">Imagen</button><button data-d="json">Guardar proyecto</button></div></section>
+ <section><label class="boton">Abrir proyecto guardado<input id="abrir" type="file" accept=".json,application/json"></label></section>
+</div>
+<div id="montar" hidden>
+ <section><p id="orden"></p><div id="clavo">–</div><div id="sig"></div>
+ <button id="hecho" class="pri">Hecho, siguiente</button>
+ <div class="fila"><button id="atras">Atrás</button><button id="voz" aria-pressed="false">Voz</button><button id="auto" aria-pressed="false">Avance automático</button></div></section>
+ <section><div class="dos"><div><label for="paso">Ir al paso</label><input id="paso" type="number" min="1" value="1"></div><div><label for="ritmo">Segundos por paso</label><input id="ritmo" type="number" min="2" max="30" value="6"></div></div>
+ <progress id="avance" max="1" value="0"></progress><p id="tAvance" class="nota"></p></section>
+ <section><h2>Cómo se monta</h2><p>Clava los clavos sobre la plantilla. El 1 va arriba y se numeran como las agujas del reloj. Ata el hilo al primer clavo y sigue los números, rodeando cada clavo sin apretar demasiado.</p>
+ <p>Cuando diga «por fuera», lleva el hilo pegado al borde, por detrás de los clavos, sin cruzar el cuadro. El progreso se guarda en este navegador; guarda también el proyecto como archivo por seguridad.</p></section>
+</div>
+</main>
+<script src="app.js"></script></body></html>
