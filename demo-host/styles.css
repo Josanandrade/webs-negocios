@@ -436,3 +436,11 @@ html[data-editing] .gallery__more { display: none !important; }
   .awards__photo--first { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .awards__photo .mosaic__open img { transition: none; } }
+
+/* ---------- carteles de jurada 2027 (2026-12-28): enteros, sin recorte ---------- */
+.awards__posters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.awards__poster .mosaic__open { display: block; cursor: zoom-in; }
+.awards__poster .mosaic__open img { width: 100%; height: auto; opacity: .8; transition: opacity .7s var(--ease); }
+@media (hover: hover) { .awards__poster .mosaic__open:hover img, .awards__poster .mosaic__open:focus-visible img { opacity: 1; transform: none; } }
+@media (max-width: 34rem) { .awards__posters { gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .awards__poster .mosaic__open img { transition: none; } }
