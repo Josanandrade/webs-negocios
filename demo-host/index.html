@@ -2,15 +2,302 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>Jaholin Moreno · Micropigmentación de cejas en Sevilla</title>
+  <meta name="description" content="Estudio de micropigmentación de cejas en C/ Baltasar Gracián 5, Sevilla: efecto polvo, pelo a pelo o técnica híbrida, con valoración gratuita.">
+  <meta name="theme-color" content="#e6cfc6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/hepta-slab-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+  <a class="skip" href="#principal">Ir al contenido</a>
+
+  <header class="nav">
+    <div class="container nav__row">
+      <a class="wordmark" href="#principal" aria-label="Jaholin Moreno, inicio">
+        <span class="wordmark__name">Jaholin Moreno</span>
+        <span class="wordmark__sub">micropigmentación y beauty studio</span>
+      </a>
+      <nav class="nav__links" aria-label="Secciones">
+        <a href="#repasos">Repasos</a>
+        <a href="#carta">Precios</a>
+        <a href="#estudio">Estudio</a>
+        <a href="#visita">Horario</a>
+      </nav>
+      <a class="nav__book" href="https://booksy.com/es-es/164548_jaholin-moreno-micropigmentacion-y-beauty-studio_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener">Reservar</a>
+    </div>
+  </header>
+
+  <main id="principal">
+
+    <!-- 1 · Portada: el mapa de la ceja -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title" class="hero__title">La ceja se mide antes de pigmentarla</h1>
+          <p class="hero__lede">Micropigmentación de cejas en Sevilla, con valoración gratuita de 20 minutos.</p>
+          <div class="hero__actions" id="hero-actions">
+            <a class="btn" href="https://booksy.com/es-es/164548_jaholin-moreno-micropigmentacion-y-beauty-studio_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener">Reservar valoración gratis</a>
+            <a class="btn btn--quiet" href="#carta">Ver precios</a>
+          </div>
+        </div>
+
+        <figure class="mapa" aria-labelledby="mapa-cap">
+          <div class="mapa__stage">
+            <svg class="mapa__svg diagram" viewBox="0 0 640 350" role="img" aria-label="Diagrama de visagismo: las tres líneas de medida (inicio, arco y final) y la ceja rellena con la técnica elegida">
+              <defs>
+                <linearGradient id="polvo-grad" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" class="stop-a"/>
+                  <stop offset="0.55" class="stop-b"/>
+                  <stop offset="1" class="stop-c"/>
+                </linearGradient>
+                <filter id="punteado" x="0" y="0" width="100%" height="100%">
+                  <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="7" result="n"/>
+                  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.55" result="m"/>
+                  <feComposite in="SourceGraphic" in2="m" operator="in"/>
+                </filter>
+                <clipPath id="ceja-clip"><path id="ceja-clip-path"/></clipPath>
+              </defs>
+              <g class="guias" aria-hidden="true">
+                <line class="guia guia--base"/>
+                <line class="guia" id="g-inicio"/>
+                <line class="guia" id="g-arco"/>
+                <line class="guia" id="g-final"/>
+                <circle class="nodo" id="n-nariz" r="4"/>
+                <circle class="nodo" id="n-inicio" r="3.5"/>
+                <circle class="nodo" id="n-arco" r="3.5"/>
+                <circle class="nodo" id="n-final" r="3.5"/>
+                <text class="guia__txt" id="t-inicio">inicio</text>
+                <text class="guia__txt" id="t-arco">arco</text>
+                <text class="guia__txt" id="t-final">final</text>
+              </g>
+              <g class="ceja" clip-path="url(#ceja-clip)" aria-hidden="true">
+                <path class="ceja__polvo" id="ceja-polvo" fill="url(#polvo-grad)" filter="url(#punteado)"/>
+                <g class="ceja__pelos" id="ceja-pelos"></g>
+              </g>
+              <path class="ceja__contorno" id="ceja-contorno" aria-hidden="true"/>
+            </svg>
+          </div>
+          <div class="tecnicas" role="tablist" aria-label="Técnica de micropigmentación">
+            <button type="button" role="tab" class="tecnica" aria-selected="false" data-modo="polvo" tabindex="-1">Efecto polvo</button>
+            <button type="button" role="tab" class="tecnica" aria-selected="false" data-modo="pelo" tabindex="-1">Pelo a pelo</button>
+            <button type="button" role="tab" class="tecnica" aria-selected="true" data-modo="hibrida">Híbrida</button>
+            <span class="tecnicas__marca" aria-hidden="true"></span>
+          </div>
+          <figcaption id="mapa-cap" class="mapa__cap">
+            <span class="mapa__precio num">200<span class="eur">€</span></span>
+            <span class="mapa__nota" id="mapa-nota">Pelo dibujado en el inicio y sombra en el cuerpo. Sesión de 2 h 45 min.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2 · Repasos -->
+    <section class="repasos" id="repasos" aria-labelledby="repasos-title">
+      <div class="container">
+        <span class="trazo" aria-hidden="true"></span>
+        <div class="repasos__head">
+          <h2 id="repasos-title" class="section-title" data-reveal>Una ceja dura años si se repasa a tiempo</h2>
+          <p class="repasos__intro" data-reveal style="--i:1">El calendario de cada clienta, del primer día al repaso anual.</p>
+        </div>
+        <div class="linea" data-linea>
+          <span class="linea__trazo" aria-hidden="true"><span class="linea__tinta"></span></span>
+          <ol class="linea__pasos">
+            <li class="paso" data-reveal style="--i:0">
+              <span class="paso__cuando">Primer día</span>
+              <span class="paso__que">Valoración de cejas</span>
+              <span class="paso__precio num">Gratis</span>
+              <span class="paso__dur num">20 min</span>
+            </li>
+            <li class="paso" data-reveal style="--i:1">
+              <span class="paso__cuando">La sesión</span>
+              <span class="paso__que">Micropigmentación</span>
+              <span class="paso__precio num">200<span class="eur">€</span></span>
+              <span class="paso__dur num">2 h 45 min</span>
+            </li>
+            <li class="paso" data-reveal style="--i:2">
+              <span class="paso__cuando">A los 30 a 45 días</span>
+              <span class="paso__que">Primer repaso</span>
+              <span class="paso__precio num">50<span class="eur">€</span></span>
+              <span class="paso__dur num">1 h 30 min</span>
+            </li>
+            <li class="paso" data-reveal style="--i:3">
+              <span class="paso__cuando">De 5 a 8 meses</span>
+              <span class="paso__que">Repaso de color</span>
+              <span class="paso__precio num">90<span class="eur">€</span></span>
+              <span class="paso__dur num">1 h 30 min</span>
+            </li>
+            <li class="paso" data-reveal style="--i:4">
+              <span class="paso__cuando">Cada año</span>
+              <span class="paso__que">Repaso anual</span>
+              <span class="paso__precio num">150<span class="eur">€</span></span>
+              <span class="paso__dur num">2 h</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Carta de precios -->
+    <section class="carta" id="carta" aria-labelledby="carta-title">
+      <div class="container carta__grid">
+        <div class="carta__side">
+          <h2 id="carta-title" class="section-title" data-reveal>Cada servicio con su tiempo y su precio</h2>
+          <p class="carta__intro" data-reveal style="--i:1">Los mismos precios que en Booksy, con el tiempo que dura cada servicio.</p>
+          <div class="pestanas" role="tablist" aria-label="Servicios" data-reveal style="--i:2">
+            <button type="button" role="tab" id="tab-cejas" aria-controls="p-cejas" aria-selected="true">Cejas y laminado</button>
+            <button type="button" role="tab" id="tab-pestanas" aria-controls="p-pestanas" aria-selected="false" tabindex="-1">Pestañas</button>
+            <button type="button" role="tab" id="tab-facial" aria-controls="p-facial" aria-selected="false" tabindex="-1">Facial</button>
+            <button type="button" role="tab" id="tab-manos" aria-controls="p-manos" aria-selected="false" tabindex="-1">Manos</button>
+            <button type="button" role="tab" id="tab-pies" aria-controls="p-pies" aria-selected="false" tabindex="-1">Pies</button>
+          </div>
+        </div>
+
+        <div class="carta__paneles" data-reveal style="--i:1">
+          <div class="panel" role="tabpanel" id="p-cejas" aria-labelledby="tab-cejas">
+            <table class="precios">
+              <caption class="visually-hidden">Cejas y laminado</caption>
+              <thead><tr><th scope="col">Servicio</th><th scope="col" class="num">Tiempo</th><th scope="col" class="num">Precio</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Diseño y depilación de cejas con hilo</th><td class="num">30 min</td><td class="num">20<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Limpieza de cejas y labio con hilo</th><td class="num">35 min</td><td class="num">20<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Depilación de cejas con henna o tinte</th><td class="num">45 min</td><td class="num">30<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Laminado de cejas</th><td class="num">45 min</td><td class="num">35<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Laminado, depilación e hidratación</th><td class="num">50 min</td><td class="num">40<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Laminado, depilación, tinte y botox</th><td class="num">1 h 15 min</td><td class="num">48<span class="eur">€</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel" role="tabpanel" id="p-pestanas" aria-labelledby="tab-pestanas" hidden>
+            <table class="precios">
+              <caption class="visually-hidden">Extensiones de pestañas</caption>
+              <thead><tr><th scope="col">Extensiones</th><th scope="col" class="num">Puesta</th><th scope="col" class="num">Relleno</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Pelo a pelo</th><td class="num">55<span class="eur">€</span></td><td class="num">45<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Volumen brasileño 2D</th><td class="num">60<span class="eur">€</span></td><td class="num">45<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Volumen hawaiano 3D</th><td class="num">60<span class="eur">€</span></td><td class="num">45<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Volumen egipcio 4D y 5D</th><td class="num">60<span class="eur">€</span></td><td class="num">45<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Chocolate lashes</th><td class="num">60<span class="eur">€</span></td><td class="num">45<span class="eur">€</span></td></tr>
+              </tbody>
+            </table>
+            <p class="panel__nota">Puesta de 1 h 50 min y relleno de 1 h 30 min, a las 3 o 4 semanas.</p>
+          </div>
+          <div class="panel" role="tabpanel" id="p-facial" aria-labelledby="tab-facial" hidden>
+            <table class="precios">
+              <caption class="visually-hidden">Tratamientos faciales</caption>
+              <thead><tr><th scope="col">Tratamiento</th><th scope="col" class="num">Tiempo</th><th scope="col" class="num">Precio</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Higiene facial profunda</th><td class="num">1 h</td><td class="num">50<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Tratamiento lifting Kobido</th><td class="num">1 h</td><td class="num">50<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Tratamiento específico</th><td class="num">Más de 1 h</td><td class="num">60<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Higiene facial express para adolescentes</th><td class="num">45 min</td><td class="num">35<span class="eur">€</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel" role="tabpanel" id="p-manos" aria-labelledby="tab-manos" hidden>
+            <table class="precios">
+              <caption class="visually-hidden">Manicura</caption>
+              <thead><tr><th scope="col">Manicura</th><th scope="col" class="num">Tiempo</th><th scope="col" class="num">Precio</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Manicura con esmaltado clásico</th><td class="num">40 min</td><td class="num">20<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Manicura permanente básica</th><td class="num">1 h</td><td class="num">25<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Manicura con base fiber y permanente</th><td class="num">1 h</td><td class="num">28<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Manicura con gel de nivelación y permanente</th><td class="num">1 h 30 min</td><td class="num">35<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Suplemento spa: hidratación y masaje de manos</th><td class="num">20 min</td><td class="num">10<span class="eur">€</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel" role="tabpanel" id="p-pies" aria-labelledby="tab-pies" hidden>
+            <table class="precios">
+              <caption class="visually-hidden">Pedicura</caption>
+              <thead><tr><th scope="col">Pedicura</th><th scope="col" class="num">Tiempo</th><th scope="col" class="num">Precio</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Pedicura exprés</th><td class="num">20 min</td><td class="num">15<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Pedicura básica, con o sin esmalte clásico</th><td class="num">30 min</td><td class="num">20<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Pedicura semipermanente</th><td class="num">1 h</td><td class="num">25<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Pedicura completa, con o sin esmaltado clásico</th><td class="num">1 h</td><td class="num">35<span class="eur">€</span></td></tr>
+                <tr><th scope="row">Pedicura completa con esmalte semipermanente</th><td class="num">1 h 30 min</td><td class="num">40<span class="eur">€</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="carta__mas" href="https://booksy.com/es-es/164548_jaholin-moreno-micropigmentacion-y-beauty-studio_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener">Más servicios en Booksy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · El estudio y lo que dicen -->
+    <section class="estudio" id="estudio" aria-labelledby="estudio-title">
+      <div class="container estudio__grid">
+        <figure class="estudio__foto" data-slot="portada" data-alt="Foto del estudio Jaholin Moreno publicada en Booksy" data-reveal>
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/164548/biz_photo/b92ec537f87746b3b61408ca7e841d-jaholin-moreno-micropigmentaci-biz-photo-fdf6ce2a977c432682203b7cd85ac3-booksy.jpeg" width="1200" height="1200" alt="Foto del estudio Jaholin Moreno publicada en Booksy" loading="lazy">
+          <span class="estudio__monograma" aria-hidden="true">JM</span>
+        </figure>
+        <div class="estudio__texto">
+          <h2 id="estudio-title" class="section-title" data-reveal>Cinco estrellas en las 49 reseñas</h2>
+          <p class="estudio__lede" data-reveal style="--i:1">Jaholin atiende cada cita. Así lo cuentan sus clientas en Booksy.</p>
+          <ul class="resenas">
+            <li data-reveal style="--i:2">
+              <blockquote><p>“Me ha dejado las cejas estupendas, implicada en su trabajo y muy buena atención.”</p></blockquote>
+              <p class="resena__quien">Verónica, limpieza de cejas y labio con hilo</p>
+            </li>
+            <li data-reveal style="--i:3">
+              <blockquote><p>“…muy profesional, me encantaron mis cejas.”</p></blockquote>
+              <p class="resena__quien">Zully, micropigmentación técnica híbrida</p>
+            </li>
+            <li data-reveal style="--i:4">
+              <blockquote><p>“Es la mejor en su trabajo, todo perfecto, las uñas preciosas.”</p></blockquote>
+              <p class="resena__quien">Almu, manicura con gel de nivelación</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Visita -->
+    <section class="visita" id="visita" aria-labelledby="visita-title">
+      <div class="container visita__grid">
+        <div class="visita__dir">
+          <h2 id="visita-title" class="visita__title" data-reveal>Baltasar Gracián 5, local 5B</h2>
+          <p class="visita__cp" data-reveal style="--i:1">Local de la izquierda. 41007 Sevilla.</p>
+          <ul class="visita__extras" data-reveal style="--i:2">
+            <li>Acceso para silla de ruedas</li>
+            <li>Wi‑Fi para clientas</li>
+            <li>Material desinfectado entre cita y cita</li>
+          </ul>
+          <div class="visita__actions" data-reveal style="--i:3">
+            <a class="btn" href="https://booksy.com/es-es/164548_jaholin-moreno-micropigmentacion-y-beauty-studio_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener">Reservar en Booksy</a>
+            <a class="btn btn--quiet" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Baltasar%20Graci%C3%A1n%205%2C%2041007%20Sevilla" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          </div>
+        </div>
+        <dl class="horario" data-reveal style="--i:2">
+          <div><dt>Lunes</dt><dd>Cerrado</dd></div>
+          <div><dt>Martes</dt><dd class="num">9:30 a 20:00</dd></div>
+          <div><dt>Miércoles</dt><dd class="num">9:30 a 20:00</dd></div>
+          <div><dt>Jueves a sábado</dt><dd><a class="horario__link" href="https://booksy.com/es-es/164548_jaholin-moreno-micropigmentacion-y-beauty-studio_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener">Ver huecos en Booksy</a></dd></div>
+        </dl>
+      </div>
+    </section>
   </main>
+
+  <footer class="pie">
+    <div class="container pie__row">
+      <p class="pie__marca">Jaholin Moreno</p>
+      <p class="pie__linea">Micropigmentación y beauty studio en Sevilla. Citas por Booksy.</p>
+      <a class="pie__link" href="https://booksy.com/es-es/164548_jaholin-moreno-micropigmentacion-y-beauty-studio_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener">Perfil en Booksy</a>
+    </div>
+  </footer>
+
+  <div class="barra" id="barra" aria-hidden="true">
+    <a class="btn barra__btn" href="https://booksy.com/es-es/164548_jaholin-moreno-micropigmentacion-y-beauty-studio_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener" tabindex="-1">Reservar valoración gratis</a>
+  </div>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  <script src="main.js" defer></script>
+  <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="339" defer></script>
 </body>
 </html>
