@@ -2,15 +2,265 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>Tamara Alfonzo Estética · Calle Torneo 50, Sevilla</title>
+  <meta name="description" content="Cabina de estética de Tamara Alfonzo dentro de David Franco estilistas, en Calle Torneo 50, Sevilla, con cita por Booksy.">
+  <meta name="theme-color" content="#e98a6f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/afacad-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#precios">Saltar a los precios</a>
+
+  <header class="hero" id="inicio">
+    <nav class="nav container" aria-label="Principal">
+      <a class="wordmark" href="#inicio" aria-label="Tamara Alfonzo Estética, inicio">Tamara Alfonzo<span>estética</span></a>
+      <ul class="nav__links">
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#cera">Cera</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li><a href="#donde">Dónde estoy</a></li>
+      </ul>
+      <a class="btn btn--quiet nav__cta" href="https://booksy.com/es-es/18979_tamara-alfonzo-estetica_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener" data-track="booksy-nav">Reservar</a>
+    </nav>
+
+    <div class="hero__body container">
+      <div class="hero__text">
+        <h1 class="reveal" style="--i:0">Mi cabina de estética, en Torneo 50</h1>
+        <p class="hero__lede reveal" style="--i:1">Estética facial y corporal dentro de David Franco estilistas, con cita por Booksy.</p>
+        <div class="hero__actions reveal" style="--i:2" id="hero-actions">
+          <a class="btn btn--primary" href="https://booksy.com/es-es/18979_tamara-alfonzo-estetica_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener" data-track="booksy-hero">Reservar cita en Booksy</a>
+          <a class="btn btn--line" href="#precios">Ver precios</a>
+        </div>
+      </div>
+
+      <figure class="fichero" aria-label="Mi ficha: primera visita, dónde estoy y reseñas">
+        <ol class="fichero__tabs">
+          <li style="--i:0"><span class="ear">Primera visita</span><p>Diagnóstico facial gratis, en 15 minutos.</p></li>
+          <li style="--i:1"><span class="ear">Dónde</span><p>Calle Torneo 50, 41002 Sevilla.</p></li>
+        </ol>
+        <figcaption class="fichero__front" style="--i:2">
+          <span class="ear">Reseñas</span>
+          <strong class="num">5,0</strong>
+          <span>326 reseñas de clientas en Booksy</span>
+          <q>Tamara muy profesional y explica los pasos muy bien.</q>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
   <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+    <section class="precios" id="precios" aria-labelledby="precios-h">
+      <div class="precios__pin">
+        <div class="container precios__head">
+          <h2 id="precios-h" class="reveal" style="--i:0">Precios de mi carta</h2>
+          <p class="reveal" style="--i:1">Sacados de mi carta en Booksy, donde también ves mis horas libres.</p>
+        </div>
+        <div class="rail" tabindex="0" aria-label="Precios, desliza para ver más">
+          <ol class="rail__track">
+            <li class="price price--free">
+              <span class="price__ear">Cara</span>
+              <p class="price__amount">Gratis</p>
+              <h3>Diagnóstico facial</h3>
+              <p class="price__time">15 min</p>
+              <p class="price__note">Para saber qué necesita tu piel antes de empezar.</p>
+            </li>
+            <li class="price">
+              <span class="price__ear">Cara</span>
+              <p class="price__amount num">69 €</p>
+              <h3>Facial completo: cara, cuello y escote</h3>
+              <p class="price__time">1 h</p>
+            </li>
+            <li class="price">
+              <span class="price__ear">Cara</span>
+              <p class="price__amount num">50 €</p>
+              <h3>Tratamiento lifting Kobido</h3>
+              <p class="price__time">1 h</p>
+              <p class="price__note">Masaje que estimula la musculatura profunda y da tono a rostro, cuello y escote.</p>
+            </li>
+            <li class="price">
+              <span class="price__ear">Cara</span>
+              <p class="price__amount num">80 €</p>
+              <h3>Kinesiolifting facial</h3>
+              <p class="price__time">1 h 30 min</p>
+            </li>
+            <li class="price">
+              <span class="price__ear">Cara</span>
+              <p class="price__amount num">40 €</p>
+              <h3>Lifting tensor</h3>
+              <p class="price__time">30 min</p>
+              <p class="price__note">Contra la flacidez del mentón y otras zonas del rostro.</p>
+            </li>
+            <li class="price">
+              <span class="price__ear">Bono</span>
+              <p class="price__amount num">150 €</p>
+              <h3>Contorno de ojos, bono de 4 sesiones</h3>
+              <p class="price__time">40 min cada sesión</p>
+            </li>
+            <li class="price">
+              <span class="price__ear">Cara</span>
+              <p class="price__amount num">30 €</p>
+              <h3>Eliminación de miliums y quistes de grasa</h3>
+              <p class="price__time">Desde 15 min</p>
+            </li>
+            <li class="price">
+              <span class="price__ear">Cuerpo</span>
+              <p class="price__amount num">100 €</p>
+              <h3>Eliminación de estrías, por zona</h3>
+              <p class="price__time">1 h</p>
+            </li>
+            <li class="price">
+              <span class="price__ear">Combo</span>
+              <p class="price__amount num">60 €</p>
+              <h3>Manicura semipermanente y lifting de pestañas</h3>
+              <p class="price__time">1 h 15 min</p>
+            </li>
+            <li class="price">
+              <span class="price__ear">Combo</span>
+              <p class="price__amount num">90 €</p>
+              <h3>Peeling químico y lifting de pestañas</h3>
+              <p class="price__time">1 h</p>
+            </li>
+            <li class="price">
+              <span class="price__ear">Novias</span>
+              <p class="price__amount num">200 €</p>
+              <h3>Maquillaje de novia</h3>
+              <p class="price__time">1 h 30 min</p>
+            </li>
+            <li class="price price--end">
+              <span class="price__ear">Booksy</span>
+              <h3>La carta completa y mis horas libres</h3>
+              <a class="btn btn--primary" href="https://booksy.com/es-es/18979_tamara-alfonzo-estetica_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener" data-track="booksy-precios">Ver la carta en Booksy</a>
+            </li>
+          </ol>
+        </div>
+        <div class="container rail__foot" aria-hidden="true">
+          <span class="rail__bar"><i></i></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cera" id="cera" aria-labelledby="cera-h">
+      <div class="container cera__grid">
+        <div class="cera__head">
+          <h2 id="cera-h" class="reveal" style="--i:0">Cera: marca las zonas y te digo el tiempo</h2>
+          <p class="reveal" style="--i:1">Tiempos de mi carta, zona a zona, para mujer y para hombre.</p>
+        </div>
+
+        <div class="cera__tool reveal" style="--i:2">
+          <div class="seg" role="radiogroup" aria-label="Para quién">
+            <button type="button" class="seg__opt" role="radio" aria-checked="true" data-set="mujer">Mujer</button>
+            <button type="button" class="seg__opt" role="radio" aria-checked="false" data-set="hombre">Hombre</button>
+            <span class="seg__thumb" aria-hidden="true"></span>
+          </div>
+
+          <fieldset class="zonas" data-set="mujer">
+            <legend class="visually-hidden">Zonas, mujer</legend>
+            <label class="zona"><input type="checkbox" value="10"><span>Cejas con cera y pinza</span><small>10 min</small></label>
+            <label class="zona"><input type="checkbox" value="5"><span>Labio superior</span><small>5 min</small></label>
+            <label class="zona"><input type="checkbox" value="15"><span>Mentón y labio superior</span><small>15 min</small></label>
+            <label class="zona"><input type="checkbox" value="20"><span>Facial completo</span><small>20 min</small></label>
+            <label class="zona"><input type="checkbox" value="10"><span>Axilas</span><small>10 min</small></label>
+            <label class="zona"><input type="checkbox" value="15"><span>Medias piernas</span><small>15 min</small></label>
+            <label class="zona"><input type="checkbox" value="20"><span>Piernas completas</span><small>20 min</small></label>
+            <label class="zona"><input type="checkbox" value="15"><span>Ingles normales</span><small>15 min</small></label>
+            <label class="zona"><input type="checkbox" value="20"><span>Ingles brasileñas</span><small>20 min</small></label>
+            <label class="zona"><input type="checkbox" value="20"><span>Pubis completo</span><small>20 min</small></label>
+            <label class="zona"><input type="checkbox" value="5"><span>Zona perianal</span><small>5 min</small></label>
+            <label class="zona"><input type="checkbox" value="15"><span>Glúteos</span><small>15 min</small></label>
+          </fieldset>
+
+          <fieldset class="zonas" data-set="hombre" hidden>
+            <legend class="visually-hidden">Zonas, hombre</legend>
+            <label class="zona"><input type="checkbox" value="10"><span>Cejas</span><small>10 min</small></label>
+            <label class="zona"><input type="checkbox" value="5"><span>Orejas</span><small>5 min</small></label>
+            <label class="zona"><input type="checkbox" value="5"><span>Hombros</span><small>5 min</small></label>
+            <label class="zona"><input type="checkbox" value="15"><span>Brazos</span><small>15 min</small></label>
+            <label class="zona"><input type="checkbox" value="10" data-price="12"><span>Pecho</span><small>10 min, 12 €</small></label>
+            <label class="zona"><input type="checkbox" value="10" data-price="10"><span>Abdomen</span><small>10 min, 10 €</small></label>
+            <label class="zona"><input type="checkbox" value="15" data-price="15"><span>Espalda</span><small>15 min, 15 €</small></label>
+            <label class="zona"><input type="checkbox" value="40"><span>Espalda, hombros, pecho y abdomen</span><small>40 min</small></label>
+          </fieldset>
+
+          <output class="suma" aria-live="polite">
+            <span class="suma__min"><b class="num" data-total>0</b> min</span>
+            <span class="suma__txt" data-total-txt>Marca una zona para sumar el tiempo en cabina.</span>
+          </output>
+        </div>
+      </div>
+    </section>
+
+    <section class="resenas" id="resenas" aria-labelledby="resenas-h">
+      <div class="container resenas__grid">
+        <div class="resenas__score">
+          <h2 id="resenas-h" class="visually-hidden">Reseñas en Booksy</h2>
+          <p class="score num reveal" style="--i:0">5,0</p>
+          <p class="score__sub reveal" style="--i:1">326 reseñas de clientas en Booksy</p>
+          <figure class="dist reveal" style="--i:2" aria-label="Reparto de las 326 reseñas por estrellas">
+            <table>
+              <caption class="visually-hidden">Reseñas por número de estrellas</caption>
+              <tbody>
+                <tr><th scope="row">5 estrellas</th><td><span class="bar" style="--v:0.98"></span></td><td class="num">320</td></tr>
+                <tr><th scope="row">4 estrellas</th><td><span class="bar" style="--v:0.012"></span></td><td class="num">4</td></tr>
+                <tr><th scope="row">3 estrellas</th><td><span class="bar" style="--v:0"></span></td><td class="num">0</td></tr>
+                <tr><th scope="row">2 estrellas</th><td><span class="bar" style="--v:0"></span></td><td class="num">0</td></tr>
+                <tr><th scope="row">1 estrella</th><td><span class="bar" style="--v:0.006"></span></td><td class="num">2</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </div>
+        <ul class="quotes">
+                    <li class="reveal" style="--i:2"><blockquote>“Todo de 10 como siempre.”</blockquote><p>Rosa María</p></li>
+          <li class="reveal" style="--i:3"><blockquote>“Una manera muy óptima de aprovechar el tiempo.”</blockquote><p>Isabel García</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="donde" id="donde" aria-labelledby="donde-h">
+      <div class="container donde__grid">
+        <figure class="donde__foto reveal" style="--i:0" data-slot="cabina" data-alt="La cabina de Tamara Alfonzo Estética">
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/18979/biz_photo/3eb929fa67f74804b0fc12c722229d-tamara-alfonzo-estetica-biz-photo-80e52cba228b4507a633430573c16b-booksy.jpeg" alt="Tamara Alfonzo Estética, foto de su ficha de Booksy" width="900" height="1125" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+          <span class="slot-note">Foto de la cabina, vertical</span>
+        </figure>
+        <div class="donde__info">
+          <h2 id="donde-h" class="reveal" style="--i:1">Calle Torneo 50, dentro de David Franco</h2>
+          <dl class="datos reveal" style="--i:2">
+            <div><dt>Dirección</dt><dd>Calle Torneo 50, Salón David Franco estilistas, 41002 Sevilla</dd></div>
+            <div><dt>Horario</dt><dd>Entre semana, de 10:00 a 14:00 y de 15:00 a 18:00. Sábados y festivos, en Booksy.</dd></div>
+            <div><dt>Reservas</dt><dd>Por Booksy, a cualquier hora, eligiendo tu hueco.</dd></div>
+          </dl>
+          <div class="donde__actions reveal" style="--i:3">
+            <a class="btn btn--primary" href="https://booksy.com/es-es/18979_tamara-alfonzo-estetica_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener" data-track="booksy-donde">Reservar cita en Booksy</a>
+            <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Torneo+50+41002+Sevilla" target="_blank" rel="noopener" data-track="maps">Cómo llegar</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="pie">
+    <div class="container pie__grid">
+      <p class="pie__mark">Tamara Alfonzo<span>estética</span></p>
+      <address class="pie__dir">Calle Torneo 50<br>Salón David Franco estilistas<br>41002 Sevilla</address>
+      <ul class="pie__links">
+        <li><a href="https://booksy.com/es-es/18979_tamara-alfonzo-estetica_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener" data-track="booksy-pie">Reservar en Booksy</a></li>
+        <li><a href="https://www.instagram.com/tamaraalfonzoestetica/" target="_blank" rel="noopener" data-track="instagram">Instagram</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="barra" id="barra" aria-hidden="true">
+    <a class="btn btn--primary" href="https://booksy.com/es-es/18979_tamara-alfonzo-estetica_cuidado-de-la-piel_29971_sevilla" target="_blank" rel="noopener" tabindex="-1" data-track="booksy-barra">Reservar cita en Booksy</a>
+  </div>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  <script src="assets/js/gsap.min.js" defer></script>
+  <script src="assets/js/ScrollTrigger.min.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="342" defer></script>
 </body>
 </html>
