@@ -29,3 +29,20 @@ Nunca se suben al repositorio `datos.json`, los vídeos de días recientes ni na
 - La escalera va rotando entre fácil, media y difícil según la fecha. `--reto AAAA-MM-DD:N` y `--solucion AAAA-MM-DD:N` fuerzan otro día y escalera (N = 0, 1 o 2).
 - La solución es el camino más usado por los jugadores en el mínimo de pasos o, si nadie lo hizo, uno del diccionario del juego.
 - Se publica a mano, en grupos que lo permitan y sin repetir lo mismo en muchos a la vez.
+
+## Vídeo del reto de redes (E40)
+
+```bash
+node promo.js SALIDA                 # reto de redes de hoy (lo pide a www.triwod.com)
+node promo.js SALIDA 2027-01-05      # el de un día pasado (los futuros no se pueden leer)
+node promo.js SALIDA 2027-01-05 heno gato 4   # con palabras dadas (ejemplos o preparar días)
+```
+
+Genera `triwod-reto-FECHA.mp4` (20 s, 1080×1920, H.264, pista de audio en silencio para que las redes lo acepten),
+`portada.jpg`, `control.png` (un fotograma de cada escena, para revisar), `texto.txt` (texto para publicar) y
+`promo.json`. Escenas: 0–3 s gancho · 3–8 s ejemplo GATO→PERO con la letra que cambia en verde · 8–15 s el reto con
+las casillas vacías (nunca la solución) · 15–20 s «Juega gratis en TRIWOD.COM/RETO». Tarda unos 30 s. Gratis:
+Playwright + FFmpeg, letra Rubik/Nunito de Google Fonts. Los vídeos no se suben al repositorio.
+
+Calendario del reto de redes: `prototipos/triwod/generador/promo.py DESDE DIAS SALIDA.sql [EXCLUIR.json] [USADOS.json]`
+(el SQL resultante se carga en Supabase y no se guarda en el repositorio).
