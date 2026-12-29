@@ -1,0 +1,26 @@
+[
+ {
+  "shape": "Time ledger",
+  "theme": "custom",
+  "axes": "light/roman-serif/chromatic-red",
+  "hero": "headline over the seven-service price list drawn as ribbons on a 0 to 4 h scale",
+  "nav": "static wordmark, four links, booking link",
+  "footer": "wordmark, address, Booksy link on night blue",
+  "imagery": "none, type and ribbons",
+  "photos": [],
+  "entry": "ribbons grow from 0 in stagger",
+  "fingerprint": "azahar paper, night-blue ink, carnation ribbons, Piazzolla + Figtree",
+  "sections": [
+   "hero carta ribbons",
+   "novias sashes",
+   "resenas 5,0 ribbon",
+   "donde address",
+   "footer"
+  ],
+  "signature": "the carta measured in hours, bridal trials running the full width",
+  "waived": [],
+  "prompt": "Beatriz Reina peluqueria Sevilla demo",
+  "date": "2026-12-29",
+  "mode": "build"
+ }
+]
