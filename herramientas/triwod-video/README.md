@@ -21,3 +21,11 @@ Graba, sobre la web publicada (www.triwod.com), una partida del reto de España 
 4. Revisa `SALIDA/control.png`. El vídeo está en `SALIDA/triwod-video.mp4` (1080 × 1920, H.264, sin sonido).
 
 Nunca se suben al repositorio `datos.json`, los vídeos de días recientes ni nada del calendario.
+
+## Imágenes para grupos de Facebook
+`node facebook.js SALIDA` crea `facebook-reto.png` (una escalera para resolver en los comentarios), `facebook-solucion.png` (la solución de la que se publicó el día anterior) y `facebook.json`, todo en 1080 × 1350.
+- Solo usa días **ya cerrados**, leídos con la clave pública, igual que www.triwod.com/soluciones: nunca el reto en curso.
+- Reto: el penúltimo día cerrado, porque el último es el del vídeo, que ya enseña sus soluciones. Solución: el antepenúltimo, es decir, el reto publicado el día anterior.
+- La escalera va rotando entre fácil, media y difícil según la fecha. `--reto AAAA-MM-DD:N` y `--solucion AAAA-MM-DD:N` fuerzan otro día y escalera (N = 0, 1 o 2).
+- La solución es el camino más usado por los jugadores en el mínimo de pasos o, si nadie lo hizo, uno del diccionario del juego.
+- Se publica a mano, en grupos que lo permitan y sin repetir lo mismo en muchos a la vez.
