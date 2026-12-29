@@ -1,7 +1,7 @@
 /* Hallmark · shape: el mapa de visagismo que recorre la página · genre: editorial · theme: custom · job: book · idea: "Cada ceja empieza con tres líneas de medida, y la página entera está trazada con ellas" · vibe: "estudio de precisión, piel nude, hilo de oro rosa"
  * paper: oklch(90.5% 0.03 42) · accent: oklch(55% 0.12 36) · display: Hepta Slab 200 · body: Golos Text · hero: Stage, titular a la izquierda y el diagrama de visagismo que dibuja la ceja en la técnica elegida · nav: wordmark de dos líneas, cuatro anclas, Reservar en texto subrayado · footer: una línea, marca y Booksy · imagery: el diagrama de medida, la foto de portada de Booksy enmarcada sin nada encima · signature: la ceja que se rellena en polvo, pelo a pelo o híbrida sobre sus líneas de medida
  * axes: light/slab-serif/warm · posture: committed (el nude cubre el 60 % de la página; el oro rosa solo en guías, nodos y foco) · contrast: pass · fold: pass · copy: verbatim (nombres y precios de Booksy, reseñas literales) · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, la carta tiene muchas filas; agrupé las pestañas en tablas de cinco o seis filas y uní puesta y relleno en una sola fila */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · hero-review: fix · 5 findings · 4 resolved 1 partial · finish-review: subagent · 7 findings · 6 resolved 1 dismissed (hero 1920 centrado en su pantalla, contenedor tope) · weakest: E, la carta tiene muchas filas; agrupé las pestañas en tablas de cinco o seis filas y uní puesta y relleno en una sola fila */
 /* Hallmark · waive 81 · figure[data-slot=portada] carries the Booksy cover photo hotlink, blocked only from this cloud container · en el navegador de la clienta carga su propia foto de Booksy y, si falla, queda el monograma JM del estudio */
 /* Hallmark · dismissed F4 · las pestañas de la carta son texto sin fondo; solo .btn tiene relleno */
 /* Hallmark · dismissed render · Hepta Slab y Golos se ven en las capturas; el aviso viene de los preload con crossorigin, que fallan solo en file:// */
@@ -106,6 +106,7 @@ body { font-synthesis: none; font-size: 1.0625rem; }
 
 /* ---------- Repasos (banda cacao) ---------- */
 .repasos { background: var(--color-cocoa); color: var(--color-on-cocoa); padding-block: var(--space-3xl) var(--space-4xl); }
+.repasos .eur { color: inherit; }
 .repasos .trazo { background: var(--color-gold-on-cocoa); margin-bottom: var(--space-2xl); }
 .repasos__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: end; }
 .repasos__intro { color: var(--color-on-cocoa-2); max-width: 34ch; justify-self: end; }
@@ -119,7 +120,7 @@ body { font-synthesis: none; font-size: 1.0625rem; }
 .paso.is-lit::before { background: var(--color-gold-on-cocoa); }
 .paso__cuando { grid-row: 1; font-size: var(--text-sm); color: var(--color-on-cocoa-2); }
 .paso__que { grid-row: 3; font-size: var(--text-lg); }
-.paso__precio { grid-row: 4; margin-top: var(--space-sm); font-family: var(--font-display); font-weight: 200; font-size: var(--text-3xl); line-height: 1; }
+.paso__precio { grid-row: 4; margin-top: var(--space-sm); font-family: var(--font-display); font-weight: 400; font-size: var(--text-3xl); line-height: 1; }
 .paso__dur { grid-row: 5; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-on-cocoa-2); }
 
 /* ---------- Carta ---------- */
@@ -136,6 +137,8 @@ body { font-synthesis: none; font-size: 1.0625rem; }
 .pestanas button:disabled { opacity: 0.55; cursor: not-allowed; }
 .pestanas button[aria-selected="true"] { color: var(--color-ink); }
 .pestanas button[aria-selected="true"]::before { transform: scaleY(1); }
+.pestanas button::after { content: ""; position: absolute; left: -5px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border-radius: 50%; border: 1px solid var(--color-accent); background: var(--color-paper); opacity: 0; transform: scale(0.4); transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.pestanas button[aria-selected="true"]::after { opacity: 1; transform: none; }
 .carta__paneles { padding-top: var(--space-xs); }
 .panel.is-entering { animation: panel-in 380ms var(--ease-out) both; }
 @keyframes panel-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -144,7 +147,7 @@ body { font-synthesis: none; font-size: 1.0625rem; }
 .precios th.num, .precios td.num { text-align: right; white-space: nowrap; padding-left: var(--space-lg); }
 .precios tbody th { padding-block: var(--space-md); font-weight: 400; font-size: var(--text-lg); text-align: left; }
 .precios tbody td { padding-block: var(--space-md); color: var(--color-ink-2); }
-.precios tbody td:last-child { font-family: var(--font-display); font-weight: 200; font-size: var(--text-2xl); color: var(--color-ink); }
+.precios tbody td:last-child { font-family: var(--font-display); font-weight: 400; font-size: var(--text-2xl); color: var(--color-ink); }
 .precios tbody tr { border-bottom: 1px solid var(--color-rule); }
 .panel__nota { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
 .carta__mas { display: inline-block; margin-top: var(--space-xl); font-size: var(--text-md); color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.3em; transition: color var(--dur-short) var(--ease-out); }
@@ -155,13 +158,13 @@ body { font-synthesis: none; font-size: 1.0625rem; }
 .estudio { background: var(--color-paper-2); padding-block: var(--section-gap-s) var(--section-gap); }
 .estudio__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl) var(--space-3xl); align-items: start; }
 .estudio__grid > .trazo { grid-column: 1 / -1; }
-.estudio__foto { margin: 0; aspect-ratio: 1 / 1; border-radius: var(--radius-card); outline: 1px solid var(--color-rule); outline-offset: var(--space-sm); display: grid; place-items: center; }
+.estudio__foto { margin: 0; width: 100%; max-width: 460px; aspect-ratio: 1 / 1; border-radius: var(--radius-card); outline: 1px solid var(--color-rule); outline-offset: var(--space-sm); display: grid; place-items: center; }
 .estudio__monograma { font-family: var(--font-display); font-weight: 200; font-size: clamp(6rem, 14vw, 12rem); letter-spacing: -0.04em; color: var(--color-ink-2); line-height: 1; }
 .estudio__lede { margin-top: var(--space-md); color: var(--color-ink-2); max-width: 40ch; }
 .resenas { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; gap: var(--space-lg); }
 .resenas li { padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
 .resenas blockquote { margin: 0; }
-.resenas blockquote p { font-family: var(--font-display); font-weight: 200; font-size: var(--text-xl); line-height: 1.3; text-indent: -0.4em; max-width: 36ch; }
+.resenas blockquote p { font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); line-height: 1.3; text-indent: -0.4em; max-width: 36ch; }
 .resena__quien { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ---------- Visita ---------- */
@@ -175,6 +178,9 @@ body { font-synthesis: none; font-size: 1.0625rem; }
 .horario > div { display: flex; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); }
 .horario dt { color: var(--color-ink-2); }
 .horario dd { margin: 0; font-weight: 600; }
+.horario__link { font-weight: 400; text-decoration-color: var(--color-accent); text-underline-offset: 0.3em; }
+.horario__link:hover { color: var(--color-accent); }
+.horario__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .fill { padding: 0 0.25em; border: 1px dashed var(--color-muted); border-radius: 3px; color: var(--color-muted); font-weight: 400; }
 
 /* ---------- Pie ---------- */
@@ -212,6 +218,8 @@ body { font-synthesis: none; font-size: 1.0625rem; }
   .pestanas button::before { left: var(--space-sm); right: var(--space-sm); top: auto; bottom: -1px; width: auto; height: 2px; transform: scaleX(0); }
   .pestanas button[aria-selected="true"]::before { transform: scaleX(1); }
   .estudio__foto { max-width: 520px; }
+  .pestanas { -webkit-mask-image: linear-gradient(90deg, var(--color-ink) 82%, transparent); mask-image: linear-gradient(90deg, var(--color-ink) 82%, transparent); }
+  .pestanas button::after { display: none; }
   .js .barra { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky); padding: var(--space-sm) var(--gutter) calc(var(--space-sm) + env(safe-area-inset-bottom)); background: color-mix(in oklab, var(--color-paper) 94%, transparent); border-top: 1px solid var(--color-rule); visibility: hidden; transform: translateY(100%); transition: transform var(--dur-long) var(--ease-out), visibility 0s linear var(--dur-long); }
   .js .barra.is-on { visibility: visible; transform: none; transition: transform var(--dur-long) var(--ease-out), visibility 0s linear 0s; }
   .js .barra__btn { width: 100%; }
@@ -233,6 +241,7 @@ body { font-synthesis: none; font-size: 1.0625rem; }
   .precios tbody td:last-child { font-size: var(--text-xl); }
   .precios th.num, .precios td.num { padding-left: var(--space-sm); }
   .resenas blockquote p { text-indent: 0; }
+  .estudio__foto:not(:has(> img)) { display: none; }
   .visita__title { font-size: clamp(2.4rem, 10vw, 3.2rem); }
 }
 
