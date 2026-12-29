@@ -2,15 +2,226 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>Canela Beauty, estética avanzada en Gonzalo Bilbao, Sevilla</title>
+  <meta name="description" content="Manicura, faciales, Dermapen, láser por zonas y masajes en la calle Gonzalo Bilbao 1, local 13, Sevilla. Cita previa en Booksy.">
+  <meta name="theme-color" content="#7a3d1f">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="assets/fonts/corben-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/karla-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+  <a class="skip" href="#principal">Saltar al contenido</a>
+
+  <header class="nav">
+    <div class="container nav__row">
+      <a class="wordmark" href="#inicio" aria-label="Canela Beauty, inicio">
+        <span class="wordmark__name">canela</span>
+        <span class="wordmark__sub">beauty, estética avanzada</span>
+      </a>
+      <nav aria-label="Secciones">
+        <ul class="nav__links">
+          <li><a href="#carta">La carta</a></li>
+          <li><a href="#laser">Láser</a></li>
+          <li><a href="#opiniones">Opiniones</a></li>
+          <li><a href="#donde">Dónde estamos</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--small btn--line" href="https://booksy.com/es-es/81174_canela-beauty-estetica-avanzada_salon-de-unas_29971_sevilla" target="_blank" rel="noopener" data-cta="booksy-nav">Reservar cita</a>
+    </div>
+  </header>
+
+  <main id="principal">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <h1 id="hero-title" class="hero__title" data-split>Canela fina para uñas, piel y láser</h1>
+        <div class="hero__side">
+          <p class="hero__lede">Estética avanzada en Gonzalo Bilbao, siempre con cita.</p>
+          <div class="hero__actions" data-hero-actions>
+            <a class="btn" href="https://booksy.com/es-es/81174_canela-beauty-estetica-avanzada_salon-de-unas_29971_sevilla" target="_blank" rel="noopener" data-cta="booksy-hero">Reservar cita</a>
+            <a class="link" href="#carta">Ver la carta</a>
+          </div>
+          <p class="hero__proof">4,7 de 5 en Booksy, con 293 opiniones.</p>
+        </div>
+        <ul class="tray" aria-label="Lo más pedido">
+          <li class="stick"><span class="stick__name">Manicura semipermanente</span><span class="stick__price num">20 €</span></li>
+          <li class="stick"><span class="stick__name">Cejas con hilo</span><span class="stick__price num">13 €</span></li>
+          <li class="stick"><span class="stick__name">Pedicura spa con semipermanente</span><span class="stick__price num">25 €</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="carta" id="carta" aria-labelledby="carta-title">
+      <div class="container">
+        <div class="sheet" data-roll>
+          <div class="sheet__head">
+            <h2 id="carta-title" class="section-title">La carta</h2>
+            <p class="sheet__note">El precio de cada servicio. Las ofertas del momento las tienes en Booksy.</p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Familias de servicios">
+            <span class="tabs__pill" aria-hidden="true"></span>
+            <button class="tab" role="tab" id="t-manos" aria-controls="p-manos" aria-selected="true">Manos, pies y cejas</button>
+            <button class="tab" role="tab" id="t-facial" aria-controls="p-facial" aria-selected="false" tabindex="-1">Facial</button>
+            <button class="tab" role="tab" id="t-dermapen" aria-controls="p-dermapen" aria-selected="false" tabindex="-1">Dermapen</button>
+            <button class="tab" role="tab" id="t-masajes" aria-controls="p-masajes" aria-selected="false" tabindex="-1">Masajes</button>
+            <button class="tab" role="tab" id="t-plasma" aria-controls="p-plasma" aria-selected="false" tabindex="-1">Plasma y tatuajes</button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-manos" aria-labelledby="t-manos" tabindex="0">
+            <ul class="menu">
+              <li><span class="menu__name">Manicura semipermanente</span><span class="menu__time">1 h</span><span class="menu__price num">20 €</span></li>
+              <li><span class="menu__name">Manicura básica con esmalte</span><span class="menu__time">30 min</span><span class="menu__price num">12 €</span></li>
+              <li><span class="menu__name">Manicura básica, sin esmaltado</span><span class="menu__time">20 min</span><span class="menu__price num">8 €</span></li>
+              <li><span class="menu__name">Spa de manos</span><span class="menu__time">30 min</span><span class="menu__price num">10 €</span></li>
+              <li><span class="menu__name">Tratamiento de parafina</span><span class="menu__time">30 min</span><span class="menu__price num">10 €</span></li>
+              <li><span class="menu__name">Pedicura spa con esmaltado semipermanente</span><span class="menu__time">1 h</span><span class="menu__price num">25 €</span></li>
+              <li><span class="menu__name">Diseño de cejas, depilación con hilo</span><span class="menu__time">15 min</span><span class="menu__price num">13 €</span></li>
+            </ul>
+            <p class="menu__more">Acrílicas, gel, pedicuras, pestañas y micropigmentación: el resto de la carta está en Booksy.</p>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-facial" aria-labelledby="t-facial" tabindex="0" hidden>
+            <ul class="menu">
+              <li><span class="menu__name">Higiene facial con aparatología hidro</span><span class="menu__time">1 h 20 min</span><span class="menu__price num">35 €</span></li>
+              <li><span class="menu__name">Doble limpieza para piel con acné</span><span class="menu__time">1 h 30 min</span><span class="menu__price num">39 €</span></li>
+              <li><span class="menu__name">Doble limpieza, aparatología y ampolla</span><span class="menu__time">1 h 40 min</span><span class="menu__price num">42 €</span></li>
+              <li><span class="menu__name">Doble higiene facial coreana</span><span class="menu__time">1 h 30 min</span><span class="menu__price num">45 €</span></li>
+              <li><span class="menu__name">Tratamiento antiedad EFG</span><span class="menu__time">1 h 30 min</span><span class="menu__price num">46 €</span></li>
+              <li><span class="menu__name">Fórmula efecto lifting</span><span class="menu__time">2 h</span><span class="menu__price num">46 €</span></li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-dermapen" aria-labelledby="t-dermapen" tabindex="0" hidden>
+            <ul class="menu">
+              <li><span class="menu__name">Hidratación de labios</span><span class="menu__time">1 h</span><span class="menu__price num">30 €</span></li>
+              <li><span class="menu__name">Vitamina C</span><span class="menu__time">1 h 30 min</span><span class="menu__price num">46 €</span></li>
+              <li><span class="menu__name">Shock de elastina</span><span class="menu__time">1 h 30 min</span><span class="menu__price num">60 €</span></li>
+              <li><span class="menu__name">Placenta esencial</span><span class="menu__time">1 h 30 min</span><span class="menu__price num">60 €</span></li>
+              <li><span class="menu__name">Colágeno</span><span class="menu__time">1 h 30 min</span><span class="menu__price num">60 €</span></li>
+              <li><span class="menu__name">Shock esencial facial</span><span class="menu__time">2 h</span><span class="menu__price num">140 €</span></li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-masajes" aria-labelledby="t-masajes" tabindex="0" hidden>
+            <ul class="menu">
+              <li><span class="menu__name">Maderoterapia facial</span><span class="menu__time">40 min</span><span class="menu__price num">30 €</span></li>
+              <li><span class="menu__name">Maderoterapia de piernas y glúteos</span><span class="menu__time">1 h</span><span class="menu__price num">36 €</span></li>
+              <li><span class="menu__name">Masaje de piernas cansadas</span><span class="menu__time">1 h 5 min</span><span class="menu__price num">40 €</span></li>
+              <li><span class="menu__name">Masaje relajante de espalda con exfoliación</span><span class="menu__time">1 h</span><span class="menu__price num">40 €</span></li>
+              <li><span class="menu__name">Corporal anticelulítico y reafirmante</span><span class="menu__time">1 h 30 min</span><span class="menu__price num">45 €</span></li>
+            </ul>
+          </div>
+
+          <div class="panel" role="tabpanel" id="p-plasma" aria-labelledby="t-plasma" tabindex="0" hidden>
+            <ul class="menu">
+              <li><span class="menu__name">Plasma Pen: verrugas, puntos rubí y manchas</span><span class="menu__time">1 h</span><span class="menu__price num">85 €</span></li>
+              <li><span class="menu__name">Eliminación de tatuaje pequeño</span><span class="menu__time">30 min</span><span class="menu__price num">40 €</span></li>
+              <li><span class="menu__name">Eliminación de tatuaje mediano</span><span class="menu__time">30 min</span><span class="menu__price num">60 €</span></li>
+              <li><span class="menu__name">Eliminación de tatuaje grande</span><span class="menu__time">30 min</span><span class="menu__price num">100 €</span></li>
+            </ul>
+          </div>
+
+          <div class="sheet__foot">
+            <a class="btn btn--dark" href="https://booksy.com/es-es/81174_canela-beauty-estetica-avanzada_salon-de-unas_29971_sevilla" target="_blank" rel="noopener" data-cta="booksy-carta">Reservar en Booksy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="laser" id="laser" aria-labelledby="laser-title">
+      <div class="container laser__grid">
+        <div class="laser__intro" data-reveal>
+          <h2 id="laser-title" class="section-title">Láser, zona a zona</h2>
+          <p class="laser__lede">Toca las zonas que quieres tratar y verás el precio y lo que dura la sesión.</p>
+        </div>
+
+        <div class="zones" role="group" aria-label="Zonas de depilación láser" data-reveal>
+          <button class="zone" type="button" aria-pressed="false" data-price="20" data-min="20">Axilas <span class="num">20 €</span></button>
+          <button class="zone" type="button" aria-pressed="false" data-price="30" data-min="20">Ingles <span class="num">30 €</span></button>
+          <button class="zone" type="button" aria-pressed="false" data-price="35" data-min="30">Pubis completo <span class="num">35 €</span></button>
+          <button class="zone" type="button" aria-pressed="false" data-price="20" data-min="30">Perianal <span class="num">20 €</span></button>
+          <button class="zone" type="button" aria-pressed="false" data-price="48" data-min="35">Piernas completas <span class="num">48 €</span></button>
+          <button class="zone" type="button" aria-pressed="false" data-price="35" data-min="25">Medias piernas <span class="num">35 €</span></button>
+          <button class="zone" type="button" aria-pressed="false" data-price="35" data-min="30">Pecho <span class="num">35 €</span></button>
+          <button class="zone" type="button" aria-pressed="false" data-price="35" data-min="30">Espalda <span class="num">35 €</span></button>
+          <button class="zone" type="button" aria-pressed="false" data-price="15" data-min="15">Labio superior <span class="num">15 €</span></button>
+          <button class="zone" type="button" aria-pressed="false" data-price="30" data-min="30">Bozo y facial <span class="num">30 €</span></button>
+          <p class="zones__full">Cuerpo completo, con precio propio: mujer <span class="num">79 €</span> en 1 h 40 min, hombre <span class="num">90 €</span> en 2 h.</p>
+        </div>
+
+        <div class="total" data-reveal>
+          <p class="total__label">Tu sesión</p>
+          <p class="total__figure num" aria-live="polite"><span data-total>0</span> €</p>
+          <p class="total__time" data-time>Elige una o varias zonas</p>
+          <p class="total__hint" data-hint hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="trabajos" aria-labelledby="trabajos-title">
+      <div class="container">
+        <h2 id="trabajos-title" class="section-title" data-reveal>Hecho en la cabina</h2>
+        <div class="gallery" data-reveal>
+          <figure class="shot" data-slot="trabajo-1" data-alt="Trabajo de Canela Beauty"><img src="https://d375139ucebi94.cloudfront.net/region2/es/81174/inspiration/d2690879e73742bd85548301d5a909-canela-beauty-estetica-avanzad-inspiration-4603f3ccb34143cb851080dc9e8f7a-booksy.jpeg" alt="Trabajo de Canela Beauty" width="360" height="360" loading="lazy"><figcaption class="shot__wait">Foto del centro</figcaption></figure>
+          <figure class="shot" data-slot="trabajo-2" data-alt="Trabajo de Canela Beauty"><img src="https://d375139ucebi94.cloudfront.net/region2/es/81174/inspiration/870136688a66437ca4e3794b3f2e68-canela-beauty-estetica-avanzad-inspiration-cfa603dd66b84ce3afa0532dd0c588-booksy.jpeg" alt="Trabajo de Canela Beauty" width="360" height="360" loading="lazy"><figcaption class="shot__wait">Foto del centro</figcaption></figure>
+          <figure class="shot" data-slot="trabajo-3" data-alt="Trabajo de Canela Beauty"><img src="https://d375139ucebi94.cloudfront.net/region2/es/81174/inspiration/33251a7bd8f34721a69e0a35e29fef-canela-beauty-estetica-avanzad-inspiration-ebf1b913281c49fba1a8b72f40330c-booksy.jpeg" alt="Trabajo de Canela Beauty" width="360" height="360" loading="lazy"><figcaption class="shot__wait">Foto del centro</figcaption></figure>
+          <figure class="shot" data-slot="trabajo-4" data-alt="Trabajo de Canela Beauty"><img src="https://d375139ucebi94.cloudfront.net/region2/es/81174/inspiration/eeffd0d8ac1c4da7b75b2ca15e64b5-canela-beauty-estetica-avanzad-inspiration-f96d965496f94837a19808f38265b6-booksy.jpeg" alt="Trabajo de Canela Beauty" width="360" height="360" loading="lazy"><figcaption class="shot__wait">Foto del centro</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="opiniones" id="opiniones" aria-labelledby="opiniones-title">
+      <div class="container opiniones__grid">
+        <div class="score" data-reveal>
+          <h2 id="opiniones-title" class="section-title">Lo que dicen al salir</h2>
+          <p class="score__figure num">4,7</p>
+          <p class="score__caption">de 5 en Booksy, con 293 opiniones.</p>
+          <figure class="quote quote--d"><blockquote>¡De maravilla!</blockquote><figcaption class="quote__by">Luz</figcaption></figure>
+        </div>
+        <ul class="quotes" data-reveal>
+          <li class="quote quote--a"><blockquote>Mi experiencia con Svetlana siempre es maravillosa. La recomiendo 100x100.</blockquote><span class="quote__by">Marta</span></li>
+          <li class="quote quote--b"><blockquote>Svetlana de 10, como siempre.</blockquote><span class="quote__by">Sonia</span></li>
+          <li class="quote quote--c"><blockquote>Bien rápido y perfecto todo.</blockquote><span class="quote__by">Pilar</span></li>
+        </ul>
+        <p class="team" data-reveal>Te atienden Laura Márquez, Svetlana y Laura (manicura).</p>
+      </div>
+    </section>
+
+    <section class="donde" id="donde" aria-labelledby="donde-title">
+      <div class="container donde__grid">
+        <p class="donde__local num" aria-hidden="true">13</p>
+        <div class="donde__info" data-reveal>
+          <h2 id="donde-title" class="section-title">Local 13, Gonzalo Bilbao 1</h2>
+          <p class="donde__line">Entrada por María Auxiliadora. 41003 Sevilla.</p>
+          <p class="donde__line">Solo con cita: eliges día y hora al reservar.</p>
+          <div class="donde__actions">
+            <a class="btn" href="https://booksy.com/es-es/81174_canela-beauty-estetica-avanzada_salon-de-unas_29971_sevilla" target="_blank" rel="noopener" data-cta="booksy-donde">Reservar cita</a>
+            <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Gonzalo+Bilbao+1+41003+Sevilla" target="_blank" rel="noopener" data-cta="maps">Cómo llegar</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <p class="footer__brand">canela beauty</p>
+      <p class="footer__line">Calle Gonzalo Bilbao 1, local 13, 41003 Sevilla</p>
+      <a class="link" href="https://booksy.com/es-es/81174_canela-beauty-estetica-avanzada_salon-de-unas_29971_sevilla" target="_blank" rel="noopener" data-cta="booksy-footer">Booksy</a>
+    </div>
+  </footer>
+
+  <div class="dock" data-dock>
+    <a class="btn btn--block" href="https://booksy.com/es-es/81174_canela-beauty-estetica-avanzada_salon-de-unas_29971_sevilla" target="_blank" rel="noopener" data-cta="booksy-dock">Reservar cita</a>
+  </div>
+
+  <script src="main.js" defer></script>
+  <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="341" defer></script>
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
 </html>
