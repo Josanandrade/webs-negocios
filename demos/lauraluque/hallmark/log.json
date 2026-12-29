@@ -1,0 +1,30 @@
+[
+ {
+  "shape": "la carta que se suma",
+  "theme": "custom",
+  "axes": "light/roman-serif/chromatic-violet",
+  "hero": "custom: headline left, live ticket of the three most-booked right",
+  "nav": "static script wordmark",
+  "footer": "one line",
+  "imagery": "two Booksy photos hotlinked",
+  "photos": 0,
+  "entry": "hero",
+  "fingerprint": "carta-sum",
+  "sections": [
+   "hero",
+   "carta+cita",
+   "offers band",
+   "reviews",
+   "photos",
+   "address band",
+   "footer"
+  ],
+  "signature": "Tu cita live sum",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Estética avanzada LauraLuque demo, Sevilla",
+  "date": "2026-12-29",
+  "mode": "build"
+ }
+]

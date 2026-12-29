@@ -2,15 +2,304 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>Laura Luque · Estética avanzada en Sevilla</title>
+  <meta name="description" content="Estética avanzada con Laura Luque en la Av. de las Asociaciones de Vecinos, 5 (Sevilla), con cada precio a la vista.">
+  <meta name="theme-color" content="#f3f6fb">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sofia-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+  <a class="skip" href="#precios">Saltar a los precios</a>
+
+  <header class="nav">
+    <div class="container nav__row">
+      <a class="wordmark" href="#top" aria-label="Laura Luque, inicio">
+        <span class="wordmark__name">Laura Luque</span>
+        <span class="wordmark__sub">estética avanzada</span>
+      </a>
+      <nav class="nav__links" aria-label="Secciones">
+        <a href="#precios">Precios</a>
+        <a href="#resenas">Reseñas</a>
+        <a href="#donde">Dónde estamos</a>
+      </nav>
+      <a class="nav__book" href="https://booksy.com/es-es/117259_estetica-avanzada-lauraluque_depilacion_29971_sevilla" target="_blank" rel="noopener">Reservar</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: la profesional y lo más pedido, que ya se puede apuntar -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title" class="hero__title">Aquí te atiende Laura.</h1>
+          <p class="hero__lede">Tu centro de estética en Sevilla, con cada precio a la vista.</p>
+          <div class="hero__actions" data-hero-actions>
+            <a class="btn" href="https://booksy.com/es-es/117259_estetica-avanzada-lauraluque_depilacion_29971_sevilla" target="_blank" rel="noopener">Reservar en Booksy</a>
+            <a class="link" href="#precios">Ver todos los precios</a>
+          </div>
+          <p class="hero__rating"><span class="num">4,8</span> de media en Booksy, con 93 reseñas</p>
+        </div>
+
+        <figure class="ticket" aria-labelledby="ticket-cap">
+          <figcaption id="ticket-cap" class="ticket__cap">Lo más pedido, para apuntarlo ya</figcaption>
+          <ul class="rows rows--hero">
+            <li class="row" data-id="manos-1" data-price="16" data-min="40"><span class="row__name">Esmalte permanente liso</span><span class="row__time">40&nbsp;min</span><span class="row__price num">16&nbsp;€</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Esmalte permanente liso a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+            <li class="row" data-id="rostro-4" data-price="7" data-min="15"><span class="row__name">Cejas + bozo</span><span class="row__time">15&nbsp;min</span><span class="row__price num">7&nbsp;€</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Cejas + bozo a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+            <li class="row" data-id="rostro-2" data-price="6" data-min="15"><span class="row__name">Cejas con hilo</span><span class="row__time">15&nbsp;min</span><span class="row__price num">6&nbsp;€</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Cejas con hilo a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+          </ul>
+          <div class="ticket__sum" aria-live="polite">
+            <span class="ticket__label">Tu cita</span>
+            <span class="ticket__total num" data-total>0&nbsp;€</span>
+            <svg class="swash ticket__swash" viewBox="0 0 240 16" aria-hidden="true" focusable="false"><path d="M3 10c30-7 62-8 96-3 34 5 70 6 102-1 14-3 26-4 36-2"/></svg>
+            <span class="ticket__time" data-time>Toca el + para sumar</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- La carta completa + Tu cita -->
+    <section class="carta" id="precios" aria-labelledby="carta-title">
+      <div class="container">
+        <div class="carta__head" data-reveal>
+          <h2 id="carta-title" class="section-title">Suma lo que vas a hacerte.</h2>
+          <p class="carta__intro">Cada servicio con su precio y lo que tarda. Toca el + y se apunta en tu cita.</p>
+        </div>
+        <div class="carta__grid">
+          <div class="carta__list" data-switch>
+            <div class="tabs" role="tablist" aria-label="Tipos de servicio"><button type="button" role="tab" id="tab-rostro" aria-controls="p-rostro" aria-selected="true">Cejas y rostro</button><button type="button" role="tab" id="tab-pestanas" aria-controls="p-pestanas" aria-selected="false" tabindex="-1">Pestañas</button><button type="button" role="tab" id="tab-manos" aria-controls="p-manos" aria-selected="false" tabindex="-1">Manos</button><button type="button" role="tab" id="tab-pies" aria-controls="p-pies" aria-selected="false" tabindex="-1">Pies</button><button type="button" role="tab" id="tab-facial" aria-controls="p-facial" aria-selected="false" tabindex="-1">Facial y maquillaje</button><button type="button" role="tab" id="tab-cuerpo" aria-controls="p-cuerpo" aria-selected="false" tabindex="-1">Cuerpo y masaje</button><button type="button" role="tab" id="tab-cera" aria-controls="p-cera" aria-selected="false" tabindex="-1">Depilación con cera</button><span class="tabs__ink" aria-hidden="true"></span></div>
+            
+<section class="panel" role="tabpanel" id="p-rostro" aria-labelledby="tab-rostro">
+<h3 class="panel__name">Cejas y rostro</h3>
+<ul class="rows">
+<li class="row" data-id="rostro-0" data-price="5" data-min="10"><span class="row__name">Depilación de cejas</span><span class="row__time">10 min</span><span class="row__price num">5 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Depilación de cejas a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="rostro-1" data-price="6" data-min="10"><span class="row__name">Depilación de cejas, hombre</span><span class="row__time">10 min</span><span class="row__price num">6 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Depilación de cejas, hombre a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="rostro-2" data-price="6" data-min="15"><span class="row__name">Cejas con hilo</span><span class="row__time">15 min</span><span class="row__price num">6 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Cejas con hilo a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="rostro-3" data-price="10" data-min="30"><span class="row__name">Cejas con hilo + tinte</span><span class="row__time">30 min</span><span class="row__price num">10 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Cejas con hilo + tinte a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="rostro-4" data-price="7" data-min="15"><span class="row__name">Cejas + bozo</span><span class="row__time">15 min</span><span class="row__price num">7 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Cejas + bozo a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="rostro-5" data-price="8" data-min="30"><span class="row__name">Cejas + henna</span><span class="row__time">30 min</span><span class="row__price num">8 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Cejas + henna a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="rostro-6" data-price="12" data-min="15"><span class="row__name">Tinte de cejas + depilación facial</span><span class="row__time">15 min</span><span class="row__price num">12 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Tinte de cejas + depilación facial a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="rostro-7" data-price="3.5" data-min="10"><span class="row__name">Bozo</span><span class="row__time">10 min</span><span class="row__price num">3,50 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Bozo a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="rostro-8" data-price="4" data-min="30"><span class="row__name">Bozo con hilo</span><span class="row__time">30 min</span><span class="row__price num">4 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Bozo con hilo a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="rostro-9" data-price="5" data-min="30"><span class="row__name">Mentón</span><span class="row__time">30 min</span><span class="row__price num">5 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Mentón a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="rostro-10" data-price="4" data-min="10"><span class="row__name">Pómulos</span><span class="row__time">10 min</span><span class="row__price num">4 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Pómulos a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="rostro-11" data-price="5" data-min="10"><span class="row__name">Patillas</span><span class="row__time">10 min</span><span class="row__price num">5 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Patillas a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="rostro-12" data-price="5" data-min="10"><span class="row__name">Orejas</span><span class="row__time">10 min</span><span class="row__price num">5 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Orejas a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+</ul>
+</section>
+<section class="panel" role="tabpanel" id="p-pestanas" aria-labelledby="tab-pestanas">
+<h3 class="panel__name">Pestañas</h3>
+<ul class="rows">
+<li class="row" data-id="pestanas-0" data-price="22" data-min="50"><span class="row__name">Lifting de pestañas</span><span class="row__time">50 min</span><span class="row__price num">22 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Lifting de pestañas a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pestanas-1" data-price="24" data-min="30"><span class="row__name">Lifting de pestañas + depilación de cejas</span><span class="row__time">30 min</span><span class="row__price num">24 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Lifting de pestañas + depilación de cejas a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pestanas-2" data-price="25" data-min="60"><span class="row__name">Laminación de cejas + diseño + tinte</span><span class="row__time">1 h</span><span class="row__price num">25 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Laminación de cejas + diseño + tinte a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pestanas-3" data-price="30" data-min="90"><span class="row__name">Lifting + laminación de cejas + diseño + tinte</span><span class="row__time">1 h 30 min</span><span class="row__price num">30 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Lifting + laminación de cejas + diseño + tinte a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pestanas-4" data-price="30" data-min="120"><span class="row__name">Primera puesta, pestañas clásicas</span><span class="row__time">2 h</span><span class="row__price num">30 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Primera puesta, pestañas clásicas a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pestanas-5" data-price="35" data-min="120"><span class="row__name">Primera puesta, pestañas 3D</span><span class="row__time">2 h</span><span class="row__price num">35 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Primera puesta, pestañas 3D a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pestanas-6" data-price="45" data-min="120"><span class="row__name">Primera puesta, extensiones 6D</span><span class="row__time">2 h</span><span class="row__price num">45 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Primera puesta, extensiones 6D a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pestanas-7" data-price="25" data-min="90"><span class="row__name">Relleno de pestañas 3D</span><span class="row__time">1 h 30 min</span><span class="row__price num">25 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Relleno de pestañas 3D a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pestanas-8" data-price="25" data-min="60"><span class="row__name">Relleno de pestañas 6D</span><span class="row__time">1 h</span><span class="row__price num">25 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Relleno de pestañas 6D a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pestanas-9" data-price="10" data-min="30"><span class="row__name">Repaso de pestañas semanal</span><span class="row__time">30 min</span><span class="row__price num">10 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Repaso de pestañas semanal a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pestanas-10" data-price="12" data-min="30"><span class="row__name">Retirada de pestañas pelo a pelo</span><span class="row__time">30 min</span><span class="row__price num">12 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Retirada de pestañas pelo a pelo a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pestanas-11" data-price="190" data-min="90"><span class="row__name">Microblading</span><span class="row__time">1 h 30 min</span><span class="row__price num">190 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Microblading a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+</ul>
+</section>
+<section class="panel" role="tabpanel" id="p-manos" aria-labelledby="tab-manos">
+<h3 class="panel__name">Manos</h3>
+<ul class="rows">
+<li class="row" data-id="manos-0" data-price="8" data-min="20"><span class="row__name">Manicura simple</span><span class="row__time">20 min</span><span class="row__price num">8 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Manicura simple a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-1" data-price="16" data-min="40"><span class="row__name">Esmalte permanente liso</span><span class="row__time">40 min</span><span class="row__price num">16 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Esmalte permanente liso a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-2" data-price="17" data-min="45"><span class="row__name">Esmalte permanente francesa</span><span class="row__time">45 min</span><span class="row__price num">17 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Esmalte permanente francesa a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-3" data-price="18" data-min="60"><span class="row__name">Esmalte permanente con refuerzo</span><span class="row__time">1 h</span><span class="row__price num">18 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Esmalte permanente con refuerzo a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-4" data-price="20" data-min="60"><span class="row__name">Esmalte semipermanente con refuerzo</span><span class="row__time">1 h</span><span class="row__price num">20 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Esmalte semipermanente con refuerzo a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-5" data-price="20" data-min="30"><span class="row__name">Esmalte permanente, con retirada de otro centro</span><span class="row__time">30 min</span><span class="row__price num">20 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Esmalte permanente, con retirada de otro centro a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-6" data-price="30" data-min="75"><span class="row__name">Uñas acrílicas</span><span class="row__time">1 h 15 min</span><span class="row__price num">30 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Uñas acrílicas a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-7" data-price="32" data-min="100"><span class="row__name">Uñas acrílicas francesa</span><span class="row__time">1 h 40 min</span><span class="row__price num">32 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Uñas acrílicas francesa a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-8" data-price="23" data-min="60"><span class="row__name">Relleno acrílico color liso</span><span class="row__time">1 h</span><span class="row__price num">23 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Relleno acrílico color liso a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-9" data-price="8" data-min="20"><span class="row__name">Retirada de esmalte permanente (manicura)</span><span class="row__time">20 min</span><span class="row__price num">8 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Retirada de esmalte permanente (manicura) a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-10" data-price="15" data-min="20"><span class="row__name">Retirada de esmalte de otro centro (con manicura)</span><span class="row__time">20 min</span><span class="row__price num">15 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Retirada de esmalte de otro centro (con manicura) a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-11" data-price="15" data-min="30"><span class="row__name">Retirada de acrílico de otro centro</span><span class="row__time">30 min</span><span class="row__price num">15 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Retirada de acrílico de otro centro a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-12" data-price="2" data-min="15"><span class="row__name">Arreglo de una uña</span><span class="row__time">15 min</span><span class="row__price num">2 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Arreglo de una uña a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="manos-13" data-price="1" data-min="30"><span class="row__name">Decoración de una uña</span><span class="row__time">30 min</span><span class="row__price num">1 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Decoración de una uña a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+</ul>
+</section>
+<section class="panel" role="tabpanel" id="p-pies" aria-labelledby="tab-pies">
+<h3 class="panel__name">Pies</h3>
+<ul class="rows">
+<li class="row" data-id="pies-0" data-price="20" data-min="30"><span class="row__name">Pedicura</span><span class="row__time">30 min</span><span class="row__price num">20 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Pedicura a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pies-1" data-price="24" data-min="40"><span class="row__name">Pedicura completa</span><span class="row__time">40 min</span><span class="row__price num">24 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Pedicura completa a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pies-2" data-price="28" data-min="60"><span class="row__name">Pedicura completa con esmalte permanente</span><span class="row__time">1 h</span><span class="row__price num">28 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Pedicura completa con esmalte permanente a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pies-3" data-price="18" data-min="30"><span class="row__name">Esmalte permanente en pies</span><span class="row__time">30 min</span><span class="row__price num">18 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Esmalte permanente en pies a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="pies-4" data-price="12" data-min="30"><span class="row__name">Arreglo de uñas de pies (sin pedicura)</span><span class="row__time">30 min</span><span class="row__price num">12 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Arreglo de uñas de pies (sin pedicura) a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+</ul>
+</section>
+<section class="panel" role="tabpanel" id="p-facial" aria-labelledby="tab-facial">
+<h3 class="panel__name">Facial y maquillaje</h3>
+<ul class="rows">
+<li class="row" data-id="facial-0" data-price="30" data-min="60"><span class="row__name">Limpieza facial</span><span class="row__time">1 h</span><span class="row__price num">30 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Limpieza facial a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="facial-1" data-price="24" data-min="60"><span class="row__name">Limpieza facial, menores de 18</span><span class="row__time">1 h</span><span class="row__price num">24 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Limpieza facial, menores de 18 a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="facial-2" data-price="45" data-min="60"><span class="row__name">Limpieza facial punta de diamante</span><span class="row__time">1 h</span><span class="row__price num">45 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Limpieza facial punta de diamante a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="facial-3" data-price="45" data-min="90"><span class="row__name">Limpieza facial + cóctel vitamínico</span><span class="row__time">1 h 30 min</span><span class="row__price num">45 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Limpieza facial + cóctel vitamínico a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="facial-4" data-price="30" data-min="45"><span class="row__name">Maderoterapia facial</span><span class="row__time">45 min</span><span class="row__price num">30 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Maderoterapia facial a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="facial-5" data-price="59" data-min="60"><span class="row__name">Tratamiento facial Dermapen</span><span class="row__time">1 h</span><span class="row__price num">59 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Tratamiento facial Dermapen a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="facial-6" data-price="35" data-min="70"><span class="row__name">Maquillaje de día</span><span class="row__time">1 h 10 min</span><span class="row__price num">35 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Maquillaje de día a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="facial-7" data-price="40" data-min="75"><span class="row__name">Maquillaje de noche</span><span class="row__time">1 h 15 min</span><span class="row__price num">40 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Maquillaje de noche a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+</ul>
+</section>
+<section class="panel" role="tabpanel" id="p-cuerpo" aria-labelledby="tab-cuerpo">
+<h3 class="panel__name">Cuerpo y masaje</h3>
+<ul class="rows">
+<li class="row" data-id="cuerpo-0" data-price="30" data-min="50"><span class="row__name">Masaje relajante</span><span class="row__time">50 min</span><span class="row__price num">30 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Masaje relajante a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cuerpo-1" data-price="30" data-min="45"><span class="row__name">Masaje drenante</span><span class="row__time">45 min</span><span class="row__price num">30 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Masaje drenante a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cuerpo-2" data-price="40" data-min="45"><span class="row__name">Maderoterapia corporal</span><span class="row__time">45 min</span><span class="row__price num">40 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Maderoterapia corporal a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cuerpo-3" data-price="50" data-min="40"><span class="row__name">Exfoliación corporal + hidratación</span><span class="row__time">40 min</span><span class="row__price num">50 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Exfoliación corporal + hidratación a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cuerpo-4" data-price="20" data-min="30"><span class="row__name">Presoterapia, sesión</span><span class="row__time">30 min</span><span class="row__price num">20 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Presoterapia, sesión a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cuerpo-5" data-price="150" data-min="30"><span class="row__name">Bono de presoterapia, 8 sesiones</span><span class="row__time">30 min</span><span class="row__price num">150 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Bono de presoterapia, 8 sesiones a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+</ul>
+</section>
+<section class="panel" role="tabpanel" id="p-cera" aria-labelledby="tab-cera">
+<h3 class="panel__name">Depilación con cera</h3>
+<ul class="rows">
+<li class="row" data-id="cera-0" data-price="7" data-min="10"><span class="row__name">Axilas</span><span class="row__time">10 min</span><span class="row__price num">7 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Axilas a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cera-1" data-price="16" data-min="30"><span class="row__name">Brazos, mujer</span><span class="row__time">30 min</span><span class="row__price num">16 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Brazos, mujer a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cera-2" data-price="20" data-min="30"><span class="row__name">Brazos, hombre</span><span class="row__time">30 min</span><span class="row__price num">20 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Brazos, hombre a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cera-3" data-price="10" data-min="10"><span class="row__name">Medias ingles</span><span class="row__time">10 min</span><span class="row__price num">10 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Medias ingles a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cera-4" data-price="16" data-min="10"><span class="row__name">Ingles completas, mujer</span><span class="row__time">10 min</span><span class="row__price num">16 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Ingles completas, mujer a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cera-5" data-price="15" data-min="20"><span class="row__name">Medias piernas, mujer</span><span class="row__time">20 min</span><span class="row__price num">15 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Medias piernas, mujer a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cera-6" data-price="20" data-min="20"><span class="row__name">Piernas completas, mujer</span><span class="row__time">20 min</span><span class="row__price num">20 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Piernas completas, mujer a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cera-7" data-price="25" data-min="20"><span class="row__name">Piernas completas, hombre</span><span class="row__time">20 min</span><span class="row__price num">25 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Piernas completas, hombre a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cera-8" data-price="18" data-min="30"><span class="row__name">Glúteos</span><span class="row__time">30 min</span><span class="row__price num">18 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Glúteos a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cera-9" data-price="18" data-min="20"><span class="row__name">Espalda</span><span class="row__time">20 min</span><span class="row__price num">18 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Espalda a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cera-10" data-price="20" data-min="20"><span class="row__name">Pecho y abdomen</span><span class="row__time">20 min</span><span class="row__price num">20 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Pecho y abdomen a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cera-11" data-price="30" data-min="40"><span class="row__name">Barra libre de cera corporal, mujer</span><span class="row__time">40 min</span><span class="row__price num">30 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Barra libre de cera corporal, mujer a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+<li class="row" data-id="cera-12" data-price="45" data-min="75"><span class="row__name">Barra libre de cera corporal, hombre</span><span class="row__time">1 h 15 min</span><span class="row__price num">45 €</span><button class="add" type="button" aria-pressed="false" aria-label="Añadir Barra libre de cera corporal, hombre a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></li>
+</ul>
+</section>
+          </div>
+
+          <aside class="cita" id="tu-cita" aria-labelledby="cita-title">
+            <h3 id="cita-title" class="cita__title">Tu cita</h3>
+            <p class="cita__empty" data-empty>Aún no has apuntado nada.</p>
+            <ul class="cita__list" data-list></ul>
+            <dl class="cita__sum">
+              <div><dt>Total</dt><dd class="num" data-total>0&nbsp;€</dd></div>
+              <div><dt>Tiempo</dt><dd class="num" data-time-short>0&nbsp;min</dd></div>
+            </dl>
+            <svg class="swash cita__swash" viewBox="0 0 240 16" aria-hidden="true" focusable="false"><path d="M3 10c30-7 62-8 96-3 34 5 70 6 102-1 14-3 26-4 36-2"/></svg>
+            <a class="btn btn--block" href="https://booksy.com/es-es/117259_estetica-avanzada-lauraluque_depilacion_29971_sevilla" target="_blank" rel="noopener">Reservarla en Booksy</a>
+            <div class="cita__tools"><button class="link" type="button" data-copy disabled>Copiar mi lista</button><button class="link" type="button" data-clear disabled>Vaciar</button></div>
+            <p class="cita__note" data-copy-status aria-live="polite">En Booksy vuelves a elegir estos servicios y la hora que te venga bien.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lo que sale a cuenta -->
+    <section class="cuenta band" aria-labelledby="cuenta-title">
+      <div class="container">
+        <h2 id="cuenta-title" class="section-title" data-reveal>Lo que sale a cuenta.</h2>
+        <div class="cuenta__grid">
+          <article class="offer" data-id="cuerpo-5" data-price="150" data-min="30" data-reveal style="--i:1">
+            <p class="offer__fig num">150&nbsp;€</p>
+            <div class="offer__top"><h3 class="offer__name row__name">Bono de presoterapia, 8 sesiones</h3><button class="add" type="button" aria-pressed="false" aria-label="Añadir Bono de presoterapia, 8 sesiones a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></div>
+            <p class="offer__line">Cada sesión te sale a 18,75&nbsp;€, frente a 20&nbsp;€ suelta.</p>
+          </article>
+          <article class="offer" data-id="cera-11" data-price="30" data-min="40" data-reveal style="--i:2">
+            <p class="offer__fig num">30&nbsp;€</p>
+            <div class="offer__top"><h3 class="offer__name row__name">Barra libre de cera corporal, mujer</h3><button class="add" type="button" aria-pressed="false" aria-label="Añadir Barra libre de cera corporal, mujer a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></div>
+            <p class="offer__line">Cera en el cuerpo, en una cita de 40&nbsp;minutos.</p>
+          </article>
+          <article class="offer" data-id="cera-12" data-price="45" data-min="75" data-reveal style="--i:3">
+            <p class="offer__fig num">45&nbsp;€</p>
+            <div class="offer__top"><h3 class="offer__name row__name">Barra libre de cera corporal, hombre</h3><button class="add" type="button" aria-pressed="false" aria-label="Añadir Barra libre de cera corporal, hombre a tu cita"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="add__plus" d="M10 4v12M4 10h12"/><path class="add__tick" d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button></div>
+            <p class="offer__line">Lo mismo para ellos, en 1&nbsp;h 15&nbsp;min.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section class="resenas" id="resenas" aria-labelledby="resenas-title">
+      <div class="container resenas__grid">
+        <div class="resenas__score" data-reveal>
+          <h2 id="resenas-title" class="section-title">85 de 93 reseñas, con cinco estrellas.</h2>
+          <p class="resenas__fig"><span class="num">4,8</span> de media en Booksy, con 93 reseñas. Cuatro, de una estrella.</p>
+        </div>
+        <div class="quotes">
+          <blockquote class="quote quote--big" data-reveal style="--i:1">
+            <p>“La mejor sin duda, por el cariño y el trato exquisito que siempre tiene.”</p>
+            <footer>Soraya, relleno acrílico</footer>
+          </blockquote>
+          <blockquote class="quote" data-reveal style="--i:2">
+            <p>“Perfectas como siempre, sin duda en las mejores manos.”</p>
+            <footer>Marisa, relleno acrílico</footer>
+          </blockquote>
+          <blockquote class="quote" data-reveal style="--i:3">
+            <p>“Estupendo, una profesional de 10.”</p>
+            <footer>Marisa, presoterapia</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fotos (huecos preparados; se cambian por las de Laura) -->
+    <section class="fotos" aria-labelledby="fotos-title">
+      <div class="container">
+        <h2 id="fotos-title" class="section-title" data-reveal>Así lo deja Laura.</h2>
+        <div class="fotos__grid">
+          <figure class="foto foto--wide" data-slot="cabina" data-alt="El centro de Laura Luque en Sevilla" data-reveal style="--i:1">
+            <img src="https://d375139ucebi94.cloudfront.net/region2/es/117259/biz_photo/d631d0a5d8254e94bf872648764737-estetica-avanzada-lauraluque-biz-photo-1bbc9da999cb413e944ad0c35dc7e3-booksy.jpeg" width="1200" height="800" alt="El centro de Laura Luque en Sevilla" loading="lazy">
+            <p class="foto__hold">Foto del centro</p>
+          </figure>
+          <figure class="foto" data-slot="trabajo" data-alt="Un trabajo de Laura Luque" data-reveal style="--i:2">
+            <img src="https://d375139ucebi94.cloudfront.net/region2/es/117259/inspiration/91a257cbbbef4ba99c8f316a6288ac-estetica-avanzada-lauraluque-inspiration-2e10fb58660546f79551a5c301fea2-booksy.jpeg" width="800" height="1000" alt="Un trabajo de Laura Luque" loading="lazy">
+            <p class="foto__hold">Foto de un trabajo</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dónde y cuándo -->
+    <section class="donde band" id="donde" aria-labelledby="donde-title">
+      <div class="container donde__grid">
+        <div class="donde__addr" data-reveal>
+          <h2 id="donde-title" class="donde__street">Av. de las Asociaciones de Vecinos, 5</h2>
+          <p class="donde__city">41008 Sevilla</p>
+          <div class="donde__actions">
+            <a class="btn btn--quiet" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20de%20las%20Asociaciones%20de%20Vecinos%205%2C%2041008%20Sevilla" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="link" href="https://booksy.com/es-es/117259_estetica-avanzada-lauraluque_depilacion_29971_sevilla" target="_blank" rel="noopener">Pedir hora en Booksy</a>
+          </div>
+        </div>
+        <dl class="horario" data-reveal style="--i:1">
+          <div><dt>Mañanas</dt><dd class="num">9:00 a 14:00</dd></div>
+          <div><dt>Tardes</dt><dd class="num">16:30 a 20:00</dd></div>
+          <div><dt>Lunes</dt><dd>Por la tarde, cerrado por descanso</dd></div>
+          <div><dt>Miércoles</dt><dd>Abierto todo el día, sin parar a mediodía</dd></div>
+        </dl>
+      </div>
+    </section>
   </main>
+
+  <footer class="foot">
+    <div class="container foot__row">
+      <span class="wordmark wordmark--foot"><span class="wordmark__name">Laura Luque</span></span>
+      <p>Av. de las Asociaciones de Vecinos, 5, 41008 Sevilla</p>
+      <a href="https://booksy.com/es-es/117259_estetica-avanzada-lauraluque_depilacion_29971_sevilla" target="_blank" rel="noopener">Reservas en Booksy</a>
+    </div>
+  </footer>
+
+  <div class="dock" data-dock aria-hidden="true">
+    <a class="dock__sum" href="#tu-cita" tabindex="-1"><span data-count>Tu cita</span> <b class="num" data-total>0&nbsp;€</b></a>
+    <a class="btn dock__btn" href="https://booksy.com/es-es/117259_estetica-avanzada-lauraluque_depilacion_29971_sevilla" target="_blank" rel="noopener" tabindex="-1">Reservar</a>
+  </div>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  <script src="main.js" defer></script>
+  <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="346" defer></script>
 </body>
 </html>
