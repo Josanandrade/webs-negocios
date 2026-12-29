@@ -1,0 +1,31 @@
+[
+ {
+  "shape": "Masthead and ledger",
+  "theme": "custom",
+  "axes": "light/geometric-sans/chromatic-gold",
+  "hero": "logo masthead writing itself, headline and booking under a gold hairline",
+  "nav": "place text, four links, booking pill, static",
+  "footer": "mark, three links, address",
+  "imagery": "slots",
+  "photos": 0,
+  "entry": "masthead",
+  "fingerprint": "masthead/night-diagram/ledger/team-rows/quote-lead/slots/night-visit",
+  "sections": [
+   "hero",
+   "luz",
+   "precios",
+   "equipo",
+   "opiniones",
+   "trabajos",
+   "visita",
+   "footer"
+  ],
+  "signature": "lock of hair repainting per technique with real prices",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Laura Llaneza peluquería Gijón",
+  "date": "2026-12-29",
+  "mode": "build"
+ }
+]
