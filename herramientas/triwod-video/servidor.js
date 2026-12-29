@@ -7,7 +7,7 @@ const WEB = path.join(__dirname, '../../prototipos/triwod/');
 const SB = fs.readFileSync(path.join(__dirname, 'sb.mjs'));
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 const jwt = uid => b64({ alg: 'HS256', typ: 'JWT' }) + '.' + b64({ sub: uid, role: 'authenticated', exp: Math.floor(Date.now() / 1000) + 3600, aud: 'authenticated' }) + '.x';
-const ESCALARES = { config_para: 1, pedir_pista: 1, guardar_perfil: 1, clasificacion_en_vivo: 1, mi_posicion: 1, es_admin: 1, codigo_recuperacion: 1, recuperar_cuenta: 1, terminar_entreno: 1, preparar_traspaso: 1, traspasar_invitado: 1, registrar_evento: 0 };
+const ESCALARES = { config_para: 1, pedir_pista: 1, guardar_perfil: 1, clasificacion_en_vivo: 1, mi_posicion: 1, es_admin: 1, codigo_recuperacion: 1, recuperar_cuenta: 1, terminar_entreno: 1, preparar_traspaso: 1, traspasar_invitado: 1, registrar_evento: 0, reto_promo: 1, promo_quedan: 1, metricas_dia: 1, metricas_crecimiento: 1 };
 const llamadas = []; let PK_OFF = false;
 // Passkeys simuladas (como GoTrue): credenciales en memoria; la firma no se comprueba (eso lo hace Supabase).
 const PK = new Map();   // id de credencial → { id, uid, friendly_name, created_at, last_used_at }

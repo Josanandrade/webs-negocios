@@ -5,6 +5,18 @@
       "destination": "/admin.html"
     },
     {
+      "source": "/prueba",
+      "destination": "/prueba.html"
+    },
+    {
+      "source": "/prueba/reto",
+      "destination": "/prueba.html"
+    },
+    {
+      "source": "/prueba/reto/:fecha",
+      "destination": "/prueba.html"
+    },
+    {
       "source": "/soluciones",
       "destination": "/api/soluciones"
     },
@@ -30,13 +42,41 @@
           "value": "no-store"
         }
       ]
-    }
-  ],
-  "redirects": [
+    },
+    {
+      "source": "/palabras/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/prueba/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
     {
       "source": "/prueba",
-      "destination": "/",
-      "permanent": false
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "functions": {

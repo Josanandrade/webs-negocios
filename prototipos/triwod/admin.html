@@ -165,6 +165,10 @@ function pintar(){
     <h2>📈 Visitas</h2>
     <div id="vivo" class="vivo"></div>
     <div id="vdias"><p class="n">Cargando…</p></div>
+  </section>
+  <section class="ancho" id="crecimiento">
+    <h2>🚀 Crecimiento · objetivo: 100 jugadores al día</h2>
+    <div id="crec"><p class="n">Cargando…</p></div>
   </section>` : ''}
   <section class="ancho">
     <h2>Mercados</h2>
@@ -431,7 +435,58 @@ function pintarDias(){
       De dónde llegan (7 días): ${DIAS.origen_7d.map(o => `${esc(o.ref)}: ${o.visitantes}`).join(' · ') || '—'}<br>
       Visitante = navegador distinto (la misma persona en el móvil y en el ordenador cuenta dos veces). Hora de España. Se actualiza cada minuto y cuando entra alguien. Última actualización: ${new Date(DIAS.calculada).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}.</p>`;
 }
-if (esAdmin) { escucharVivo(); cargarDias(); setInterval(cargarDias, 60000); setTimeout(() => { if (!VIVO) { VIVO = { error: 'sin respuesta' }; pintarVivo(); } }, 20000); }
+
+// ---------- Crecimiento (E41): rpc metricas_crecimiento() y promo_quedan() ----------
+let CREC = null;
+const OBJETIVO = 100;
+async function cargarCrec(){
+  if (!sb || !esAdmin) return;
+  try { const [m, q] = await Promise.all([sb.rpc('metricas_crecimiento', { p_dias: 30 }), sb.rpc('promo_quedan', { p_pais: 'ES' })]); CREC = { ...ok(m), promo: q.error ? null : q.data }; }
+  catch (e) { CREC = { error: e?.message || String(e) }; }
+  pintarCrec();
+}
+const ENLACES = [['TikTok (vídeo)', 'tiktok', 'video'], ['TikTok (enlace del perfil)', 'tiktok', 'bio'], ['Instagram (vídeo)', 'instagram', 'video'], ['Instagram (enlace del perfil)', 'instagram', 'bio'],
+  ['YouTube Shorts', 'youtube', 'video'], ['Facebook', 'facebook', 'social'], ['Grupos de Facebook', 'facebook', 'grupo'], ['X', 'x', 'social'], ['Threads', 'threads', 'social'], ['WhatsApp', 'whatsapp', 'mensaje']];
+function pintarCrec(){
+  const el = $('crec'); if (!el) return;
+  if (!CREC) { el.innerHTML = '<p class="n">Cargando…</p>'; return; }
+  if (CREC.error) { el.innerHTML = '<p class="err">No se han podido cargar las métricas de crecimiento: ' + esc(CREC.error) + '</p>'; return; }
+  const hoyM = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+  const por = Object.fromEntries(CREC.dias.map(d => [d.f, d])), dia = f => por[f] || {};
+  const fechas = []; for (let i = 0; i < 30; i++) fechas.push(new Date(new Date(hoyM + 'T12:00:00Z') - i * 864e5).toISOString().slice(0, 10));
+  const sum = (fs, k) => fs.reduce((a, f) => a + (+dia(f)[k] || 0), 0);
+  const ult7 = fechas.slice(1, 8), media7 = sum(ult7, 'jugadores') / 7, hoy = dia(hoyM);
+  const pct = (a, b) => b ? Math.round(100 * a / b) + ' %' : '—';
+  // Retención: solo los días en que ya se puede medir (al día siguiente / a los 7 días).
+  const conD1 = fechas.filter(f => dia(f).vuelven_d1 != null).slice(0, 7), conD7 = fechas.filter(f => dia(f).vuelven_d7 != null).slice(0, 7);
+  const d1 = pct(sum(conD1, 'vuelven_d1'), sum(conD1, 'jugadores')), d7 = pct(sum(conD7, 'vuelven_d7'), sum(conD7, 'jugadores'));
+  const fmtD = d => new Date(d + 'T12:00:00Z').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const q = CREC.promo, avisoPromo = q && q.quedan < 21 ? `<p class="err">Quedan solo ${q.quedan} días de reto de redes cargados (hasta ${esc(q.hasta || '—')}): hay que generar más (generador/promo.py).</p>` : '';
+  el.innerHTML = `${avisoPromo}<div class="kpis">
+      <div><b>${hoy.jugadores || 0}</b><span>jugadores hoy · ${hoy.jugadores_registrados || 0} con cuenta, ${hoy.jugadores_invitados || 0} invitados</span></div>
+      <div><b>${media7.toFixed(1)}</b><span>media de jugadores al día (últimos 7 días completos) · objetivo ${OBJETIVO}</span></div>
+      <div><b>${pct(sum(ult7, 'completan'), sum(ult7, 'jugadores'))}</b><span>de los que empiezan, terminan las 3 escaleras (7 días)</span></div>
+      <div><b>${d1}</b><span>vuelven a jugar al día siguiente (7 días)</span></div>
+      <div><b>${d7}</b><span>vuelven a jugar a los 7 días</span></div>
+      <div><b>${pct(sum(ult7, 'promo_a_oficial'), sum(ult7, 'promo_juegan'))}</b><span>de los que juegan el reto de redes pasan al oficial (7 días)</span></div>
+    </div>
+    <div style="height:14px;border:2px solid var(--ink,#17153b);border-radius:99px;overflow:hidden;margin:6px 0 2px"><div style="height:100%;width:${Math.min(100, media7 / OBJETIVO * 100)}%;background:#1e9e6a"></div></div>
+    <p class="n" style="margin:0 0 10px">Progreso hacia ${OBJETIVO} jugadores al día: ${media7.toFixed(1)} de media.${q ? ` Reto de redes cargado hasta el ${esc(q.hasta || '—')} (${q.quedan} días).` : ''}</p>
+    <div style="overflow-x:auto"><table><tr><th style="text-align:left">Día</th><th>Visitantes</th><th>Jugadores</th><th>Con cuenta</th><th>Invitados</th><th>Terminan</th><th>Reto de redes: visitan / juegan / resuelven</th><th>→ oficial</th><th>Comparten</th><th>Retan</th><th>Vuelven al día siguiente</th><th>Vuelven a los 7 días</th></tr>
+      ${fechas.filter(f => por[f]).map(f => { const x = dia(f); return `<tr><td style="text-align:left">${esc(fmtD(f))}</td><td>${x.visitantes}</td><td><b>${x.jugadores}</b></td><td>${x.jugadores_registrados}</td><td>${x.jugadores_invitados}</td><td>${x.completan}</td><td>${x.promo_visitantes} / ${x.promo_juegan} / ${x.promo_resuelven}</td><td>${x.promo_a_oficial}</td><td>${x.compartidos}</td><td>${x.retos_amigo}</td><td>${x.vuelven_d1 == null ? '—' : x.vuelven_d1 + ' (' + pct(x.vuelven_d1, x.jugadores) + ')'}</td><td>${x.vuelven_d7 == null ? '—' : x.vuelven_d7 + ' (' + pct(x.vuelven_d7, x.jugadores) + ')'}</td></tr>`; }).join('')}
+    </table></div>
+    <h3 style="margin-top:14px">Por canal (30 días)</h3>
+    <div style="overflow-x:auto"><table><tr><th style="text-align:left">Canal</th><th>Visitantes</th><th>Jugadores</th><th>Juegan el reto de redes</th></tr>
+      ${CREC.canales.map(c => `<tr><td style="text-align:left">${esc(c.canal)}</td><td>${c.visitantes}</td><td><b>${c.jugadores}</b></td><td>${c.promo}</td></tr>`).join('') || '<tr><td colspan="4">—</td></tr>'}
+    </table></div>
+    <p class="n">Hoy: ${CREC.canales_hoy.map(c => `${esc(c.canal)} ${c.visitantes} (${c.jugadores} juegan)`).join(' · ') || '—'}</p>
+    <details style="margin-top:10px"><summary><b>Enlaces para cada red</b> (para saber de dónde viene cada jugador)</summary>
+      <p class="n">Usa siempre estos enlaces al publicar. «(directo)» incluye a quien escribe la dirección a mano y a quien abre un enlace desde una app que no dice de dónde viene (por ejemplo WhatsApp sin UTM).</p>
+      <table>${ENLACES.map(([n, s, m]) => { const u = `https://www.triwod.com/reto?utm_source=${s}&utm_medium=${m}`; return `<tr><td style="text-align:left">${esc(n)}</td><td style="text-align:left"><code style="user-select:all">${esc(u)}</code></td></tr>`; }).join('')}</table>
+    </details>
+    <p class="n">Persona = cuenta de Supabase en ese navegador (invitado o con cuenta); varias partidas suyas cuentan una vez. Jugador = empieza el reto oficial ese día. Canal = el de su primera visita del día (UTM o web de procedencia). Robots excluidos. Hora de España. Actualizado: ${new Date(CREC.calculada).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}.</p>`;
+}
+if (esAdmin) { escucharVivo(); cargarDias(); setInterval(cargarDias, 60000); cargarCrec(); setInterval(cargarCrec, 120000); setTimeout(() => { if (!VIVO) { VIVO = { error: 'sin respuesta' }; pintarVivo(); } }, 20000); }
 acceso();
 // Sin entrar como administrador no se enseña el panel (salvo en modo local, para probar).
 if (esAdmin || LOCAL) pintar(); else { $('app').remove(); document.querySelector('.barra').remove(); }

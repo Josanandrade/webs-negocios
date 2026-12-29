@@ -30,3 +30,4 @@ pnpm-debug.log*
 
 # Triwod: calendario de retos (soluciones). Secreto: solo en Supabase.
 prototipos/triwod/generador/privado/
+muestras-video/
