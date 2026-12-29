@@ -27,3 +27,5 @@ pnpm-debug.log*
 # Deployment
 .vercel/
 .railway/
+.hallmark/shots/
+demo-host/.hallmark/
