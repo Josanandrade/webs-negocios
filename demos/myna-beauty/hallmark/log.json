@@ -1,0 +1,35 @@
+[
+ {
+  "shape": "Dyed name and price board",
+  "theme": "custom",
+  "axes": "light/high-contrast-serif/chromatic-coral",
+  "hero": "wordmark Myna dyed per technique, picker and price beside",
+  "nav": "static wordmark, four links, quiet booking link",
+  "footer": "wordmark, legal name, address, Booksy link",
+  "imagery": "type; one Booksy photo slot",
+  "photos": [],
+  "entry": "strands painted from the root",
+  "fingerprint": "berenjena field, copper hair letters with blonde strands, Abril Fatface + Sofia Sans",
+  "sections": [
+   "hero",
+   "prices tabs",
+   "shine durations",
+   "team",
+   "reviews",
+   "events",
+   "where",
+   "footer"
+  ],
+  "signature": "the salon name dyed live with Air Touch, balayage, babylights or starlights at the real price",
+  "waived": [
+   "80",
+   "26b",
+   "81",
+   "2b",
+   "72"
+  ],
+  "prompt": "Myna Beauty peluquería Sevilla demo",
+  "date": "2026-12-29",
+  "mode": "build"
+ }
+]
