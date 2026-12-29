@@ -2,15 +2,130 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>Beatriz Reina, peluquería en Avenida de Andalucía, Sevilla</title>
+  <meta name="description" content="Beatriz Reina, peluquería en la Avenida de Andalucía 10 de Sevilla, con 5,0 en Booksy.">
+  <meta name="theme-color" content="#1b2340">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/fonts/piazzolla-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="nav">
+    <div class="container nav__row">
+      <a class="wordmark" href="#main" aria-label="Beatriz Reina, inicio">Beatriz Reina</a>
+      <nav aria-label="Secciones">
+        <ul class="nav__links">
+          <li><a href="#carta">La carta</a></li>
+          <li><a href="#novias">Novias</a></li>
+          <li><a href="#resenas">Reseñas</a></li>
+          <li><a href="#donde">Dónde</a></li>
+        </ul>
+      </nav>
+      <a class="nav__book" href="https://booksy.com/es-es/158742_beatriz-reina_peluqueria_29971_sevilla" target="_blank" rel="noopener">Reservar</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title" class="hero__title" data-reveal style="--i:0">De media hora <br>a una mañana entera</h1>
+        <div class="hero__row">
+          <p class="hero__lede" data-reveal style="--i:1">Peluquería en Avenida de Andalucía 10, con 5,0 en 415 reseñas.</p>
+          <div class="hero__actions" data-reveal style="--i:2" id="hero-actions">
+            <a class="btn btn--primary" href="https://booksy.com/es-es/158742_beatriz-reina_peluqueria_29971_sevilla" target="_blank" rel="noopener">Reservar en Booksy</a>
+            <a class="btn btn--line" href="#novias">Pruebas de novia</a>
+          </div>
+        </div>
+
+        <figure class="carta" data-grow id="carta" aria-labelledby="carta-cap">
+          <div class="carta__axis" aria-hidden="true">
+            <span class="carta__scale"><span style="--at:0">0</span><span style="--at:0.25">1 h</span><span style="--at:0.5">2 h</span><span style="--at:0.75">3 h</span><span style="--at:1">4 h</span></span>
+          </div>
+          <ol class="carta__rows">
+            <li class="row" style="--h:0.25;--i:0"><span class="row__name">Corte adicional</span><span class="row__time">15 min</span><span class="row__track"><span class="ribbon"></span></span><span class="row__price">6 €</span></li>
+            <li class="row" style="--h:0.5;--i:1"><span class="row__name">Manicura</span><span class="row__time">30 min</span><span class="row__track"><span class="ribbon"></span></span><span class="row__price">6,50 €</span></li>
+            <li class="row" style="--h:1;--i:2"><span class="row__name">Plástica capilar</span><span class="row__time">1 h</span><span class="row__track"><span class="ribbon"></span></span><span class="row__price">40 €</span></li>
+            <li class="row" style="--h:1.5;--i:3"><span class="row__name">Color</span><span class="row__time">desde 1 h 30</span><span class="row__track"><span class="ribbon"></span></span><span class="row__price">desde 30 €</span></li>
+            <li class="row" style="--h:1.5;--i:4"><span class="row__name">Color y corte</span><span class="row__time">desde 1 h 30</span><span class="row__track"><span class="ribbon"></span></span><span class="row__price">desde 35 €</span></li>
+            <li class="row row--long" style="--h:4;--i:5"><span class="row__name">Prueba de madrina</span><span class="row__time">4 h</span><span class="row__track"><span class="ribbon"></span></span><span class="row__price">50 €</span></li>
+            <li class="row row--long" style="--h:4;--i:6"><span class="row__name">Prueba de novia</span><span class="row__time">4 h</span><span class="row__track"><span class="ribbon"></span></span><span class="row__price">50 €</span></li>
+          </ol>
+          <figcaption id="carta-cap">La carta medida en horas. Precios y tiempos de Booksy.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="novias" id="novias" aria-labelledby="novias-title">
+      <div class="container">
+        <div class="novias__head">
+          <h2 id="novias-title" data-reveal style="--i:0">Cuatro horas para tu prueba de novia</h2>
+          <p class="novias__lede" data-reveal style="--i:1">Y otras cuatro para la madrina. El peinado del día se ensaya antes, sin prisa.</p>
+        </div>
+        <div class="sash" data-grow>
+          <div class="sash__band" style="--i:0">
+            <span class="sash__who">Novia</span>
+            <span class="sash__what"><span class="sash__hours">4 horas</span><span class="sash__price">50 €</span></span>
+          </div>
+          <div class="sash__band sash__band--b" style="--i:1">
+            <span class="sash__who">Madrina</span>
+            <span class="sash__what"><span class="sash__hours">4 horas</span><span class="sash__price">50 €</span></span>
+          </div>
+          <div class="ruler sash__scale" aria-hidden="true"><span style="--at:0">0</span><span style="--at:0.25">1 h</span><span style="--at:0.5">2 h</span><span style="--at:0.75">3 h</span><span style="--at:1">4 h</span></div>
+        </div>
+        <div class="novias__foot" data-reveal style="--i:2">
+          <p>La hora de empezar se elige al reservar.</p>
+          <a class="btn btn--primary" href="https://booksy.com/es-es/158742_beatriz-reina_peluqueria_29971_sevilla" target="_blank" rel="noopener">Reservar la prueba</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="resenas on-field" id="resenas" aria-labelledby="resenas-title">
+      <div class="container resenas__grid">
+        <div class="resenas__score-wrap" data-grow>
+          <p class="resenas__score" aria-hidden="true">5,0</p>
+          <div class="score-ribbon" aria-hidden="true"><span class="ribbon"></span></div>
+          <div class="ruler ruler--field" aria-hidden="true"><span style="--at:0">0</span><span style="--at:1">5</span></div>
+        </div>
+        <div class="resenas__text">
+          <h2 id="resenas-title" data-reveal style="--i:1">415 reseñas en Booksy</h2>
+          <p data-reveal style="--i:2">En Booksy solo puede opinar quien ha tenido cita en el salón.</p>
+          <a class="btn btn--line" href="https://booksy.com/es-es/158742_beatriz-reina_peluqueria_29971_sevilla" target="_blank" rel="noopener" data-reveal style="--i:3">Leer las reseñas</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="donde" id="donde" aria-labelledby="donde-title">
+      <div class="container donde__grid">
+        <div><h2 id="donde-title" class="donde__street" data-reveal style="--i:0">Avenida de Andalucía, 10</h2><div class="donde__ribbon" data-grow aria-hidden="true"><span class="ribbon"></span></div></div>
+        <div class="donde__side">
+          <p class="donde__city" data-reveal style="--i:1">41007 Sevilla</p>
+          <p data-reveal style="--i:2">Las horas libres se ven al reservar en Booksy.</p>
+          <div class="donde__actions" data-reveal style="--i:3">
+            <a class="btn btn--primary" href="https://booksy.com/es-es/158742_beatriz-reina_peluqueria_29971_sevilla" target="_blank" rel="noopener">Reservar en Booksy</a>
+            <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20de%20Andaluc%C3%ADa%2010%2C%2041007%20Sevilla" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="foot on-field">
+    <div class="container foot__row">
+      <p class="foot__mark">Beatriz Reina</p>
+      <p class="foot__meta">Peluquería en Avenida de Andalucía, 10, 41007 Sevilla</p>
+      <a class="foot__link" href="https://booksy.com/es-es/158742_beatriz-reina_peluqueria_29971_sevilla" target="_blank" rel="noopener">Beatriz Reina en Booksy</a>
+    </div>
+  </footer>
+
+  <div class="bookbar" aria-hidden="false">
+    <a class="btn btn--primary" href="https://booksy.com/es-es/158742_beatriz-reina_peluqueria_29971_sevilla" target="_blank" rel="noopener">Reservar en Booksy</a>
+  </div>
+  <script src="main.js" defer></script>
+  <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="348" defer></script>
 </body>
 </html>
