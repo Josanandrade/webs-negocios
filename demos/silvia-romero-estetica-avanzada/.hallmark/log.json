@@ -1,0 +1,30 @@
+[
+ {
+  "shape": "catalogue contents page",
+  "theme": "custom",
+  "axes": "dark/roman-serif/chromatic-yellow",
+  "hero": "headline left, contents page right",
+  "nav": "static wordmark, four links, outlined action",
+  "footer": "logo tile, wordmark, three links",
+  "imagery": "Booksy cover and logo hotlinked",
+  "photos": [],
+  "entry": "hero",
+  "fingerprint": "green-champagne-castoro-index",
+  "sections": [
+   "hero",
+   "index",
+   "prices",
+   "voices",
+   "house",
+   "visit",
+   "footer"
+  ],
+  "signature": "contents page with roman chapters and real counts",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Silvia Romero Estética Avanzada demo",
+  "date": "2026-12-29",
+  "mode": "build"
+ }
+]
