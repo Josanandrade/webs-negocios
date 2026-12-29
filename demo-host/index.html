@@ -2,15 +2,223 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>MirameStudio · Cejas y pestañas en Sevilla 2, planta 9</title>
+  <meta name="description" content="Extensiones de pestañas, lifting, cejas con hilo y microshading en la planta 9 del Edificio Sevilla 2, Av. San Francisco Javier 9.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/libre-bodoni-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <nav class="nav" aria-label="Principal">
+    <div class="container nav__row">
+      <a class="wordmark" href="#inicio" aria-label="MirameStudio, inicio">Mírame<span>studio</span></a>
+      <ul class="nav__links">
+        <li><a href="#pestanas">Pestañas</a></li>
+        <li><a href="#cejas">Cejas</a></li>
+        <li><a href="#microshading">Microshading</a></li>
+        <li><a href="#llegar">Cómo llegar</a></li>
+      </ul>
+      <a class="btn btn--small" href="https://booksy.com/es-es/133962_miramestudio_cejas-y-pestanas_29971_sevilla" target="_blank" rel="noopener">Reservar</a>
+    </div>
+  </nav>
+
   <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+    <header class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__eye">
+          <svg class="brow" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M8 104 C 250 4, 640 -8, 994 62 C 640 22, 270 34, 8 104 Z"/>
+          </svg>
+          <h1 class="hero__word">Mírame</h1>
+          <svg class="liner" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 29 L 925 27 L 998 2 L 942 35 L 0 35 Z"/>
+          </svg>
+        </div>
+        <div class="hero__text">
+          <p class="hero__lede">Pestañas, lifting y cejas con hilo, planta 9 de Sevilla&nbsp;2.</p>
+          <div class="hero__actions" id="hero-actions">
+            <a class="btn" href="https://booksy.com/es-es/133962_miramestudio_cejas-y-pestanas_29971_sevilla" target="_blank" rel="noopener">Reservar en Booksy</a>
+            <a class="btn btn--quiet" href="#pestanas">Ver precios</a>
+          </div>
+        </div>
+        <p class="hero__proof"><b class="num">5,0</b><span>de media en las 171 reseñas de Booksy</span></p>
+      </div>
+    </header>
+
+    <section class="band lashes" id="pestanas" aria-labelledby="pestanas-h" data-open>
+      <div class="container lashes__grid">
+        <div class="lashes__head">
+          <h2 id="pestanas-h" data-reveal>Cuatro tipos de extensiones</h2>
+          <p class="lashes__intro" data-reveal style="--i:1">Pelo a pelo. El precio cambia si vienes por primera vez o a mantenimiento.</p>
+          <div class="seg" role="radiogroup" aria-label="Tipo de cita" data-reveal style="--i:2">
+            <span class="seg__pill" aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true" data-mode="first">Primer tratamiento</button>
+            <button type="button" role="radio" aria-checked="false" data-mode="keep">Mantenimiento</button>
+          </div>
+        </div>
+        <ol class="lash-list" data-mode="first" aria-live="polite">
+          <li data-reveal style="--i:1">
+            <div class="lash-list__name"><h3>City</h3><p>Extensiones de pestañas City</p></div>
+            <p class="price"><span class="price__v" data-first="50" data-keep="50">50</span> €<small data-first="1 h" data-keep="1 h">1 h</small></p>
+          </li>
+          <li data-reveal style="--i:2">
+            <div class="lash-list__name"><h3>Mink</h3><p>Fibra sintética</p></div>
+            <p class="price"><span class="price__v" data-first="70" data-keep="35">70</span> €<small data-first="1 h 30 min" data-keep="1 h 5 min">1 h 30 min</small></p>
+          </li>
+          <li data-reveal style="--i:3">
+            <div class="lash-list__name"><h3>Mink Light</h3><p>Fibra de seda</p></div>
+            <p class="price"><span class="price__v" data-first="80" data-keep="45">80</span> €<small data-first="1 h 30 min" data-keep="1 h 5 min">1 h 30 min</small></p>
+          </li>
+          <li data-reveal style="--i:4">
+            <div class="lash-list__name"><h3>Speed volume</h3><p>Volumen</p></div>
+            <p class="price"><span class="price__v" data-first="100" data-keep="50">100</span> €<small data-first="1 h 30 min" data-keep="1 h 5 min">1 h 30 min</small></p>
+          </li>
+        </ol>
+        <p class="lashes__foot" data-reveal>Retirada de extensiones 15&nbsp;€. Si vienen de otro centro, 20&nbsp;€.</p>
+      </div>
+    </section>
+
+    <section class="brows" id="cejas" aria-labelledby="cejas-h">
+      <div class="container brows__grid">
+        <div class="brows__head">
+          <h2 id="cejas-h" data-reveal>Cejas con hilo y lifting de pestañas</h2>
+        </div>
+        <div class="menu menu--a" data-reveal style="--i:1">
+          <h3>Cejas</h3>
+          <dl class="rows">
+            <div><dt>Diseño express</dt><dd><span>20 min</span><b>15&nbsp;€</b></dd></div>
+            <div><dt>Diseño con henna</dt><dd><span>40 min</span><b>25&nbsp;€</b></dd></div>
+            <div><dt>Laminado de cejas</dt><dd><span>40 min</span><b>30&nbsp;€</b></dd></div>
+            <div><dt>Depilación facial</dt><dd><span>25 min</span><b>15&nbsp;€</b></dd></div>
+            <div><dt>Labio superior</dt><dd><span>10 min</span><b>10&nbsp;€</b></dd></div>
+          </dl>
+        </div>
+        <div class="menu menu--b" data-reveal style="--i:2">
+          <h3>Lifting de pestañas</h3>
+          <dl class="rows">
+            <div><dt>Tinte</dt><dd><span>20 min</span><b>20&nbsp;€</b></dd></div>
+            <div><dt>Lifting</dt><dd><span>30 min</span><b>30&nbsp;€</b></dd></div>
+            <div><dt>Lifting sin color</dt><dd><span>1 h</span><b>50&nbsp;€</b></dd></div>
+          </dl>
+          <p class="menu__note">En Booksy algunos servicios salen con descuento.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="micro" id="microshading" aria-labelledby="micro-h">
+      <div class="container">
+        <div class="micro__well">
+          <div class="micro__head">
+            <h2 id="micro-h" data-reveal>Microshading en cuatro zonas</h2>
+            <p data-reveal style="--i:1">Cada zona se reserva por separado.</p>
+          </div>
+          <dl class="figures">
+            <div data-reveal style="--i:1"><dt>Cejas</dt><dd><b class="num">230&nbsp;€</b><span>1 h 30 min</span></dd></div>
+            <div data-reveal style="--i:2"><dt>Labios</dt><dd><b class="num">250&nbsp;€</b><span>2 h</span></dd></div>
+            <div data-reveal style="--i:3"><dt>Línea de pestañas</dt><dd><b class="num">150&nbsp;€</b><span>1 h 30 min</span></dd></div>
+            <div data-reveal style="--i:4"><dt>Pecas</dt><dd><b class="num">150&nbsp;€</b><span>1 h 5 min</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="trabajos" aria-labelledby="work-h">
+      <div class="container work__grid">
+        <h2 id="work-h" class="work__h" data-reveal>Hecho en la planta 9</h2>
+        <figure class="shot shot--a" data-slot="trabajo-1" data-alt="Trabajo de pestañas del estudio" data-lid>
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/133962/inspiration/eb79c18bbb2e43d79f97d0e677d6f2-miramestudio-inspiration-dad43d4c385b42afb7c418213f338a-booksy.jpeg" width="1080" height="1350" alt="Trabajo de MirameStudio" loading="lazy" decoding="async">
+        </figure>
+        <figure class="shot shot--b" data-slot="trabajo-2" data-alt="Trabajo de cejas o pestañas" data-lid>
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/133962/inspiration/37af6821476c4ce093ac9f86853134-miramestudio-inspiration-66d2f4cb71974f18a51ab0983e9dc7-booksy.jpeg" width="1080" height="1080" alt="Trabajo de MirameStudio" loading="lazy" decoding="async">
+        </figure>
+        <figure class="shot shot--c" data-slot="trabajo-3" data-alt="Trabajo de cejas o pestañas" data-lid>
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/133962/inspiration/b71438b1bee446a58d87dcdf230a4d-miramestudio-inspiration-d8395e2f40f54c7b8b7d35ce28b2aa-booksy.jpeg" width="1080" height="1080" alt="Trabajo de MirameStudio" loading="lazy" decoding="async">
+        </figure>
+        <p class="work__cap" data-reveal>Fotos publicadas por el estudio en su perfil de Booksy.</p>
+      </div>
+    </section>
+
+    <section class="team" id="equipo" aria-labelledby="team-h">
+      <div class="container team__grid">
+        <div class="team__head">
+          <h2 id="team-h" data-reveal>Taya y Stella, en la planta 9</h2>
+          <p data-reveal style="--i:1">«Nos especializamos en extensiones de pestañas, diseño y depilación de cejas con hilo.»</p>
+        </div>
+        <figure class="portrait portrait--taya">
+          <div class="portrait__img" data-slot="taya" data-alt="Retrato de Taya" data-lid><img src="https://d375139ucebi94.cloudfront.net/region2/es/133962/resource_photos/b922b71e19d14b2f9b22c798df8823-mirame-sevilla-taya-dd67e904aa2b48c2b0843103650c40-booksy.jpeg" width="800" height="1000" alt="" loading="lazy" decoding="async"></div>
+          <figcaption>Taya</figcaption>
+        </figure>
+        <figure class="portrait portrait--stella">
+          <div class="portrait__img" data-slot="stella" data-alt="Retrato de Stella" data-lid><img src="https://d375139ucebi94.cloudfront.net/region2/es/133962/resource_photos/c71616bf3d314eeda5c73ef24bf5e4-mirame-sevilla-stella-1a0f1ff99a864b35a45ca8b834aa17-booksy.jpeg" width="800" height="1000" alt="" loading="lazy" decoding="async"></div>
+          <figcaption>Stella</figcaption>
+        </figure>
+        <div class="reviews">
+          <p class="reviews__count" data-reveal><b class="num">171</b> reseñas en Booksy, todas de cinco estrellas.</p>
+          <blockquote data-reveal style="--i:1"><p>«Es una locura cómo hace Taya las pestañas, llevo años confiando en ella y es la única que dejo que toque mis pestañas…»</p><footer>Alba, Mink Light</footer></blockquote>
+          <blockquote data-reveal style="--i:2"><p>«Las mejores en lifting de pestañas.»</p><footer>Reseña de lifting de pestañas</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="more" id="manos" aria-labelledby="more-h">
+      <div class="container more__grid">
+        <h2 id="more-h" class="more__h" data-reveal>También manicura rusa y Kobido</h2>
+        <div class="menu menu--a" data-reveal style="--i:1">
+          <h3>Manos y pies</h3>
+          <dl class="rows">
+            <div><dt>Manicura rusa</dt><dd><span>normal, 1 h</span><b>23&nbsp;€</b></dd></div>
+            <div><dt>Manicura rusa</dt><dd><span>semipermanente, 1 h 30 min</span><b>30&nbsp;€</b></dd></div>
+            <div><dt>Manicura japonesa</dt><dd><span>1 h 15 min</span><b>30&nbsp;€</b></dd></div>
+            <div><dt>Pedicura rusa</dt><dd><span>normal o semi, 1 h 30 min</span><b>32 o 35&nbsp;€</b></dd></div>
+          </dl>
+        </div>
+        <div class="menu menu--b" data-reveal style="--i:2">
+          <h3>Facial</h3>
+          <dl class="rows">
+            <div><dt>Masaje Kobido</dt><dd><span>1 h</span><b>50&nbsp;€</b></dd></div>
+            <div><dt>Limpieza facial</dt><dd><span>1 h</span><b>40&nbsp;€</b></dd></div>
+            <div><dt>Limpieza con ampollas</dt><dd><span>1 h</span><b>50&nbsp;€</b></dd></div>
+            <div><dt>Con punta de diamante</dt><dd><span>1 h</span><b>55&nbsp;€</b></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="band arrive" id="llegar" aria-labelledby="llegar-h" data-open>
+      <div class="container arrive__grid">
+        <p class="arrive__nine num" aria-hidden="true">9</p>
+        <div class="arrive__text">
+          <h2 id="llegar-h" data-reveal>Planta 9, puerta 17</h2>
+          <address data-reveal style="--i:1">Edificio Sevilla 2<br>Av. San Francisco Javier 9<br>41018 Sevilla</address>
+          <p data-reveal style="--i:2">El horario de cada día lo ves al elegir hora en Booksy. Se paga con tarjeta y puedes venir con tu mascota.</p>
+          <div class="arrive__actions" data-reveal style="--i:3">
+            <a class="btn btn--light" href="https://booksy.com/es-es/133962_miramestudio_cejas-y-pestanas_29971_sevilla" target="_blank" rel="noopener">Reservar en Booksy</a>
+            <a class="link-light" href="https://www.google.com/maps/search/?api=1&amp;query=Edificio%20Sevilla%202%2C%20Avenida%20San%20Francisco%20Javier%209%2C%20Sevilla" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="foot">
+    <div class="container foot__row">
+      <a class="wordmark" href="#inicio" aria-label="MirameStudio, volver arriba">Mírame<span>studio</span></a>
+      <p>Cejas y pestañas en Sevilla 2, planta 9.<br>Fotografías: MirameStudio, desde su perfil de Booksy.</p>
+      <a class="foot__link" href="https://booksy.com/es-es/133962_miramestudio_cejas-y-pestanas_29971_sevilla" target="_blank" rel="noopener">Reservas en Booksy</a>
+    </div>
+  </footer>
+
+  <div class="bookbar" id="bookbar">
+    <a class="btn" href="https://booksy.com/es-es/133962_miramestudio_cejas-y-pestanas_29971_sevilla" target="_blank" rel="noopener">Reservar en Booksy</a>
+  </div>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  <script src="main.js" defer></script>
+  <script src="https://webs-negocios-kappa.vercel.app/shared/demo-tracking.js" data-lead="345" defer></script>
 </body>
 </html>
