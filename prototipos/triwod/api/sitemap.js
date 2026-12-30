@@ -7,7 +7,7 @@ module.exports = async (req, res) => {
     const r = await fetch(`${SB_URL}/rest/v1/rpc/soluciones_lista`, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pais: 'ES', p_limite: 1000 }) });
     if (r.ok) dias = await r.json();
   } catch (e) { console.error(e); }
-  const urls = [[WEB + '/', null], [WEB + '/soluciones', dias[0]?.fecha]]
+  const urls = [[WEB + '/', null], [WEB + '/reto', null], [WEB + '/soluciones', dias[0]?.fecha]]
     .concat(dias.filter(d => d.terminaron > 0).map(d => [`${WEB}/soluciones/${d.fecha}`, d.fecha]));
   res.statusCode = 200;
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');

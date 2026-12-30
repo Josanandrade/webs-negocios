@@ -15,6 +15,8 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://mncfpdlkkrgnitrrhyoq.supabase.co" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffd23f,#17153b);--card:light-dark(#fffdf5,#24215a);--ink:light-dark(#17153b,#fff6d6);--mute:light-dark(#4a4670,#c9c3f0);--acc:#ff5a36;--ok:light-dark(#1e9e6a,#3ddc97);--rung:light-dark(#17153b,#ffd23f);--key:light-dark(#fff,#33307a)}
@@ -116,6 +118,8 @@ button,.k{-webkit-user-select:none;user-select:none}
 .ambito{display:flex;gap:6px;margin:8px 0}.ambito button{flex:1;border:2px solid var(--ink);border-radius:99px;background:var(--card);color:var(--ink);font:700 14px Nunito,sans-serif;padding:6px}.ambito button.on{background:var(--ink);color:var(--bg)}
 .redes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .redes .btn{margin:0;min-height:48px;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
+.btn.retar{background:var(--ok);color:#fff;font-size:19px;margin:14px 0 4px}
+.pintro .ladder{margin:10px auto 6px}.pintro .exl .row{animation:none}.pintro h2 b{color:var(--acc)}.recientes a{display:block;font-weight:700;padding:6px 0}
 .redes .cp,.redes .wa{grid-column:1/-1}.redes .wa{background:#128c7e}.redes .x{background:#000}.redes .fb{background:#1877f2}.redes .cp{background:var(--card);color:var(--ink)}
 h3{font:800 18px Rubik,sans-serif;margin:16px 0 0}
 .sub{text-align:center;color:var(--mute);font-weight:700}
@@ -224,6 +228,12 @@ const SB_URL = 'https://mncfpdlkkrgnitrrhyoq.supabase.co', SB_KEY = 'sb_publisha
 const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm';
 const aTiempo = (p, ms = 7000) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
 const ok = r => { if (r.error) throw r.error; return r.data; };
+// Carga rápida (E40): las palabras del país más probable se piden ya, en paralelo con la conexión al servidor.
+const PRE = {};
+{ const nav = (navigator.languages || [navigator.language || 'es']).map(x => x.toLowerCase());
+  const c = [(URLP.get('pais') || '').toUpperCase(), (store.get('triwod-mercado', null) || {}).pais, ...nav.map(x => (x.split('-')[1] || '').toUpperCase())].find(x => DATOS.paises[x]);
+  const ed = c && DATOS.paises[c].idiomas[0] + '-' + c;
+  if (ed && DATOS.eds[ed]) PRE[ed] = fetch('/' + DATOS.eds[ed]).then(r => r.ok ? r.json() : null).catch(() => null); }
 let sb = null, SRV = null;   // SRV: { paises: {ES: {estado, reinicio}}, usuario, config, perfil }
 if (!URLP.has('local')) {
   try {
@@ -272,8 +282,9 @@ const PAIS = { ...DATOS.paises[P], reinicio: reinicioDe(P) };
 const ED = L + '-' + P;                                     // edición del país: es-ES, en-US...
 // Palabras de la edición: un fichero por país, pedido solo para el país elegido (con reintento si falla la red).
 DATOS.ediciones = {};
+if (PRE[ED]) DATOS.ediciones[ED] = await aTiempo(PRE[ED], 15000).catch(() => null) || undefined;
 for (let i = 0; i < 3 && !DATOS.ediciones[ED]; i++) {
-  try { const r = await aTiempo(fetch(DATOS.eds[ED]), 15000); if (r.ok) DATOS.ediciones[ED] = await r.json(); } catch (e) { console.warn('Triwod: palabras', e?.message || e); }
+  try { const r = await aTiempo(fetch('/' + DATOS.eds[ED]), 15000); if (r.ok) DATOS.ediciones[ED] = await r.json(); } catch (e) { console.warn('Triwod: palabras', e?.message || e); }
 }
 if (!DATOS.ediciones[ED]) { document.body.innerHTML = '<p style="padding:2em;font:16px system-ui">No se han podido cargar las palabras. Revisa la conexión y recarga la página. · Could not load the words: check your connection and reload.</p>'; throw new Error('sin palabras'); }
 const IDI = { ...DATOS.idiomas[L], ...DATOS.ediciones[ED] };
@@ -314,6 +325,7 @@ const T = {
     completada: i => `¡Escalera ${i} completada!`, pasos: (n, m) => `${n} pasos (mínimo ${m})`, pausa: 'Pausa publicitaria',
     pausaTxt: 'Aquí irá un anuncio corto de Google. El cronómetro está parado.', siguiente: 'Siguiente escalera',
     compartir: (t, filas, terr) => `Triwod 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJuego por ' + terr : ''}`,
+    retarBtn: '⚔️ ¿Puedes superar mi tiempo? Reta a un amigo', retarTit: '¿Puedes superar mi tiempo?', retarTxt: (x, n, tt) => `⏱️ He hecho el Triwod de hoy en ${x} (${n}/${tt} escaleras). ¿Puedes superar mi tiempo?`, escalerasN: (n, tt) => `${n}/${tt} escaleras`, retarCopiado: 'Copiado: pégalo en un chat para retar a alguien.',
     compartirTit: 'Comparte tu tiempo', copiaTxt: 'Texto copiado: pégalo en tu publicación.',
     jugarPor: x => '🏆 Juega por ' + x, jugarPorTxt: x => `Cada partida suma puntos para ${x}. Cuantos más jugáis, más opciones de ganar.`,
     lidera: x => `🏆 ${x} lidera hoy la clasificación`, puesto: (x, p, n, d, l) => `🏆 ${x}: puesto ${p} de ${n}, a ${d} puntos de ${l}`,
@@ -390,7 +402,7 @@ const T = {
     confirma: e => ` Te hemos enviado un enlace a ${e}: ábrelo para confirmar la cuenta y salir en la clasificación.`,
     errUsado: 'Ese nombre de usuario ya existe. Prueba con otro.', errEmailUsado: 'Ese email ya tiene cuenta. Usa «Ya tengo cuenta».',
     entrar: 'Recuperar mi cuenta', entrarTxt: 'Escribe tu nombre de usuario y tu código de recuperación. Tu cuenta pasará a este móvil.',
-    entrarOk: e => `Listo: abre el enlace que te hemos enviado a ${e} en este dispositivo.`, salir: 'Salir', ckTxt: '🍪 ¿Nos dejas usar cookies de Google Analytics para saber cuánta gente juega y mejorar Triwod? No las usamos para publicidad.', ckSi: 'Aceptar', ckNo: 'Rechazar', ckMas: 'Más información', ckPie: 'Cookies', privacidad: 'Privacidad', condiciones: 'Condiciones', urlPriv: 'privacidad.html', urlCond: 'condiciones.html', borrarDatos: 'Borrar mis datos',
+    entrarOk: e => `Listo: abre el enlace que te hemos enviado a ${e} en este dispositivo.`, salir: 'Salir', ckTxt: '🍪 ¿Nos dejas usar cookies de Google Analytics para saber cuánta gente juega y mejorar Triwod? No las usamos para publicidad.', ckSi: 'Aceptar', ckNo: 'Rechazar', ckMas: 'Más información', ckPie: 'Cookies', privacidad: 'Privacidad', condiciones: 'Condiciones', urlPriv: '/privacidad.html', urlCond: '/condiciones.html', borrarDatos: 'Borrar mis datos',
     borrarConf: 'Se borrarán para siempre tu cuenta, tu nombre de usuario, tus partidas y tus estadísticas en este navegador y en nuestro servidor (también los puntos que hayas sumado hoy para tu equipo). ¿Seguro?',
     borrado: 'Tus datos se han borrado.', borrarErr: 'No se han podido borrar tus datos. Inténtalo de nuevo o escríbenos.',
     codigoTit: '🔑 Tu código para recuperar la cuenta', codigo: 'Código de recuperación', codigoImg: '📸 Guardar como imagen', codigoCopiar: 'Copiar código', codigoOk: 'Ya lo he guardado',
@@ -425,6 +437,7 @@ const T = {
     completada: i => `Ladder ${i} done!`, pasos: (n, m) => `${n} steps (minimum ${m})`, pausa: 'Ad break',
     pausaTxt: 'A short Google ad will go here. The clock is stopped.', siguiente: 'Next ladder',
     compartir: (t, filas, terr) => `Triwod 🪜\n⏱️ ${t}\n${filas}${terr ? '\nPlaying for ' + terr : ''}`,
+    retarBtn: '⚔️ Can you beat my time? Challenge a friend', retarTit: 'Can you beat my time?', retarTxt: (x, n, tt) => `⏱️ I solved today’s Triwod in ${x} (${n}/${tt} ladders). Can you beat my time?`, escalerasN: (n, tt) => `${n}/${tt} ladders`, retarCopiado: 'Copied: paste it into a chat to challenge someone.',
     compartirTit: 'Share your time', copiaTxt: 'Text copied: paste it into your post.',
     jugarPor: x => '🏆 Play for ' + x, jugarPorTxt: x => `Every game adds points for ${x}. The more of you play, the better your chances.`,
     lidera: x => `🏆 ${x} leads today’s rankings`, puesto: (x, p, n, d, l) => `🏆 ${x}: #${p} of ${n}, ${d} points behind ${l}`,
@@ -501,7 +514,7 @@ const T = {
     confirma: e => ` We sent a link to ${e}: open it to confirm your account and appear in the rankings.`,
     errUsado: 'That username is taken. Try another one.', errEmailUsado: 'That email already has an account. Use “I have an account”.',
     entrar: 'Recover my account', entrarTxt: 'Enter your username and recovery code. Your account will move to this device.',
-    entrarOk: e => `Done: open the link we sent to ${e} on this device.`, salir: 'Sign out', ckTxt: '🍪 Can we use Google Analytics cookies to see how many people play and improve Triwod? We don’t use them for advertising.', ckSi: 'Accept', ckNo: 'Reject', ckMas: 'Learn more', ckPie: 'Cookies', privacidad: 'Privacy', condiciones: 'Terms', urlPriv: 'privacy.html', urlCond: 'terms.html', borrarDatos: 'Delete my data',
+    entrarOk: e => `Done: open the link we sent to ${e} on this device.`, salir: 'Sign out', ckTxt: '🍪 Can we use Google Analytics cookies to see how many people play and improve Triwod? We don’t use them for advertising.', ckSi: 'Accept', ckNo: 'Reject', ckMas: 'Learn more', ckPie: 'Cookies', privacidad: 'Privacy', condiciones: 'Terms', urlPriv: '/privacy.html', urlCond: '/terms.html', borrarDatos: 'Delete my data',
     borrarConf: 'Your account, username, games and stats will be deleted for good, in this browser and on our server (including any points you added for your team today). Are you sure?',
     borrado: 'Your data has been deleted.', borrarErr: 'We could not delete your data. Please try again or contact us.',
     codigoTit: '🔑 Your account recovery code', codigo: 'Recovery code', codigoImg: '📸 Save as image', codigoCopiar: 'Copy code', codigoOk: 'I’ve saved it',
@@ -536,6 +549,7 @@ const T = {
     completada: i => `Échelle ${i} terminée !`, pasos: (n, m) => `${n} étapes (minimum ${m})`, pausa: 'Pause publicitaire',
     pausaTxt: 'Une courte annonce Google s’affichera ici. Le chrono est arrêté.', siguiente: 'Échelle suivante',
     compartir: (t, filas, terr) => `Triwod 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJe joue pour ' + terr : ''}`,
+    retarBtn: '⚔️ Peux-tu battre mon temps ? Défie un ami', retarTit: 'Peux-tu battre mon temps ?', retarTxt: (x, n, tt) => `⏱️ J’ai fait le Triwod du jour en ${x} (${n}/${tt} échelles). Peux-tu battre mon temps ?`, escalerasN: (n, tt) => `${n}/${tt} échelles`, retarCopiado: 'Copié : collez-le dans une conversation pour défier quelqu’un.',
     compartirTit: 'Partagez votre temps', copiaTxt: 'Texte copié : collez-le dans votre publication.',
     jugarPor: x => '🏆 Jouez pour ' + x, jugarPorTxt: x => `Chaque partie ajoute des points à ${x}. Plus vous êtes nombreux, plus vous avez de chances.`,
     lidera: x => `🏆 ${x} est en tête du classement du jour`, puesto: (x, p, n, d, l) => `🏆 ${x} : ${p}e sur ${n}, à ${d} points de ${l}`,
@@ -610,7 +624,7 @@ const T = {
     confirma: e => ` Nous avons envoyé un lien à ${e} : ouvrez-le pour confirmer votre compte et apparaître au classement.`,
     errUsado: 'Ce nom est déjà pris. Essayez-en un autre.', errEmailUsado: 'Cet e-mail a déjà un compte. Utilisez « J’ai un compte ».',
     entrar: 'Récupérer mon compte', entrarTxt: 'Saisissez votre nom d’utilisateur et votre code de récupération. Votre compte passera sur cet appareil.',
-    entrarOk: e => `C’est fait : ouvrez sur cet appareil le lien envoyé à ${e}.`, salir: 'Se déconnecter', ckTxt: '🍪 Acceptez-vous les cookies de Google Analytics pour savoir combien de personnes jouent et améliorer Triwod ? Nous ne les utilisons pas pour la publicité.', ckSi: 'Accepter', ckNo: 'Refuser', ckMas: 'En savoir plus', ckPie: 'Cookies', privacidad: 'Confidentialité', condiciones: 'Conditions', urlPriv: 'confidentialite.html', urlCond: 'cgu.html', borrarDatos: 'Supprimer mes données',
+    entrarOk: e => `C’est fait : ouvrez sur cet appareil le lien envoyé à ${e}.`, salir: 'Se déconnecter', ckTxt: '🍪 Acceptez-vous les cookies de Google Analytics pour savoir combien de personnes jouent et améliorer Triwod ? Nous ne les utilisons pas pour la publicité.', ckSi: 'Accepter', ckNo: 'Refuser', ckMas: 'En savoir plus', ckPie: 'Cookies', privacidad: 'Confidentialité', condiciones: 'Conditions', urlPriv: '/confidentialite.html', urlCond: '/cgu.html', borrarDatos: 'Supprimer mes données',
     borrarConf: 'Votre compte, votre nom, vos parties et vos statistiques seront supprimés définitivement, dans ce navigateur et sur notre serveur (y compris les points ajoutés aujourd’hui pour votre équipe). Vous confirmez ?',
     borrado: 'Vos données ont été supprimées.', borrarErr: 'Nous n’avons pas pu supprimer vos données. Réessayez ou contactez-nous.',
     codigoTit: '🔑 Votre code de récupération du compte', codigo: 'Code de récupération', codigoImg: '📸 Enregistrer en image', codigoCopiar: 'Copier le code', codigoOk: 'Je l’ai noté',
@@ -645,6 +659,7 @@ const T = {
     completada: i => `Scala ${i} completata!`, pasos: (n, m) => `${n} passi (minimo ${m})`, pausa: 'Pausa pubblicitaria',
     pausaTxt: 'Qui comparirà un breve annuncio di Google. Il cronometro è fermo.', siguiente: 'Scala successiva',
     compartir: (t, filas, terr) => `Triwod 🪜\n⏱️ ${t}\n${filas}${terr ? '\nGioco per ' + terr : ''}`,
+    retarBtn: '⚔️ Riesci a battere il mio tempo? Sfida un amico', retarTit: 'Riesci a battere il mio tempo?', retarTxt: (x, n, tt) => `⏱️ Ho fatto il Triwod di oggi in ${x} (${n}/${tt} scale). Riesci a battere il mio tempo?`, escalerasN: (n, tt) => `${n}/${tt} scale`, retarCopiado: 'Copiato: incollalo in una chat per sfidare qualcuno.',
     compartirTit: 'Condividi il tuo tempo', copiaTxt: 'Testo copiato: incollalo nel tuo post.',
     jugarPor: x => '🏆 Gioca per ' + x, jugarPorTxt: x => `Ogni partita aggiunge punti a ${x}. Più siete a giocare, più possibilità avete.`,
     lidera: x => `🏆 ${x} guida la classifica di oggi`, puesto: (x, p, n, d, l) => `🏆 ${x}: ${p}ª su ${n}, a ${d} punti da ${l}`,
@@ -719,7 +734,7 @@ const T = {
     confirma: e => ` Abbiamo inviato un link a ${e}: aprilo per confermare l’account e comparire in classifica.`,
     errUsado: 'Questo nome è già in uso. Provane un altro.', errEmailUsado: 'Questa email ha già un account. Usa «Ho un account».',
     entrar: 'Recupera il mio account', entrarTxt: 'Inserisci il nome utente e il codice di recupero. Il tuo account passerà a questo dispositivo.',
-    entrarOk: e => `Fatto: apri su questo dispositivo il link inviato a ${e}.`, salir: 'Esci', ckTxt: '🍪 Ci permetti di usare i cookie di Google Analytics per sapere quante persone giocano e migliorare Triwod? Non li usiamo per la pubblicità.', ckSi: 'Accetta', ckNo: 'Rifiuta', ckMas: 'Maggiori informazioni', ckPie: 'Cookie', privacidad: 'Privacy', condiciones: 'Condizioni', urlPriv: 'privacy-it.html', urlCond: 'termini.html', borrarDatos: 'Cancella i miei dati',
+    entrarOk: e => `Fatto: apri su questo dispositivo il link inviato a ${e}.`, salir: 'Esci', ckTxt: '🍪 Ci permetti di usare i cookie di Google Analytics per sapere quante persone giocano e migliorare Triwod? Non li usiamo per la pubblicità.', ckSi: 'Accetta', ckNo: 'Rifiuta', ckMas: 'Maggiori informazioni', ckPie: 'Cookie', privacidad: 'Privacy', condiciones: 'Condizioni', urlPriv: '/privacy-it.html', urlCond: '/termini.html', borrarDatos: 'Cancella i miei dati',
     borrarConf: 'Il tuo account, il nome, le partite e le statistiche saranno cancellati per sempre, in questo browser e sul nostro server (compresi i punti aggiunti oggi per la tua squadra). Sei sicuro?',
     borrado: 'I tuoi dati sono stati cancellati.', borrarErr: 'Non siamo riusciti a cancellare i tuoi dati. Riprova o contattaci.',
     codigoTit: '🔑 Il tuo codice di recupero dell’account', codigo: 'Codice di recupero', codigoImg: '📸 Salva come immagine', codigoCopiar: 'Copia il codice', codigoOk: 'L’ho salvato',
@@ -754,6 +769,7 @@ const T = {
     completada: i => `Escada ${i} concluída!`, pasos: (n, m) => `${n} passos (mínimo ${m})`, pausa: 'Pausa publicitária',
     pausaTxt: 'Aqui vai aparecer um anúncio curto da Google. O cronómetro está parado.', siguiente: 'Escada seguinte',
     compartir: (t, filas, terr) => `Triwod 🪜\n⏱️ ${t}\n${filas}${terr ? '\nJogo por ' + terr : ''}`,
+    retarBtn: '⚔️ Consegues bater o meu tempo? Desafia um amigo', retarTit: 'Consegues bater o meu tempo?', retarTxt: (x, n, tt) => `⏱️ Fiz o Triwod de hoje em ${x} (${n}/${tt} escadas). Consegues bater o meu tempo?`, escalerasN: (n, tt) => `${n}/${tt} escadas`, retarCopiado: 'Copiado: cola-o numa conversa para desafiar alguém.',
     compartirTit: 'Partilha o teu tempo', copiaTxt: 'Texto copiado: cola-o na tua publicação.',
     jugarPor: x => '🏆 Joga por ' + x, jugarPorTxt: x => `Cada jogo soma pontos para ${x}. Quanto mais jogarem, mais hipóteses têm.`,
     lidera: x => `🏆 ${x} lidera a classificação de hoje`, puesto: (x, p, n, d, l) => `🏆 ${x}: ${p}.º de ${n}, a ${d} pontos de ${l}`,
@@ -828,7 +844,7 @@ const T = {
     confirma: e => ` Enviámos uma ligação para ${e}: abre-a para confirmares a conta e apareceres na classificação.`,
     errUsado: 'Esse nome já está a ser usado. Experimenta outro.', errEmailUsado: 'Esse email já tem conta. Usa «Já tenho conta».',
     entrar: 'Recuperar a minha conta', entrarTxt: 'Escreve o teu nome de utilizador e o código de recuperação. A tua conta passa para este dispositivo.',
-    entrarOk: e => `Feito: abre neste dispositivo a ligação que enviámos para ${e}.`, salir: 'Terminar sessão', ckTxt: '🍪 Deixas-nos usar cookies do Google Analytics para saber quantas pessoas jogam e melhorar o Triwod? Não os usamos para publicidade.', ckSi: 'Aceitar', ckNo: 'Recusar', ckMas: 'Mais informação', ckPie: 'Cookies', privacidad: 'Privacidade', condiciones: 'Termos', urlPriv: 'privacidade.html', urlCond: 'termos.html', borrarDatos: 'Apagar os meus dados',
+    entrarOk: e => `Feito: abre neste dispositivo a ligação que enviámos para ${e}.`, salir: 'Terminar sessão', ckTxt: '🍪 Deixas-nos usar cookies do Google Analytics para saber quantas pessoas jogam e melhorar o Triwod? Não os usamos para publicidade.', ckSi: 'Aceitar', ckNo: 'Recusar', ckMas: 'Mais informação', ckPie: 'Cookies', privacidad: 'Privacidade', condiciones: 'Termos', urlPriv: '/privacidade.html', urlCond: '/termos.html', borrarDatos: 'Apagar os meus dados',
     borrarConf: 'A tua conta, o teu nome, os teus jogos e estatísticas serão apagados para sempre, neste navegador e no nosso servidor (incluindo os pontos que somaste hoje para a tua equipa). Tens a certeza?',
     borrado: 'Os teus dados foram apagados.', borrarErr: 'Não conseguimos apagar os teus dados. Tenta outra vez ou contacta-nos.',
     codigoTit: '🔑 O teu código de recuperação da conta', codigo: 'Código de recuperação', codigoImg: '📸 Guardar como imagem', codigoCopiar: 'Copiar código', codigoOk: 'Já o guardei',
@@ -945,6 +961,7 @@ $('borrarDatos').onclick = async () => {
 
 // ---------- Jugador: perfil (por país), cuenta (una, con su país) y participación oficial ----------
 const KEY = 'triwod-' + P + '-' + hoy;
+const RUTA_PROMO = location.pathname.match(/\/reto(?:\/(\d{4}-\d{2}-\d{2}))?\/?$/);
 let modo = 'diario';
 let perfil = store.get('triwod-perfil-' + P, null) || (P === 'ES' && store.get('triwod-perfil', null)) || { cp: '', territorio: '', jugadas: 0, racha: 0, ultimo: '' };
 // Cuenta simulada: { usuario, email, pais, territorio, cp, creada }. En producción: Supabase Auth + guardar_perfil().
@@ -984,7 +1001,7 @@ async function sincronizarDia(){
 await sincronizarDia();
 let tecleo = '', msg = '', msgErr = false, tick = null;
 let st = stDia;
-const guardar = () => { if (modo === 'repetir') return; if (modo === 'diario') store.set(KEY, st); else { ent.partida = st; store.set('triwod-entreno-' + ED, ent); } };
+const guardar = () => { if (modo === 'repetir') return; if (modo === 'promo') return store.set('triwod-promo-' + st.promo, st); if (modo === 'diario') store.set(KEY, st); else { ent.partida = st; store.set('triwod-entreno-' + ED, ent); } };
 
 // Código postal → territorio: el patrón que encaja con el prefijo más largo (igual que territorio_de_cp en el servidor).
 function terrDeCp(cp, pais = PAIS){
@@ -1087,6 +1104,7 @@ function siguientePista(){
 // ---------- Pantallas ----------
 function render(){
   clearInterval(tick); tick = null; document.body.classList.remove('jugando'); try { anunciar(); } catch (e) {}   // aún sin definir en el primer render
+  if (modo === 'promo') return st.fase === 'intro' ? pIntroPromo() : st.fase === 'juego' ? pJuego() : pFinPromo();
   if (st.fase === 'intro') return pIntro();
   if (st.fase === 'juego') { if (!reto().inicio) { $('main').innerHTML = `<p>${esc(t.cargando)}</p>`; return jugarEscalera(); } return pJuego(); }
   if (st.fase === 'anuncio' && !ADS) { if (modo === 'diario' && st.i < RS().length - 1 && st.esc[st.i].hecho) { st.i++; return jugarEscalera(); } if (modo === 'entreno') { st.fase = 'juego'; st.desde = Date.now(); st.adFin = null; guardar(); return render(); } }
@@ -1102,7 +1120,6 @@ function escaleraEjemplo(){
 }
 async function empezarDia(boton){
   const otro = oficialEnOtro(), deOtro = cuenta && !cuentaAqui();
-  if (!cuentaAqui() && !miTerr()) return;
   if (sb) { boton.disabled = true; const cambio = await sincronizarDia(); boton.disabled = false; if (cambio) { modo = 'diario'; st = stDia; render(); scrollTo(0, 0); return; } }
   st.oficial = !deOtro && !otro; st.idioma = L;
   if (st.oficial) store.set('triwod-oficial', { pais: P, fecha: hoy, t: Date.now() });
@@ -1140,7 +1157,7 @@ function pInicio(){
     </div>
   </div>`;
   $('exOtra').onclick = () => { $('exl').innerHTML = escaleraEjemplo(); };
-  $('go').onclick = () => cuentaAqui() || miTerr() ? empezarDia($('go')) : pDeDonde();
+  $('go').onclick = () => empezarDia($('go'));   // E40: sin pedir código postal antes; se pide al terminar
   $('rkFull').onclick = () => { pRanking(); scrollTo(0, 0); };
   if ($('hEnt')) $('hEnt').onclick = () => { clearInterval(tick); $('main').innerHTML = tarjetaEntreno() + `<button class="btn sec" id="eVolver">${esc(t.volverBtn)}</button>`; enlazarEntreno(); $('eVolver').onclick = () => render(); scrollTo(0, 0); };
   $('hPerfil').onclick = () => { pPerfil(); scrollTo(0, 0); };
@@ -1218,7 +1235,7 @@ function pJuego(){
   document.body.classList.add('jugando');
   const r = reto(), e = E(), n = r.fin.length, idi = DATOS.idiomas[modo !== 'entreno' ? IDI_ST() : L];
   $('main').innerHTML = `
-    <div class="bar"><div>${modo!=='entreno'?`<div class="step3">${RS().map((_,k)=>`<i class="${st.esc[k].hecho?'ok':k===st.i?'on':''}"></i>`).join('')}</div><div class="par">${esc(t.escaleraDe(st.i+1, RS().length, r.minimo))}${modo==='repetir'?` · <span class="tag">${esc(t.otroTag)}</span>`:st.oficial===false?` · <span class="tag">${esc(t.noOficial)}</span>`:''}</div>`:`<div class="par"><span class="tag">${esc(t.entreno)}</span> ${esc(t.noCuenta)} · ${esc(t.minimo(r.minimo))}</div>`}</div><div class="clock" id="clock" aria-live="off">0:00</div></div>
+    <div class="bar"><div>${modo==='promo'?`<div class="par"><span class="tag">${esc(PT.tag)}</span> ${esc(t.minimo(r.minimo))}</div>`:modo!=='entreno'?`<div class="step3">${RS().map((_,k)=>`<i class="${st.esc[k].hecho?'ok':k===st.i?'on':''}"></i>`).join('')}</div><div class="par">${esc(t.escaleraDe(st.i+1, RS().length, r.minimo))}${modo==='repetir'?` · <span class="tag">${esc(t.otroTag)}</span>`:st.oficial===false?` · <span class="tag">${esc(t.noOficial)}</span>`:''}</div>`:`<div class="par"><span class="tag">${esc(t.entreno)}</span> ${esc(t.noCuenta)} · ${esc(t.minimo(r.minimo))}</div>`}</div><div class="clock" id="clock" aria-live="off">0:00</div></div>
     <div class="ladder juego" id="ladW" style="--t:40px;--half:${(40*n+5*(n-1))/2}px"><div class="lsc" id="ladder"></div></div>
     <div class="msg ${msgErr?'err':''}" id="msg" role="status">${esc(msg)}</div>
     <div class="tools"><button id="undo" ${e.pasos.length?'':'disabled'}>${esc(t.deshacer)}</button><button id="pista">${esc(t.pista(PEN_PISTA))}</button></div>
@@ -1272,7 +1289,7 @@ function terminarEscalera(){
     if (ADS && CFG.anuncios.entre_escaleras) { st.fase = 'anuncio'; st.adFin = Date.now() + AD_SEG*1000; registrar('anuncio', { posicion: 'entre_escaleras' }); }
     else { st.i++; return jugarEscalera(); }
   }
-  else { st.fase = 'fin'; if (modo === 'diario') { perfilFin(); registrar('dia_fin', { total: total(), oficial: st.oficial !== false }); } else if (modo === 'entreno') registrarEntreno(); else registrar('otro_intento_fin', { total: total() }); }
+  else { st.fase = 'fin'; if (modo === 'diario') { perfilFin(); registrar('dia_fin', { total: total(), oficial: st.oficial !== false }); } else if (modo === 'promo') registrar('promo_fin', { fecha: st.promo, ms: total(), pasos: st.esc[0].pasos.length, minimo: reto().minimo, pistas: st.esc[0].pistas }); else if (modo === 'entreno') registrarEntreno(); else registrar('otro_intento_fin', { total: total() }); }
   guardar(); render();
 }
 // Pausa publicitaria. En producción: adBreak({type:'next', name:'entre-escaleras', beforeAd, afterAd, adBreakDone}) de H5 Games Ads.
@@ -1308,16 +1325,13 @@ function situacion(d = rk.datos){
   if (i === 0) return { terr: x, pos: 1, texto: t.lidera(x) };
   return { terr: x, pos: i + 1, texto: t.puesto(x, i + 1, filas.length, (filas[0].puntos - filas[i].puntos).toLocaleString(L), filas[0].nombre) };
 }
+// Texto para compartir el resultado (E43): el mismo de «Reta a un amigo», en todas las redes. Sin palabras del reto.
 function textoCompartir(){
-  const em = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣'];
-  const filas = RS().map((r,i) => `${em[i]} ${t.pasosCorto(st.esc[i].pasos.length, r.minimo)} · ${fmt(transcurrido(i)+penal(i))}${st.esc[i].pistas?' · 💡'+st.esc[i].pistas:''}`).join('\n');
-  // El puesto solo se comparte si es real (con servidor); en modo local la clasificación es de ejemplo.
-  const sit = sb ? situacion() : null, x = nombreTerr(miTerr());
-  return t.compartir(fmt(totalMostrado()), filas, x) + '\n⭐ ' + misPuntos().total + ' ' + t.ptsCorto + (sit ? '\n' + sit.texto : '') + (x ? '\n' + t.traeGente(x, sit?.pos === 1) : '');
+  return t.retarTxt(fmt(totalMostrado()), st.esc.filter(e => e.hecho).length, RS().length);
 }
 function pFin(){
   // Lo primero: el tiempo en grande y, si aún no cuenta, la llamada a jugar por su territorio (lleva al registro).
-  const ofi = st.oficial !== false, terr = nombreTerr(miTerr()) || t.tuTerr(UNI[0]);
+  const ofi = st.oficial !== false, terr = nombreTerr(miTerr()) || t.tuTerr(UNI[0]).replace(/^./, c => c.toLocaleLowerCase(L));
   const llamada = tarjetaCuenta(true);
   $('main').innerHTML = `<div class="card">
     <h2 style="text-align:center">${esc(t.hechas)}</h2>
@@ -1327,6 +1341,7 @@ function pFin(){
     <p class="hint" style="text-align:center;margin-top:0">${esc(t.desglose(CFG.ranking.puntos_completar, misPuntos().lista))}</p>
     <p class="pos" id="pos"></p>` : ''}
     ${llamada}
+    <button class="btn retar" id="retar">${esc(t.retarBtn)}</button>
     <div class="res" style="grid-template-columns:repeat(${Math.min(RS().length,3)},minmax(0,1fr))">${RS().map((r,i)=>`<div><small>${esc(r.inicio.toUpperCase())} → ${esc(r.fin.toUpperCase())}</small><b>${fmt(transcurrido(i)+penal(i))}</b><small>${esc(t.pasosCorto(st.esc[i].pasos.length, r.minimo))}${st.esc[i].pistas?' · '+esc(t.pistaN(st.esc[i].pistas)):''}</small></div>`).join('')}</div>
     <div class="stats"><div><b>${perfil.jugadas}</b><span>${esc(t.diasJugados)}</span></div><div><b>${perfil.racha}</b><span>${esc(t.racha)}</span></div><div><b id="next">--:--</b><span>${esc(t.proxima)}</span></div></div>
     <h3>${esc(t.compartirTit)}</h3>
@@ -1351,7 +1366,8 @@ function pintarPosicion(){
   if (!sb || st.oficial === false) return;
   cola.then(() => sb.rpc('mi_posicion', { p_pais: P, p_idioma: L, p_territorio: miTerr() || null })).then(r => {
     const x = r.data, el = $('pos'); if (!x || !el) return;
-    el.textContent = (x.cuenta ? '' : t.serias) + t.posicion(x.terr_puesto, x.terr_de, nombreTerr(x.territorio), x.pais_puesto, x.pais_de, nombrePais(P));
+    const pos = t.posicion(x.terr_puesto, x.terr_de, nombreTerr(x.territorio), x.pais_puesto, x.pais_de, nombrePais(P));
+    el.textContent = (x.cuenta ? '' : t.serias) + (x.territorio ? pos : pos.split(' · ').pop());   // sin provincia aún: solo el puesto en el país
   });
 }
 // Registro en su propia pantalla (se llega desde «Juega por ...»).
@@ -1363,21 +1379,50 @@ function pRegistro(){
 
 // ---------- Compartir: solo tiempos y pasos de cada escalera, nunca las palabras ----------
 const WEB = 'https://www.triwod.com/';
+// Enlaces compartidos con UTM (E40) para saber por qué canal llega cada visita.
+const enlace = (fuente, medio = 'compartir', ruta = '') => `${WEB}${ruta}?utm_source=${fuente}&utm_medium=${medio}`;
+// Tarjeta para «Reta a un amigo»: imagen con el tiempo y las escaleras resueltas, sin ninguna palabra del reto.
+async function tarjetaReto({ titulo, tiempo, linea, web }){
+  try { await Promise.all(['800 120px Rubik', '700 40px Nunito'].map(f => document.fonts.load(f))); } catch (e) {}
+  const c = document.createElement('canvas'); c.width = c.height = 1080; const g = c.getContext('2d');
+  g.fillStyle = '#ffd23f'; g.fillRect(0, 0, 1080, 1080); g.textAlign = 'center'; g.textBaseline = 'middle';
+  const caja = (x, y, w, h, r, fondo) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fondo; g.fill(); };
+  [...'TRIWOD'].forEach((l, i) => { const x = 540 - 3 * 92 + i * 92 + 4; caja(x, 90, 84, 92, 18, i < 3 ? '#1e9e6a' : '#17153b'); g.fillStyle = i < 3 ? '#fff' : '#ffd23f'; g.font = '800 58px Rubik, sans-serif'; g.fillText(l, x + 42, 138); });
+  g.fillStyle = '#17153b'; g.font = '800 68px Rubik, sans-serif'; g.fillText(titulo, 540, 300, 980);
+  caja(170, 380, 740, 330, 40, '#17153b'); caja(160, 370, 740, 330, 40, '#fffdf5');
+  g.fillStyle = '#ff5a36'; g.font = '800 190px Rubik, sans-serif'; g.fillText(tiempo, 530, 510);
+  g.fillStyle = '#17153b'; g.font = '700 50px Nunito, sans-serif'; g.fillText(linea, 530, 630, 680);
+  g.font = '800 64px Rubik, sans-serif'; g.fillText(web, 540, 860);
+  g.font = '700 38px Nunito, sans-serif'; g.fillText('🪜', 540, 950);
+  return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
+// Comparte con el menú del móvil (imagen + texto) y, si no se puede, por WhatsApp.
+async function retar({ texto, url, tarjeta, datos }){
+  const todo = texto + '\n' + url;
+  try {
+    const blob = await tarjetaReto(tarjeta), f = blob && new File([blob], 'triwod.png', { type: 'image/png' });
+    if (f && navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], text: todo }); registrar('retar', { ...datos, via: 'menu' }); return; }
+    if (navigator.share) { await navigator.share({ text: texto, url }); registrar('retar', { ...datos, via: 'menu' }); return; }
+  } catch (e) { if (e?.name === 'AbortError') return; console.warn('retar', e?.message || e); }
+  registrar('retar', { ...datos, via: 'whatsapp' }); abrir('https://wa.me/?text=' + encodeURIComponent(todo));
+}
 function infoCompartir(x){ const el = $('shInfo'); if (el) el.textContent = x; }
 async function copiarTexto(x){ try { await navigator.clipboard.writeText(x); return true; } catch(e) { return false; } }
 const abrir = u => window.open(u, '_blank', 'noopener,width=600,height=560');
 function enlazarCompartir(){
   const texto = () => textoCompartir();
+  if ($('retar')) $('retar').onclick = () => { const n = stDia.esc.filter(e => e.hecho).length, tt = RS().length, x = fmt(totalMostrado());
+    retar({ texto: t.retarTxt(x, n, tt), url: enlace('amigo', 'reto'), tarjeta: { titulo: t.retarTit, tiempo: x, linea: t.escalerasN(n, tt), web: 'triwod.com' }, datos: { modo: 'diario' } }); };
   // WhatsApp: wa.me abre la app en el móvil y WhatsApp Web en el ordenador, con el texto ya escrito.
-  $('shWa').onclick = () => { registrar('compartir', { red: 'whatsapp' }); abrir('https://wa.me/?text=' + encodeURIComponent(texto() + '\n' + WEB)); };
-  $('shX').onclick = () => { registrar('compartir', { red: 'x' }); abrir('https://x.com/intent/post?text=' + encodeURIComponent(texto()) + '&url=' + encodeURIComponent(WEB)); };
+  $('shWa').onclick = () => { registrar('compartir', { red: 'whatsapp' }); abrir('https://wa.me/?text=' + encodeURIComponent(texto() + '\n' + enlace('whatsapp'))); };
+  $('shX').onclick = () => { registrar('compartir', { red: 'x' }); abrir('https://x.com/intent/post?text=' + encodeURIComponent(texto()) + '&url=' + encodeURIComponent(enlace('x'))); };
   $('shFb').onclick = async () => {   // Facebook no deja precargar texto: se copia para pegarlo
-    registrar('compartir', { red: 'facebook' }); if (await copiarTexto(texto() + ' ' + WEB)) infoCompartir(t.copiaTxt);
-    abrir('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(WEB));
+    registrar('compartir', { red: 'facebook' }); if (await copiarTexto(texto() + ' ' + enlace('facebook'))) infoCompartir(t.copiaTxt);
+    abrir('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(enlace('facebook')));
   };
   $('copiar').onclick = async () => {
     registrar('compartir', { red: 'copiar' });
-    if (await copiarTexto(texto() + ' ' + WEB)) $('copiar').textContent = t.copiado;
+    if (await copiarTexto(texto() + ' ' + enlace('copiado'))) $('copiar').textContent = t.copiado;
     else { const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents($('share')); sel.removeAllRanges(); sel.addRange(rg); $('copiar').textContent = t.selecciona; }
   };
 }
@@ -1752,7 +1797,7 @@ function tarjetaCuenta(dentro){
       ${tras ? `<div class="ok-box">${esc(t.trasEmail)}<button class="btn" id="gPk" style="margin-top:8px">${esc(t.guardarBtn)}</button><div class="hint" id="gInfo" role="status"></div></div>` : ''}`);
   }
   // Registro en un paso: solo el nombre (se adapta solo al formato del usuario) y, si no se sabe, el código postal.
-  const terr = nombreTerr(miTerr());
+  const terr = nombreTerr(miTerr()) || t.tuTerr(UNI[0]).replace(/^./, c => c.toLocaleLowerCase(L));
   return `<div class="card reg" style="margin-top:${dentro ? '14px' : '16px'}">
     <h2>${esc(t.regTit(terr || t.tuTerr(UNI[0])))}</h2>
     <p class="hint" style="margin-top:0">${esc(t.jugarPorTxt(terr || UNI[0]))}</p>
@@ -1920,7 +1965,14 @@ document.addEventListener('keydown', ev => {
   else if (ev.key === 'Backspace') { ev.preventDefault(); tecla('del'); }
   else { const k = norm(ev.key); if (k.length === 1) tecla(k); }
 });
-registrar('sesion', { ref: document.referrer ? new URL(document.referrer).hostname : '' });
+// Origen de la visita (E40): parámetros UTM de los enlaces compartidos y de las redes, además de la web de procedencia.
+const UTM = {};
+{ const q = new URLSearchParams(location.search);
+  for (const [k, v] of [['fuente', 'utm_source'], ['medio', 'utm_medium'], ['campana', 'utm_campaign']]) if (q.get(v)) UTM[k] = q.get(v).toLowerCase().slice(0, 40);
+  if (Object.keys(UTM).length) { if (!store.get('triwod-origen', null)) store.set('triwod-origen', { ...UTM, t: Date.now() });
+    for (const v of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) q.delete(v);
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); } }
+registrar('sesion', { ref: document.referrer ? new URL(document.referrer).hostname : '', ...UTM, ...(RUTA_PROMO ? { ruta: 'reto' } : {}) });
 // Google Analytics (E34), solo si la persona lo acepta en el aviso de cookies (Consent Mode v2: nada de publicidad).
 // Rechazar es tan fácil como aceptar; la elección se puede cambiar en «Cookies», al pie. Sin elección, no se carga nada.
 const GA_ID = 'G-P4SYEHKYXR', GA_EVENTOS = new Set(['dia_inicio', 'dia_fin', 'registro', 'compartir', 'entreno_inicio', 'passkey_guardada']);
@@ -1973,8 +2025,84 @@ document.addEventListener('visibilitychange', async () => {
   const antes = stDia; if (st.fase === 'intro' && await sincronizarDia()) { if (stDia.fase === 'fin' && modo === 'diario' && st === antes && st.fase === 'intro') { st = stDia; render(); } else stDia = antes; }
   comprobando = false;
 });
-if (ent.partida && (stDia.fase === 'fin' || !EC.requiere_diario)) { modo = 'entreno'; st = ent.partida; }
-render();
+
+// ---------- Reto de redes (E40): www.triwod.com/reto y /reto/AAAA-MM-DD ----------
+// Una escalera al día para captar jugadores desde las redes, independiente de los retos oficiales: no puntúa, no gasta
+// el intento del día, no llama al servidor salvo para leer el reto, y se valida con el diccionario como el resto.
+// Solo en España (el vídeo y las publicaciones son en español). Cambia a medianoche, hora de España.
+const BASE = location.pathname.startsWith('/prueba') ? '/prueba' : '';
+function pIntroPromo(){
+  const r = st.retos[0], p = promo, n = r.fin.length, M = w => esc(w.toLocaleUpperCase(L));
+  const fila = (w, cls) => `<div class="row ${cls}">${[...Array(n)].map((_, k) => `<span class="t">${w ? esc(w[k].toLocaleUpperCase(L)) : ''}</span>`).join('')}</div>`;
+  const otros = (p.recientes || []).filter(x => x.fecha !== st.promo);
+  $('main').innerHTML = `<div class="card pintro">
+    <span class="tag">${esc(PT.tag)}</span>
+    <h2 style="margin-top:8px">${PT.titulo(M(r.inicio), M(r.fin), r.minimo)}</h2>
+    <div class="ladder exl" style="--n:${n}">${fila(r.inicio, 'start')}${Array(Math.min(r.minimo - 1, 4)).fill(fila('', 'ghost')).join('')}${fila(r.fin, 'goal')}</div>
+    <p class="big" style="text-align:center">${esc(PT.regla)}</p>
+    <button class="btn xl" id="pGo">▶ ${esc(PT.empezar)}</button>
+    <p class="hint" style="text-align:center">${esc(PT.gratis)}</p>
+    ${st.promo !== p.hoy ? `<p class="hint" style="text-align:center">${esc(PT.deOtroDia(fechaLarga(st.promo)))}</p>` : ''}
+    ${otros.length ? `<details class="mas"><summary>${esc(PT.otroDia)}</summary><div class="recientes">${otros.map(x => `<a href="${BASE}/reto/${x.fecha}">${esc(fechaLarga(x.fecha))}: ${M(x.inicio)} → ${M(x.fin)}</a>`).join('')}</div></details>` : ''}
+    <button class="link" id="pOficial" style="display:block;margin:10px auto 0">${esc(PT.verOficial)}</button>
+  </div>`;
+  $('pGo').onclick = () => { st.fase = 'juego'; st.desde = Date.now(); tecleo = ''; msg = ''; registrar('promo_inicio', { fecha: st.promo }); guardar(); render(); scrollTo(0, 0); };
+  $('pOficial').onclick = () => irAlOficial(false);
+}
+function pFinPromo(){
+  const r = st.retos[0], e = st.esc[0], x = fmt(total()), M = w => esc(w.toLocaleUpperCase(L)), hecho = stDia.fase === 'fin';
+  $('main').innerHTML = `<div class="card">
+    <h2 style="text-align:center">🎉 ${esc(PT.bien)}</h2>
+    <div class="total xl">${x}</div>
+    <p class="sub">${PT.resumen(M(r.inicio), M(r.fin), e.pasos.length, r.minimo)}${e.pistas ? ' · ' + esc(t.pistaN(e.pistas)) : ''}</p>
+    <div class="ok-box" style="text-align:center;font-size:19px"><b>${esc(hecho ? PT.yaOficial : PT.pregunta)}</b></div>
+    <button class="btn xl" id="aOficial">▶ ${esc(hecho ? PT.verResultado : PT.irOficial)}</button>
+    <button class="btn retar" id="retarP">⚔️ ${esc(PT.retarBtn)}</button>
+    <p class="hint" style="text-align:center">${esc(PT.noDesveles)}</p>
+  </div>`;
+  $('aOficial').onclick = () => irAlOficial(true);
+  $('retarP').onclick = () => retar({ texto: PT.retarTxt(x), url: enlace('amigo', 'reto_promo', 'reto'),
+    tarjeta: { titulo: PT.retarTit, tiempo: x, linea: PT.retarLinea, web: 'triwod.com/reto' }, datos: { modo: 'promo', fecha: st.promo } });
+}
+function irAlOficial(desdeFin){
+  registrar('promo_a_oficial', { fecha: st.promo, terminado: desdeFin });
+  history.pushState(null, '', BASE || '/');
+  modo = 'diario'; st = stDia; tecleo = ''; msg = '';
+  if (stDia.fase === 'intro') { render(); empezarDia($('go')); } else render();
+  scrollTo(0, 0);
+}
+const fechaLarga = f => new Intl.DateTimeFormat(L, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(f + 'T12:00:00Z'));
+const PT = {
+  tag: 'Reto de redes · no cuenta para la clasificación',
+  titulo: (a, b, k) => `¿Sabes ir de <b>${a}</b> a <b>${b}</b> en ${k} pasos?`,
+  regla: 'Cambia una sola letra cada vez. Todas las palabras deben existir.',
+  empezar: 'Resolver el reto', gratis: 'Gratis y sin registrarte. El reloj empieza al pulsar.',
+  deOtroDia: f => `Este es el reto del ${f}.`, otroDia: '¿Vienes por el reto de otro día?',
+  verOficial: 'O juega directamente las 3 escaleras oficiales de hoy',
+  bien: '¡Enhorabuena!', resumen: (a, b, n, k) => `De ${a} a ${b} en ${n} pasos (mínimo ${k})`,
+  pregunta: '¿Serías capaz de resolver las tres escaleras oficiales de hoy?', irOficial: 'Jugar las 3 escaleras de hoy',
+  yaOficial: 'Ya has jugado las escaleras oficiales de hoy. ¡A medianoche hay más!', verResultado: 'Ver mi resultado de hoy',
+  retarBtn: 'Reta a un amigo con este reto', retarTit: '¿Lo resuelves más rápido?', retarLinea: 'Reto de redes de hoy',
+  retarTxt: x => `🧩 He resuelto el reto de Triwod de hoy en ${x}. ¿Lo haces más rápido? (Sin mirar la solución 😉)`,
+  noDesveles: 'No desveles la solución en los comentarios: deja que cada uno lo intente 😉',
+};
+let promo = null;
+async function abrirPromo(fecha){
+  $('main').innerHTML = `<p>${esc(t.cargando)}</p>`;
+  let x = null;
+  try { x = ok(await aTiempo(sb.rpc('reto_promo', { p_pais: P, p_fecha: fecha || null }))); } catch (e) { console.warn('reto de redes', e?.message || e); }
+  if (!x) { history.replaceState(null, '', BASE || '/'); modo = 'diario'; st = stDia; return render(); }
+  promo = x;
+  if (fecha && x.fecha !== fecha) history.replaceState(null, '', BASE + '/reto/' + x.fecha);
+  st = store.get('triwod-promo-' + x.fecha, null) || { fase: 'intro', i: 0, idioma: L, promo: x.fecha, retos: [{ inicio: x.inicio, fin: x.fin, minimo: x.minimo, tipo: x.fin.length + '-' + x.minimo }], esc: [{ pasos: [], ms: 0, pistas: 0, hecho: false }], desde: null, adFin: null };
+  if (st.fase === 'juego' && !st.desde) st.desde = Date.now();
+  modo = 'promo'; tecleo = ''; msg = ''; render(); scrollTo(0, 0);
+}
+if (RUTA_PROMO && sb && P === 'ES') abrirPromo(RUTA_PROMO[1]);
+else {
+  if (ent.partida && (stDia.fase === 'fin' || !EC.requiere_diario)) { modo = 'entreno'; st = ent.partida; }
+  render();
+}
 sincronizarEntreno();
 document.documentElement.dataset.listo = sb ? 'servidor' : 'local';   // para las pruebas automáticas
 }
