@@ -59,10 +59,14 @@ const pagina = (n, cuerpo) => `<!DOCTYPE html><html><head><meta charset="utf-8">
 <div class="logo">${[...'TRIWOD'].map((c, i) => `<i class="${i < 3 ? 'v' : ''}">${c}</i>`).join('')}</div>${cuerpo}</body></html>`;
 
 (async () => {
-  const lista = await rpc('soluciones_lista', { p_pais: 'ES', p_limite: 5 });
-  if (lista.length < 3) throw new Error('Hacen falta al menos 3 días cerrados');
-  const R = opcion('--reto') || { fecha: lista[1].fecha, idx: escaleraDe(lista[1].fecha) };
-  const Sl = opcion('--solucion') || { fecha: lista[2].fecha, idx: escaleraDe(lista[2].fecha) };
+  // Por fecha, no por posición (no depende de la hora de cambio del reto): reto de hace 3 días y solución del de hace 4
+  // (el que se publicó ayer). Los dos tienen que ser días ya cerrados.
+  const lista = await rpc('soluciones_lista', { p_pais: 'ES', p_limite: 10 });
+  const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+  const hace = n => new Date(Date.parse(hoy + 'T12:00:00Z') - n * 864e5).toISOString().slice(0, 10);
+  const dia = n => { const f = hace(n); if (!lista.some(x => x.fecha === f)) throw new Error(`El día ${f} no está cerrado todavía`); return { fecha: f, idx: escaleraDe(f) }; };
+  const R = opcion('--reto') || dia(3);
+  const Sl = opcion('--solucion') || dia(4);
   const reto = await escalera(R), sol = await escalera(Sl);
   if (reto.pasos.length !== reto.minimo || sol.pasos.length !== sol.minimo) throw new Error('Camino que no está en el mínimo de pasos');
   const n = reto.fin.length, m = sol.fin.length, hueco = '?'.repeat(n);

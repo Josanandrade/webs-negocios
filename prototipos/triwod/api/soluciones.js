@@ -74,7 +74,7 @@ ${indexar ? '' : '<meta name="robots" content="noindex">'}
 <style>${CSS}</style>${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}</head>
 <body><div class="app"><header><a class="logo" href="/" aria-label="Triwod">${[...'TRIWOD'].map((c, i) => `<i class="${i < 3 ? 'v' : ''}">${c}</i>`).join('')}</a><a href="/soluciones">Soluciones</a></header>
 ${cuerpo}
-<a class="btn" href="/">▶ Jugar el reto de hoy</a><p class="mini" style="text-align:center;margin:0">Gratis · Reto nuevo cada día a las 9:00 (hora de España) · Suma puntos para tu provincia</p>
+<a class="btn" href="/">▶ Jugar el reto de hoy</a><p class="mini" style="text-align:center;margin:0">Gratis · Reto nuevo cada día a medianoche (hora de España) · Suma puntos para tu provincia</p>
 <footer><a href="/privacidad">Privacidad</a> · <a href="/condiciones">Condiciones</a></footer></div></body></html>`;
 }
 
@@ -119,7 +119,7 @@ function paginaLista(dias) {
   const li = dias.map(d => `<li><a href="/soluciones/${d.fecha}">${esc(fechaLarga(d.fecha))}</a><div class="escs">${(d.escaleras || []).map(([a, b], i) => `<span class="esc"><span class="n">${i + 1}</span>${esc(MAY(a))} → ${esc(MAY(b))}</span>`).join('')}</div>${d.jugadores ? `<span class="mini">${d.jugadores === 1 ? 'Jugó' : 'Jugaron'} ${personas(d.jugadores)}</span>` : ''}</li>`).join('');
   return pagina({ titulo, desc: 'Todas las soluciones de Triwod, el juego diario de escaleras de palabras: las 3 escaleras de cada día, los caminos más usados y la provincia ganadora.',
     canonica: `${WEB}/soluciones`, indexar: PUBLICO,
-    cuerpo: `<h1>${titulo}</h1><p>Cada día a las 9:00 hay 3 escaleras nuevas: cambia una letra en cada paso hasta llegar a la palabra final. Aquí tienes las soluciones de los días que ya han terminado; las del reto de hoy aparecen mañana.</p>
+    cuerpo: `<h1>${titulo}</h1><p>Cada día a medianoche hay 3 escaleras nuevas: cambia una letra en cada paso hasta llegar a la palabra final. Aquí tienes las soluciones de los días que ya han terminado; las del reto de hoy aparecen mañana.</p>
 <section class="card"><ul class="lista">${li || '<li>Todavía no hay días terminados.</li>'}</ul></section>` });
 }
 
@@ -134,7 +134,7 @@ module.exports = async (req, res) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return enviar(404, pagina({ titulo: 'Página no encontrada · Triwod', desc: '', canonica: `${WEB}/soluciones`, indexar: false, cuerpo: '<h1>Esa fecha no existe</h1><p><a href="/soluciones">Ver todos los días</a></p>' }), 'public, s-maxage=3600');
     const d = await rpc('soluciones_dia', { p_pais: PAIS, p_fecha: fecha });
     if (!d) return enviar(404, pagina({ titulo: 'Soluciones aún no disponibles · Triwod', desc: '', canonica: `${WEB}/soluciones`, indexar: false,
-      cuerpo: '<h1>Todavía no hay soluciones de ese día</h1><p>Las soluciones se publican cuando el reto termina (a las 9:00 del día siguiente, hora de España). <a href="/soluciones">Ver los días anteriores</a>.</p>' }), 'public, s-maxage=300');
+      cuerpo: '<h1>Todavía no hay soluciones de ese día</h1><p>Las soluciones se publican cuando el reto termina (a medianoche, hora de España). <a href="/soluciones">Ver los días anteriores</a>.</p>' }), 'public, s-maxage=300');
     // Un día cerrado ya no cambia: se guarda un día en la caché de Vercel.
     return enviar(200, paginaDia(d), 'public, s-maxage=86400, stale-while-revalidate=604800');
   } catch (e) {

@@ -25,7 +25,7 @@ Nunca se suben al repositorio `datos.json`, los vídeos de días recientes ni na
 ## Imágenes para grupos de Facebook
 `node facebook.js SALIDA` crea `facebook-reto.png` (una escalera para resolver en los comentarios), `facebook-solucion.png` (la solución de la que se publicó el día anterior) y `facebook.json`, todo en 1080 × 1350.
 - Solo usa días **ya cerrados**, leídos con la clave pública, igual que www.triwod.com/soluciones: nunca el reto en curso.
-- Reto: el penúltimo día cerrado, porque el último es el del vídeo, que ya enseña sus soluciones. Solución: el antepenúltimo, es decir, el reto publicado el día anterior.
+- Reto: el de hace 3 días (ya cerrado y distinto del día del vídeo, que enseña sus soluciones). Solución: el de hace 4 días, es decir, el reto publicado el día anterior. Se elige por fecha, así que no depende de la hora a la que cambia el reto.
 - La escalera va rotando entre fácil, media y difícil según la fecha. `--reto AAAA-MM-DD:N` y `--solucion AAAA-MM-DD:N` fuerzan otro día y escalera (N = 0, 1 o 2).
 - La solución es el camino más usado por los jugadores en el mínimo de pasos o, si nadie lo hizo, uno del diccionario del juego.
 - Se publica a mano, en grupos que lo permitan y sin repetir lo mismo en muchos a la vez.
