@@ -1325,12 +1325,9 @@ function situacion(d = rk.datos){
   if (i === 0) return { terr: x, pos: 1, texto: t.lidera(x) };
   return { terr: x, pos: i + 1, texto: t.puesto(x, i + 1, filas.length, (filas[0].puntos - filas[i].puntos).toLocaleString(L), filas[0].nombre) };
 }
+// Texto para compartir el resultado (E43): el mismo de «Reta a un amigo», en todas las redes. Sin palabras del reto.
 function textoCompartir(){
-  const em = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣'];
-  const filas = RS().map((r,i) => `${em[i]} ${t.pasosCorto(st.esc[i].pasos.length, r.minimo)} · ${fmt(transcurrido(i)+penal(i))}${st.esc[i].pistas?' · 💡'+st.esc[i].pistas:''}`).join('\n');
-  // El puesto solo se comparte si es real (con servidor); en modo local la clasificación es de ejemplo.
-  const sit = sb ? situacion() : null, x = nombreTerr(miTerr());
-  return t.compartir(fmt(totalMostrado()), filas, x) + '\n⭐ ' + misPuntos().total + ' ' + t.ptsCorto + (sit ? '\n' + sit.texto : '') + (x ? '\n' + t.traeGente(x, sit?.pos === 1) : '');
+  return t.retarTxt(fmt(totalMostrado()), st.esc.filter(e => e.hecho).length, RS().length);
 }
 function pFin(){
   // Lo primero: el tiempo en grande y, si aún no cuenta, la llamada a jugar por su territorio (lleva al registro).
