@@ -1,0 +1,449 @@
+[
+ {
+  "shape": "Bento Grid",
+  "theme": "refract",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "Stage (oval photo in the logo shape)",
+  "nav": "floating pill",
+  "footer": "mast",
+  "imagery": "own photos (Instagram via Jose) 6 + logo",
+  "photos": [
+   "own-instagram"
+  ],
+  "entry": "settle + 28px reveal + view() diptych",
+  "fingerprint": "studio-nervion-refract-oval",
+  "sections": [
+   "hero",
+   "bento servicios",
+   "planner por Instagram",
+   "trabajos diptych",
+   "donde horario",
+   "mast"
+  ],
+  "signature": "one ground warming porcelain to honey on scroll; client blonde in logo oval with window light",
+  "waived": [
+   "44c",
+   "23"
+  ],
+  "prompt": "Demo Studio Nervión estética Sevilla rubios alisado uñas estética avanzada",
+  "date": "2026-12-30",
+  "mode": "build"
+ },
+ {
+  "shape": "Photographic",
+  "theme": "werkstatt",
+  "axes": "light/display-geometric/warm",
+  "hero": "Cover",
+  "nav": "edge-aligned bar",
+  "footer": "mast",
+  "imagery": "own cover photo (Booksy)",
+  "photos": [
+   "booksy biz_photo"
+  ],
+  "entry": "reveal",
+  "fingerprint": "zookinto-werkstatt-cells",
+  "sections": [
+   "hero",
+   "servicios",
+   "incluye",
+   "opiniones",
+   "donde",
+   "mast"
+  ],
+  "signature": "En el corte entra: the five things every grooming includes",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Demo Zookinto peluquería canina Montequinto, datos verificados de Booksy",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "photographic",
+  "theme": "specimen",
+  "axes": "light/high-contrast-serif/cool",
+  "hero": "cover-clean",
+  "nav": "edge-bar",
+  "footer": "mast",
+  "imagery": "own-photos",
+  "photos": [
+   "booksy-cover",
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "i5"
+  ],
+  "entry": "reveal-28",
+  "fingerprint": "ld-specimen-ink-band",
+  "sections": [
+   "hero",
+   "carta",
+   "micro",
+   "trabajos",
+   "donde",
+   "mast"
+  ],
+  "signature": "microblading priced in Didone on ink",
+  "waived": [
+   "81"
+  ],
+  "prompt": "La Dolorosa v2",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "photographic",
+  "theme": "grid",
+  "axes": "light/grotesk-sans/cool",
+  "hero": "cover-clean",
+  "nav": "edge-bar",
+  "footer": "mast-field",
+  "imagery": "own-photos",
+  "photos": [
+   "booksy-cover",
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "i5"
+  ],
+  "entry": "reveal-28",
+  "fingerprint": "jf-grid-field-price",
+  "sections": [
+   "hero",
+   "masajes",
+   "cuerpo",
+   "fotos",
+   "voces",
+   "consulta",
+   "mast"
+  ],
+  "signature": "35 € on an ultramarine field",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Javier Fernández v2",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "photographic",
+  "theme": "broadside",
+  "axes": "light/display-condensed/warm",
+  "hero": "cover-clean",
+  "nav": "edge-bar",
+  "footer": "mast-ink",
+  "imagery": "own-photos",
+  "photos": [
+   "booksy-cover",
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "i5"
+  ],
+  "entry": "reveal-28",
+  "fingerprint": "ba-broadside-bill",
+  "sections": [
+   "hero",
+   "carta",
+   "trabajos",
+   "cifras",
+   "donde",
+   "mast"
+  ],
+  "signature": "price fitted as a bill",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Barbería Artesanal v2",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "photographic",
+  "theme": "studio",
+  "axes": "light/roman-serif/warm",
+  "hero": "cover-clean",
+  "nav": "edge-bar",
+  "footer": "mast",
+  "imagery": "own-photos",
+  "photos": [
+   "booksy-cover",
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "i5"
+  ],
+  "entry": "reveal-28",
+  "fingerprint": "pg-studio-sheets",
+  "sections": [
+   "hero",
+   "carta",
+   "trabajos",
+   "voces",
+   "donde",
+   "mast"
+  ],
+  "signature": "true-colour sheets",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Ponteguapa v2",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "photographic",
+  "theme": "editorial",
+  "axes": "light/display-condensed/chromatic-green",
+  "hero": "cover-clean",
+  "nav": "edge-bar",
+  "footer": "mast",
+  "imagery": "own-photos",
+  "photos": [
+   "booksy-cover",
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "i5"
+  ],
+  "entry": "reveal-28",
+  "fingerprint": "lt-editorial-cover-line",
+  "sections": [
+   "hero",
+   "precios",
+   "nota",
+   "trabajos",
+   "cifras",
+   "donde",
+   "mast"
+  ],
+  "signature": "prices as cover line",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Línea Tres v2",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "photographic",
+  "theme": "formwork",
+  "axes": "mid/display-condensed/warm",
+  "hero": "poster",
+  "nav": "banner-retracting",
+  "footer": "mast",
+  "imagery": "own-photos",
+  "photos": [
+   "booksy-cover",
+   "booksy-insp-1",
+   "booksy-insp-2",
+   "booksy-insp-3",
+   "booksy-insp-4",
+   "booksy-insp-5"
+  ],
+  "entry": "reveal-28",
+  "fingerprint": "aura-v2-night-pour",
+  "sections": [
+   "hero",
+   "carta",
+   "trabajos",
+   "voz",
+   "donde",
+   "mast"
+  ],
+  "signature": "shop photo full-bleed B&W, cast price plate",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Aura Barber Studio v2",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "Marquee Hero",
+  "theme": "solstice",
+  "axes": "light/high-contrast-serif/warm",
+  "hero": "Counter",
+  "nav": "masthead",
+  "footer": "statement",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/la-dolorosa/index.html",
+  "fingerprint": "la-dolorosa",
+  "sections": [
+   "hero",
+   "switcher",
+   "feature",
+   "visit",
+   "footer"
+  ],
+  "signature": "four prices as a counter",
+  "waived": [],
+  "prompt": "La Dolorosa demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "Index-First",
+  "theme": "hedgerow",
+  "axes": "dark/high-contrast-serif/chromatic-green",
+  "hero": "Index",
+  "nav": "edge-aligned",
+  "footer": "letter close",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/barberia-artesanal/index.html",
+  "fingerprint": "barberia-artesanal",
+  "sections": [
+   "hero",
+   "carta",
+   "figures",
+   "bono",
+   "visit",
+   "bookbar",
+   "footer"
+  ],
+  "signature": "price list as field-guide index",
+  "waived": [],
+  "prompt": "Barbería Artesanal demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "Narrative Workflow",
+  "theme": "broadside",
+  "axes": "light/display-condensed/warm",
+  "hero": "Corridor",
+  "nav": "floating pill",
+  "footer": "colophon block",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/ponteguapa/index.html",
+  "fingerprint": "ponteguapa",
+  "sections": [
+   "hero",
+   "switcher",
+   "count",
+   "facts",
+   "bookbar",
+   "colophon"
+  ],
+  "signature": "name as fitted wood-type feria bill",
+  "waived": [
+   "38iii",
+   "55b"
+  ],
+  "prompt": "Ponteguapa demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "Manifesto",
+  "theme": "brutal",
+  "axes": "light/grotesk-heavy/chromatic-yellow",
+  "hero": "Banner",
+  "nav": "banner",
+  "footer": "mast",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/linea-tres/index.html",
+  "fingerprint": "linea-tres",
+  "sections": [
+   "hero",
+   "index",
+   "bento",
+   "visit",
+   "mast"
+  ],
+  "signature": "two prices as the headline",
+  "waived": [],
+  "prompt": "Línea Tres demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "Letter",
+  "theme": "loom",
+  "axes": "light/roman-serif/cool",
+  "hero": "Index",
+  "nav": "banner",
+  "footer": "index columns",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/javier-fernandez-osteopata/index.html",
+  "fingerprint": "javier-fernandez-osteopata",
+  "sections": [
+   "hero",
+   "spec",
+   "compare",
+   "letter",
+   "visit",
+   "bookbar",
+   "footer"
+  ],
+  "signature": "one price for every hour of massage",
+  "waived": [],
+  "prompt": "Javier Fernández osteópata demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "Conversational FAQ",
+  "theme": "halftone",
+  "axes": "light/slab-serif/warm",
+  "hero": "Corridor",
+  "nav": "edge-aligned",
+  "footer": "statement",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/zookinto/index.html",
+  "fingerprint": "zookinto",
+  "sections": [
+   "hero",
+   "label panel",
+   "price poster",
+   "faq",
+   "statement",
+   "footer"
+  ],
+  "signature": "grooming checklist as can label",
+  "waived": [],
+  "prompt": "Zookinto demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ },
+ {
+  "shape": "Long Document",
+  "theme": "manifesto",
+  "axes": "dark/display-condensed/warm",
+  "hero": "Banner",
+  "nav": "slab",
+  "footer": "colophon block",
+  "imagery": "none",
+  "photos": [],
+  "entry": "demo-host/aura-barber-studio/index.html",
+  "fingerprint": "aura-barber-studio",
+  "sections": [
+   "hero",
+   "record",
+   "creed",
+   "poster",
+   "visit",
+   "red band",
+   "colophon"
+  ],
+  "signature": "price list as Anton record",
+  "waived": [
+   "38iii",
+   "55b"
+  ],
+  "prompt": "Aura Barber Studio demo",
+  "date": "2026-12-14",
+  "mode": "build"
+ }
+]
