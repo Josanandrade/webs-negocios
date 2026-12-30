@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /live
 Disallow: /api/
 
 Sitemap: https://www.triwod.com/sitemap.xml

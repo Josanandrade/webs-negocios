@@ -39,3 +39,13 @@ nuevo = re.sub(r"(/\*MERCADOS\*/).*?(/\*FIN\*/)", lambda m: m.group(1) + json.du
 assert nuevo != txt or "/*MERCADOS*/" in txt, "admin.html sin marca /*MERCADOS*/"
 adm.write_text(nuevo, encoding="utf-8")
 print("admin.html: países", ", ".join(resumen))
+
+# Triwod LIVE (E45): live.html recibe solo dónde están las palabras de es-ES y en-US y el teclado de cada idioma.
+lv = raiz / "live.html"
+if lv.exists():
+    datos_live = {"eds": {e: eds[e] for e in ("es-ES", "en-US")}, "idiomas": {i: {"alfabeto": idiomas[i]["alfabeto"], "teclado": idiomas[i]["teclado"]} for i in ("es", "en")}}
+    txt = lv.read_text(encoding="utf-8")
+    nuevo = re.sub(r"(/\*LIVE\*/).*?(/\*FIN\*/)", lambda m: m.group(1) + json.dumps(datos_live, ensure_ascii=False, separators=(",", ":")) + m.group(2), txt, flags=re.S)
+    assert "/*LIVE*/" in nuevo, "live.html sin marca /*LIVE*/"
+    lv.write_text(nuevo, encoding="utf-8")
+    print("live.html: ediciones", ", ".join(datos_live["eds"]))

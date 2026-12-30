@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffd23f">
+<title>Triwod LIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<!-- Triwod LIVE (E45): modo para directos de TikTok desde el móvil. Solo administradores: la página no trae ningún dato;
+     las escaleras las da el servidor (live_siguiente) solo a una sesión de administrador. No registra partidas, eventos,
+     clasificaciones ni estadísticas, no lleva analítica ni anuncios. -->
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#ffd23f;--card:#fffdf5;--ink:#17153b;--acc:#ff5a36;--ok:#1e9e6a;--mute:#4a4670}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:max(env(safe-area-inset-top),6px) 10px max(env(safe-area-inset-bottom),6px)}
+/* Arriba: TikTok pone ahí el nombre del directo y los espectadores; el logo y la web pueden quedar algo tapados, lo
+   importante (escalera, cronómetro, contador) va en la franja central, y el teclado abajo, donde TikTok pone el chat. */
+.top{display:flex;align-items:center;justify-content:center;gap:12px;padding:3.2vh 0 .6vh}
+.logo{display:flex;gap:4px}.logo i{font:800 clamp(18px,5.2vw,26px)/1 Rubik;font-style:normal;width:1.35em;height:1.45em;display:grid;place-items:center;border-radius:.3em;background:var(--ink);color:var(--bg)}.logo i.v{background:var(--ok);color:#fff}
+.live{font:800 13px Rubik;background:var(--acc);color:#fff;border-radius:6px;padding:3px 7px;letter-spacing:1px}
+.web{font:900 clamp(16px,4.6vw,22px) Rubik;letter-spacing:.5px;text-align:center}
+.stats{display:flex;justify-content:center;gap:10px;margin:.8vh 0}
+.stat{background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 14px;font:800 clamp(18px,5.4vw,26px) Rubik;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
+.stat small{font:700 12px Nunito;opacity:.85}
+.regla{text-align:center;font:800 clamp(14px,4vw,18px)/1.25 Nunito;margin:.3vh 8px .8vh}
+.meta{text-align:center;font:900 clamp(17px,5vw,24px)/1.15 Rubik;margin-bottom:.6vh}.meta b{color:var(--acc)}
+#tablero{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.card{background:var(--card);border:4px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:var(--g,6px)}
+.f{display:flex;gap:var(--g,6px)}
+.f span{width:var(--t);height:var(--t);display:grid;place-items:center;border:3px solid var(--ink);border-radius:calc(var(--t)*.22);background:var(--card);font:900 calc(var(--t)*.56) Rubik;text-transform:uppercase;transition:transform .15s}
+.f.ini span{background:var(--ink);color:var(--bg)}
+.f.fin span{background:var(--acc);color:#fff;border-color:var(--acc)}
+.f.paso span.c{background:var(--ok);color:#fff;border-color:var(--ok)}
+.f.nuevo span{animation:entra .35s ease-out}
+.f.entrada span{border-color:var(--acc);border-width:4px}
+.f.entrada span.cur{box-shadow:inset 0 -5px 0 var(--acc)}
+.f.vacia span{border-style:dashed;opacity:.45}
+.f.pista span.p{background:#ffe9a8;outline:4px solid var(--ok);outline-offset:-1px}
+.f.fantasma span{opacity:.55;border-style:dashed;color:var(--ok)}
+.puntos{font:800 18px Rubik;color:var(--mute);letter-spacing:4px}
+.err .f.entrada{animation:temb .35s}
+@keyframes entra{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes temb{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#msg{min-height:1.4em;text-align:center;font:800 clamp(14px,4vw,18px) Nunito;margin:.4vh 0}#msg.mal{color:var(--acc)}#msg.bien{color:var(--ok)}
+#promo{text-align:center;font:800 clamp(14px,4vw,17px) Rubik;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 10px;margin:.4vh 0;transition:opacity .4s}
+#ranking{display:none;font:700 14px Nunito;background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:4px 10px;margin:.4vh 0}
+#ranking.on{display:block}#ranking b{font-family:Rubik}
+.barra{display:flex;gap:6px;margin:.4vh 0}
+.barra button{flex:1;border:3px solid var(--ink);border-radius:12px;background:var(--card);font:800 13px Rubik;padding:7px 2px;line-height:1.1}
+.barra button.on{background:var(--ink);color:var(--bg)}
+.kb{display:flex;flex-direction:column;gap:5px;padding-top:2px}
+.kb div{display:flex;gap:4px;justify-content:center}
+.kb button{flex:1;max-width:46px;height:clamp(40px,6.2vh,54px);border:0;border-radius:8px;background:var(--card);box-shadow:0 3px 0 var(--ink);font:800 clamp(16px,4.6vw,21px) Rubik;text-transform:uppercase}
+.kb button.ancho{max-width:none;flex:1.6;font-size:15px}.kb button.ok{background:var(--ok);color:#fff}
+.kb button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.capa{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:5;padding:20px}
+.capa.on{display:flex}
+#pausa{background:#ffd23fee;cursor:pointer;flex-direction:column;gap:10px;font:900 44px Rubik;text-align:center}
+#pausa small{font:800 18px Nunito}
+#fiesta{background:#17153bcc;flex-direction:column;color:#fff;text-align:center;gap:8px;pointer-events:none}
+#fiesta h2{font:900 clamp(34px,10vw,52px) Rubik;color:var(--bg);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+#fiesta p{font:800 20px Nunito}
+#fiesta .sol{font:800 18px Rubik;letter-spacing:1px;margin-top:6px;color:#fff}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:6;animation:cae 1.8s linear forwards;pointer-events:none}
+@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
+#ajustes{background:#17153bd9;overflow:auto}
+.panel{background:var(--card);border:4px solid var(--ink);border-radius:20px;padding:16px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.panel h3{font:800 18px Rubik}.panel .op{display:flex;gap:6px;flex-wrap:wrap}
+.panel .op button{flex:1;border:3px solid var(--ink);border-radius:10px;background:#fff;font:800 14px Rubik;padding:8px 6px}
+.panel .op button.on{background:var(--ink);color:var(--bg)}
+.panel input{font:700 16px Nunito;border:3px solid var(--ink);border-radius:10px;padding:8px;width:100%;user-select:text;-webkit-user-select:text}
+.panel .fila{display:flex;gap:6px}
+.panel .p{border:3px solid var(--ink);border-radius:12px;background:var(--acc);color:#fff;font:800 16px Rubik;padding:10px}
+.panel .s{border:3px solid var(--ink);border-radius:12px;background:#fff;font:800 15px Rubik;padding:9px}
+.panel .n{font:600 13px/1.35 Nunito;color:var(--mute)}
+#acceso{height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}
+#acceso .panel{gap:10px}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+<div id="acceso"><div class="panel"><div class="logo" style="justify-content:center">TRIWOD</div><p class="n">Cargando…</p></div></div>
+<div id="app" class="oculto">
+  <div class="top"><div class="logo" id="logo"></div><span class="live">LIVE</span></div>
+  <div class="web">TRIWOD.COM</div>
+  <div class="stats"><div class="stat">⏱️ <span id="crono">0:00</span></div><div class="stat">✅ <span id="hechas">0</span> <small id="hechasTxt">escaleras</small></div></div>
+  <div class="regla" id="regla"></div>
+  <div class="meta" id="meta"></div>
+  <div id="tablero"></div>
+  <div id="msg" role="status"></div>
+  <div id="ranking"></div>
+  <div id="promo"></div>
+  <div class="barra">
+    <button id="bPista">💡 <span>Pista</span></button><button id="bSaltar">⏭️ <span>Saltar</span></button>
+    <button id="bPausa">⏸️ <span>Pausa</span></button><button id="bCrono">⏱️ <span>0:00</span></button><button id="bAjustes">⚙️</button>
+  </div>
+  <div class="kb" id="kb"></div>
+</div>
+<div class="capa" id="pausa"><div>⏸️ EN PAUSA</div><small>TRIWOD.COM · enlace en nuestra biografía</small></div>
+<div class="capa" id="fiesta"><h2 id="fTit">¡CONSEGUIDO!</h2><p id="fTxt"></p><div class="sol" id="fSol"></div></div>
+<div class="capa" id="ajustes"><div class="panel" id="panel"></div></div>
+
+<script type="module">
+const LIVE = /*LIVE*/{"eds":{"es-ES":"palabras/es-ES.a68c20716e.json","en-US":"palabras/en-US.c984e71621.json"},"idiomas":{"es":{"alfabeto":"abcdefghijklmnñopqrstuvwxyz","teclado":["qwertyuiop","asdfghjklñ","<zxcvbnm>"]},"en":{"alfabeto":"abcdefghijklmnopqrstuvwxyz","teclado":["qwertyuiop","asdfghjkl","<zxcvbnm>"]}}}/*FIN*/;
+const SB_URL = 'https://mncfpdlkkrgnitrrhyoq.supabase.co', SB_KEY = 'sb_publishable_siUqRmPbe5Z5M0ajD0wNKg_1rffrIsO';
+const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const guarda = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+// ---------- Textos (la interfaz del directo, en el idioma del juego) ----------
+const TX = {
+  es: { regla: 'Cambia una letra cada vez hasta llegar a la palabra objetivo', meta: (a, b, k) => `De <b>${a}</b> a <b>${b}</b> · mínimo ${k} pasos`,
+    escaleras: n => n === 1 ? 'escalera' : 'escaleras', bien: '¡Bien!', noExiste: w => `«${w}» no está en el diccionario`, unaLetra: 'Cambia exactamente una letra',
+    repetida: 'Esa palabra ya está en la escalera', corta: n => `Tiene que tener ${n} letras`, pista1: n => `💡 Pista: cambia la letra ${n}`, pista2: w => `💡 Pista: prueba con ${w}`,
+    hecho: '¡CONSEGUIDO!', hechoTxt: (t, p, k) => `${t} · ${p} pasos (mínimo ${k})`, saltada: 'SOLUCIÓN', siguiente: 'Siguiente escalera…',
+    promo: ['🎯 Juega gratis al reto diario en TRIWOD.COM', '🏆 Representa a tu provincia', '⚔️ ¿Puedes superar a tus amigos?', '🔗 Enlace en nuestra biografía', '🧩 3 escaleras nuevas cada día · TRIWOD.COM'],
+    pista: 'Pista', saltar: 'Saltar', pausa: 'Pausa', seguir: 'Seguir', puntos: 'Clasificación del directo', mas: (u, p) => `@${u} +${p}` },
+  en: { regla: 'Change one letter at a time until you reach the target word', meta: (a, b, k) => `From <b>${a}</b> to <b>${b}</b> · at least ${k} steps`,
+    escaleras: n => n === 1 ? 'ladder' : 'ladders', bien: 'Nice!', noExiste: w => `“${w}” is not in the dictionary`, unaLetra: 'Change exactly one letter',
+    repetida: 'That word is already in the ladder', corta: n => `It must have ${n} letters`, pista1: n => `💡 Hint: change letter ${n}`, pista2: w => `💡 Hint: try ${w}`,
+    hecho: 'SOLVED!', hechoTxt: (t, p, k) => `${t} · ${p} steps (min ${k})`, saltada: 'SOLUTION', siguiente: 'Next ladder…',
+    promo: ['🎯 Play the daily challenge free at TRIWOD.COM', '⚔️ Can you beat your friends?', '🔗 Link in our bio', '🧩 3 new ladders every day · TRIWOD.COM'],
+    pista: 'Hint', saltar: 'Skip', pausa: 'Pause', seguir: 'Resume', puntos: 'Live leaderboard', mas: (u, p) => `@${u} +${p}` }
+};
+// Enlace para medir las visitas desde los directos (va en la biografía durante el directo).
+// Solo para las pruebas automáticas (?prueba-rapida): acorta las animaciones entre escaleras.
+const PAUSA = new URLSearchParams(location.search).has('prueba-rapida') ? 30 : 1;
+const ENLACE_LIVE = 'https://www.triwod.com/?utm_source=tiktok&utm_medium=live&utm_campaign=triwod_live';
+
+// ---------- Acceso: solo administradores (lo comprueba el servidor) ----------
+let sb = null;
+async function acceso(){
+  const a = $('acceso');
+  try {
+    const { createClient } = await import(SB_LIB);
+    sb = createClient(SB_URL, SB_KEY, { auth: { storageKey: 'triwod-panel-auth', persistSession: true } });   // la misma sesión que /admin
+  } catch (e) { a.innerHTML = `<div class="panel"><h3>Sin conexión</h3><p class="n">No se puede conectar con el servidor. Recarga la página.</p></div>`; return; }
+  const { data: { session } } = await sb.auth.getSession();
+  if (session && !session.user?.is_anonymous) {
+    const r = await sb.rpc('es_admin');
+    if (r.data === true) { a.remove(); $('app').classList.remove('oculto'); return empezar(); }
+    a.innerHTML = `<div class="panel"><h3>⛔ Sin permiso</h3><p class="n">Esta cuenta no puede usar Triwod LIVE.</p><button class="s" id="salir">Salir</button></div>`;
+    $('salir').onclick = async () => { await sb.auth.signOut({ scope: 'local' }); location.reload(); };
+    return;
+  }
+  a.innerHTML = `<form class="panel" id="f"><h3>Triwod LIVE</h3><p class="n">Entra con tu cuenta de administrador (la misma de /admin).</p>
+    <input type="email" id="em" placeholder="Email" autocomplete="username" required><input type="password" id="pw" placeholder="Contraseña" autocomplete="current-password" required>
+    <button class="p">Entrar</button><p class="n" id="info"></p></form>`;
+  $('f').onsubmit = async ev => {
+    ev.preventDefault(); $('info').textContent = 'Entrando…';
+    const r = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+    if (r.error) { $('info').textContent = 'No se ha podido entrar: revisa el email y la contraseña.'; return; }
+    location.reload();
+  };
+}
+
+// ---------- Estado del directo (solo en este dispositivo) ----------
+const AJ = guarda.get('triwod-live', {});
+const S = { idioma: AJ.idioma || 'es', dificultad: AJ.dificultad || 'aleatoria', modo: AJ.modo || 'manual', hechas: AJ.hechas || 0, puntos: AJ.puntos || {}, evitar: AJ.evitar || [], promo: AJ.promo !== false };
+const guardar = () => guarda.set('triwod-live', { idioma: S.idioma, dificultad: S.dificultad, modo: S.modo, hechas: S.hechas, puntos: S.puntos, evitar: S.evitar.slice(-300), promo: S.promo });
+let DIC = null, SETS = {}, COM = {}, ABC = '', t = TX.es;
+let E = null, siguiente = null, entrada = '', desde = 0, acumulado = 0, pausado = false, pista = 0, ocupado = false, tick = null;
+const ED = () => S.idioma === 'en' ? 'en-US' : 'es-ES';
+const actual = () => E.pasos.length ? E.pasos[E.pasos.length - 1] : E.inicio;
+const tiempo = () => acumulado + (pausado || !desde ? 0 : Date.now() - desde);
+
+async function cargarDiccionario(){
+  const r = await fetch('/' + LIVE.eds[ED()]); DIC = await r.json();
+  SETS = {}; COM = {};
+  for (const n of Object.keys(DIC.palabras)) { SETS[n] = new Set(DIC.palabras[n].split(' ')); COM[n] = new Set(DIC.comunes[n].split(' ')); }
+  ABC = LIVE.idiomas[S.idioma].alfabeto; t = TX[S.idioma];
+  if ($('bPista')) { $('bPista').lastChild.textContent = t.pista; $('bSaltar').lastChild.textContent = t.saltar; $('bPausa').lastChild.textContent = pausado ? t.seguir : t.pausa; }
+  document.documentElement.lang = S.idioma;
+}
+// Mismas reglas que el juego: quitar tildes (menos la ñ), una sola letra distinta y palabra del diccionario completo.
+const norm = s => { s = s.toLowerCase().replace(/ñ/g, '\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'ñ'); return s.replace(new RegExp('[^' + ABC + ']', 'g'), ''); };
+const difiereUna = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let k = 0; k < a.length; k++) if (a[k] !== b[k]) d++; return d === 1; };
+function vecinos(w){ const S2 = SETS[w.length], out = []; for (let k = 0; k < w.length; k++) for (const c of ABC) if (c !== w[k]) { const x = w.slice(0, k) + c + w.slice(k + 1); if (S2.has(x)) out.push(x); } return out; }
+// Camino más corto de «desde» a la palabra objetivo (prefiere palabras comunes): para pistas, saltar y comprobar solución.
+// En directo no se enseña (en pistas ni al saltar) ninguna palabra malsonante si hay otro camino igual de corto.
+const FEAS = { es: 'put cul pij coñ poll pajer jod foll cag mierd verg porn sex mam tet', en: 'fuck shit cunt dick cock fart piss porn slut whore nigg fag bitch wank twat turd poop barf hump boob tit butt sex rap kill nud gay homo pee crap damn hell' };
+const fea = w => FEAS[S.idioma].split(' ').some(r => w.includes(r));
+function camino(desde, fin, evitar = []){
+  const c = caminoBFS(desde, fin, evitar, true);
+  return c && c.length <= (caminoBFS(desde, fin, evitar, false) || c).length ? c : caminoBFS(desde, fin, evitar, false);
+}
+function caminoBFS(desde, fin, evitar, limpio){
+  const C = COM[fin.length], padre = new Map([[desde, null]]), q = [desde], no = new Set(evitar);
+  while (q.length) {
+    const x = q.shift(); if (x === fin) break;
+    const vs = vecinos(x).sort((a, b) => (C.has(b) ? 1 : 0) - (C.has(a) ? 1 : 0));
+    for (const y of vs) if (!padre.has(y) && (y === fin || (!no.has(y) && !(limpio && fea(y))))) { padre.set(y, x); q.push(y); }
+  }
+  if (!padre.has(fin)) return null;
+  const c = []; for (let x = fin; x !== null; x = padre.get(x)) c.unshift(x); return c;
+}
+
+async function pedir(){
+  for (let i = 0; i < 6; i++) {
+    const r = await sb.rpc('live_siguiente', { p_edicion: ED(), p_dificultad: S.dificultad, p_evitar: S.evitar.slice(-200) });
+    if (r.error) throw r.error;
+    const x = r.data; if (!x) continue;
+    // Antes de enseñarla: ¿tiene solución con el diccionario del juego y el mínimo es el que dice?
+    const c = camino(x.inicio, x.fin); if (!c || c.length - 1 > x.minimo + 1) continue;
+    S.evitar.push(x.inicio + '-' + x.fin); return x;
+  }
+  throw new Error('No hay escaleras disponibles');
+}
+async function nueva(){
+  ocupado = true; msg('');
+  try { const x = siguiente || await pedir(); siguiente = null; E = { ...x, pasos: [] }; }
+  catch (e) { msg('⚠️ ' + (e.message || e), 'mal'); ocupado = false; setTimeout(nueva, 4000); return; }
+  entrada = ''; pista = 0; acumulado = 0; desde = pausado ? 0 : Date.now(); ocupado = false; guardar(); pintar(true);
+  pedir().then(x => siguiente = x).catch(() => {});   // la siguiente ya preparada, para que no haya esperas
+}
+
+// ---------- Pantalla ----------
+function pintar(nuevaEsc = false, nuevoPaso = false){
+  const n = E.fin.length, faltan = Math.max(0, E.minimo - 1 - E.pasos.length);
+  $('meta').innerHTML = t.meta(esc(E.inicio.toUpperCase()), esc(E.fin.toUpperCase()), E.minimo);
+  $('regla').textContent = t.regla; $('hechas').textContent = S.hechas; $('hechasTxt').textContent = t.escaleras(S.hechas);
+  let pasos = E.pasos.map((w, i) => ({ w, prev: i ? E.pasos[i - 1] : E.inicio, ult: i === E.pasos.length - 1 }));
+  let oculto = 0; if (pasos.length > 4) { oculto = pasos.length - 4; pasos = pasos.slice(-4); }   // escaleras largas: las 4 últimas
+  const sug = pista >= 2 ? camino(actual(), E.fin, [E.inicio, ...E.pasos]) : null, pos = pista >= 1 ? posPista() : -1;
+  const fila = (w, cls, f = (c, k) => '') => `<div class="f ${cls}">${[...w].map((c, k) => `<span class="${f(c, k)}">${esc(c)}</span>`).join('')}</div>`;
+  const filas = [fila(E.inicio, 'ini')];
+  if (oculto) filas.push(`<div class="puntos">⋮ ${oculto}</div>`);
+  for (const p of pasos) filas.push(fila(p.w, 'paso' + (p.ult && nuevoPaso ? ' nuevo' : ''), (c, k) => c !== p.prev[k] ? 'c' : ''));
+  filas.push(fila(entrada.padEnd(n, ' '), 'entrada' + (pos >= 0 ? ' pista' : ''), (c, k) => (k === entrada.length ? 'cur ' : '') + (k === pos ? 'p' : '')));
+  if (sug && sug[1] && sug[1] !== E.fin) filas.push(fila(sug[1], 'fantasma'));
+  for (let i = 1; i < faltan; i++) filas.push(fila(' '.repeat(n), 'vacia'));
+  filas.push(fila(E.fin, 'fin' + (nuevaEsc ? ' nuevo' : '')));
+  const tb = $('tablero'); tb.innerHTML = `<div class="card" data-n="${n}" data-f="${filas.length}">${filas.join('')}</div>`;
+  pintarRanking(); ajustar();
+}
+// Casillas lo más grandes posible sin salirse. Se recalcula cada vez que cambia el hueco (fuentes, giro, ranking…).
+// La tarjeta suma 24 px de relleno, 8 de borde y 7 de sombra a lo que ocupan las casillas.
+function ajustar(){
+  const tb = $('tablero'), c = tb.firstChild; if (!c) return;
+  const n = +c.dataset.n, nf = +c.dataset.f, g = 6, W = tb.clientWidth - 48, H = tb.clientHeight - 48;
+  const lado = Math.floor(Math.max(20, Math.min(76, (W - (n - 1) * g) / n, (H - (nf - 1) * g) / nf)));
+  c.style.setProperty('--t', lado + 'px'); c.style.setProperty('--g', g + 'px');
+}
+function posPista(){ const c = camino(actual(), E.fin, [E.inicio, ...E.pasos]); if (!c || !c[1]) return -1; for (let k = 0; k < c[1].length; k++) if (c[1][k] !== actual()[k]) return k; return -1; }
+function msg(txt, cls = ''){ const m = $('msg'); m.textContent = txt; m.className = cls; clearTimeout(msg.t); if (txt) msg.t = setTimeout(() => { m.textContent = ''; }, 3500); }
+function reloj(){ const x = fmt(tiempo()); $('crono').textContent = x; $('bCrono').lastChild.textContent = ' ' + x; }
+function teclado(){
+  const k = $('kb'), filas = LIVE.idiomas[S.idioma].teclado;
+  k.innerHTML = filas.map(f => `<div>${[...f].map(c => c === '<' ? `<button class="ancho" data-k="borrar" aria-label="Borrar">⌫</button>` : c === '>' ? `<button class="ancho ok" data-k="ok">OK</button>` : `<button data-k="${c}">${c}</button>`).join('')}</div>`).join('');
+  k.onpointerdown = ev => { const b = ev.target.closest('button'); if (!b) return; ev.preventDefault(); tecla(b.dataset.k); };
+}
+function tecla(k){
+  if (!E || ocupado || pausado) return;
+  if (k === 'borrar') entrada = entrada.slice(0, -1);
+  else if (k === 'ok') return probar(entrada, null);
+  else if (entrada.length < E.fin.length) entrada += k;
+  pintar();
+}
+addEventListener('keydown', ev => {
+  if ($('ajustes').classList.contains('on') || ev.target.tagName === 'INPUT') return;
+  if (ev.key === 'Enter') tecla('ok'); else if (ev.key === 'Backspace') tecla('borrar');
+  else { const c = norm(ev.key); if (c.length === 1) tecla(c); }
+});
+
+// Comprueba una palabra (del teclado o, en el modo interactivo, de un comentario). Devuelve true si avanza.
+function probar(palabra, usuario){
+  const w = norm(palabra || ''), n = E.fin.length, prev = actual();
+  const fallo = txt => { if (!usuario) { msg(txt, 'mal'); const c = $('tablero'); c.classList.remove('err'); void c.offsetWidth; c.classList.add('err'); } return false; };
+  if (w.length !== n) return fallo(t.corta(n));
+  if (w === prev || E.pasos.includes(w) || w === E.inicio) return fallo(t.repetida);
+  if (!difiereUna(w, prev)) return fallo(t.unaLetra);
+  if (!SETS[n].has(w)) return fallo(t.noExiste(w.toUpperCase()));
+  E.pasos.push(w); entrada = ''; pista = 0;
+  if (usuario) { suma(usuario, 1); msg(t.mas(usuario, 1) + ' · ' + w.toUpperCase(), 'bien'); } else msg(t.bien, 'bien');
+  if (w === E.fin) { if (usuario) suma(usuario, 3); completar(); } else pintar(false, true);
+  return true;
+}
+function completar(){
+  const ms = tiempo(); acumulado = ms; desde = 0; S.hechas++; guardar(); pintar();
+  $('fTit').textContent = t.hecho; $('fTxt').textContent = t.hechoTxt(fmt(ms), E.pasos.length, E.minimo); $('fSol').textContent = '';
+  fiesta(); setTimeout(() => { $('fiesta').classList.remove('on'); nueva(); }, 3000 / PAUSA);
+}
+function fiesta(){
+  $('fiesta').classList.add('on');
+  const col = ['#ffd23f', '#ff5a36', '#1e9e6a', '#fffdf5', '#7cc9ff'];
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement('i'); d.className = 'conf';
+    d.style.cssText = `left:${Math.random() * 100}vw;background:${col[i % col.length]};animation-delay:${Math.random() * .6}s;animation-duration:${1.4 + Math.random()}s`;
+    document.body.appendChild(d); setTimeout(() => d.remove(), 3200);
+  }
+}
+function saltar(){
+  if (!E || ocupado) return;
+  const c = camino(E.inicio, E.fin) || [E.inicio, E.fin];
+  ocupado = true; acumulado = tiempo(); desde = 0;
+  $('fTit').textContent = t.saltada; $('fTxt').textContent = ''; $('fSol').textContent = c.map(w => w.toUpperCase()).join(' → ');
+  $('fiesta').classList.add('on'); setTimeout(() => { $('fiesta').classList.remove('on'); ocupado = false; nueva(); }, 3500 / PAUSA);
+}
+function pausar(si = !pausado){
+  if (!E) return;
+  if (si && !pausado) { acumulado = tiempo(); pausado = true; desde = 0; }
+  else if (!si && pausado) { pausado = false; desde = Date.now(); }
+  $('pausa').classList.toggle('on', pausado); $('bPausa').classList.toggle('on', pausado);
+  $('bPausa').lastChild.textContent = pausado ? t.seguir : t.pausa; reloj();
+}
+
+// ---------- Modo interactivo (preparado): comentarios del chat → propuestas ----------
+// TikTok no ofrece una forma oficial de leer los comentarios de un directo. Este modo acepta comentarios por:
+//  - window.triwodLive.comentario(usuario, texto), y el simulador de los ajustes (para probar);
+//  - un puente WebSocket opcional (?puente=wss://…) que envíe {usuario, texto} por comentario.
+// La primera palabra correcta avanza la escalera: +1 punto por palabra y +3 más a quien la completa.
+function suma(u, p){ u = String(u).replace(/^@/, '').slice(0, 24); S.puntos[u] = (S.puntos[u] || 0) + p; guardar(); pintarRanking(); }
+function pintarRanking(){
+  const r = $('ranking'); r.classList.toggle('on', S.modo === 'interactivo');
+  if (S.modo !== 'interactivo') return;
+  const top = Object.entries(S.puntos).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  r.innerHTML = `<b>🏆 ${esc(t.puntos)}:</b> ` + (top.map(([u, p], i) => `${['🥇', '🥈', '🥉'][i]} @${esc(u)} <b>${p}</b>`).join(' · ') || '—');
+}
+function comentario(usuario, texto){
+  if (S.modo !== 'interactivo' || !E || ocupado || pausado) return false;
+  for (const tok of String(texto || '').split(/\s+/).slice(0, 3)) if (norm(tok).length === E.fin.length) return probar(tok, usuario || 'anónimo');
+  return false;
+}
+window.triwodLive = { comentario };
+const PUENTE = new URLSearchParams(location.search).get('puente');
+function conectarPuente(){
+  if (!PUENTE || !/^wss:\/\//.test(PUENTE)) return;
+  try {
+    const ws = new WebSocket(PUENTE);
+    ws.onmessage = ev => { try { const d = JSON.parse(ev.data); comentario(d.usuario || d.uniqueId || d.nickname || d.user, d.texto || d.comment || d.text); } catch (e) {} };
+    ws.onclose = () => setTimeout(conectarPuente, 5000);
+  } catch (e) {}
+}
+
+// ---------- Mensajes de promoción (cada 25 s, discretos) ----------
+let iPromo = 0;
+function promo(){ const p = $('promo'); p.classList.toggle('oculto', !S.promo); if (!S.promo) return; p.style.opacity = 0; setTimeout(() => { p.textContent = t.promo[iPromo++ % t.promo.length]; p.style.opacity = 1; }, 400); }
+
+// ---------- Ajustes ----------
+function ajustes(){
+  const op = (id, vals, cur) => `<div class="op" data-id="${id}">${vals.map(([v, l]) => `<button data-v="${v}" class="${v === cur ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  $('panel').innerHTML = `<h3>⚙️ Ajustes del directo</h3>
+    <div><p class="n">Idioma</p>${op('idioma', [['es', '🇪🇸 Español'], ['en', '🇬🇧 English']], S.idioma)}</div>
+    <div><p class="n">Dificultad</p>${op('dificultad', [['facil', 'Fácil'], ['media', 'Media'], ['dificil', 'Difícil'], ['aleatoria', 'Aleatoria']], S.dificultad)}</div>
+    <div><p class="n">Modo</p>${op('modo', [['manual', '✍️ Manual'], ['interactivo', '💬 Interactivo']], S.modo)}</div>
+    <div><p class="n">Mensajes de promoción</p>${op('promo', [['si', 'Mostrar'], ['no', 'Ocultar']], S.promo ? 'si' : 'no')}</div>
+    <div class="${S.modo === 'interactivo' ? '' : 'oculto'}"><p class="n">Simular un comentario del chat (para probar el modo interactivo)</p>
+      <div class="fila"><input id="simU" placeholder="usuario" maxlength="24"><input id="simT" placeholder="palabra"></div><button class="s" id="simOk" style="margin-top:6px">Enviar comentario</button>
+      <p class="n">TikTok no tiene una forma oficial de leer los comentarios del directo: por ahora el modo interactivo se prueba aquí (ver ARQUITECTURA, E45).</p></div>
+    <div class="fila"><button class="s" id="cero" style="flex:1">Poner a 0 escaleras y puntos</button></div>
+    <p class="n">Enlace para la biografía durante el directo (mide visitas y registros desde TikTok LIVE):<br><span style="user-select:all;-webkit-user-select:all;word-break:break-all">${ENLACE_LIVE}</span></p>
+    <div class="fila"><button class="s" id="copiar" style="flex:1">Copiar enlace</button><button class="p" id="cerrar" style="flex:1">Volver al directo</button></div>
+    <button class="s" id="salir">Cerrar sesión</button>`;
+  $('ajustes').classList.add('on'); pausar(true);
+  $('panel').querySelectorAll('.op').forEach(g => g.onclick = async ev => {
+    const b = ev.target.closest('button'); if (!b) return; const id = g.dataset.id, v = b.dataset.v;
+    if (id === 'promo') { S.promo = v === 'si'; promo(); }
+    else if (S[id] !== v) {
+      S[id] = v;
+      if (id === 'idioma') { await cargarDiccionario(); teclado(); siguiente = null; await nueva(); }
+      else if (id === 'dificultad') { siguiente = null; pedir().then(x => siguiente = x).catch(() => {}); }
+    }
+    guardar(); ajustes();
+  });
+  $('cerrar').onclick = () => { $('ajustes').classList.remove('on'); pausar(false); pintar(); promo(); };
+  $('cero').onclick = () => { S.hechas = 0; S.puntos = {}; guardar(); ajustes(); };
+  $('copiar').onclick = async () => { try { await navigator.clipboard.writeText(ENLACE_LIVE); $('copiar').textContent = '¡Copiado!'; } catch (e) {} };
+  $('salir').onclick = async () => { await sb.auth.signOut({ scope: 'local' }); location.reload(); };
+  if ($('simOk')) $('simOk').onclick = () => { const ok = comentario($('simU').value || 'espectador', $('simT').value); $('simT').value = ''; $('simOk').textContent = ok ? '✅ Aceptada' : '❌ No vale'; setTimeout(() => $('simOk') && ($('simOk').textContent = 'Enviar comentario'), 1200); };
+}
+
+// ---------- Pantalla siempre encendida durante el directo ----------
+let wl = null;
+async function despierto(){ try { if ('wakeLock' in navigator && document.visibilityState === 'visible') wl = await navigator.wakeLock.request('screen'); } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') despierto(); });
+
+async function empezar(){
+  $('logo').innerHTML = [...'TRIWOD'].map((c, i) => `<i class="${i < 3 ? 'v' : ''}">${c}</i>`).join('');
+  await cargarDiccionario(); teclado();
+  $('bPista').onclick = () => { if (!E || ocupado || pausado) return; pista = Math.min(2, pista + 1); const p = posPista(); msg(pista === 1 ? t.pista1(p + 1) : t.pista2((camino(actual(), E.fin, [E.inicio, ...E.pasos]) || [])[1]?.toUpperCase() || '—')); pintar(); };
+  $('bSaltar').onclick = saltar;
+  $('bPausa').onclick = () => pausar();
+  $('pausa').onclick = () => pausar(false);   // la capa de pausa tapa todo: tocarla en cualquier sitio reanuda
+  $('bCrono').onclick = () => { acumulado = 0; desde = pausado ? 0 : Date.now(); reloj(); };
+  $('bAjustes').onclick = ajustes;
+  $('bPista').lastChild.textContent = t.pista; $('bSaltar').lastChild.textContent = t.saltar; $('bPausa').lastChild.textContent = t.pausa;
+  new ResizeObserver(ajustar).observe($('tablero'));
+  tick = setInterval(reloj, 250); promo(); setInterval(promo, 25000);
+  despierto(); conectarPuente();
+  await nueva();
+}
+acceso();
+</script>
+</body>
+</html>

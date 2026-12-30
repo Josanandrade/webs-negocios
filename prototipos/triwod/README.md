@@ -84,3 +84,10 @@ Proyecto `laescaleradeldia` (se creó con el nombre anterior; el nombre del proy
 - `/`: el juego.
 - `/prueba`: redirige a `/` (se usa para validar cambios antes de pasarlos a la portada).
 - `/admin`: panel de administración (email y contraseña; solo usuarios de la tabla `admins`). No se enlaza desde el juego.
+- `/live`: **Triwod LIVE**, para directos de TikTok desde el móvil (solo administradores, con la misma cuenta de `/admin`; botón en el panel). No se enlaza desde el juego, no se indexa y no cuenta para nada oficial.
+
+## Triwod LIVE (E45)
+- Escaleras: retos oficiales de días ya cerrados y la reserva `live_pool`. El servidor descarta cualquier escalera que coincida, en cualquier sentido, con un reto oficial de hoy o futuro o con un reto de redes futuro. Las usadas quedan en `live_usadas`, y el disparador `live_bloquear` impide programarlas después.
+- Para generar más escaleras: `python3 generador/live.py salida.sql 250`. Carga el fichero en Supabase (SQL Editor). Hazlo cuando `live_estado()` muestre pocas libres. No se sube al repositorio.
+- Quien genere calendarios nuevos (oficial o de redes) debe excluir `live_excluir('es-ES')` (y la de cada edición). Si no lo hace, el disparador rechaza la fila.
+- Modo interactivo: `window.triwodLive.comentario('usuario', 'palabra')` desde la consola o el simulador de ajustes, o un puente WebSocket propio con `/live?puente=wss://…` que envíe `{"usuario": "...", "texto": "..."}` por comentario. TikTok no ofrece una API oficial para leer los comentarios de un directo, así que no viene conectado a nada.

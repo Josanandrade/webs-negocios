@@ -161,7 +161,12 @@ const chk = (id, txt, v) => `<label><span>${txt}</span><input type="checkbox" id
 
 function pintar(){
   $('app').innerHTML = `
-  ${esAdmin ? `<section class="ancho" id="visitas">
+  ${esAdmin ? `<section class="ancho" id="live">
+    <h2>🎥 Triwod LIVE</h2>
+    <p class="n">Modo para directos de TikTok desde el móvil: escaleras ilimitadas sin desvelar retos de hoy ni futuros. No cuenta para clasificaciones ni estadísticas.</p>
+    <p><a href="/live" target="_blank" rel="noopener" style="display:inline-block;background:#ff5a36;color:#fff;border:3px solid #17153b;border-radius:12px;padding:10px 16px;font:800 17px Rubik,sans-serif;text-decoration:none">🎥 Abrir Triwod LIVE</a></p>
+  </section>
+  <section class="ancho" id="visitas">
     <h2>📈 Visitas</h2>
     <div id="vivo" class="vivo"></div>
     <div id="vdias"><p class="n">Cargando…</p></div>
