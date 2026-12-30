@@ -13,7 +13,7 @@
      clasificaciones ni estadísticas, no lleva analítica ni anuncios. -->
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-:root{--bg:#ffd23f;--card:#fffdf5;--ink:#17153b;--acc:#ff5a36;--ok:#1e9e6a;--mute:#4a4670}
+:root{--bg:#ffd23f;--card:#fffdf5;--ink:#17153b;--acc:#ff5a36;--ok:#1e9e6a;--mute:#4a4670;--rung:#17153b;--key:#fff}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;cursor:pointer}
 #app{height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:max(env(safe-area-inset-top),6px) 10px max(env(safe-area-inset-bottom),6px)}
@@ -23,40 +23,51 @@ button{font:inherit;color:inherit;cursor:pointer}
 .logo{display:flex;gap:4px}.logo i{font:800 clamp(18px,5.2vw,26px)/1 Rubik;font-style:normal;width:1.35em;height:1.45em;display:grid;place-items:center;border-radius:.3em;background:var(--ink);color:var(--bg)}.logo i.v{background:var(--ok);color:#fff}
 .live{font:800 13px Rubik;background:var(--acc);color:#fff;border-radius:6px;padding:3px 7px;letter-spacing:1px}
 .web{font:900 clamp(16px,4.6vw,22px) Rubik;letter-spacing:.5px;text-align:center}
-.stats{display:flex;justify-content:center;gap:10px;margin:.8vh 0}
-.stat{background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 14px;font:800 clamp(18px,5.4vw,26px) Rubik;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
+.stats{display:flex;justify-content:center;gap:10px;margin:.5vh 0}
+.stat{background:var(--ink);color:var(--bg);border-radius:14px;padding:3px 12px;font:800 clamp(16px,4.8vw,24px) Rubik;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
 .stat small{font:700 12px Nunito;opacity:.85}
-.regla{text-align:center;font:800 clamp(14px,4vw,18px)/1.25 Nunito;margin:.3vh 8px .8vh}
-.meta{text-align:center;font:900 clamp(17px,5vw,24px)/1.15 Rubik;margin-bottom:.6vh}.meta b{color:var(--acc)}
-#tablero{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
-.card{background:var(--card);border:4px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:var(--g,6px)}
-.f{display:flex;gap:var(--g,6px)}
-.f span{width:var(--t);height:var(--t);display:grid;place-items:center;border:3px solid var(--ink);border-radius:calc(var(--t)*.22);background:var(--card);font:900 calc(var(--t)*.56) Rubik;text-transform:uppercase;transition:transform .15s}
-.f.ini span{background:var(--ink);color:var(--bg)}
-.f.fin span{background:var(--acc);color:#fff;border-color:var(--acc)}
-.f.paso span.c{background:var(--ok);color:#fff;border-color:var(--ok)}
-.f.nuevo span{animation:entra .35s ease-out}
-.f.entrada span{border-color:var(--acc);border-width:4px}
-.f.entrada span.cur{box-shadow:inset 0 -5px 0 var(--acc)}
-.f.vacia span{border-style:dashed;opacity:.45}
-.f.pista span.p{background:#ffe9a8;outline:4px solid var(--ok);outline-offset:-1px}
-.f.fantasma span{opacity:.55;border-style:dashed;color:var(--ok)}
-.puntos{font:800 18px Rubik;color:var(--mute);letter-spacing:4px}
-.err .f.entrada{animation:temb .35s}
-@keyframes entra{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes temb{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-#msg{min-height:1.4em;text-align:center;font:800 clamp(14px,4vw,18px) Nunito;margin:.4vh 0}#msg.mal{color:var(--acc)}#msg.bien{color:var(--ok)}
+.regla{text-align:center;font:800 clamp(12px,3.45vw,17px)/1.25 Nunito;margin:.3vh 0 .5vh}
+.meta{text-align:center;font:900 clamp(16px,4.6vw,22px)/1.15 Rubik;margin-bottom:.4vh}.meta b{color:var(--acc)}
+/* Escalera y teclado: exactamente el mismo dibujo que el juego diario (plantilla.html, modo claro). */
+.ladder{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;flex:1;justify-content:center}
+.ladder::before,.ladder::after{content:"";position:absolute;top:0;bottom:0;width:6px;background:var(--rung);border-radius:6px;opacity:.9}
+.ladder::before{left:calc(50% - var(--half) - 16px)}.ladder::after{left:calc(50% + var(--half) + 10px)}
+.row{display:flex;gap:6px;position:relative;z-index:1}
+.t{width:var(--t);height:var(--t);display:grid;place-items:center;border:3px solid var(--ink);border-radius:10px;background:var(--card);font:800 calc(var(--t)*.5) Rubik,sans-serif;text-transform:uppercase;transition:transform .15s}
+.row.start .t{background:var(--ink);color:var(--bg)}
+.row.goal .t{background:var(--acc);color:#fff;border-color:var(--ink)}
+.row.step .t.m{background:var(--ok);color:#fff}
+.row.step .t.ch{box-shadow:inset 0 -6px 0 var(--acc)}
+.row.cur .t{border-style:dashed}
+.row.cur .t.f{border-style:solid;transform:scale(1.04)}
+.row.ghost .t{border-style:dotted;opacity:.35;background:transparent}
+.row.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.ladder.juego{flex:1;min-height:0;padding:0;justify-content:stretch}
+.ladder.juego .lsc{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;scrollbar-width:none}
+.ladder.juego .lsc::-webkit-scrollbar{display:none}
+.ladder.juego .lsc>.start{margin-top:auto}.ladder.juego .lsc>.goal{margin-bottom:auto}
+.ladder.juego .row.start{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 6px 3px;margin:0 -6px}
+.ladder.juego .row.goal{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:3px 6px 4px;margin:0 -6px}
+.ladder.juego .row{gap:5px}
+#msg{min-height:22px;margin:2px 0;font-size:15px;line-height:1.3;text-align:center;font-weight:700}#msg.err{color:var(--acc)}
 #promo{text-align:center;font:800 clamp(14px,4vw,17px) Rubik;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 10px;margin:.4vh 0;transition:opacity .4s}
 #ranking{display:none;font:700 14px Nunito;background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:4px 10px;margin:.4vh 0}
 #ranking.on{display:block}#ranking b{font-family:Rubik}
 .barra{display:flex;gap:6px;margin:.4vh 0}
-.barra button{flex:1;border:3px solid var(--ink);border-radius:12px;background:var(--card);font:800 13px Rubik;padding:7px 2px;line-height:1.1}
-.barra button.on{background:var(--ink);color:var(--bg)}
-.kb{display:flex;flex-direction:column;gap:5px;padding-top:2px}
-.kb div{display:flex;gap:4px;justify-content:center}
-.kb button{flex:1;max-width:46px;height:clamp(40px,6.2vh,54px);border:0;border-radius:8px;background:var(--card);box-shadow:0 3px 0 var(--ink);font:800 clamp(16px,4.6vw,21px) Rubik;text-transform:uppercase}
-.kb button.ancho{max-width:none;flex:1.6;font-size:15px}.kb button.ok{background:var(--ok);color:#fff}
-.kb button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.barra button{flex:1;border:3px solid var(--ink);border-radius:12px;background:var(--card);font:800 clamp(11px,3.2vw,14px) Rubik;padding:6px 1px;line-height:1.1;white-space:nowrap}
+.barra #bAjustes{flex:.55}
+.barra button.on{background:var(--ink);color:var(--bg)}.barra button:disabled{opacity:.45}
+.kb{display:flex;flex-direction:column;gap:7px;user-select:none;touch-action:manipulation}
+.kr{display:flex;gap:4px;justify-content:center}
+.k{flex:1;max-width:58px;height:58px;border:0;border-radius:7px;background:var(--key);box-shadow:0 2px 0 var(--ink),inset 0 0 0 1.5px var(--ink);font:800 20px Rubik,sans-serif;text-transform:uppercase;padding:0;display:grid;place-items:center}
+.k.w{max-width:90px;flex:1.5}
+.k svg{width:30px;height:30px;display:block}
+.k.go{background:var(--ok);color:#fff}
+.k.del{color:var(--ink)}
+.k:active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* Teclas algo más bajas que en el juego para que la escalera entera quepa en la pantalla del directo. */
+.k{height:clamp(40px,5.6vh,52px)}
 .capa{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:5;padding:20px}
 .capa.on{display:flex}
 #pausa{background:#ffd23fee;cursor:pointer;flex-direction:column;gap:10px;font:900 44px Rubik;text-align:center}
@@ -91,13 +102,12 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="stats"><div class="stat">⏱️ <span id="crono">0:00</span></div><div class="stat">✅ <span id="hechas">0</span> <small id="hechasTxt">escaleras</small></div></div>
   <div class="regla" id="regla"></div>
   <div class="meta" id="meta"></div>
-  <div id="tablero"></div>
+  <div class="ladder juego" id="tablero"><div class="lsc" id="ladder"></div></div>
   <div id="msg" role="status"></div>
   <div id="ranking"></div>
   <div id="promo"></div>
   <div class="barra">
-    <button id="bPista">💡 <span>Pista</span></button><button id="bSaltar">⏭️ <span>Saltar</span></button>
-    <button id="bPausa">⏸️ <span>Pausa</span></button><button id="bCrono">⏱️ <span>0:00</span></button><button id="bAjustes">⚙️</button>
+    <button id="bDeshacer"></button><button id="bPista"></button><button id="bSaltar"></button><button id="bPausa"></button><button id="bAjustes" aria-label="Ajustes">⚙️</button>
   </div>
   <div class="kb" id="kb"></div>
 </div>
@@ -117,17 +127,17 @@ const guarda = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? 
 // ---------- Textos (la interfaz del directo, en el idioma del juego) ----------
 const TX = {
   es: { regla: 'Cambia una letra cada vez hasta llegar a la palabra objetivo', meta: (a, b, k) => `De <b>${a}</b> a <b>${b}</b> · mínimo ${k} pasos`,
-    escaleras: n => n === 1 ? 'escalera' : 'escaleras', bien: '¡Bien!', noExiste: w => `«${w}» no está en el diccionario`, unaLetra: 'Cambia exactamente una letra',
-    repetida: 'Esa palabra ya está en la escalera', corta: n => `Tiene que tener ${n} letras`, pista1: n => `💡 Pista: cambia la letra ${n}`, pista2: w => `💡 Pista: prueba con ${w}`,
+    escaleras: n => n === 1 ? 'escalera' : 'escaleras', bien: '¡Bien! Sigue subiendo', faltanLetras: 'Faltan letras', unaLetra: w => 'Tienes que cambiar exactamente una letra de ' + w,
+    noDic: w => w + ' no está en el diccionario', usada: 'Esa palabra ya la has usado', pistaTxt: w => `Pista: prueba con ${w}`, deshacer: '↩ Deshacer', crono: '⏱️ Poner el cronómetro a 0',
     hecho: '¡CONSEGUIDO!', hechoTxt: (t, p, k) => `${t} · ${p} pasos (mínimo ${k})`, saltada: 'SOLUCIÓN', siguiente: 'Siguiente escalera…',
     promo: ['🎯 Juega gratis al reto diario en TRIWOD.COM', '🏆 Representa a tu provincia', '⚔️ ¿Puedes superar a tus amigos?', '🔗 Enlace en nuestra biografía', '🧩 3 escaleras nuevas cada día · TRIWOD.COM'],
-    pista: 'Pista', saltar: 'Saltar', pausa: 'Pausa', seguir: 'Seguir', puntos: 'Clasificación del directo', mas: (u, p) => `@${u} +${p}` },
+    pista: '💡 Pista', saltar: '⏭️ Saltar', pausa: '⏸️ Pausa', seguir: '▶️ Seguir', puntos: 'Clasificación del directo', mas: (u, p) => `@${u} +${p}` },
   en: { regla: 'Change one letter at a time until you reach the target word', meta: (a, b, k) => `From <b>${a}</b> to <b>${b}</b> · at least ${k} steps`,
-    escaleras: n => n === 1 ? 'ladder' : 'ladders', bien: 'Nice!', noExiste: w => `“${w}” is not in the dictionary`, unaLetra: 'Change exactly one letter',
-    repetida: 'That word is already in the ladder', corta: n => `It must have ${n} letters`, pista1: n => `💡 Hint: change letter ${n}`, pista2: w => `💡 Hint: try ${w}`,
+    escaleras: n => n === 1 ? 'ladder' : 'ladders', bien: 'Nice! Keep climbing', faltanLetras: 'Not enough letters', unaLetra: w => 'Change exactly one letter of ' + w,
+    noDic: w => w + ' isn’t in the dictionary', usada: 'You already used that word', pistaTxt: w => `Hint: try ${w}`, deshacer: '↩ Undo', crono: '⏱️ Reset the timer',
     hecho: 'SOLVED!', hechoTxt: (t, p, k) => `${t} · ${p} steps (min ${k})`, saltada: 'SOLUTION', siguiente: 'Next ladder…',
     promo: ['🎯 Play the daily challenge free at TRIWOD.COM', '⚔️ Can you beat your friends?', '🔗 Link in our bio', '🧩 3 new ladders every day · TRIWOD.COM'],
-    pista: 'Hint', saltar: 'Skip', pausa: 'Pause', seguir: 'Resume', puntos: 'Live leaderboard', mas: (u, p) => `@${u} +${p}` }
+    pista: '💡 Hint', saltar: '⏭️ Skip', pausa: '⏸️ Pause', seguir: '▶️ Resume', puntos: 'Live leaderboard', mas: (u, p) => `@${u} +${p}` }
 };
 // Enlace para medir las visitas desde los directos (va en la biografía durante el directo).
 // Solo para las pruebas automáticas (?prueba-rapida): acorta las animaciones entre escaleras.
@@ -166,7 +176,7 @@ const AJ = guarda.get('triwod-live', {});
 const S = { idioma: AJ.idioma || 'es', dificultad: AJ.dificultad || 'aleatoria', modo: AJ.modo || 'manual', hechas: AJ.hechas || 0, puntos: AJ.puntos || {}, evitar: AJ.evitar || [], promo: AJ.promo !== false };
 const guardar = () => guarda.set('triwod-live', { idioma: S.idioma, dificultad: S.dificultad, modo: S.modo, hechas: S.hechas, puntos: S.puntos, evitar: S.evitar.slice(-300), promo: S.promo });
 let DIC = null, SETS = {}, COM = {}, ABC = '', t = TX.es;
-let E = null, siguiente = null, entrada = '', desde = 0, acumulado = 0, pausado = false, pista = 0, ocupado = false, tick = null;
+let E = null, siguiente = null, entrada = '', desde = 0, acumulado = 0, pausado = false, ocupado = false, tick = null;
 const ED = () => S.idioma === 'en' ? 'en-US' : 'es-ES';
 const actual = () => E.pasos.length ? E.pasos[E.pasos.length - 1] : E.inicio;
 const tiempo = () => acumulado + (pausado || !desde ? 0 : Date.now() - desde);
@@ -176,7 +186,7 @@ async function cargarDiccionario(){
   SETS = {}; COM = {};
   for (const n of Object.keys(DIC.palabras)) { SETS[n] = new Set(DIC.palabras[n].split(' ')); COM[n] = new Set(DIC.comunes[n].split(' ')); }
   ABC = LIVE.idiomas[S.idioma].alfabeto; t = TX[S.idioma];
-  if ($('bPista')) { $('bPista').lastChild.textContent = t.pista; $('bSaltar').lastChild.textContent = t.saltar; $('bPausa').lastChild.textContent = pausado ? t.seguir : t.pausa; }
+  if ($('bPista')) etiquetas();
   document.documentElement.lang = S.idioma;
 }
 // Mismas reglas que el juego: quitar tildes (menos la ñ), una sola letra distinta y palabra del diccionario completo.
@@ -216,70 +226,77 @@ async function pedir(){
 async function nueva(){
   ocupado = true; msg('');
   try { const x = siguiente || await pedir(); siguiente = null; E = { ...x, pasos: [] }; }
-  catch (e) { msg('⚠️ ' + (e.message || e), 'mal'); ocupado = false; setTimeout(nueva, 4000); return; }
-  entrada = ''; pista = 0; acumulado = 0; desde = pausado ? 0 : Date.now(); ocupado = false; guardar(); pintar(true);
+  catch (e) { msg('⚠️ ' + (e.message || e), true); ocupado = false; setTimeout(nueva, 4000); return; }
+  entrada = ''; acumulado = 0; desde = pausado ? 0 : Date.now(); ocupado = false; guardar(); ajustar(); pintar();
   pedir().then(x => siguiente = x).catch(() => {});   // la siguiente ya preparada, para que no haya esperas
 }
 
 // ---------- Pantalla ----------
-function pintar(nuevaEsc = false, nuevoPaso = false){
-  const n = E.fin.length, faltan = Math.max(0, E.minimo - 1 - E.pasos.length);
+function pintar(){
+  const n = E.fin.length;
   $('meta').innerHTML = t.meta(esc(E.inicio.toUpperCase()), esc(E.fin.toUpperCase()), E.minimo);
   $('regla').textContent = t.regla; $('hechas').textContent = S.hechas; $('hechasTxt').textContent = t.escaleras(S.hechas);
-  let pasos = E.pasos.map((w, i) => ({ w, prev: i ? E.pasos[i - 1] : E.inicio, ult: i === E.pasos.length - 1 }));
-  let oculto = 0; if (pasos.length > 4) { oculto = pasos.length - 4; pasos = pasos.slice(-4); }   // escaleras largas: las 4 últimas
-  const sug = pista >= 2 ? camino(actual(), E.fin, [E.inicio, ...E.pasos]) : null, pos = pista >= 1 ? posPista() : -1;
-  const fila = (w, cls, f = (c, k) => '') => `<div class="f ${cls}">${[...w].map((c, k) => `<span class="${f(c, k)}">${esc(c)}</span>`).join('')}</div>`;
-  const filas = [fila(E.inicio, 'ini')];
-  if (oculto) filas.push(`<div class="puntos">⋮ ${oculto}</div>`);
-  for (const p of pasos) filas.push(fila(p.w, 'paso' + (p.ult && nuevoPaso ? ' nuevo' : ''), (c, k) => c !== p.prev[k] ? 'c' : ''));
-  filas.push(fila(entrada.padEnd(n, ' '), 'entrada' + (pos >= 0 ? ' pista' : ''), (c, k) => (k === entrada.length ? 'cur ' : '') + (k === pos ? 'p' : '')));
-  if (sug && sug[1] && sug[1] !== E.fin) filas.push(fila(sug[1], 'fantasma'));
-  for (let i = 1; i < faltan; i++) filas.push(fila(' '.repeat(n), 'vacia'));
-  filas.push(fila(E.fin, 'fin' + (nuevaEsc ? ' nuevo' : '')));
-  const tb = $('tablero'); tb.innerHTML = `<div class="card" data-n="${n}" data-f="${filas.length}">${filas.join('')}</div>`;
-  pintarRanking(); ajustar();
+  // Igual que dibujarEscalera() del juego: verde = letra que ya coincide con la palabra objetivo; raya naranja = letra cambiada.
+  const fila = (w, cls, prev) => `<div class="row ${cls}">${[...Array(n)].map((_, k) => { const c = w[k] || ''; const m = cls === 'step' && c === E.fin[k] ? ' m' : ''; const ch = cls === 'step' && prev && c !== prev[k] ? ' ch' : ''; const f = cls === 'cur' && c ? ' f' : ''; return `<div class="t${m}${ch}${f}">${esc(c)}</div>`; }).join('')}</div>`;
+  let h = fila(E.inicio, 'start'); let prev = E.inicio;
+  for (const w of E.pasos) { if (w === E.fin) break; h += fila(w, 'step', prev); prev = w; }
+  h += `<div id="cur">${fila(entrada, 'cur')}</div>`;
+  const faltan = Math.max(0, E.minimo - 1 - E.pasos.length);
+  for (let k = 0; k < Math.min(faltan, 4); k++) h += fila('', 'ghost');
+  h += fila(E.fin, 'goal');
+  $('ladder').innerHTML = h;
+  const cur = $('cur'), sc = $('ladder');
+  if (cur && sc.scrollHeight > sc.clientHeight) { const goal = sc.lastElementChild.offsetHeight, top = sc.firstElementChild.offsetHeight; const y = cur.offsetTop; if (y + cur.offsetHeight > sc.scrollTop + sc.clientHeight - goal - 6) sc.scrollTop = y + cur.offsetHeight - sc.clientHeight + goal + 6; else if (y < sc.scrollTop + top) sc.scrollTop = y - top - 6; }
+  $('bDeshacer').disabled = !E.pasos.length;
+  pintarRanking();
 }
-// Casillas lo más grandes posible sin salirse. Se recalcula cada vez que cambia el hueco (fuentes, giro, ranking…).
-// La tarjeta suma 24 px de relleno, 8 de borde y 7 de sombra a lo que ocupan las casillas.
+// Tamaño de casilla: como ajustarCasillas() del juego, con el hueco que queda en esta pantalla.
 function ajustar(){
-  const tb = $('tablero'), c = tb.firstChild; if (!c) return;
-  const n = +c.dataset.n, nf = +c.dataset.f, g = 6, W = tb.clientWidth - 48, H = tb.clientHeight - 48;
-  const lado = Math.floor(Math.max(20, Math.min(76, (W - (n - 1) * g) / n, (H - (nf - 1) * g) / nf)));
-  c.style.setProperty('--t', lado + 'px'); c.style.setProperty('--g', g + 'px');
+  const w = $('tablero'); if (!w || !E) return;
+  const n = E.fin.length, filas = E.minimo + 2, H = w.clientHeight - 14;
+  const porAncho = Math.min(56, (w.clientWidth - 64 - 5 * (n - 1)) / n);
+  const alto = k => (H - 6 * (k - 1)) / k;
+  // En directo se prefiere ver la escalera entera (casillas desde 30 px) antes que desplazarla.
+  let tam = alto(filas) >= 30 ? alto(filas) : Math.max(30, alto(Math.min(filas, 6)));
+  tam = Math.floor(Math.max(26, Math.min(porAncho, tam)));
+  w.style.setProperty('--t', tam + 'px'); w.style.setProperty('--half', (tam * n + 5 * (n - 1)) / 2 + 'px');
 }
-function posPista(){ const c = camino(actual(), E.fin, [E.inicio, ...E.pasos]); if (!c || !c[1]) return -1; for (let k = 0; k < c[1].length; k++) if (c[1][k] !== actual()[k]) return k; return -1; }
-function msg(txt, cls = ''){ const m = $('msg'); m.textContent = txt; m.className = cls; clearTimeout(msg.t); if (txt) msg.t = setTimeout(() => { m.textContent = ''; }, 3500); }
-function reloj(){ const x = fmt(tiempo()); $('crono').textContent = x; $('bCrono').lastChild.textContent = ' ' + x; }
+// Mensajes como en el juego: se quedan hasta la siguiente tecla.
+function msg(txt, err = false){ const m = $('msg'); m.textContent = txt; m.className = err ? 'err' : ''; }
+function sacudir(){ const c = $('cur')?.firstElementChild; if (c) { c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); } }
+function etiquetas(){ $('bDeshacer').textContent = t.deshacer; $('bPista').textContent = t.pista; $('bSaltar').textContent = t.saltar; $('bPausa').textContent = pausado ? t.seguir : t.pausa; }
+function reloj(){ $('crono').textContent = fmt(tiempo()); }
+const ICO_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICO_DEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5H20a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19H8.5L2.5 12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.5 9l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+// El mismo teclado que el juego: ✓ (subir) a la izquierda y borrar a la derecha.
 function teclado(){
   const k = $('kb'), filas = LIVE.idiomas[S.idioma].teclado;
-  k.innerHTML = filas.map(f => `<div>${[...f].map(c => c === '<' ? `<button class="ancho" data-k="borrar" aria-label="Borrar">⌫</button>` : c === '>' ? `<button class="ancho ok" data-k="ok">OK</button>` : `<button data-k="${c}">${c}</button>`).join('')}</div>`).join('');
-  k.onpointerdown = ev => { const b = ev.target.closest('button'); if (!b) return; ev.preventDefault(); tecla(b.dataset.k); };
+  k.innerHTML = filas.map(f => `<div class="kr">${[...f].map(c => c === '<' ? `<button class="k w go" data-k="enter" aria-label="OK">${ICO_OK}</button>` : c === '>' ? `<button class="k w del" data-k="del" aria-label="Borrar">${ICO_DEL}</button>` : `<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
+  k.onclick = ev => { const b = ev.target.closest('[data-k]'); if (b) tecla(b.dataset.k); };
 }
 function tecla(k){
   if (!E || ocupado || pausado) return;
-  if (k === 'borrar') entrada = entrada.slice(0, -1);
-  else if (k === 'ok') return probar(entrada, null);
-  else if (entrada.length < E.fin.length) entrada += k;
-  pintar();
+  if (k === 'del') { entrada = entrada.slice(0, -1); msg(''); return pintar(); }
+  if (k === 'enter') return probar(entrada, null);
+  if (ABC.includes(k) && entrada.length < E.fin.length) { entrada += k; msg(''); pintar(); }
 }
 addEventListener('keydown', ev => {
   if ($('ajustes').classList.contains('on') || ev.target.tagName === 'INPUT') return;
-  if (ev.key === 'Enter') tecla('ok'); else if (ev.key === 'Backspace') tecla('borrar');
+  if (ev.key === 'Enter') tecla('enter'); else if (ev.key === 'Backspace') tecla('del');
   else { const c = norm(ev.key); if (c.length === 1) tecla(c); }
 });
 
 // Comprueba una palabra (del teclado o, en el modo interactivo, de un comentario). Devuelve true si avanza.
 function probar(palabra, usuario){
   const w = norm(palabra || ''), n = E.fin.length, prev = actual();
-  const fallo = txt => { if (!usuario) { msg(txt, 'mal'); const c = $('tablero'); c.classList.remove('err'); void c.offsetWidth; c.classList.add('err'); } return false; };
-  if (w.length !== n) return fallo(t.corta(n));
-  if (w === prev || E.pasos.includes(w) || w === E.inicio) return fallo(t.repetida);
-  if (!difiereUna(w, prev)) return fallo(t.unaLetra);
-  if (!SETS[n].has(w)) return fallo(t.noExiste(w.toUpperCase()));
-  E.pasos.push(w); entrada = ''; pista = 0;
-  if (usuario) { suma(usuario, 1); msg(t.mas(usuario, 1) + ' · ' + w.toUpperCase(), 'bien'); } else msg(t.bien, 'bien');
-  if (w === E.fin) { if (usuario) suma(usuario, 3); completar(); } else pintar(false, true);
+  const fallo = txt => { if (!usuario) { msg(txt, true); sacudir(); } return false; };
+  if (w.length !== n) return fallo(t.faltanLetras);
+  if (!difiereUna(prev, w)) return fallo(t.unaLetra(prev.toUpperCase()));
+  if (!SETS[n].has(w)) return fallo(t.noDic(w.toUpperCase()));
+  if (w === E.inicio || E.pasos.includes(w)) return fallo(t.usada);
+  E.pasos.push(w); entrada = '';
+  if (usuario) { suma(usuario, 1); msg(t.mas(usuario, 1) + ' · ' + w.toUpperCase()); } else msg(t.bien);
+  if (w === E.fin) { if (usuario) suma(usuario, 3); completar(); } else pintar();
   return true;
 }
 function completar(){
@@ -308,7 +325,7 @@ function pausar(si = !pausado){
   if (si && !pausado) { acumulado = tiempo(); pausado = true; desde = 0; }
   else if (!si && pausado) { pausado = false; desde = Date.now(); }
   $('pausa').classList.toggle('on', pausado); $('bPausa').classList.toggle('on', pausado);
-  $('bPausa').lastChild.textContent = pausado ? t.seguir : t.pausa; reloj();
+  etiquetas(); reloj();
 }
 
 // ---------- Modo interactivo (preparado): comentarios del chat → propuestas ----------
@@ -354,6 +371,7 @@ function ajustes(){
     <div class="${S.modo === 'interactivo' ? '' : 'oculto'}"><p class="n">Simular un comentario del chat (para probar el modo interactivo)</p>
       <div class="fila"><input id="simU" placeholder="usuario" maxlength="24"><input id="simT" placeholder="palabra"></div><button class="s" id="simOk" style="margin-top:6px">Enviar comentario</button>
       <p class="n">TikTok no tiene una forma oficial de leer los comentarios del directo: por ahora el modo interactivo se prueba aquí (ver ARQUITECTURA, E45).</p></div>
+    <div class="fila"><button class="s" id="bCrono" style="flex:1">${t.crono}</button></div>
     <div class="fila"><button class="s" id="cero" style="flex:1">Poner a 0 escaleras y puntos</button></div>
     <p class="n">Enlace para la biografía durante el directo (mide visitas y registros desde TikTok LIVE):<br><span style="user-select:all;-webkit-user-select:all;word-break:break-all">${ENLACE_LIVE}</span></p>
     <div class="fila"><button class="s" id="copiar" style="flex:1">Copiar enlace</button><button class="p" id="cerrar" style="flex:1">Volver al directo</button></div>
@@ -371,6 +389,7 @@ function ajustes(){
   });
   $('cerrar').onclick = () => { $('ajustes').classList.remove('on'); pausar(false); pintar(); promo(); };
   $('cero').onclick = () => { S.hechas = 0; S.puntos = {}; guardar(); ajustes(); };
+  $('bCrono').onclick = () => { acumulado = 0; desde = 0; $('bCrono').textContent = '✅ 0:00'; reloj(); };
   $('copiar').onclick = async () => { try { await navigator.clipboard.writeText(ENLACE_LIVE); $('copiar').textContent = '¡Copiado!'; } catch (e) {} };
   $('salir').onclick = async () => { await sb.auth.signOut({ scope: 'local' }); location.reload(); };
   if ($('simOk')) $('simOk').onclick = () => { const ok = comentario($('simU').value || 'espectador', $('simT').value); $('simT').value = ''; $('simOk').textContent = ok ? '✅ Aceptada' : '❌ No vale'; setTimeout(() => $('simOk') && ($('simOk').textContent = 'Enviar comentario'), 1200); };
@@ -384,13 +403,14 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 async function empezar(){
   $('logo').innerHTML = [...'TRIWOD'].map((c, i) => `<i class="${i < 3 ? 'v' : ''}">${c}</i>`).join('');
   await cargarDiccionario(); teclado();
-  $('bPista').onclick = () => { if (!E || ocupado || pausado) return; pista = Math.min(2, pista + 1); const p = posPista(); msg(pista === 1 ? t.pista1(p + 1) : t.pista2((camino(actual(), E.fin, [E.inicio, ...E.pasos]) || [])[1]?.toUpperCase() || '—')); pintar(); };
+  // Pista y Deshacer como en el juego: la pista escribe la siguiente palabra en la fila (sin penalización: aquí no hay puntos).
+  $('bPista').onclick = () => { if (!E || ocupado || pausado) return; const p = (camino(actual(), E.fin, [E.inicio, ...E.pasos]) || [])[1]; if (!p) return; entrada = p; msg(t.pistaTxt(p.toUpperCase())); pintar(); };
+  $('bDeshacer').onclick = () => { if (!E || ocupado || pausado || !E.pasos.length) return; E.pasos.pop(); entrada = ''; msg(''); pintar(); };
   $('bSaltar').onclick = saltar;
   $('bPausa').onclick = () => pausar();
   $('pausa').onclick = () => pausar(false);   // la capa de pausa tapa todo: tocarla en cualquier sitio reanuda
-  $('bCrono').onclick = () => { acumulado = 0; desde = pausado ? 0 : Date.now(); reloj(); };
   $('bAjustes').onclick = ajustes;
-  $('bPista').lastChild.textContent = t.pista; $('bSaltar').lastChild.textContent = t.saltar; $('bPausa').lastChild.textContent = t.pausa;
+  etiquetas();
   new ResizeObserver(ajustar).observe($('tablero'));
   tick = setInterval(reloj, 250); promo(); setInterval(promo, 25000);
   despierto(); conectarPuente();
