@@ -2,15 +2,235 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <title>Webs Negocios · Demo</title>
-  <style>body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f6f6f6;color:#111}main{max-width:680px;padding:32px;text-align:center}h1{margin-bottom:12px}p{line-height:1.6;color:#555}</style>
+  <title>Studio Nervión, estudio de belleza en Sevilla</title>
+  <meta name="description" content="Estudio de belleza en Sevilla. Mira nuestros trabajos recientes y pide tu cita en un minuto.">
+  <meta name="theme-color" content="#fbf9f6">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/rubio-ondas-doradas.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main>
-    <h1>Webs Negocios · Demo</h1>
-    <p>Esta rama sirve como base para las demos comerciales publicadas mediante Cloudflare Pages.</p>
+  <a class="skip" href="#reservar">Saltar a pedir cita</a>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="nav__brand" href="#inicio" aria-label="Studio Nervión, inicio">
+        <img src="assets/img/logo-studio-nervion.png" width="44" height="44" alt="">
+        <span class="nav__name">Studio Nervión</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#trabajos">Trabajos</a></li>
+        <li><a href="#donde">Dónde</a></li>
+      </ul>
+      <a class="btn btn--sm" href="#reservar">Pedir cita</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <!-- 1 · Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title" data-enter style="--i:0">Studio Nervión</h1>
+          <p class="lead" data-enter style="--i:2">Estudio de belleza en Sevilla, especialistas en rubio.</p>
+          <div class="hero__actions" data-enter style="--i:3">
+            <a class="btn" href="#reservar" data-hero-cta>Pedir cita</a>
+            <a class="btn btn--clear" href="https://ig.me/m/studionervion" target="_blank" rel="noopener">Escribir por Instagram</a>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <canvas class="light light--paper light--hero" aria-hidden="true"></canvas>
+          <span class="hero__ring" aria-hidden="true"></span>
+          <figure class="hero__photo" data-slot="hero" data-alt="Rubio dorado con ondas, de espaldas, en el estudio">
+            <canvas class="light" data-keep aria-hidden="true"></canvas>
+            <img src="assets/img/rubio-ondas-doradas.webp" width="1206" height="1425" alt="Melena rubia dorada con ondas, de espaldas, frente a la pared de listones del estudio" fetchpriority="high">
+          </figure>
+          <a class="hero__chip clear" href="https://ig.me/m/studionervion" target="_blank" rel="noopener">
+            <span class="hero__chip-k">Citas por mensaje</span>
+            <span class="hero__chip-v">@studionervion</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Servicios (bento) -->
+    <section class="services" id="servicios" aria-labelledby="services-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="services-title" data-reveal>Cuatro servicios, un mismo estudio</h2>
+          <p class="lead" data-reveal style="--i:1">Pelo, uñas y piel en el mismo estudio. Dinos qué te apetece y te damos hora.</p>
+        </div>
+        <div class="bento">
+          <article class="tile tile--photo tile--lead" data-reveal style="--i:0">
+            <figure class="tile__media" data-slot="rubios" data-alt="Rubio miel con ondas">
+              <img src="assets/img/rubio-miel.webp" width="1206" height="1260" alt="Rubio miel con ondas sueltas, de espaldas" loading="lazy">
+            </figure>
+            <div class="tile__body">
+              <h3>Rubios</h3>
+              <p>Color trabajado a mano, del dorado al beige.</p>
+              <a class="tile__link" href="#reservar" data-service="Rubios">Pedir cita de rubio</a>
+            </div>
+          </article>
+          <article class="tile tile--text" data-reveal style="--i:1">
+            <div class="tile__body">
+              <h3>Alisado brasileño</h3>
+              <p>Pelo liso, con brillo y sin encrespado.</p>
+              <a class="tile__link" href="#reservar" data-service="Alisado brasileño">Pedir cita de alisado</a>
+            </div>
+          </article>
+          <article class="tile tile--photo tile--nails" data-reveal style="--i:2">
+            <figure class="tile__media" data-slot="unas" data-alt="Manicura nude lechoso con detalle de encaje">
+              <img src="assets/img/unas-nude-marco-dorado.webp" width="1206" height="1587" alt="Manicura almendrada en nude lechoso con dos uñas de encaje, sobre un marco dorado" loading="lazy">
+            </figure>
+            <div class="tile__body">
+              <h3>Uñas</h3>
+              <p>Diseños a mano: flores, cerezas, francesa o nude.</p>
+              <a class="tile__link" href="#reservar" data-service="Uñas">Pedir cita de uñas</a>
+            </div>
+          </article>
+          <article class="tile tile--text tile--glow" data-reveal style="--i:3">
+            <canvas class="light light--paper" aria-hidden="true"></canvas>
+            <div class="tile__body">
+              <h3>Estética avanzada</h3>
+              <p>Te asesoramos por mensaje sobre el tratamiento que mejor te va.</p>
+              <a class="tile__link" href="#reservar" data-service="Estética avanzada">Pedir cita de estética</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Reservar -->
+    <section class="booking" id="reservar" aria-labelledby="booking-title">
+      <div class="container booking__grid">
+        <div class="booking__intro">
+          <h2 id="booking-title" data-reveal>Tu cita, lista para mandar por Instagram</h2>
+          <p class="lead" data-reveal style="--i:1">Por mensaje directo, como siempre.</p>
+          <ol class="booking__steps" data-reveal style="--i:2">
+            <li>Eliges servicio, día y franja.</li>
+            <li>Preparamos el mensaje por ti.</li>
+            <li>Lo pegas en Instagram y te damos hora.</li>
+          </ol>
+        </div>
+
+        <form class="planner clear" id="planner" data-endpoint="" novalidate aria-describedby="planner-note">
+          <fieldset class="planner__group">
+            <legend>Servicio</legend>
+            <div class="chips" role="radiogroup">
+              <label class="chip"><input type="radio" name="servicio" value="Rubios" checked><span>Rubios</span></label>
+              <label class="chip"><input type="radio" name="servicio" value="Alisado brasileño"><span>Alisado brasileño</span></label>
+              <label class="chip"><input type="radio" name="servicio" value="Uñas"><span>Uñas</span></label>
+              <label class="chip"><input type="radio" name="servicio" value="Estética avanzada"><span>Estética avanzada</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="planner__group">
+            <legend>Día</legend>
+            <ol class="lanes" id="lanes" aria-live="polite">
+              <li class="lane lane--static">Escríbenos por Instagram y te decimos los huecos libres.</li>
+            </ol>
+          </fieldset>
+
+          <fieldset class="planner__group planner__row">
+            <legend class="visually-hidden">Franja y nombre</legend>
+            <div class="seg" role="radiogroup" aria-label="Franja">
+              <label class="seg__opt"><input type="radio" name="franja" value="por la mañana" checked><span>Mañana</span></label>
+              <label class="seg__opt" id="seg-tarde"><input type="radio" name="franja" value="por la tarde"><span>Tarde</span></label>
+            </div>
+            <label class="field">
+              <span class="visually-hidden">Tu nombre</span>
+              <input type="text" name="nombre" autocomplete="given-name" placeholder="Tu nombre" required>
+            </label>
+          </fieldset>
+
+          <div class="planner__out">
+            <p class="planner__msg" id="planner-msg">Hola, soy [tu nombre]. Quería cita de rubios.</p>
+            <button class="btn" type="submit">Enviar por Instagram</button>
+          </div>
+          <p class="planner__note" id="planner-note" role="status">Copiamos el mensaje y abrimos nuestro Instagram.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4 · Trabajos (sticky diptych) -->
+    <section class="works" id="trabajos" aria-labelledby="works-title">
+      <div class="container works__grid">
+        <div class="works__pin">
+          <h2 id="works-title" data-reveal>Recién hechos en el estudio</h2>
+          <p class="lead" data-reveal style="--i:1">Una muestra de lo que subimos a Instagram.</p>
+          <ol class="works__index" aria-label="Trabajos">
+            <li class="is-active" data-work="0">Rubio beige con ondas</li>
+            <li data-work="1">Flores azules sobre nude</li>
+            <li data-work="2">Francesa con cerezas</li>
+          </ol>
+          <a class="btn btn--clear" href="https://www.instagram.com/studionervion/" target="_blank" rel="noopener">Ver más en Instagram</a>
+        </div>
+        <div class="works__scroll">
+          <figure class="work" data-work-fig="0">
+            <div class="work__frame work__frame--tall" data-slot="trabajo-1" data-alt="Rubio beige con ondas"><img src="assets/img/rubio-beige.webp" width="1206" height="1422" alt="Rubio beige con ondas a media melena, de espaldas" loading="lazy"></div>
+            <figcaption>Rubio beige con ondas</figcaption>
+          </figure>
+          <figure class="work" data-work-fig="1">
+            <div class="work__frame" data-slot="trabajo-2" data-alt="Uñas con flores azules"><img src="assets/img/unas-flores-azules.webp" width="1206" height="1191" alt="Uñas almendradas en nude con flores azules pintadas a mano" loading="lazy"></div>
+            <figcaption>Flores azules sobre nude</figcaption>
+          </figure>
+          <figure class="work" data-work-fig="2">
+            <div class="work__frame work__frame--wide" data-slot="trabajo-3" data-alt="Manicura francesa con cerezas"><img src="assets/img/unas-francesa-cerezas.webp" width="1206" height="879" alt="Manicura francesa blanca con uñas de cerezas pintadas a mano" loading="lazy"></div>
+            <figcaption>Francesa con cerezas</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Dónde -->
+    <section class="visit" id="donde" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="visit__head">
+          <h2 id="visit-title" data-reveal>Calle José Saramago, 21</h2>
+          <p class="lead" data-reveal style="--i:1">41013 Sevilla. Te esperamos con la cita confirmada.</p>
+        </div>
+        <dl class="hours" data-reveal style="--i:2">
+          <div><dt>Lunes a viernes</dt><dd class="num">10:00 a 19:00</dd></div>
+          <div><dt>Sábado</dt><dd class="num">10:00 a 14:00</dd></div>
+          <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+        </dl>
+        <div class="visit__actions" data-reveal style="--i:3">
+          <a class="btn" href="#reservar">Pedir cita</a>
+          <a class="btn btn--clear" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20Jos%C3%A9%20Saramago%2021%2C%2041013%20Sevilla" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn--clear" href="tel:+34643043054">Llamar al 643 043 054</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="mast">
+    <div class="container mast__grid">
+      <a class="mast__brand" href="#inicio" aria-label="Studio Nervión, volver arriba">
+        <img src="assets/img/logo-studio-nervion.png" width="88" height="88" alt="" loading="lazy">
+        <span>Studio Nervión</span>
+      </a>
+      <ul class="mast__links">
+        <li><a href="https://www.instagram.com/studionervion/" target="_blank" rel="noopener">Instagram @studionervion</a></li>
+        <li><a href="#reservar">Pedir cita</a></li>
+        <li><a href="tel:+34643043054">643 043 054</a></li>
+      </ul>
+      <p class="mast__legal">Studio Nervión, estudio de belleza en Sevilla.</p>
+    </div>
+  </footer>
+
+  <div class="dock" id="dock" aria-hidden="true">
+    <a class="btn" href="#reservar" tabindex="-1">Pedir cita</a>
+    <a class="btn btn--clear" href="https://ig.me/m/studionervion" target="_blank" rel="noopener" tabindex="-1">Instagram</a>
+  </div>
+
+  <script src="main.js" defer></script>
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
 </html>
